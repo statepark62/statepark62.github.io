@@ -15391,5 +15391,55 @@
   "example": "この事業の利益率は高い。",
   "exampleReading": "このじぎょうのりえきりつはたかい。",
   "exampleMeaning": "이 사업의 이익률은 높다."
+ },
+ {
+  "id": "tj690",
+  "word": "連れ去る",
+  "reading": "つれさる",
+  "meaning": "끌고 가다, 납치하다",
+  "level": "N2",
+  "example": "彼は朝早く子を連れ去った。",
+  "exampleReading": "かれはあさはやくこをつれさった。",
+  "exampleMeaning": "그는 이른 아침에 아이를 데려가 버렸다."
+ },
+ {
+  "id": "tj691",
+  "word": "逮捕",
+  "reading": "たいほ",
+  "meaning": "체포",
+  "level": "N2",
+  "example": "記者は不当な逮捕に抗議した。",
+  "exampleReading": "きしゃはふとうなた いほにこうぎした。",
+  "exampleMeaning": "기자는 부당한 체포에 항의했다."
+ },
+ {
+  "id": "tj692",
+  "word": "体制",
+  "reading": "たいせい",
+  "meaning": "체제",
+  "level": "N2",
+  "example": "厳しい体制の下で表現は制限された。",
+  "exampleReading": "きびしいたいせいのもとでひょうげんはせいげんされた。",
+  "exampleMeaning": "엄격한 체제 아래에서 표현은 제한되었다."
+ },
+ {
+  "id": "tj693",
+  "word": "詩集",
+  "reading": "ししゅう",
+  "meaning": "시집",
+  "level": "N2",
+  "example": "その詩集は静かな怒りを伝える。",
+  "exampleReading": "そのししゅうはしずかないかりをつたえる。",
+  "exampleMeaning": "그 시집은 고요한 분노를 전한다."
+ },
+ {
+  "id": "tj694",
+  "word": "泣き叫ぶ",
+  "reading": "なきさけぶ",
+  "meaning": "울부짖다",
+  "level": "N2",
+  "example": "母は名を呼びながら泣き叫んだ。",
+  "exampleReading": "はははなをよびながらなきさけんだ。",
+  "exampleMeaning": "어머니는 이름을 부르며 울부짖었다."
  }
 ]
