@@ -146,14 +146,26 @@ def make_slides(data, today, issue_no, out_dir, stem):
                 ".qrbox svg{width:104px;height:104px}"
                 "footer{margin-top:14px;padding-top:12px}"
                 "header{margin-bottom:20px}"
+                ".h-top{flex-wrap:wrap;gap:4px 16px}.h-title{white-space:nowrap}"
             ))
             pg.wait_for_timeout(500)          # 폰트 렌더링 대기
+
+            # 슬라이드에서는 '글쓰기 포인트'를 뺀다 (빈 공간이 생겨 가독성이 떨어짐)
+            # 웹페이지·시트에는 그대로 남는다. 혼자 남는 '오늘의 문형'은 가로 전체로 넓힌다.
+            pg.evaluate("""() => {
+              const g = document.querySelector('.grid');
+              const wp = document.querySelector('.wpl');
+              if (wp) wp.closest('.box').remove();
+              Array.from(g.children).forEach(e => {
+                if (e.querySelector('.gram')) e.classList.add('full');
+              });
+            }""")
 
             # 나눌 수 있는 덩어리(atom) 구성: 헤더 / 그리드의 각 줄 / 푸터
             atoms = pg.evaluate("""() => {
               const q = s => document.querySelector(s);
               const kids = Array.from(q('.grid').children);
-              const groups = [[0,1],[2],[3,4],[5]].map(g => g.filter(i => kids[i]));
+              const groups = [[0,1],[2],[3],[4]].map(g => g.filter(i => kids[i]));
               const top = e => e.getBoundingClientRect().top + window.scrollY;
               const bot = e => e.getBoundingClientRect().bottom + window.scrollY;
               const res = [];
@@ -169,18 +181,29 @@ def make_slides(data, today, issue_no, out_dir, stem):
               return res;
             }""")
 
-            # 위에서부터 차곡차곡 쌓다가 넘치면 새 장으로
+            # 쪽 수는 최소로, 그 안에서 쪽마다 분량이 고르게 되도록 나눈다 (빈 공간 최소화)
             full = H - PAD_T - PAD_B
-            pages, cur, used = [], [], 0.0
-            for ai, a in enumerate(atoms):
-                avail = full if not pages else full - CONT_H
-                add = a["h"] + (GAP if cur else 0)
-                if cur and used + add > avail:
-                    pages.append(cur); cur, used = [], 0.0
-                    add = a["h"]
-                cur.append(ai); used += add
-            if cur:
-                pages.append(cur)
+
+            def used_h(lo, hi, first):          # atoms[lo:hi]를 한 장에 담을 때의 높이
+                hs = [atoms[i]["h"] for i in range(lo, hi)]
+                return sum(hs) + GAP * (len(hs) - 1) + (0 if first else CONT_H)
+
+            m = len(atoms)
+            best = None
+            for k in range(1, m + 1):
+                from itertools import combinations
+                for cuts in combinations(range(1, m), k - 1):
+                    bounds = [0, *cuts, m]
+                    hs = [used_h(bounds[j], bounds[j + 1], j == 0) for j in range(k)]
+                    if max(hs) <= full and (best is None or max(hs) < best[0]):
+                        best = (max(hs), bounds)
+                if best:
+                    break
+            if best is None:                     # 한 덩어리가 한 장보다 크면 덩어리마다 한 장
+                bounds = list(range(m + 1))
+            else:
+                bounds = best[1]
+            pages = [list(range(bounds[j], bounds[j + 1])) for j in range(len(bounds) - 1)]
 
             n = len(pages)
             date_ko = f"{today.year}년 {today.month}월 {today.day}일 ({WEEKDAY_KO[today.weekday()]})"
@@ -214,6 +237,24 @@ def make_slides(data, today, issue_no, out_dir, stem):
                     wrap.appendChild(g);
                   }
                 }""", [atoms, page_atoms, k, n, date_ko])
+                # 남는 공간을 줄이기 위해 글자를 키운다: 폭은 그대로 두고 zoom을 올려 장을 채운다
+                z = 1.0
+                for zc in [x / 100 for x in range(150, 99, -5)]:
+                    h = pg.evaluate("""(z) => {
+                      document.body.style.zoom = z;
+                      document.body.style.width = (%d / z) + 'px';
+                      const w = document.querySelector('.wrap');
+                      w.style.minHeight = '0px';
+                      return w.getBoundingClientRect().height;
+                    }""" % SLIDE_LOGICAL_W, zc)
+                    if h <= H - 2:
+                        z = zc
+                        break
+                pg.evaluate("""([z, H]) => {
+                  document.body.style.zoom = z;
+                  document.body.style.width = (%d / z) + 'px';
+                  document.querySelector('.wrap').style.minHeight = (H / z) + 'px';
+                }""" % SLIDE_LOGICAL_W, [z, H])
                 out = out_dir / f"{stem}_{k}.jpg"
                 pg.screenshot(path=str(out), type="jpeg", quality=88, full_page=False)  # JPEG: PNG보다 용량이 훨씬 작음
                 outs.append(out)
