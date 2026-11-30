@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-11-30",
+    "no": 146,
+    "topic_ja": "エレベーターの<ruby>邂逅<rt>かいこう</rt></ruby>",
+    "topic_ko": "엘리베이터의 조우",
+    "url": "https://www.asahi.com/articles/DA3S16597954.html?iref=pc_rensai_long_61_article",
+    "memo": "주제어: ‘우연과 전환’, ‘기술과 인물’, ‘현장의 기억’. 우연한 호의의 순간이 이후 시대 흐름과 이어지는 전환점을 보여 주며, 기술 담론을 인물의 현장 기억으로 끌어내려 독서 친화적으로 풀어냈기 때문이다.",
+    "pattern": "Vかける"
+  },
+  {
     "date": "2026-11-29",
     "no": 145,
     "topic_ja": "レクイエムと<ruby>時代<rt>じだい</rt></ruby>",

@@ -15441,5 +15441,55 @@
   "example": "母は名を呼びながら泣き叫んだ。",
   "exampleReading": "はははなをよびながらなきさけんだ。",
   "exampleMeaning": "어머니는 이름을 부르며 울부짖었다."
+ },
+ {
+  "id": "tj695",
+  "word": "扉",
+  "reading": "とびら",
+  "meaning": "문짝, 문",
+  "level": "N2",
+  "example": "会議室の扉が静かに閉まった。",
+  "exampleReading": "かいぎしつのとびらがしずかにしまった。",
+  "exampleMeaning": "회의실의 문이 조용히 닫혔다."
+ },
+ {
+  "id": "tj696",
+  "word": "押さえる",
+  "reading": "おさえる",
+  "meaning": "누르다, 붙잡다",
+  "level": "N3",
+  "example": "風で飛ばないように紙を押さえた。",
+  "exampleReading": "かぜでとばないようにかみをおさえた。",
+  "exampleMeaning": "바람에 날아가지 않도록 종이를 눌렀다."
+ },
+ {
+  "id": "tj697",
+  "word": "登壇",
+  "reading": "とうだん",
+  "meaning": "등단, 연단에 오름",
+  "level": "N1",
+  "example": "彼は５分前に登壇した。",
+  "exampleReading": "かれはごふんまえにとうだんした。",
+  "exampleMeaning": "그는 5분 전에 무대에 올랐다."
+ },
+ {
+  "id": "tj698",
+  "word": "革ジャン",
+  "reading": "かわじゃん",
+  "meaning": "가죽 재킷(속어)",
+  "level": "N2",
+  "example": "冬は黒の革ジャンが活躍する。",
+  "exampleReading": "ふゆはくろのかわじゃんがかつやくする。",
+  "exampleMeaning": "겨울에는 검은 가죽 재킷이 활약한다."
+ },
+ {
+  "id": "tj699",
+  "word": "半導体",
+  "reading": "はんどうたい",
+  "meaning": "반도체",
+  "level": "N1",
+  "example": "日本の半導体産業が復調している。",
+  "exampleReading": "にほんのはんどうたいさんぎょうがふくちょうしている。",
+  "exampleMeaning": "일본의 반도체 산업이 회복세를 보이고 있다."
  }
 ]
