@@ -15491,5 +15491,55 @@
   "example": "日本の半導体産業が復調している。",
   "exampleReading": "にほんのはんどうたいさんぎょうがふくちょうしている。",
   "exampleMeaning": "일본의 반도체 산업이 회복세를 보이고 있다."
+ },
+ {
+  "id": "tj700",
+  "word": "集合住宅",
+  "reading": "しゅうごうじゅうたく",
+  "meaning": "공동주택",
+  "level": "N2",
+  "example": "この集合住宅は駅に近い。",
+  "exampleReading": "このしゅうごうじゅうたくはえきにちかい。",
+  "exampleMeaning": "이 공동주택은 역에서 가깝다."
+ },
+ {
+  "id": "tj701",
+  "word": "兵器工場",
+  "reading": "へいきこうじょう",
+  "meaning": "병기 공장",
+  "level": "N1",
+  "example": "彼は兵器工場で安全の点検を担う。",
+  "exampleReading": "かれはへいきこうじょうであんぜんのてんけんをになう。",
+  "exampleMeaning": "그는 병기 공장에서 안전 점검을 맡는다."
+ },
+ {
+  "id": "tj702",
+  "word": "勤める",
+  "reading": "つとめる",
+  "meaning": "근무하다",
+  "level": "N2",
+  "example": "姉は銀行に勤めている。",
+  "exampleReading": "あねはぎんこうにつとめている。",
+  "exampleMeaning": "언니는 은행에 다니고 있다."
+ },
+ {
+  "id": "tj703",
+  "word": "看護学校",
+  "reading": "かんごがっこう",
+  "meaning": "간호학교",
+  "level": "N3",
+  "example": "彼女は看護学校に合格した。",
+  "exampleReading": "かのじょはかんごがっこうにごうかくした。",
+  "exampleMeaning": "그녀는 간호학교에 합격했다."
+ },
+ {
+  "id": "tj704",
+  "word": "生家",
+  "reading": "せいか",
+  "meaning": "생가, 태어난 집",
+  "level": "N1",
+  "example": "作家の生家は今も村に残る。",
+  "exampleReading": "さっかのせいかはいまもむらにのこる。",
+  "exampleMeaning": "그 작가의 생가는 지금도 마을에 남아 있다."
  }
 ]
