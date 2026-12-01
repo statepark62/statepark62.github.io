@@ -3070,7 +3070,7 @@ function openSaveFileModal_(){   // 내보내기: PDF 또는 엑셀 중 선택
       <button class="btn btn-line" id="ex_xlsx">${L('엑셀 파일','Excel file')}</button>
       <button class="btn btn-primary" id="ex_pdf">PDF</button>
     </div>
-    <p style="font-size:12px;color:var(--ink-soft);line-height:1.6;margin-top:10px;">${L('PDF는 보기·인쇄용, 엑셀은 컴퓨터에서 고치거나 보관용이에요(사진은 엑셀에 담기지 않아요). 엑셀 파일은 “+ 새 여행 → 엑셀로 만들기”나 “파일에서 불러오기”로 다시 열 수 있어요.','PDF is for viewing/printing; Excel is for editing or keeping on a computer (photos are not included). Reopen an Excel file via “+ New trip → Create from Excel” or “Open from file”.')}</p>
+    <p style="font-size:12px;color:var(--ink-soft);line-height:1.6;margin-top:10px;">${L('PDF는 보기·인쇄용, 엑셀은 컴퓨터에서 고치거나 보관용이에요(사진은 엑셀에 담기지 않아요). 엑셀 파일은 “+ 새 여행 → 엑셀로 만들기”나 “엑셀 파일 불러오기”로 다시 열 수 있어요.','PDF is for viewing/printing; Excel is for editing or keeping on a computer (photos are not included). Reopen an Excel file via “+ New trip → Create from Excel” or “Open Excel file”.')}</p>
   </div>`;
   document.body.appendChild(ov);
   ov.onclick = e=>{ if(e.target === ov) ov.remove(); };
@@ -3275,7 +3275,7 @@ async function excelToJsonText_(file){
 function openFileImportModal_(){
   const ov = document.createElement('div'); ov.className = 'overlay';
   ov.innerHTML = `<div class="sheet">
-    <h3>${L('파일에서 불러오기','Open from file')}</h3>
+    <h3>${L('엑셀 파일 불러오기','Open Excel file')}</h3>
     <ul style="font-size:13px;color:var(--ink-soft);line-height:1.8;padding-left:18px;margin:0 0 12px;">
       <li>${L('작성해 둔 <b>엑셀(.xlsx)</b> 파일(양식 또는 이 앱에서 내보낸 엑셀)을 불러올 수 있어요. 양식은 “+ 새 여행 → 엑셀로 만들기”에서 받아요.','You can open a filled-in <b>Excel (.xlsx)</b> file (template or one exported from this app). Get the template from “+ New trip → Create from Excel”.')}</li>
       <li>${L('불러온 파일은 <b>새 여행</b>으로 추가돼요.','The file is added as a <b>new trip</b>.')}</li>
@@ -3345,7 +3345,7 @@ function injectTripFileButtons_(){
     if(ex){ ex.textContent = L('📤 내보내기','📤 Export'); ex.onclick = openSaveFileModal_; } }
   if(!document.getElementById('openFileBtn')){
     const anchor = document.getElementById('newTripBtn2') || document.getElementById('newTripBtn');
-    if(anchor && anchor.parentNode){ const b = mk('openFileBtn', L('📂 파일에서 불러오기','📂 Open from file'), openFileImportModal_); anchor.parentNode.insertBefore(b, anchor.nextSibling); }
+    if(anchor && anchor.parentNode){ const b = mk('openFileBtn', L('📂 엑셀 파일 불러오기','📂 Open Excel file'), openFileImportModal_); anchor.parentNode.insertBefore(b, anchor.nextSibling); }
   }
 }
 (function(){
