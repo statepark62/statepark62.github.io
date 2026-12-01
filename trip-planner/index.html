@@ -3000,46 +3000,82 @@ function tripFileName_(ext){
   const base = String((state.trip && state.trip.title) || 'trip').replace(/[\\\/:*?"<>|\s]+/g,'_').slice(0,40) || 'trip';
   return base + '.' + ext;
 }
-async function exportTripFile_(kind){
+/* ================= 엑셀(.xlsx) 내보내기 — 라이브러리 없이 zip(무압축)과 XML을 직접 만듭니다 ================= */
+const crcTab_ = (()=>{ const t = new Uint32Array(256); for(let n = 0; n < 256; n++){ let c = n; for(let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32_(u8){ let c = 0xFFFFFFFF; for(let i = 0; i < u8.length; i++) c = crcTab_[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipBuild_(files){   // files: [{name, data(string)}] → Uint8Array (저장만, 압축 없음)
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  files.forEach(f=>{
+    const nm = enc.encode(f.name), d = enc.encode(f.data), crc = crc32_(d);
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
+    lh.setUint16(10, 0, true); lh.setUint16(12, 0x21, true); lh.setUint32(14, crc, true); lh.setUint32(18, d.length, true); lh.setUint32(22, d.length, true); lh.setUint16(26, nm.length, true);
+    parts.push(new Uint8Array(lh.buffer), nm, d);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true);
+    ch.setUint16(12, 0, true); ch.setUint16(14, 0x21, true); ch.setUint32(16, crc, true); ch.setUint32(20, d.length, true); ch.setUint32(24, d.length, true); ch.setUint16(28, nm.length, true); ch.setUint32(42, off, true);
+    central.push(new Uint8Array(ch.buffer), nm);
+    off += 30 + nm.length + d.length;
+  });
+  const csize = central.reduce((a, b)=>a + b.length, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, csize, true); end.setUint32(16, off, true);
+  const all = [...parts, ...central, new Uint8Array(end.buffer)], out = new Uint8Array(off + csize + 22); let p = 0;
+  all.forEach(a=>{ out.set(a, p); p += a.length; });
+  return out;
+}
+function exportTripXlsx_(){
   const trip = state.trip;
   if(!trip){ showToast(L('저장할 일정표가 없어요','No itinerary to save')); return; }
-  showToast(L('파일을 만드는 중…','Preparing the file…'));
-  try{ await photoLoadMany_(allPhotoIds_(trip)); }catch(e){ console.error(e); }
-  const days = {};
-  Object.keys(trip.days||{}).sort().forEach(d=>{
-    days[d] = (trip.days[d]||[]).map(b=>{
-      const o = { time:b.time, endTime:b.endTime||null, title:b.title, location:b.location||'', note:b.note||'' };
-      if(b.photo && photoMem[b.photo]) o.photo = photoMem[b.photo];
-      return o;
-    });
+  const esc = v=>String(v == null ? '' : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const col = i=>String.fromCharCode(65 + i);
+  const cell = (r, c, v, st)=>(v === '' || v == null) ? '' : '<c r="' + col(c) + r + '" t="inlineStr"' + (st ? ' s="1"' : '') + '><is><t xml:space="preserve">' + esc(v) + '</t></is></c>';
+  const row = (r, vals, st)=>'<row r="' + r + '">' + vals.map((v, i)=>cell(r, i, v, st)).join('') + '</row>';
+  const head = ['날짜', '시작시간', '종료시간', '할 일', '장소', '메모'];
+  const rows = [row(1, head, true)]; let r = 2;
+  Object.keys(trip.days || {}).sort().forEach(d=>{
+    (trip.days[d] || []).slice().sort((a, b)=>String(a.time).localeCompare(String(b.time))).forEach(b=>{
+      rows.push(row(r++, [d, b.time || '', b.endTime || '', b.title || '', b.location || '', b.note || ''])); });
   });
-  const data = { format:'trip-board', version:1, exportedAt:new Date().toISOString(),
-                 trip:{ title:trip.title, startDate:trip.startDate, endDate:trip.endDate, days } };
-  const json = JSON.stringify(data, null, 1);
-  const text = kind === 'js' ? '/* 여행 전광판 일정표 */\nwindow.TRIP_DATA = ' + json + ';\n' : json;
-  const blob = new Blob([text], { type: kind === 'js' ? 'text/javascript;charset=utf-8' : 'application/json;charset=utf-8' });
+  const NS = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
+  const sheet1 = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet ' + NS + '><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'
+    + [14, 11, 11, 32, 22, 36].map((w, i)=>'<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>').join('') + '</cols><sheetData>' + rows.join('') + '</sheetData></worksheet>';
+  const info = [['여행 이름', trip.title], ['시작일', trip.startDate], ['종료일', trip.endDate]];
+  const sheet2 = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet ' + NS + '><cols><col min="1" max="1" width="14" customWidth="1"/><col min="2" max="2" width="34" customWidth="1"/></cols><sheetData>'
+    + info.map((x, i)=>'<row r="' + (i + 1) + '">' + cell(i + 1, 0, x[0], true) + cell(i + 1, 1, x[1]) + '</row>').join('') + '</sheetData></worksheet>';
+  const R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const files = [
+    { name:'[Content_Types].xml', data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>' },
+    { name:'_rels/.rels', data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="' + R + '/officeDocument" Target="xl/workbook.xml"/></Relationships>' },
+    { name:'xl/workbook.xml', data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook ' + NS + ' xmlns:r="' + R + '"><sheets><sheet name="일정" sheetId="1" r:id="rId1"/><sheet name="여행정보" sheetId="2" r:id="rId2"/></sheets></workbook>' },
+    { name:'xl/_rels/workbook.xml.rels', data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="' + R + '/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="' + R + '/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="' + R + '/styles" Target="styles.xml"/></Relationships>' },
+    { name:'xl/styles.xml', data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet ' + NS + '><fonts count="2"><font><sz val="11"/><name val="Malgun Gothic"/></font><font><b/><sz val="11"/><name val="Malgun Gothic"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs></styleSheet>' },
+    { name:'xl/worksheets/sheet1.xml', data:sheet1 },
+    { name:'xl/worksheets/sheet2.xml', data:sheet2 }
+  ];
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = tripFileName_(kind);
+  a.href = URL.createObjectURL(new Blob([zipBuild_(files)], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  a.download = tripFileName_('xlsx');
   document.body.appendChild(a); a.click();
   setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-  showToast(L('저장했어요: ','Saved: ') + a.download);
+  showToast(L('저장했어요: ','Saved: ') + a.download + (Object.values(trip.days || {}).some(l=>(l || []).some(b=>b.photo)) ? L(' (사진은 엑셀에 담기지 않아요)',' (photos are not included in Excel)') : ''));
 }
-function openSaveFileModal_(){   // 내보내기: PDF 또는 JSON 중 선택
+function openSaveFileModal_(){   // 내보내기: PDF 또는 엑셀 중 선택
   const ov = document.createElement('div'); ov.className = 'overlay';
   ov.innerHTML = `<div class="sheet">
     <h3>${L('내보내기','Export')}</h3>
     <p style="font-size:13px;color:var(--ink-soft);line-height:1.7;">${L('저장할 형식을 골라주세요.','Choose a format.')}</p>
     <div class="sheet-actions" style="flex-wrap:wrap;">
       <button class="btn btn-line" id="ex_close">${L('닫기','Close')}</button>
-      <button class="btn btn-line" id="ex_json">${L('JSON 파일','JSON file')}</button>
+      <button class="btn btn-line" id="ex_xlsx">${L('엑셀 파일','Excel file')}</button>
       <button class="btn btn-primary" id="ex_pdf">PDF</button>
     </div>
-    <p style="font-size:12px;color:var(--ink-soft);line-height:1.6;margin-top:10px;">${L('PDF는 보기·인쇄용, JSON은 다른 기기의 이 앱에서 “파일에서 불러오기”로 다시 열 수 있어요(사진 포함).','PDF is for viewing and printing. JSON can be reopened with “Open from file” on another device (photos included).')}</p>
+    <p style="font-size:12px;color:var(--ink-soft);line-height:1.6;margin-top:10px;">${L('PDF는 보기·인쇄용, 엑셀은 컴퓨터에서 고치거나 보관용이에요(사진은 엑셀에 담기지 않아요). 엑셀 파일은 “+ 새 여행 → 엑셀로 만들기”나 “파일에서 불러오기”로 다시 열 수 있어요.','PDF is for viewing/printing; Excel is for editing or keeping on a computer (photos are not included). Reopen an Excel file via “+ New trip → Create from Excel” or “Open from file”.')}</p>
   </div>`;
   document.body.appendChild(ov);
   ov.onclick = e=>{ if(e.target === ov) ov.remove(); };
   ov.querySelector('#ex_close').onclick = ()=>ov.remove();
-  ov.querySelector('#ex_json').onclick = async ()=>{ ov.remove(); await exportTripFile_('json'); };
+  ov.querySelector('#ex_xlsx').onclick = ()=>{ ov.remove(); exportTripXlsx_(); };
   ov.querySelector('#ex_pdf').onclick = async ()=>{ ov.remove(); await exportPdf(); };
 }
 function parseTripFile_(text){
@@ -3073,7 +3109,8 @@ async function importTripFile_(file){
   try{
     if(file.size > 8 * 1024 * 1024){ showToast(L('파일이 너무 커요(8MB 이하)','File is too large (max 8MB)')); return; }
     let _note = '', _text;
-    if(/\.xlsx?$/i.test(file.name)){ const x = await excelToJsonText_(file); _text = x.text; _note = x.note; } else _text = await file.text();
+    if(!/\.xlsx?$/i.test(file.name)) throw Object.assign(new Error('type'), { userMsg:L('엑셀(.xlsx) 파일만 불러올 수 있어요','Only Excel (.xlsx) files can be opened') });
+    { const x = await excelToJsonText_(file); _text = x.text; _note = x.note; }
     const p = parseTripFile_(_text);
     const id = uid(), days = {};
     dateRange(p.startDate, p.endDate).forEach(d=>{ days[d] = []; });
@@ -3100,7 +3137,7 @@ async function importTripFile_(file){
   }
 }
 function pickTripFile_(){
-  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.xlsx,.json,.js,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/json,text/javascript'; inp.style.display = 'none';
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'; inp.style.display = 'none';
   inp.onchange = ()=>{ const f = inp.files && inp.files[0]; inp.remove(); if(f) importTripFile_(f); };
   document.body.appendChild(inp); inp.click();
 }
@@ -3240,8 +3277,7 @@ function openFileImportModal_(){
   ov.innerHTML = `<div class="sheet">
     <h3>${L('파일에서 불러오기','Open from file')}</h3>
     <ul style="font-size:13px;color:var(--ink-soft);line-height:1.8;padding-left:18px;margin:0 0 12px;">
-      <li>${L('작성해 둔 <b>엑셀(.xlsx) 양식</b> 파일을 불러올 수 있어요. 양식은 “+ 새 여행 → 엑셀로 만들기”에서 받아요.','You can open a filled-in <b>Excel (.xlsx)</b> template. Get the template from “+ New trip → Create from Excel”.')}</li>
-      <li>${L('이 앱에서 저장한 <b>JSON 파일</b>도 불러올 수 있어요.','You can also open a <b>JSON file</b> saved from this app.')}</li>
+      <li>${L('작성해 둔 <b>엑셀(.xlsx)</b> 파일(양식 또는 이 앱에서 내보낸 엑셀)을 불러올 수 있어요. 양식은 “+ 새 여행 → 엑셀로 만들기”에서 받아요.','You can open a filled-in <b>Excel (.xlsx)</b> file (template or one exported from this app). Get the template from “+ New trip → Create from Excel”.')}</li>
       <li>${L('불러온 파일은 <b>새 여행</b>으로 추가돼요.','The file is added as a <b>new trip</b>.')}</li>
     </ul>
     <div class="sheet-actions" style="flex-wrap:wrap;">
