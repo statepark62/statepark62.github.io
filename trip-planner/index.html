@@ -3034,7 +3034,7 @@ function openSaveFileModal_(){   // 내보내기: PDF 또는 JSON 중 선택
       <button class="btn btn-line" id="ex_json">${L('JSON 파일','JSON file')}</button>
       <button class="btn btn-primary" id="ex_pdf">PDF</button>
     </div>
-    <p style="font-size:12px;color:var(--ink-soft);line-height:1.6;margin-top:10px;">${L('PDF는 보기·인쇄용, JSON은 다른 기기의 이 앱에서 “엑셀·파일에서 불러오기”로 다시 열 수 있어요(사진 포함).','PDF is for viewing and printing. JSON can be reopened with “Open Excel / file” on another device (photos included).')}</p>
+    <p style="font-size:12px;color:var(--ink-soft);line-height:1.6;margin-top:10px;">${L('PDF는 보기·인쇄용, JSON은 다른 기기의 이 앱에서 “파일에서 불러오기”로 다시 열 수 있어요(사진 포함).','PDF is for viewing and printing. JSON can be reopened with “Open from file” on another device (photos included).')}</p>
   </div>`;
   document.body.appendChild(ov);
   ov.onclick = e=>{ if(e.target === ov) ov.remove(); };
@@ -3117,7 +3117,7 @@ function downloadTripTemplate_(){
   a.download = '여행일정_양식.xlsx';
   document.body.appendChild(a); a.click();
   setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-  showToast(L('엑셀 양식을 내려받았어요. 일정을 적고 “엑셀·파일에서 불러오기”로 열어주세요','Template downloaded. Fill it in, then use “Open Excel / file”'));
+  showToast(L('엑셀 양식을 내려받았어요. 일정을 적고 “파일에서 불러오기”로 열어주세요','Template downloaded. Fill it in, then use “Open from file”'));
 }
 async function zipOpen_(buf){
   const u8 = new Uint8Array(buf), dv = new DataView(buf), LIM = 20 * 1024 * 1024;
@@ -3238,7 +3238,7 @@ async function excelToJsonText_(file){
 function openFileImportModal_(){
   const ov = document.createElement('div'); ov.className = 'overlay';
   ov.innerHTML = `<div class="sheet">
-    <h3>${L('엑셀·파일에서 불러오기','Open Excel / file')}</h3>
+    <h3>${L('파일에서 불러오기','Open from file')}</h3>
     <ul style="font-size:13px;color:var(--ink-soft);line-height:1.8;padding-left:18px;margin:0 0 12px;">
       <li>${L('<b>엑셀 양식</b>을 내려받아 일정을 적고, 그 파일을 불러올 수 있어요.','Download the <b>Excel template</b>, fill in your plans, then open that file.')}</li>
       <li>${L('이 앱에서 저장한 <b>JSON 파일</b>도 불러올 수 있어요.','You can also open a <b>JSON file</b> saved from this app.')}</li>
@@ -3258,22 +3258,37 @@ function openFileImportModal_(){
 }
 
 
-/* 새 여행 만들기 창에 엑셀 안내 한 줄 */
-(function(){
-  const o = openTripForm;
-  openTripForm = function(){
-    o.apply(this, arguments);
-    const sheet = document.querySelector('.overlay .sheet'), acts = sheet && sheet.querySelector('.sheet-actions');
-    if(!sheet || !acts || sheet.querySelector('#nt_xl')) return;
-    const d = document.createElement('div'); d.id = 'nt_xl';
-    d.style.cssText = 'font-size:13px;color:var(--ink-soft);line-height:1.7;margin:2px 0 12px;padding:10px 12px;border:1px dashed var(--line,#ccc);border-radius:10px;';
-    d.innerHTML = L('일정이 많다면 <b>엑셀</b>로 한꺼번에 넣을 수 있어요. ','Have many plans? Add them all at once with <b>Excel</b>. ')
-      + '<a href="#" id="nt_tpl" style="color:inherit;font-weight:700;">' + L('양식 받기','Get template') + '</a> · <a href="#" id="nt_pick" style="color:inherit;font-weight:700;">' + L('엑셀 불러오기','Open Excel') + '</a>';
-    sheet.insertBefore(d, acts);
-    d.querySelector('#nt_tpl').onclick = e=>{ e.preventDefault(); downloadTripTemplate_(); };
-    d.querySelector('#nt_pick').onclick = e=>{ e.preventDefault(); const ov = sheet.closest('.overlay'); if(ov) ov.remove(); pickTripFile_(); };
+/* 새 여행 버튼: 엑셀로 만들기 / 직접 입력 선택 */
+const openTripFormDirect_ = openTripForm;
+function openNewTripChooser_(){
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  const card = (id, ico, h, d)=>`<button class="btn btn-line" id="${id}" style="display:block;width:100%;text-align:left;padding:14px;margin-bottom:10px;white-space:normal;line-height:1.5;"><div style="font-size:16px;font-weight:700;">${ico} ${h}</div><div style="font-size:12.5px;font-weight:400;color:var(--ink-soft);margin-top:2px;">${d}</div></button>`;
+  const step1 = ()=>{
+    ov.innerHTML = `<div class="sheet"><h3>${L('새 여행 만들기','New trip')}</h3>
+      ${card('nc_xl','📊',L('엑셀로 만들기','Create from Excel'),L('양식에 일정을 한꺼번에 적어 불러와요 (일정이 많을 때)','Fill in a template and import all plans at once'))}
+      ${card('nc_manual','✍️',L('직접 입력','Enter manually'),L('이름·기간을 넣고 앱에서 일정을 하나씩 추가해요','Set name and dates, then add plans one by one'))}
+      <div class="sheet-actions"><button class="btn btn-line" id="nc_close">${L('닫기','Close')}</button></div></div>`;
+    ov.querySelector('#nc_close').onclick = ()=>ov.remove();
+    ov.querySelector('#nc_manual').onclick = ()=>{ ov.remove(); openTripFormDirect_(); };
+    ov.querySelector('#nc_xl').onclick = step2;
   };
-})();
+  const step2 = ()=>{
+    ov.innerHTML = `<div class="sheet"><h3>${L('엑셀로 만들기','Create from Excel')}</h3>
+      <p style="font-size:13.5px;line-height:1.8;margin:0 0 12px;">${L('<b>① 양식 받기</b> → 컴퓨터에서 일정 작성(.xlsx로 저장) → <b>② 작성한 파일 선택</b>','<b>① Get template</b> → fill in plans on a computer (save as .xlsx) → <b>② Choose your file</b>')}</p>
+      <div class="sheet-actions" style="flex-wrap:wrap;">
+        <button class="btn btn-line" id="nc_back">${L('← 뒤로','← Back')}</button>
+        <button class="btn btn-line" id="nc_tpl">${L('① 📄 양식 받기','① 📄 Get template')}</button>
+        <button class="btn btn-primary" id="nc_pick">${L('② 📂 작성한 파일 선택','② 📂 Choose file')}</button>
+      </div></div>`;
+    ov.querySelector('#nc_back').onclick = step1;
+    ov.querySelector('#nc_tpl').onclick = ()=>downloadTripTemplate_();
+    ov.querySelector('#nc_pick').onclick = ()=>{ ov.remove(); pickTripFile_(); };
+  };
+  document.body.appendChild(ov);
+  ov.onclick = e=>{ if(e.target === ov) ov.remove(); };
+  step1();
+}
+openTripForm = openNewTripChooser_;
 
 function injectTripFileButtons_(){
   const mk = (id, label, fn)=>{ const b = document.createElement('button'); b.className = 'btn btn-line btn-sm'; b.id = id; b.textContent = label; b.onclick = fn; return b; };
@@ -3296,7 +3311,7 @@ function injectTripFileButtons_(){
     if(ex){ ex.textContent = L('📤 내보내기','📤 Export'); ex.onclick = openSaveFileModal_; } }
   if(!document.getElementById('openFileBtn')){
     const anchor = document.getElementById('newTripBtn2') || document.getElementById('newTripBtn');
-    if(anchor && anchor.parentNode){ const b = mk('openFileBtn', L('📂 엑셀·파일에서 불러오기','📂 Open Excel / file'), openFileImportModal_); anchor.parentNode.insertBefore(b, anchor.nextSibling); }
+    if(anchor && anchor.parentNode){ const b = mk('openFileBtn', L('📂 파일에서 불러오기','📂 Open from file'), openFileImportModal_); anchor.parentNode.insertBefore(b, anchor.nextSibling); }
   }
 }
 (function(){
