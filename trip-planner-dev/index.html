@@ -2209,7 +2209,6 @@ function openImportChoice_(mode){   // 개발자용: JSON 파일 불러오기 + 
     </ul>
     <div class="sheet-actions" style="flex-wrap:wrap;">
       <button class="btn btn-line" id="ic_close">닫기</button>
-      <button class="btn btn-line" id="ic_tpl">엑셀 양식 받기</button>
       <button class="btn btn-line" id="ic_json">JSON·엑셀 파일</button>
       <button class="btn btn-line" id="ic_photo">사진</button>
       <button class="btn btn-primary" id="ic_pdf">PDF</button>
@@ -2219,7 +2218,6 @@ function openImportChoice_(mode){   // 개발자용: JSON 파일 불러오기 + 
   ov.onclick = e=>{ if(e.target === ov) ov.remove(); };
   ov.querySelector('#ic_close').onclick = ()=>ov.remove();
   ov.querySelector('#ic_json').onclick = ()=>{ ov.remove(); pickTripFile_(); };
-  ov.querySelector('#ic_tpl').onclick = ()=>{ ov.remove(); downloadTripTemplate_(); };
   ov.querySelector('#ic_pdf').onclick = ()=>{ ov.remove(); triggerPdfPick(mode); };
   ov.querySelector('#ic_photo').onclick = ()=>{ ov.remove(); triggerPhotoPick(mode); };
 }
@@ -2236,7 +2234,7 @@ function downloadTripTemplate_(){
   a.download = '여행일정_양식.xlsx';
   document.body.appendChild(a); a.click();
   setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-  showToast(L('엑셀 양식을 내려받았어요. 일정을 적고 “파일에서 불러오기”로 열어주세요','Template downloaded. Fill it in, then use “Open from file”'));
+  showToast(L('양식을 내려받았어요. 일정을 적고 .xlsx로 저장한 뒤 “② 작성한 파일 선택”을 눌러주세요','Template downloaded. Fill it in, save as .xlsx, then press “② Choose file”'));
 }
 async function zipOpen_(buf){
   const u8 = new Uint8Array(buf), dv = new DataView(buf), LIM = 20 * 1024 * 1024;
@@ -2359,20 +2357,18 @@ function openFileImportModal_(){
   ov.innerHTML = `<div class="sheet">
     <h3>${L('파일에서 불러오기','Open from file')}</h3>
     <ul style="font-size:13px;color:var(--ink-soft);line-height:1.8;padding-left:18px;margin:0 0 12px;">
-      <li>${L('<b>엑셀 양식</b>을 내려받아 일정을 적고, 그 파일을 불러올 수 있어요.','Download the <b>Excel template</b>, fill in your plans, then open that file.')}</li>
+      <li>${L('작성해 둔 <b>엑셀(.xlsx) 양식</b> 파일을 불러올 수 있어요. 양식은 “+ 새 여행 → 엑셀로 만들기”에서 받아요.','You can open a filled-in <b>Excel (.xlsx)</b> template. Get the template from “+ New trip → Create from Excel”.')}</li>
       <li>${L('이 앱에서 저장한 <b>JSON 파일</b>도 불러올 수 있어요.','You can also open a <b>JSON file</b> saved from this app.')}</li>
       <li>${L('불러온 파일은 <b>새 여행</b>으로 추가돼요.','The file is added as a <b>new trip</b>.')}</li>
     </ul>
     <div class="sheet-actions" style="flex-wrap:wrap;">
       <button class="btn btn-line" id="fi_close">${L('닫기','Close')}</button>
-      <button class="btn btn-line" id="fi_tpl">${L('📄 엑셀 양식 받기','📄 Get Excel template')}</button>
       <button class="btn btn-primary" id="fi_pick">${L('📂 파일 선택','📂 Choose file')}</button>
     </div>
   </div>`;
   document.body.appendChild(ov);
   ov.onclick = e=>{ if(e.target === ov) ov.remove(); };
   ov.querySelector('#fi_close').onclick = ()=>ov.remove();
-  ov.querySelector('#fi_tpl').onclick = ()=>{ ov.remove(); downloadTripTemplate_(); };
   ov.querySelector('#fi_pick').onclick = ()=>{ ov.remove(); pickTripFile_(); };
 }
 
