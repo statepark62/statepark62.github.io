@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-02",
+    "no": 148,
+    "topic_ja": "<ruby>写真<rt>しゃしん</rt></ruby>と<ruby>真偽<rt>しんぎ</rt></ruby>の<ruby>狭間<rt>はざま</rt></ruby>",
+    "topic_ko": "사진과 진위의 틈",
+    "url": "https://www.asahi.com/articles/DA3S16599683.html?iref=pc_rensai_long_61_article",
+    "memo": "주제어: ‘전쟁과 보도’, ‘이미지의 윤리’, ‘진실 검증’ — 사진 한 장을 통해 정보전의 양상과 언론의 책무를 압축적으로 보여 주어, 분쟁 보도의 핵심 질문을 학습하기에 적합함.",
+    "pattern": "Nを<ruby>前<rt>まえ</rt></ruby>に"
+  },
+  {
     "date": "2026-12-01",
     "no": 147,
     "topic_ja": "<ruby>湖南<rt>こなん</rt></ruby>の<ruby>家族<rt>かぞく</rt></ruby>",

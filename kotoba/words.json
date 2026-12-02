@@ -15541,5 +15541,55 @@
   "example": "作家の生家は今も村に残る。",
   "exampleReading": "さっかのせいかはいまもむらにのこる。",
   "exampleMeaning": "그 작가의 생가는 지금도 마을에 남아 있다."
+ },
+ {
+  "id": "tj705",
+  "word": "真偽",
+  "reading": "しんぎ",
+  "meaning": "진위, 참과 거짓",
+  "level": "N1",
+  "example": "情報の真偽を見極めるのは難しい。",
+  "exampleReading": "じょうほうのしんぎをみきわめるのはむずかしい。",
+  "exampleMeaning": "정보의 진위를 가려내기는 어렵다."
+ },
+ {
+  "id": "tj706",
+  "word": "検証する",
+  "reading": "けんしょうする",
+  "meaning": "검증하다",
+  "level": "N2",
+  "example": "事実は複数の資料で検証するべきだ。",
+  "exampleReading": "じじつはふくすうのしりょうでけんしょうするべきだ。",
+  "exampleMeaning": "사실은 여러 자료로 검증해야 한다."
+ },
+ {
+  "id": "tj707",
+  "word": "否定",
+  "reading": "ひてい",
+  "meaning": "부정, 부인",
+  "level": "N2",
+  "example": "彼は関与を否定した。",
+  "exampleReading": "かれはかんよをひていした。",
+  "exampleMeaning": "그는 관여를 부인했다."
+ },
+ {
+  "id": "tj708",
+  "word": "臆測",
+  "reading": "おくそく",
+  "meaning": "억측, 추측",
+  "level": "N1",
+  "example": "臆測で人を傷つけてはならない。",
+  "exampleReading": "おくそくでひとをきずつけてはならない。",
+  "exampleMeaning": "억측으로 남을 상처 줘서는 안 된다."
+ },
+ {
+  "id": "tj709",
+  "word": "追悼",
+  "reading": "ついとう",
+  "meaning": "추도, 추모",
+  "level": "N2",
+  "example": "犠牲者を追悼する式が開かれた。",
+  "exampleReading": "ぎせいしゃをついとうするしきがひらかれた。",
+  "exampleMeaning": "희생자를 추모하는 행사가 열렸다."
  }
 ]
