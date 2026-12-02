@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-03 天声人語로 배우는 일본어 — 아가미가 젖는 비유</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Noto+Serif+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F2E9;
+    --ink:#26221C;
+    --ink-soft:#6E6558;
+    --shu:#BE3A34;      /* 朱色 — 낙관 도장의 붉은색 */
+    --ai:#33547A;       /* 藍色 — 보조 색 */
+    --line:#DCD3C2;
+    --card:#FCFAF4;
+    --ja:'Shippori Mincho','Noto Serif KR',serif;
+    --ko:'Noto Serif KR',serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  /* 후리가나(ruby) 공통 스타일 — AI가 삽입한 <ruby><rt> 태그 전체에 적용 */
+  ruby{ruby-position:over}
+  rt{font-family:var(--ko);font-size:0.5em;font-weight:500;color:var(--ink-soft);
+     letter-spacing:0;user-select:none}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--ko);
+    line-height:1.75;
+    background-image:radial-gradient(rgba(38,34,28,0.035) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  a{color:var(--ai)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
+
+  .frame{
+    max-width:1180px;margin:0 auto;padding:48px 24px 64px;
+    display:grid;grid-template-columns:96px 1fr;gap:36px;
+  }
+
+  /* ── 세로쓰기 제호 ── */
+  .mast{
+    display:flex;flex-direction:column;align-items:center;gap:20px;
+    border-right:1px solid var(--line);padding-right:28px;
+  }
+  .seal{
+    width:64px;height:64px;border:2.5px solid var(--shu);color:var(--shu);
+    display:grid;place-items:center;
+    font-family:var(--ja);font-weight:800;font-size:20px;line-height:1.15;
+    writing-mode:vertical-rl;letter-spacing:2px;
+    border-radius:4px;
+  }
+  .mast-title{
+    writing-mode:vertical-rl;
+    font-family:var(--ja);font-weight:600;font-size:26px;letter-spacing:10px;
+    color:var(--ink);
+  }
+  .mast-sub{
+    writing-mode:vertical-rl;
+    font-family:var(--mono);font-size:11px;letter-spacing:4px;color:var(--ink-soft);
+  }
+
+  /* ── 본문 열 ── */
+  .meta{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:13px;color:var(--ink-soft);
+    border-bottom:2px solid var(--ink);padding-bottom:12px;
+  }
+  .meta .no{color:var(--shu);font-weight:600}
+  h1{
+    font-family:var(--ja);font-weight:800;font-size:clamp(28px,4.2vw,40px);
+    line-height:1.6;margin:34px 0 6px;letter-spacing:1px;
+  }
+  .topic-ko{font-size:17px;color:var(--ink-soft);margin-bottom:22px}
+
+  /* 핵심 구절 인용 */
+  .keyquote{
+    margin-bottom:40px;padding:22px 20px 14px;
+    border-left:3px solid var(--shu);background:var(--card);
+  }
+  .keyquote .ja{font-family:var(--ja);font-weight:600;font-size:19px;line-height:2}
+  .keyquote .ko{font-size:13.5px;color:var(--ink-soft);margin-top:2px}
+  .keyquote .src{font-size:12px;color:var(--ink-soft)}
+
+  section{margin-bottom:44px}
+  .sec-label{
+    display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .sec-label .tag{
+    font-family:var(--ja);font-weight:600;font-size:15px;color:var(--paper);
+    background:var(--ink);padding:3px 12px;letter-spacing:3px;
+  }
+  .sec-label .tag-ko{font-size:13px;color:var(--ink-soft)}
+
+  /* 요약 (일한 병기) */
+  .summary .s-item{
+    padding:10px 0 10px 18px;border-left:3px solid var(--line);
+  }
+  .summary .s-item+.s-item{margin-top:8px}
+  .summary .s-item:first-child{border-left-color:var(--shu)}
+  .summary .ja{font-family:var(--ja);font-size:17px;line-height:1.85}
+  .summary .ko{font-size:14.5px;color:var(--ink-soft);margin-top:2px}
+
+  /* 단어장 */
+  .vocab{display:flex;flex-direction:column}
+  .vocab-item{
+    display:grid;grid-template-columns:180px 1fr;gap:20px;
+    padding:20px 4px;border-bottom:1px dashed var(--line);align-items:start;
+  }
+  .vocab-item:last-child{border-bottom:none}
+  .vocab-word{font-family:var(--ja);font-weight:600;font-size:27px;line-height:1.25}
+  .vocab-word rt{font-size:12px;font-weight:500;color:var(--shu);letter-spacing:1px}
+  .vocab-body .mean{font-size:16.5px;font-weight:600}
+  .vocab-body .level{
+    display:inline-block;font-family:var(--mono);font-size:11px;
+    color:var(--ai);border:1px solid var(--ai);border-radius:3px;
+    padding:0 6px;margin-left:8px;vertical-align:2px;
+  }
+  .vocab-body .ex{margin-top:6px;font-size:14.5px;color:var(--ink-soft)}
+  .vocab-body .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 문법 */
+  .grammar{
+    background:var(--card);border:1px solid var(--line);padding:26px 28px;
+  }
+  .grammar .pattern{
+    font-family:var(--ja);font-weight:800;font-size:24px;color:var(--shu);
+    line-height:1.9;padding-top:6px;
+  }
+  .grammar .pattern-ko{font-size:15px;color:var(--ink-soft);margin-bottom:12px}
+  .grammar .explain{font-size:15.5px;margin-bottom:12px}
+  .grammar .ex{font-size:14.5px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:12px}
+  .grammar .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 해설·배경 산문 */
+  .prose p{font-size:16px;margin-bottom:14px}
+  .prose p:last-child{margin-bottom:0}
+  .oneline{
+    margin-top:18px;padding:14px 18px;background:var(--card);
+    border:1px solid var(--line);font-size:15.5px;
+  }
+  .oneline b{color:var(--shu);font-weight:700}
+
+  /* 글쓰기 포인트 */
+  .wp p{
+    font-size:15.5px;padding:8px 0 8px 34px;position:relative;
+  }
+  .wp p .n{
+    position:absolute;left:0;top:8px;
+    font-family:var(--ja);color:var(--shu);font-weight:800;font-size:17px;
+  }
+
+  /* 오늘의 한 문장 */
+  .today{
+    text-align:center;padding:34px 20px;
+    border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  }
+  .today .ja{
+    font-family:var(--ja);font-weight:600;font-size:clamp(19px,3vw,24px);
+    line-height:1.7;display:block;margin-bottom:10px;
+  }
+  .today .ko{font-size:14.5px;color:var(--ink-soft)}
+
+  /* 푸터 */
+  footer{
+    font-size:13px;color:var(--ink-soft);line-height:1.9;
+    border-top:1px solid var(--line);padding-top:18px;
+  }
+  footer .src{font-family:var(--mono);font-size:12.5px}
+  .nav{margin-top:10px;font-family:var(--mono);font-size:12.5px}
+  .nav a{margin-right:16px}
+
+  /* ── 모바일 ── */
+  @media (max-width:680px){
+    .frame{grid-template-columns:1fr;padding:28px 18px 48px;gap:22px}
+    .mast{
+      flex-direction:row;justify-content:flex-start;
+      border-right:none;border-bottom:1px solid var(--line);
+      padding:0 0 18px;
+    }
+    .mast-title,.mast-sub{writing-mode:horizontal-tb;letter-spacing:6px}
+    .mast-title{font-size:22px}
+    .seal{width:52px;height:52px;font-size:16px}
+    .vocab-item{grid-template-columns:1fr;gap:8px}
+  }
+</style>
+  <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="tj-apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="tj-icon-192.png">
+</head>
+<body>
+<div class="frame">
+
+  <aside class="masthead" aria-label="제호">
+    <div class="seal" aria-hidden="true">天声<br>人語</div>
+    <div class="masthead-title">天声人語</div>
+    <div class="masthead-sub">で学ぶ日本語</div>
+  </aside>
+
+  <main>
+    <div class="meta">
+      <span>2026-12-03</span>
+      <span>2026년 12월 3일 (목)</span>
+    </div>
+
+    <h1><ruby>鰓<rt>えら</rt></ruby>が<ruby>湿<rt>しめ</rt></ruby>る<ruby>比喩<rt>ひゆ</rt></ruby></h1>
+    <p class="topic-ko">아가미가 젖는 비유</p>
+
+    <div class="keyquote">
+      <div class="ja">「おさが<ruby>湿<rt>しめ</rt></ruby>る」</div>
+      <div class="ko">아가미가 젖는다 <span class="src">— 오늘의 핵심 구절</span></div>
+    </div>
+
+    <section class="summary" aria-labelledby="lb-summary">
+      <div class="sec-label" id="lb-summary">
+        <span class="tag">要約</span><span class="tag-ko">오늘의 칼럼, 세 문장으로</span>
+      </div>
+      <div class="s-item"><p class="ja"><ruby>熊本<rt>くまもと</rt></ruby>の<ruby>方言<rt>ほうげん</rt></ruby>「おさが<ruby>湿<rt>しめ</rt></ruby>る」を、<ruby>詩人<rt>しじん</rt></ruby><ruby>川崎<rt>かわさき</rt></ruby><ruby>洋<rt>ひろし</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>通<rt>とお</rt></ruby>して<ruby>紹介<rt>しょうかい</rt></ruby>する。</p><p class="ko">구마모토 지역에서 쓰이는 ‘오사가 젖는다’는 표현을 시인 가와사키 히로시의 글을 계기로 소개한다.</p></div>
+      <div class="s-item"><p class="ja">それは<ruby>酔<rt>よ</rt></ruby>いが<ruby>回<rt>まわ</rt></ruby>り、<ruby>鰓<rt>えら</rt></ruby>がしっとりするという<ruby>比喩<rt>ひゆ</rt></ruby>で、<ruby>人<rt>ひと</rt></ruby>を<ruby>魚<rt>さかな</rt></ruby>に<ruby>見立<rt>みた</rt></ruby>てる<ruby>想像<rt>そうぞう</rt></ruby>と<ruby>結<rt>むす</rt></ruby>びつく。</p><p class="ko">이 말은 술기운이 오르며 아가미가 촉촉해진다는 상상을 담고 있어, 사람을 물고기에 빗대는 시적 감각과 맞닿아 있다.</p></div>
+      <div class="s-item"><p class="ja"><ruby>筆者<rt>ひっしゃ</rt></ruby>はそのことばの<ruby>味<rt>あじ</rt></ruby>わいを<ruby>噛<rt>か</rt></ruby>みしめ、<ruby>日常<rt>にちじょう</rt></ruby>の<ruby>酔<rt>よ</rt></ruby>いを<ruby>言葉<rt>ことば</rt></ruby>にすくい<ruby>上<rt>あ</rt></ruby>げる<ruby>詩<rt>し</rt></ruby>の<ruby>力<rt>ちから</rt></ruby>を<ruby>思<rt>おも</rt></ruby>い<ruby>起<rt>お</rt></ruby>こさせる。</p><p class="ko">필자는 지역어가 지닌 맛을 음미하며, 일상의 취기를 언어로 길어 올리는 시의 힘을 환기한다.</p></div>
+    </section>
+
+    <section aria-labelledby="lb-vocab">
+      <div class="sec-label" id="lb-vocab">
+        <span class="tag">語彙</span><span class="tag-ko">중요 표현 5</span>
+      </div>
+      <div class="vocab">
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>ほろ酔い<rt>ほろよい</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">기분 좋게 살짝 취함</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>夜<rt>よる</rt></ruby>の<ruby>風<rt>かぜ</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たりながら、ほろ酔いで<ruby>家<rt>いえ</rt></ruby>へ<ruby>帰<rt>かえ</rt></ruby>る。</span><br>밤바람을 쐬며 살짝 취한 채 집으로 돌아간다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>方言<rt>ほうげん</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">방언, 사투리</span><span class="level">N3</span>
+            <p class="ex"><span class="ja"><ruby>祖母<rt>そぼ</rt></ruby>の<ruby>方言<rt>ほうげん</rt></ruby>には<ruby>温<rt>あたた</rt></ruby>かい<ruby>響<rt>ひび</rt></ruby>きがある。</span><br>할머니의 방언에는 따뜻한 울림이 있다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>比喩<rt>ひゆ</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">비유</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>彼<rt>かれ</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>のような<ruby>比喩<rt>ひゆ</rt></ruby>に<ruby>満<rt>み</rt></ruby>ちている。</span><br>그의 말은 비처럼 내리는 비유로 가득하다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>味わい<rt>あじわい</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">맛, 풍미, 깊이</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>短<rt>みじか</rt></ruby>い<ruby>文<rt>ぶん</rt></ruby>に<ruby>深<rt>ふか</rt></ruby>い<ruby>味<rt>あじ</rt></ruby>わいがある。</span><br>짧은 문장에 깊은 맛이 있다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>呼びかける<rt>よびかける</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">호소하다, 말을 걸다</span><span class="level">N3</span>
+            <p class="ex"><span class="ja"><ruby>詩人<rt>しじん</rt></ruby>は<ruby>静<rt>しず</rt></ruby>かに<ruby>読者<rt>どくしゃ</rt></ruby>に<ruby>呼<rt>よ</rt></ruby>びかける。</span><br>시인은 조용히 독자에게 말을 건다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-grammar">
+      <div class="sec-label" id="lb-grammar">
+        <span class="tag">文型</span><span class="tag-ko">오늘의 문형</span>
+      </div>
+      <div class="grammar">
+        <div class="pattern">〜だとか</div>
+        <div class="pattern-ko">~라든가, ~라고 하더라</div>
+        <p class="explain">전해 들은 정보나 예시를 나열하며 가볍게 전달할 때 쓴다. 사실 단정 대신 여지를 남겨, 말투를 완곡하고 부드럽게 만든다.</p>
+        <p class="ex"><span class="ja"><ruby>彼<rt>かれ</rt></ruby>は<ruby>来週<rt>らいしゅう</rt></ruby><ruby>帰国<rt>きこく</rt></ruby>するのだとか、<ruby>別<rt>べつ</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めるのだとか、<ruby>噂<rt>うわさ</rt></ruby>が<ruby>流<rt>なが</rt></ruby>れている。</span><br>그가 다음 주에 귀국한다든가, 다른 일을 시작한다든가 하는 소문이 돌고 있다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-comment">
+      <div class="sec-label" id="lb-comment">
+        <span class="tag">解説</span><span class="tag-ko">한국어 해설</span>
+      </div>
+      <div class="prose">
+        <p>이 칼럼은 지역어 한 단어를 확대경처럼 들이대며 출발한다. ‘오사가 젖는다’의 어감을 풀어 아가미라는 신체 이미지로 연결하고, 취기의 미묘한 감각을 촉촉함이라는 촉각으로 번역한다. 이어 시인의 문장을 끌어와 인간을 물고기에 비유하는 상상력을 덧입히며, 일상어를 시어로 격상시키는 천성인어의 전형적 기법을 보여준다. 간결한 문장과 짧은 비유의 연결은 읽는 이로 하여금 입안에서 단어를 굴려 보게 만드는 효과를 낳는다.</p>
+        <p>이 글이 남기는 의미는 언어가 감각을 보존하고 증폭한다는 깨달음이다. 방언은 지역의 기후와 생활을 응축해 두었고, 그 응축이 시인의 손을 거치며 보편 감정으로 확장된다. 한국 독자에게도 ‘살짝 취함’을 물고기의 아가미로 그려내는 시선은 신선하며, 우리 말의 은근한 표현들을 다시 떠올리게 한다. 단어 하나의 물성과 이미지에서 생각의 문을 여는 방식이 인상적이다.</p>
+      </div>
+      <div class="oneline"><b>한 문장으로 —</b> 이번 천성인어는 구마모토의 방언에서 출발해, 취기와 시적 비유의 감각을 탐색하는 글이다.</div>
+    </section>
+
+    <section aria-labelledby="lb-bg">
+      <div class="sec-label" id="lb-bg">
+        <span class="tag">背景</span><span class="tag-ko">시대·문화적 배경</span>
+      </div>
+      <div class="prose">
+        <p>일본은 지역별 방언이 뚜렷하며, 특정 감정·상태를 독특한 낱말로 표현하는 전통이 강하다.</p>
+        <p>술과 관련된 완곡한 표현(예: ほろ酔い)은 사회적 상황에서 감정을 부드럽게 전하는 언어적 장치로 자주 쓰인다.</p>
+        <p>동물로 인간을 비유하는 시적 화법은 일본 시에서도 흔하며, 일상의 감각을 기발한 이미지로 전환하는 데 효과적이다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-wp">
+      <div class="sec-label" id="lb-wp">
+        <span class="tag">作法</span><span class="tag-ko">글쓰기 포인트</span>
+      </div>
+      <div class="wp">
+        <p><span class="n">一</span>낱말의 어원·이미지를 풀어내며 의미를 신체 감각으로 환원하라.</p>
+        <p><span class="n">二</span>짧은 비유를 연쇄적으로 배치해 독자의 상상을 단계적으로 확장시켜라.</p>
+        <p><span class="n">三</span>인용은 핵심만 가볍게 가져와 여운을 남기고, 해석은 과하지 않게 덧붙여라.</p>
+      </div>
+    </section>
+
+    <section class="today" aria-labelledby="lb-today">
+      <span class="ja" id="lb-today"><ruby>酔<rt>よ</rt></ruby>いは<ruby>身体<rt>しんたい</rt></ruby>をゆるめ、<ruby>言葉<rt>ことば</rt></ruby>を<ruby>遠<rt>とお</rt></ruby>くへ<ruby>運<rt>はこ</rt></ruby>ぶ。</span>
+      <span class="ko">취기는 몸을 느슨하게 하고, 말을 멀리까지 실어 보낸다.</span>
+    </section>
+
+    <footer>
+      <p class="src">원문: 아사히신문 天声人語 (2026-12-03) — <a href="https://www.asahi.com/articles/DA3S16600437.html?iref=pc_rensai_long_61_article" target="_blank" rel="noopener">기사 보기</a></p>
+      <p>본 페이지의 요약·해설·예문은 학습 목적으로 새로 작성한 것이며, 원문 저작권은 아사히신문사에 있습니다.</p>
+      <p class="nav"><a href="index.html">← 전체 목록</a><a href="https://cafe.naver.com/statepark62" target="_blank" rel="noopener">네이버 카페</a></p>
+    </footer>
+  </main>
+
+</div>
+<script>
+(function(){
+  try {
+    var GAS_URL = "https://script.google.com/macros/s/AKfycbzcXdFIOuEEMrvp34WC31ba2kWz9plgNJKqr4nVINKhva4xPjHkL2rmIxV6JLLWijXI/exec";
+    var uid = localStorage.getItem("tj_uid") || "", isNew = false;
+    if (!uid) {
+      uid = (self.crypto && crypto.randomUUID) ? crypto.randomUUID()
+            : Date.now() + "-" + Math.random().toString(36).slice(2);
+      localStorage.setItem("tj_uid", uid); isNew = true;
+    }
+    var m = location.pathname.match(/(\d{4}-\d{2}-\d{2})\.html/);
+    var page = m ? m[1] : "상세";
+    var key = "tj_logged_" + page;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+    var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "모바일" : "PC";
+    var qs = "action=log&uid=" + encodeURIComponent(uid) + "&page=" + encodeURIComponent(page) + "&dev=" + encodeURIComponent(dev) +
+             "&ref=" + encodeURIComponent((document.referrer||"").slice(0,120));
+    fetch(GAS_URL + "?" + qs, {mode:"no-cors"}).catch(function(){});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

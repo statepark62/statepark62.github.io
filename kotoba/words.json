@@ -15591,5 +15591,55 @@
   "example": "犠牲者を追悼する式が開かれた。",
   "exampleReading": "ぎせいしゃをついとうするしきがひらかれた。",
   "exampleMeaning": "희생자를 추모하는 행사가 열렸다."
+ },
+ {
+  "id": "tj710",
+  "word": "ほろ酔い",
+  "reading": "ほろよい",
+  "meaning": "기분 좋게 살짝 취함",
+  "level": "N2",
+  "example": "夜の風に当たりながら、ほろ酔いで家へ帰る。",
+  "exampleReading": "よるのかぜにあたりながらほろよいでいえへかえる",
+  "exampleMeaning": "밤바람을 쐬며 살짝 취한 채 집으로 돌아간다."
+ },
+ {
+  "id": "tj711",
+  "word": "方言",
+  "reading": "ほうげん",
+  "meaning": "방언, 사투리",
+  "level": "N3",
+  "example": "祖母の方言には温かい響きがある。",
+  "exampleReading": "そぼのほうげんにはあたたかいひびきがある",
+  "exampleMeaning": "할머니의 방언에는 따뜻한 울림이 있다."
+ },
+ {
+  "id": "tj712",
+  "word": "比喩",
+  "reading": "ひゆ",
+  "meaning": "비유",
+  "level": "N2",
+  "example": "彼の言葉は雨のような比喩に満ちている。",
+  "exampleReading": "かれのことばはあめのようなひゆにみちている",
+  "exampleMeaning": "그의 말은 비처럼 내리는 비유로 가득하다."
+ },
+ {
+  "id": "tj713",
+  "word": "味わい",
+  "reading": "あじわい",
+  "meaning": "맛, 풍미, 깊이",
+  "level": "N2",
+  "example": "短い文に深い味わいがある。",
+  "exampleReading": "みじかいぶんにふかいあじわいがある",
+  "exampleMeaning": "짧은 문장에 깊은 맛이 있다."
+ },
+ {
+  "id": "tj714",
+  "word": "呼びかける",
+  "reading": "よびかける",
+  "meaning": "호소하다, 말을 걸다",
+  "level": "N3",
+  "example": "詩人は静かに読者に呼びかける。",
+  "exampleReading": "しじんはしずかにどくしゃによびかける",
+  "exampleMeaning": "시인은 조용히 독자에게 말을 건다."
  }
 ]

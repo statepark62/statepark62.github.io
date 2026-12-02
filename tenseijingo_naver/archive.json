@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-03",
+    "no": 149,
+    "topic_ja": "<ruby>鰓<rt>えら</rt></ruby>が<ruby>湿<rt>しめ</rt></ruby>る<ruby>比喩<rt>ひゆ</rt></ruby>",
+    "topic_ko": "아가미가 젖는 비유",
+    "url": "https://www.asahi.com/articles/DA3S16600437.html?iref=pc_rensai_long_61_article",
+    "memo": "주제어: ‘술과 언어’, ‘비유의 감각’, ‘지역어의 맛’ — 한 지방의 표현을 매개로 감각(취기)을 시적 이미지로 번역하고, 방언의 미묘한 맛을 통해 보편적 정서를 건드리는 글이므로.",
+    "pattern": "〜だとか"
+  },
+  {
     "date": "2026-12-02",
     "no": 148,
     "topic_ja": "<ruby>写真<rt>しゃしん</rt></ruby>と<ruby>真偽<rt>しんぎ</rt></ruby>の<ruby>狭間<rt>はざま</rt></ruby>",
