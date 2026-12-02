@@ -1875,11 +1875,13 @@ async function deleteCurrentTrip(){
   overlay.onclick = e=>{ if(e.target===overlay) overlay.remove(); };
   $('#dt_confirm').onclick = async ()=>{
     const id = state.activeTripId;
+    const _entry = state.trips.find(t=>t.id===id) || { id, title:state.trip.title, startDate:state.trip.startDate, endDate:state.trip.endDate };
     state.trips = state.trips.filter(t=>t.id!==id);
     $('#dt_confirm').disabled = true; $('#dt_cancel').disabled = true;
-    { const _ids = allPhotoIds_(state.trip); if(_ids.length) persistTask_(()=>photoDeleteMany_(_ids)); }
+    // 휴지통으로 이동: 여행 내용(trip:번호)과 사진은 그대로 두고 목록에서만 뺍니다(TRASH_DAYS일 뒤 자동 삭제)
+    state.trash = (state.trash || []).filter(x=>x.id !== id); state.trash.push({ id:_entry.id, title:_entry.title, startDate:_entry.startDate, endDate:_entry.endDate, deletedAt:Date.now() });
+    { const _tr = state.trash.slice(); trashUpdate_(cur=>cur.filter(x=>x.id !== id).concat(_tr.filter(x=>x.id === id))); }
     persist('trips-list', state.trips);
-    persist('trip:'+id, null);
     if(state.trips.length){
       state.activeTripId = state.trips[0].id;
       state.trip = await safeGet('trip:'+state.activeTripId);
@@ -1893,7 +1895,7 @@ async function deleteCurrentTrip(){
     }
     overlay.remove();
     render();
-    showToast('여행이 삭제됐어요');
+    showToast('여행이 휴지통으로 이동했어요 (휴지통에서 복원할 수 있어요)');
   };
 }
 
@@ -2541,6 +2543,125 @@ function openEditTripForm_(){
       del.parentNode.insertBefore(b, del);
     }
   };
+})();
+
+
+/* ================= 휴지통(삭제 복구) · 여행 목록 덮어쓰기 방지 =================
+   - "이 여행 삭제"는 내용을 지우지 않고 휴지통(30일)으로 옮깁니다. 휴지통에서 복원할 수 있어요.
+   - 여행 목록(trips-list)을 저장할 때 시트의 최신 목록을 다시 읽어 합쳐서, 다른 기기·탭의 변경을 덮어쓰지 않게 합니다. */
+const TRASH_DAYS = 30;
+function queueJob_(fn){
+  _pendingWrites++; updateSaveBadge_();
+  const job = _writeChain.then(fn).catch(e=>{ console.error(e); if(e && e.authExpired){ openReconnectModal(); } else showToast(L('저장에 실패했어요','Could not save')); }).then(()=>{ _pendingWrites--; updateSaveBadge_(); });
+  _writeChain = job; return job;
+}
+async function readRemoteList_(key){
+  const map = await sheetsReadAll(true);
+  try{ const v = map[key] ? JSON.parse(map[key]) : []; return Array.isArray(v) ? v : []; }catch(e){ return []; }
+}
+function trashUpdate_(fn){   // 휴지통 목록을 시트의 최신 값에서 다시 읽어 고친 뒤 저장
+  return queueJob_(async()=>{
+    let cur;
+    try{ cur = googleSignedIn ? await readRemoteList_('trash-list') : ((await safeGet('trash-list')) || []); }
+    catch(e){ cur = state.trash || []; }
+    const next = fn(Array.isArray(cur) ? cur : []);
+    state.trash = next;
+    await safeSet('trash-list', next);
+  });
+}
+(function(){
+  const ss0 = safeSet;
+  safeSet = async function(key, val){
+    if(key === 'trips-list' && Array.isArray(val) && googleSignedIn){
+      try{
+        const remote = await readRemoteList_('trips-list');
+        const remoteTrash = await readRemoteList_('trash-list');
+        const known = state.knownIds || new Set();
+        const remoteIds = new Set(remote.map(x=>x && x.id)), trashIds = new Set(remoteTrash.map(x=>x && x.id));
+        const out = [];
+        val.forEach(x=>{
+          if(!x || !x.id) return;
+          if(trashIds.has(x.id)) return;                               // 다른 기기에서 휴지통으로 옮김
+          if(known.has(x.id) && !remoteIds.has(x.id)) return;          // 다른 기기에서 목록에서 빠짐
+          out.push(x);
+        });
+        remote.forEach(x=>{
+          if(!x || !x.id || out.some(o=>o.id === x.id) || trashIds.has(x.id)) return;
+          if(known.has(x.id)) return;                                  // 이 화면에서 일부러 뺀 여행
+          out.push(x);                                                 // 다른 기기에서 새로 생긴 여행 → 유지
+        });
+        val = out;
+        if(out.length !== (state.trips || []).length || out.some((o, i)=>!state.trips[i] || state.trips[i].id !== o.id)) state.trips = out;
+      }catch(e){ console.error('목록 합치기 실패(그대로 저장)', e); }
+    }
+    const r = await ss0.call(this, key, val);
+    if(key === 'trips-list' && Array.isArray(val)) state.knownIds = new Set(val.map(x=>x && x.id));
+    return r;
+  };
+  const ls0 = loadState;
+  loadState = async function(){
+    await ls0.apply(this, arguments);
+    state.knownIds = new Set((state.trips || []).map(x=>x.id));
+    try{ state.trash = (await safeGet('trash-list')) || []; if(!Array.isArray(state.trash)) state.trash = []; }catch(e){ state.trash = []; }
+    const old = state.trash.filter(x=>x && x.deletedAt && Date.now() - x.deletedAt > TRASH_DAYS * 86400000);
+    if(old.length){
+      for(const x of old){ try{ const d = await safeGet('trip:' + x.id); const ids = allPhotoIds_(d); if(ids.length) await photoDeleteMany_(ids); persist('trip:' + x.id, null); }catch(e){ console.error(e); } }
+      trashUpdate_(cur=>cur.filter(c=>!old.some(o=>o.id === c.id)));
+    }
+  };
+})();
+function openTrashModal_(){
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  const list = (state.trash || []).slice().sort((a, b)=>(b.deletedAt || 0) - (a.deletedAt || 0));
+  const fmt = ts=>{ const d = new Date(ts || Date.now()); return (d.getMonth() + 1) + '/' + d.getDate(); };
+  const left = ts=>Math.max(0, TRASH_DAYS - Math.floor((Date.now() - (ts || Date.now())) / 86400000));
+  ov.innerHTML = `<div class="sheet"><h3>${L('휴지통','Trash')}</h3>
+    <p style="font-size:12.5px;color:var(--ink-soft);line-height:1.7;margin:0 0 10px;">${L('삭제한 여행은 '+TRASH_DAYS+'일 동안 여기 보관돼요. 그 뒤에는 완전히 지워져요.','Deleted trips are kept here for '+TRASH_DAYS+' days, then removed for good.')}</p>
+    <div id="tr_list">${list.map(x=>`<div style="border:1px solid var(--line,#ddd);border-radius:12px;padding:10px 12px;margin-bottom:8px;">
+      <div style="font-weight:700;">${escapeHtml(x.title || '')}</div>
+      <div style="font-size:12.5px;color:var(--ink-soft);margin:2px 0 8px;">${escapeHtml(x.startDate || '')} → ${escapeHtml(x.endDate || '')} · ${L('삭제 '+fmt(x.deletedAt)+' · '+left(x.deletedAt)+'일 남음','Deleted '+fmt(x.deletedAt)+' · '+left(x.deletedAt)+' days left')}</div>
+      <div style="display:flex;gap:8px;"><button class="btn btn-primary btn-sm" data-restore="${escapeHtml(x.id)}">${L('복원','Restore')}</button><button class="btn btn-line btn-sm" data-purge="${escapeHtml(x.id)}">${L('완전 삭제','Delete forever')}</button></div></div>`).join('') || `<p style="font-size:13px;color:var(--ink-soft);">${L('비어 있어요','Empty')}</p>`}</div>
+    <div class="sheet-actions"><button class="btn btn-line" id="tr_close">${L('닫기','Close')}</button></div></div>`;
+  document.body.appendChild(ov);
+  ov.onclick = e=>{ if(e.target === ov) ov.remove(); };
+  ov.querySelector('#tr_close').onclick = ()=>ov.remove();
+  ov.querySelectorAll('[data-restore]').forEach(b=>b.onclick = async ()=>{
+    const id = b.dataset.restore; b.disabled = true;
+    let data = null; try{ data = await safeGet('trip:' + id, true); }catch(e){ console.error(e); }
+    if(!data || !data.days){ showToast(L('복원할 내용이 없어요','Nothing to restore')); b.disabled = false; return; }
+    if(state.knownIds) state.knownIds.delete(id);
+    state.trips = state.trips || [];
+    if(!state.trips.find(x=>x.id === id)) state.trips.push({ id, title:data.title, startDate:data.startDate, endDate:data.endDate });
+    state.trash = (state.trash || []).filter(x=>x.id !== id);
+    trashUpdate_(cur=>cur.filter(x=>x.id !== id));     // 먼저 휴지통에서 빼고
+    persist('trips-list', state.trips);                 // 그다음 목록에 되돌림(순서대로 저장됨)
+    ov.remove(); render(); showToast(L('복원했어요: ','Restored: ') + data.title);
+  });
+  ov.querySelectorAll('[data-purge]').forEach(b=>b.onclick = async ()=>{
+    const id = b.dataset.purge, item = (state.trash || []).find(x=>x.id === id);
+    if(!confirm(L('“' + (item ? item.title : '') + '”을(를) 완전히 삭제할까요? 되돌릴 수 없어요.','Delete this trip forever? This cannot be undone.'))) return;
+    b.disabled = true;
+    try{ const d = await safeGet('trip:' + id); const ids = allPhotoIds_(d); if(ids.length) persistTask_(()=>photoDeleteMany_(ids)); }catch(e){ console.error(e); }
+    persist('trip:' + id, null);
+    state.trash = (state.trash || []).filter(x=>x.id !== id);
+    trashUpdate_(cur=>cur.filter(x=>x.id !== id));
+    ov.remove(); render(); showToast(L('완전히 삭제했어요','Deleted forever'));
+  });
+}
+function injectTrashButton_(){
+  const n = (state.trash || []).length;
+  let b = document.getElementById('trashBtn');
+  if(!n){ if(b) b.remove(); return; }
+  const label = L('🗑 휴지통 (' + n + ')', '🗑 Trash (' + n + ')');
+  if(b){ b.textContent = label; return; }
+  const anchor = document.getElementById('deleteTripBtn') || document.getElementById('newTripBtn');
+  if(!anchor || !anchor.parentNode) return;
+  b = document.createElement('button'); b.id = 'trashBtn'; b.className = anchor.id === 'newTripBtn' ? 'btn btn-line' : 'btn btn-line btn-sm';
+  b.style.marginLeft = '8px'; b.textContent = label; b.onclick = openTrashModal_;
+  anchor.parentNode.insertBefore(b, anchor.nextSibling);
+}
+(function(){
+  const r1 = render; render = function(){ r1.apply(this, arguments); injectTrashButton_(); };
 })();
 
 init();

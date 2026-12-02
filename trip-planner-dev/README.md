@@ -79,6 +79,11 @@
 - 긴 일정이 잘리면 `maxOutputTokens`를 늘립니다(현재 8192).
 - 이미 있는 일정과 날짜+시간+제목이 같으면 건너뛰고 알려 줍니다.
 
+## 휴지통·목록 합치기 (공통)
+- `deleteCurrentTrip()`는 더 이상 `trip:번호`를 `null`로 쓰지 않고 `trash-list`(`{id,title,startDate,endDate,deletedAt}`)에 옮깁니다. `TRASH_DAYS`(30)가 지나면 `loadState` 래퍼가 `trip:번호`를 `null`로 쓰고 사진을 지웁니다.
+- `safeSet('trips-list')` 래퍼가 시트의 최신 `trips-list`·`trash-list`를 읽어 3-way 병합합니다(`state.knownIds` 기준: 다른 기기가 추가한 항목은 유지, 휴지통으로 간 항목은 제외). 병합 실패 시 그대로 저장합니다.
+- 한계: 읽기→쓰기 사이의 아주 짧은 경쟁은 막지 못합니다(시트 API에 조건부 쓰기가 없음).
+
 ## 엑셀 양식 (공통)
 - `downloadTripTemplate_()`가 코드에 내장된 양식(`TRIP_TEMPLATE_B64`)을 내려받고, `excelToJsonText_()`가 .xlsx(zip)를 라이브러리 없이 읽어 기존 `trip-board` JSON 경로(`parseTripFile_`)로 넘깁니다. `DecompressionStream`이 필요합니다.
 - 한도 5MB·2,000줄, `(예시)` 줄 무시, 형식 오류 줄은 건너뛰고 줄 번호 안내.
