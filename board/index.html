@@ -1,1 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수강생 게시판</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1c2333;--sub:#5a6578;--line:#e1e6f0;--pri:#2a5bd7;--pri-d:#1d44a8;--warn:#b42318;--ok:#0b7a3b;--chip:#e8eefc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:18.5px;line-height:1.7}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 70px}
+h1{text-align:center;font-size:clamp(30px,5vw,46px);margin:14px 0 6px;letter-spacing:-.5px}
+.sub{text-align:center;color:var(--sub);font-size:19.5px;margin:0 0 30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 28px;box-shadow:0 2px 10px rgba(20,40,90,.05)}
+.login{max-width:560px;margin:0 auto;text-align:center}
+label{display:block;font-weight:600;margin:14px 0 6px;text-align:left}
+input,select{width:100%;font:inherit;padding:12px 14px;border:1px solid #c6cddd;border-radius:10px;background:#fff}
+input:focus,select:focus{outline:2px solid var(--pri);border-color:var(--pri)}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 22px;background:var(--pri);color:#fff;cursor:pointer}
+button:hover{background:var(--pri-d)}
+button.ghost{background:#fff;color:var(--pri);border:1px solid var(--pri)}
+button.ghost:hover{background:var(--chip)}
+button:disabled{background:#c9cfdc;color:#fff;cursor:not-allowed;border-color:#c9cfdc}
+.row{display:flex;gap:10px;margin-top:16px;justify-content:center;flex-wrap:wrap}
+.msg{margin-top:16px;font-size:17.5px;min-height:1.5em}
+.msg.err{color:var(--warn)} .msg.ok{color:var(--ok)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.who{font-size:19.5px}
+.chip{display:inline-block;background:var(--chip);color:var(--pri-d);border-radius:999px;padding:2px 12px;font-size:16.5px;margin-left:6px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:6px 0 24px}
+.filter{max-width:320px;margin:0 auto 20px}
+.notice{margin-bottom:16px}
+.notice .meta{display:flex;gap:10px;align-items:center;color:var(--sub);font-size:16.5px}
+.notice h3{margin:6px 0 10px;font-size:23px}
+.notice .body{white-space:pre-wrap;word-break:break-word}
+.empty{text-align:center;color:var(--sub);padding:40px 0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>수강생 게시판</h1>
+  <p class="sub">공지사항 · 상담 신청 · 질문</p>
 
+  <!-- 로그인 -->
+  <section id="login" class="card login hidden">
+    <div id="stepEmail">
+      <label for="email">수강생 명단에 등록된 이메일</label>
+      <input id="email" type="email" autocomplete="email" placeholder="example@gmail.com">
+      <div class="row"><button id="btnSend">인증번호 받기</button></div>
+    </div>
+    <div id="stepCode" class="hidden">
+      <label for="code">메일로 받은 6자리 인증번호</label>
+      <input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+      <div class="row">
+        <button id="btnVerify">확인</button>
+        <button id="btnBack" class="ghost">이메일 다시 입력</button>
+      </div>
+    </div>
+    <div id="loginMsg" class="msg"></div>
+  </section>
+
+  <!-- 게시판 -->
+  <section id="board" class="hidden">
+    <div class="top">
+      <div class="who" id="who"></div>
+      <button id="btnLogout" class="ghost">로그아웃</button>
+    </div>
+    <div class="actions">
+      <button disabled title="준비 중입니다">상담 신청 (준비 중)</button>
+      <button disabled title="준비 중입니다">질문하기 (준비 중)</button>
+    </div>
+    <div class="filter"><select id="courseFilter" aria-label="과목 선택"></select></div>
+    <div id="list"></div>
+    <div id="boardMsg" class="msg"></div>
+  </section>
+</div>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbxsFf5DMwNEWFWORE0T-Zgn8Fzx_paQ1a0dZXYGCuwDeta3UFNK7myRB83m_9WUJNiHlA/exec';
+const TOKEN_KEY = 'sb_token';
+const $ = s => document.querySelector(s);
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  Object.entries(attrs || {}).forEach(([k, v]) => {
+    if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else e.setAttribute(k, v);
+  });
+  kids.forEach(c => e.append(c));
+  return e;
+}
+async function api(action, payload) {
+  if (API_URL.startsWith('여기에')) throw new Error('API_URL이 설정되지 않았습니다. 파일 상단의 API_URL에 웹앱 주소를 넣어 주세요.');
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({ action }, payload || {}))
+  });
+  const j = await res.json();
+  if (!j.ok) throw new Error(j.error);
+  return j.data;
+}
+function say(id, text, kind) { const m = $(id); m.textContent = text || ''; m.className = 'msg' + (kind ? ' ' + kind : ''); }
+function busy(btn, on) { btn.disabled = on; }
+
+let notices = [];
+
+function showLogin() {
+  $('#board').classList.add('hidden');
+  $('#login').classList.remove('hidden');
+  $('#stepEmail').classList.remove('hidden');
+  $('#stepCode').classList.add('hidden');
+  say('#loginMsg', '');
+}
+function showBoard(data) {
+  $('#login').classList.add('hidden');
+  $('#board').classList.remove('hidden');
+  const who = $('#who'); who.textContent = data.name + ' 님';
+  data.courses.forEach(c => who.append(el('span', { class: 'chip', text: c })));
+  const sel = $('#courseFilter'); sel.textContent = '';
+  sel.append(el('option', { value: '', text: '전체 공지 보기' }));
+  data.courses.forEach(c => sel.append(el('option', { value: c, text: c + ' 공지만 보기' })));
+  notices = data.notices;
+  renderList();
+}
+function renderList() {
+  const f = $('#courseFilter').value;
+  const list = $('#list'); list.textContent = '';
+  const items = notices.filter(n => !f || n.target === f || n.target === '전체');
+  if (!items.length) { list.append(el('div', { class: 'empty', text: '등록된 공지가 없습니다.' })); return; }
+  items.forEach(n => {
+    list.append(el('article', { class: 'card notice' },
+      el('div', { class: 'meta' }, el('span', { class: 'chip', text: n.target }), el('span', { text: n.date })),
+      el('h3', { text: n.title }),
+      el('div', { class: 'body', text: n.content })));
+  });
+}
+async function loadBoard() {
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (!token) return showLogin();
+  try {
+    showBoard(await api('board', { token }));
+  } catch (e) {
+    if (e.message === 'AUTH') { localStorage.removeItem(TOKEN_KEY); showLogin(); say('#loginMsg', '로그인이 만료되었습니다. 다시 인증해 주세요.', 'err'); }
+    else { showLogin(); say('#loginMsg', e.message, 'err'); }
+  }
+}
+
+$('#btnSend').onclick = async function () {
+  const email = $('#email').value.trim().toLowerCase();
+  if (!email) return say('#loginMsg', '이메일을 입력해 주세요.', 'err');
+  busy(this, true); say('#loginMsg', '전송 중...');
+  try {
+    const r = await api('requestCode', { email });
+    $('#stepEmail').classList.add('hidden'); $('#stepCode').classList.remove('hidden');
+    say('#loginMsg', r.message, 'ok'); $('#code').focus();
+  } catch (e) { say('#loginMsg', e.message, 'err'); }
+  busy(this, false);
+};
+$('#btnVerify').onclick = async function () {
+  const email = $('#email').value.trim().toLowerCase(), code = $('#code').value.trim();
+  if (!/^\d{6}$/.test(code)) return say('#loginMsg', '6자리 숫자를 입력해 주세요.', 'err');
+  busy(this, true); say('#loginMsg', '확인 중...');
+  try {
+    const r = await api('verifyCode', { email, code });
+    localStorage.setItem(TOKEN_KEY, r.token);
+    await loadBoard();
+  } catch (e) { say('#loginMsg', e.message, 'err'); }
+  busy(this, false);
+};
+$('#btnBack').onclick = showLogin;
+$('#btnLogout').onclick = async function () {
+  const token = localStorage.getItem(TOKEN_KEY);
+  localStorage.removeItem(TOKEN_KEY);
+  try { await api('logout', { token }); } catch (_) {}
+  showLogin();
+};
+$('#courseFilter').onchange = renderList;
+$('#email').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btnSend').click(); });
+$('#code').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btnVerify').click(); });
+
+loadBoard();
+</script>
+</body>
+</html>

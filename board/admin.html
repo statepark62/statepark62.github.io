@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>수강생 게시판 - 관리자</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1c2333;--sub:#5a6578;--line:#e1e6f0;--pri:#2a5bd7;--pri-d:#1d44a8;--warn:#b42318;--ok:#0b7a3b;--chip:#e8eefc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:18.5px;line-height:1.7}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 70px}
+h1{text-align:center;font-size:clamp(30px,5vw,44px);margin:14px 0 6px}
+h2{font-size:26px;margin:0 0 12px;text-align:center}
+.sub{text-align:center;color:var(--sub);font-size:19.5px;margin:0 0 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 28px;box-shadow:0 2px 10px rgba(20,40,90,.05);margin-bottom:22px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,select,textarea{width:100%;font:inherit;padding:12px 14px;border:1px solid #c6cddd;border-radius:10px;background:#fff}
+textarea{min-height:220px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);border-color:var(--pri)}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 22px;background:var(--pri);color:#fff;cursor:pointer}
+button:hover{background:var(--pri-d)}
+button.ghost{background:#fff;color:var(--pri);border:1px solid var(--pri)}
+button.ghost:hover{background:var(--chip)}
+button.danger{background:#fff;color:var(--warn);border:1px solid var(--warn);padding:6px 14px;font-size:16px}
+button.danger:hover{background:#fdeceb}
+button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-allowed}
+.row{display:flex;gap:10px;margin-top:16px;justify-content:center;flex-wrap:wrap}
+.msg{margin-top:14px;text-align:center;min-height:1.5em;font-size:17.5px}
+.msg.err{color:var(--warn)} .msg.ok{color:var(--ok)}
+.login{max-width:520px;margin:0 auto}
+.stats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.stat{background:var(--chip);border-radius:12px;padding:10px 18px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--pri-d)}
+.check{display:flex;gap:10px;align-items:center;margin-top:16px;font-weight:600}
+.check input{width:22px;height:22px}
+.hint{color:var(--sub);font-size:16.5px;margin-top:6px}
+.chip{display:inline-block;background:var(--chip);color:var(--pri-d);border-radius:999px;padding:2px 12px;font-size:16.5px;margin-right:8px}
+.item{border-top:1px solid var(--line);padding:16px 0}
+.item:first-child{border-top:0}
+.item .meta{color:var(--sub);font-size:16.5px}
+.item h3{margin:4px 0 6px;font-size:21px}
+.item .body{white-space:pre-wrap;word-break:break-word;color:#2a3246;max-height:9em;overflow:auto}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>관리자</h1>
+  <p class="sub">공지 작성 · 이메일 발송</p>
+
+  <section id="login" class="card login">
+    <label for="pw">관리자 비밀번호</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <div class="row"><button id="btnLogin">로그인</button></div>
+    <div id="loginMsg" class="msg"></div>
+  </section>
+
+  <section id="panel" class="hidden">
+    <div class="card">
+      <h2>현황</h2>
+      <div class="stats" id="stats"></div>
+      <p class="hint" style="text-align:center">오늘 남은 메일 한도는 (받는 사람 수 + 1통)씩 줄어듭니다. 개인 Gmail은 하루 약 100통입니다.</p>
+    </div>
+
+    <div class="card">
+      <h2>새 공지 작성</h2>
+      <label for="target">대상</label>
+      <select id="target"></select>
+      <div class="hint" id="targetHint"></div>
+      <label for="title">제목</label>
+      <input id="title" maxlength="100">
+      <label for="content">내용</label>
+      <textarea id="content" maxlength="5000"></textarea>
+      <label class="check"><input type="checkbox" id="sendMail" checked> 이메일로도 발송</label>
+      <div class="row"><button id="btnPost">게시하기</button></div>
+      <div id="postMsg" class="msg"></div>
+    </div>
+
+    <div class="card">
+      <h2>등록된 공지</h2>
+      <div id="list"></div>
+    </div>
+    <div class="row"><button class="ghost" id="btnLogout">로그아웃</button></div>
+  </section>
+</div>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbxsFf5DMwNEWFWORE0T-Zgn8Fzx_paQ1a0dZXYGCuwDeta3UFNK7myRB83m_9WUJNiHlA/exec';
+const PW_KEY = 'sb_admin_pw';           // 탭을 닫으면 사라지는 sessionStorage 사용
+const $ = s => document.querySelector(s);
+let info = null;
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  Object.entries(attrs || {}).forEach(([k, v]) => {
+    if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else e.setAttribute(k, v);
+  });
+  kids.forEach(c => e.append(c));
+  return e;
+}
+async function api(action, payload) {
+  if (API_URL.startsWith('여기에')) throw new Error('API_URL이 설정되지 않았습니다. 파일 상단의 API_URL에 웹앱 주소를 넣어 주세요.');
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({ action, password: sessionStorage.getItem(PW_KEY) || '' }, payload || {}))
+  });
+  const j = await res.json();
+  if (!j.ok) throw new Error(j.error);
+  return j.data;
+}
+function say(id, text, kind) { const m = $(id); m.textContent = text || ''; m.className = 'msg' + (kind ? ' ' + kind : ''); }
+
+function recipientCount() {
+  const t = $('#target').value;
+  if (t === '전체') return info.total;
+  const c = info.courses.find(x => x.name === t);
+  return c ? c.count : 0;
+}
+function updateHint() {
+  $('#targetHint').textContent = '수신 대상: ' + recipientCount() + '명';
+}
+function render() {
+  const st = $('#stats'); st.textContent = '';
+  st.append(
+    el('div', { class: 'stat' }, el('b', { text: String(info.quota) }), document.createTextNode('오늘 남은 메일')),
+    el('div', { class: 'stat' }, el('b', { text: info.semester ? info.semester + '학기' : '전체' }), document.createTextNode('대상 학기')),
+    el('div', { class: 'stat' }, el('b', { text: String(info.total) }), document.createTextNode('전체 수강생'))
+  );
+  info.courses.forEach(c => st.append(el('div', { class: 'stat' }, el('b', { text: String(c.count) }), document.createTextNode(c.name))));
+
+  const prev = $('#target').value;
+  const sel = $('#target'); sel.textContent = '';
+  sel.append(el('option', { value: '전체', text: '전체 수강생' }));
+  info.courses.forEach(c => sel.append(el('option', { value: c.name, text: c.name })));
+  if (prev) sel.value = prev;
+  updateHint();
+
+  const list = $('#list'); list.textContent = '';
+  if (!info.notices.length) list.append(el('div', { class: 'hint', text: '등록된 공지가 없습니다.' }));
+  info.notices.forEach(n => {
+    const del = el('button', { class: 'danger', text: '삭제' });
+    del.onclick = async () => {
+      if (!confirm('이 공지를 삭제할까요?\n(이미 발송된 메일은 취소되지 않습니다.)')) return;
+      try { await api('adminDelete', { id: n.id }); await load(); } catch (e) { alert(e.message); }
+    };
+    list.append(el('div', { class: 'item' },
+      el('div', { class: 'meta' }, el('span', { class: 'chip', text: n.target }),
+        document.createTextNode(n.date + (n.sent ? ' · 메일 ' + n.sent + '명 발송' : ' · 메일 미발송'))),
+      el('h3', { text: n.title }),
+      el('div', { class: 'body', text: n.content }),
+      el('div', { style: 'margin-top:8px' }, del)));
+  });
+}
+async function load() {
+  info = await api('adminInfo');
+  $('#login').classList.add('hidden');
+  $('#panel').classList.remove('hidden');
+  render();
+}
+
+$('#btnLogin').onclick = async function () {
+  sessionStorage.setItem(PW_KEY, $('#pw').value);
+  this.disabled = true; say('#loginMsg', '확인 중...');
+  try { await load(); say('#loginMsg', ''); }
+  catch (e) { sessionStorage.removeItem(PW_KEY); say('#loginMsg', e.message, 'err'); }
+  this.disabled = false;
+};
+$('#pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btnLogin').click(); });
+$('#target').onchange = updateHint;
+$('#btnLogout').onclick = () => { sessionStorage.removeItem(PW_KEY); location.reload(); };
+
+$('#btnPost').onclick = async function () {
+  const target = $('#target').value, title = $('#title').value.trim(), content = $('#content').value.trim();
+  const sendMail = $('#sendMail').checked;
+  if (!title || !content) return say('#postMsg', '제목과 내용을 모두 입력해 주세요.', 'err');
+  const n = recipientCount();
+  const q = sendMail
+    ? '[' + (target === '전체' ? '전체 수강생' : target) + '] ' + n + '명에게 이메일을 발송하고 게시합니다.\n\n제목: ' + title + '\n\n진행할까요?'
+    : '이메일 발송 없이 게시판에만 올립니다.\n\n제목: ' + title + '\n\n진행할까요?';
+  if (!confirm(q)) return;
+  this.disabled = true; say('#postMsg', sendMail ? '발송 중... (잠시 기다려 주세요)' : '게시 중...');
+  try {
+    const r = await api('adminPost', { target, title, content, sendMail });
+    $('#title').value = ''; $('#content').value = '';
+    await load();
+    say('#postMsg', '게시했습니다.' + (r.sent ? ' 메일 ' + r.sent + '명 발송 완료.' : ''), 'ok');
+  } catch (e) { say('#postMsg', e.message, 'err'); }
+  this.disabled = false;
+};
+</script>
+</body>
+</html>
