@@ -24,11 +24,11 @@ label{display:block;font-weight:600;margin:14px 0 6px;text-align:left}
 input,select,textarea{width:100%;font:inherit;padding:12px 14px;border:1px solid #c6cddd;border-radius:10px;background:#fff}
 textarea{min-height:130px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);border-color:var(--pri)}
-button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 22px;background:var(--pri);color:#fff;cursor:pointer}
+button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:3px 11px;font-size:14px;line-height:1.5;background:var(--pri);color:#fff;cursor:pointer}
 button:hover:not(:disabled){background:var(--pri-d)}
 button.ghost{background:#fff;color:var(--pri);border:1px solid var(--pri)}
 button.ghost:hover:not(:disabled){background:var(--chip)}
-button.danger{background:#fff;color:var(--warn);border:1px solid var(--warn);padding:6px 14px;font-size:16px}
+button.danger{background:#fff;color:var(--warn);border:1px solid var(--warn)}
 button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-allowed}
 .row{display:flex;gap:10px;margin-top:16px;justify-content:center;flex-wrap:wrap}
 .msg{margin-top:14px;text-align:center;min-height:1.5em;font-size:17.5px}
@@ -37,7 +37,7 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
 .chip{display:inline-block;background:var(--chip);color:var(--pri-d);border-radius:999px;padding:2px 12px;font-size:16.5px;font-weight:600;margin-left:6px}
 .day{margin:18px 0 6px;font-weight:700;font-size:20px}
 .times{display:flex;flex-wrap:wrap;gap:10px}
-.slot{background:#fff;color:var(--pri);border:1px solid var(--pri);padding:10px 16px}
+.slot{background:#fff;color:var(--pri);border:1px solid var(--pri);padding:3px 11px}
 .slot.sel{background:var(--pri);color:#fff}
 .mine{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)}
 .mine:first-of-type{border-top:0}
@@ -101,10 +101,10 @@ mark{background:#fff1a8;color:inherit;border-radius:3px;padding:0 1px}
 .t-board{--tc:#0e7490;--tb:#f3fafc;--tl:#c3e3ec}
 /* 새로고침 버튼 */
 .card,.list{position:relative}
-.rf{position:absolute;top:16px;right:16px;padding:6px 14px;font-size:15px;font-weight:600;line-height:1.4;background:#fff!important;color:var(--tc,#2a5bd7)!important;border:1px solid var(--tc,#2a5bd7)!important;border-radius:999px;cursor:pointer;z-index:2}
+.rf{position:absolute;top:16px;right:16px;padding:3px 11px;font-size:14px;font-weight:600;line-height:1.4;background:#fff!important;color:var(--tc,#2a5bd7)!important;border:1px solid var(--tc,#2a5bd7)!important;border-radius:999px;cursor:pointer;z-index:2}
 .rf:hover:not(:disabled){background:var(--tl,#e8eefc)!important;filter:none!important}
 .rf:disabled{opacity:.55;cursor:progress}
-.rf.inline{position:static;display:inline-block;padding:12px 22px;font-size:inherit;border-radius:10px}
+.rf.inline{position:static;display:inline-block;padding:3px 11px;font-size:14px;border-radius:999px}
 @media(max-width:700px){.rf:not(.inline){position:static;display:block;margin:0 0 10px auto}}
 </style>
 </head>
