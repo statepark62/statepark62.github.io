@@ -88,7 +88,8 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
 
     <div class="card">
       <h2>상담 가능 시간</h2>
-      <div class="hint" style="text-align:center">상담은 한 번에 30분이며, 시작 1시간 전까지 신청·취소할 수 있습니다. 동시에 2건까지 신청할 수 있습니다.</div>
+      <div class="hint" style="text-align:center"><span id="lenHint">상담은 한 번에 1시간이며,</span> 시작 1시간 전까지 신청·취소할 수 있습니다. 동시에 2건까지 신청할 수 있습니다.</div>
+      <div class="hint" id="ruleHint" style="text-align:center"></div>
       <div id="slotList"></div>
 
       <div id="form" class="selbox hidden">
@@ -167,8 +168,10 @@ function render() {
       right));
   });
 
+  if (data.slotMin) $('#lenHint').textContent = '상담은 한 번에 ' + (data.slotMin % 60 === 0 ? data.slotMin / 60 + '시간' : data.slotMin + '분') + '이며,';
+  $('#ruleHint').textContent = data.rule ? '상담 가능 시간: ' + data.rule : '';
   const sl = $('#slotList'); sl.textContent = '';
-  if (!data.available.length) sl.append(el('div', { class: 'empty', text: '현재 신청할 수 있는 시간이 없습니다. 교수님이 시간을 열면 여기에 나타납니다.' }));
+  if (!data.available.length) sl.append(el('div', { class: 'empty', text: '현재 신청할 수 있는 시간이 없습니다. 교수님 일정이 바뀌면 여기에 나타나니 며칠 뒤 다시 확인해 주세요.' }));
   const byDay = {};
   data.available.forEach(s => (byDay[s.date] = byDay[s.date] || []).push(s));
   Object.keys(byDay).sort().forEach(d => {
