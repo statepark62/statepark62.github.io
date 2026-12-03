@@ -1806,7 +1806,7 @@ async function loadShareData(){
     state.shareError = null;
   }catch(e){
     console.error(e);
-    state.shareError = t('shareErrorMsg');
+    state.shareError = L('공유가 끝났거나 링크가 바뀌었어요. 여행 작성자에게 새 링크를 요청해 주세요.','This share has ended or the link has changed. Ask the trip owner for a new link.');
   }
 }
 function renderShareView(){
@@ -2789,6 +2789,7 @@ async function deleteCurrentTrip(){
     // 휴지통으로 이동: 여행 내용(trip:번호)과 사진은 그대로 두고 목록에서만 뺍니다(TRASH_DAYS일 뒤 자동 삭제)
     state.trash = (state.trash || []).filter(x=>x.id !== id); state.trash.push({ id:_entry.id, title:_entry.title, startDate:_entry.startDate, endDate:_entry.endDate, deletedAt:Date.now() });
     { const _tr = state.trash.slice(); trashUpdate_(cur=>cur.filter(x=>x.id !== id).concat(_tr.filter(x=>x.id === id))); }
+    if(state.shareMap && state.shareMap[id]) revokeShare_(id);   // 삭제한 여행의 공유는 끊음
     persist('trips-list', state.trips);
     if(state.trips.length){
       state.activeTripId = state.trips[0].id;
@@ -3536,6 +3537,87 @@ function injectTrashButton_(){
 (function(){
   const r1 = render; render = function(){ r1.apply(this, arguments); injectTrashButton_(); };
 })();
+
+
+/* ================= 여행별 공유 시트: 공유할 여행 하나만 담은 별도 시트를 공개 =================
+   - 내 데이터 시트(모든 여행)는 계속 "제한됨"으로 두고, 공유 링크는 이 여행만 담은 별도 시트를 가리킵니다.
+   - 여행을 고치면 공유 시트도 몇 초 뒤 자동으로 갱신됩니다. "공유 끊기"를 누르면 공개를 끝내고 공유 시트를 휴지통으로 보냅니다. */
+(function(){
+  const ls1 = loadState;
+  loadState = async function(){
+    await ls1.apply(this, arguments);
+    try{ const m = await safeGet('shares'); state.shareMap = (m && typeof m === 'object' && !Array.isArray(m)) ? m : {}; }catch(e){ state.shareMap = {}; }
+  };
+})();
+async function syncShareSheet_(tripId, sid, tripObj){
+  const trip = tripObj || (tripId === state.activeTripId && state.trip ? state.trip : await safeGet('trip:' + tripId));
+  if(!trip) return;
+  const copy = JSON.parse(JSON.stringify(trip)); delete copy.morningChecked;
+  const base = 'https://sheets.googleapis.com/v4/spreadsheets/' + sid;
+  await gApi(base + '/values/kv!A1:B3?valueInputOption=RAW', { method:'PUT', body: JSON.stringify({ values:[['key','value'],['active-trip', JSON.stringify(tripId)],['trip:' + tripId, JSON.stringify(copy)]] }) });
+  const ids = allPhotoIds_(copy);
+  if(ids.length){ try{ await photoLoadMany_(ids); }catch(e){ console.error(e); } }
+  const rows = ids.filter(id=>photoMem[id]).map(id=>[id, photoMem[id]]);
+  await gApi(base + '/values/' + PHOTO_TAB + '!A1:B100000:clear', { method:'POST', body:'{}' });
+  if(rows.length) await gApi(base + '/values/' + PHOTO_TAB + '!A1?valueInputOption=RAW', { method:'PUT', body: JSON.stringify({ values:[['id','data']].concat(rows) }) });
+}
+const _shareTimers = {};
+function scheduleShareSync_(tripId, tripObj){
+  const sid = state.shareMap && state.shareMap[tripId]; if(!sid || !googleSignedIn) return;
+  clearTimeout(_shareTimers[tripId]);
+  _shareTimers[tripId] = setTimeout(()=>{ queueJob_(async()=>{ try{ await syncShareSheet_(tripId, sid, tripObj); }catch(e){ console.error('공유 시트 갱신 실패', e); if(e && e.authExpired) throw e; } }); }, 2000);
+}
+(function(){
+  const ss1 = safeSet;
+  safeSet = async function(key, val){
+    const r = await ss1.apply(this, arguments);
+    if(typeof key === 'string' && key.indexOf('trip:') === 0 && val && val.days) scheduleShareSync_(key.slice(5), val);
+    return r;
+  };
+})();
+async function revokeShare_(tripId){
+  const sid = state.shareMap && state.shareMap[tripId]; if(!sid) return;
+  const hdr = { 'Authorization':'Bearer ' + googleAccessToken, 'Content-Type':'application/json' };
+  try{ await fetch('https://www.googleapis.com/drive/v3/files/' + sid + '/permissions/anyoneWithLink', { method:'DELETE', headers:hdr }); }catch(e){ console.error(e); }
+  try{ await fetch('https://www.googleapis.com/drive/v3/files/' + sid, { method:'PATCH', headers:hdr, body: JSON.stringify({ trashed:true }) }); }catch(e){ console.error(e); }
+  delete state.shareMap[tripId]; persist('shares', state.shareMap);
+}
+createShareLink = async function(){
+  if(!googleSignedIn || !state.trip){ showToast(L('먼저 Google에 연결하고 여행을 열어주세요','Connect Google and open a trip first')); return; }
+  const tripId = state.activeTripId; state.shareMap = state.shareMap || {};
+  let sid = state.shareMap[tripId];
+  showToast(L('공유 링크를 만드는 중…','Creating the share link…'));
+  try{
+    if(sid){ try{ const m = await gApi('https://sheets.googleapis.com/v4/spreadsheets/' + sid + '?fields=spreadsheetId'); if(!m) sid = null; }catch(e){ sid = null; } }
+    if(!sid){
+      const made = await gApi('https://sheets.googleapis.com/v4/spreadsheets', { method:'POST', body: JSON.stringify({ properties:{ title: '여행공유_' + (state.trip.title || '') }, sheets:[{ properties:{ title:'kv' } }, { properties:{ title:PHOTO_TAB } }] }) });
+      sid = made.spreadsheetId;
+      await gApi('https://www.googleapis.com/drive/v3/files/' + sid + '/permissions', { method:'POST', body: JSON.stringify({ role:'reader', type:'anyone' }) });
+      state.shareMap[tripId] = sid; persist('shares', state.shareMap);
+    }
+    await syncShareSheet_(tripId, sid, state.trip);
+  }catch(e){ console.error(e); if(e && e.authExpired){ openReconnectModal(); return; } showToast(L('공유 링크를 만들지 못했어요','Could not create the share link')); return; }
+  openShareLinkModal2_(location.origin + location.pathname + '?share=' + sid, tripId);
+};
+function openShareLinkModal2_(url, tripId){
+  const ov = document.createElement('div'); ov.className = 'overlay';
+  ov.innerHTML = `<div class="sheet"><h3>${L('공유 링크','Share link')}</h3>
+    <p style="font-size:12.5px;color:var(--ink-soft);line-height:1.7;">${L('이 링크는 <b>이 여행 하나만</b> 읽기 전용으로 보여 줍니다. 이 여행만 담은 별도 시트가 공개되고, <b>내 다른 여행과 내 데이터 시트는 공개되지 않습니다.</b> 일정을 고치면 몇 초 뒤 공유 내용도 갱신되고, 받은 사람은 “↻ 새로고침”으로 최신 내용을 봅니다. 링크를 아는 사람은 누구나 볼 수 있으니 비밀번호·결제 정보는 메모에 적지 마세요.','This link shows <b>only this trip</b>, read-only. A separate sheet containing just this trip is made public; <b>your other trips and your data sheet stay private.</b> Edits are copied to the shared view within seconds; viewers press “↻ Refresh” to see them. Anyone with the link can view it, so keep passwords and payment details out of notes.')}</p>
+    <div class="field"><input id="share_url" value="${url}" readonly></div>
+    <div class="sheet-actions" style="flex-wrap:wrap;">
+      <button class="btn btn-line" id="share_close">${L('닫기','Close')}</button>
+      <button class="btn btn-line" id="share_stop">${L('공유 끊기','Stop sharing')}</button>
+      <button class="btn btn-primary" id="share_copy">${L('링크 복사','Copy link')}</button>
+    </div></div>`;
+  document.body.appendChild(ov);
+  ov.querySelector('#share_close').onclick = ()=>ov.remove();
+  ov.onclick = e=>{ if(e.target === ov) ov.remove(); };
+  ov.querySelector('#share_copy').onclick = ()=>{ const i = ov.querySelector('#share_url'); i.select(); navigator.clipboard && navigator.clipboard.writeText(url).then(()=>showToast(L('복사됐어요','Copied'))).catch(()=>{ document.execCommand('copy'); showToast(L('복사됐어요','Copied')); }); };
+  ov.querySelector('#share_stop').onclick = async ()=>{
+    if(!confirm(L('공유를 끊을까요? 이 링크는 더 이상 열리지 않아요.','Stop sharing? This link will stop working.'))) return;
+    await revokeShare_(tripId); ov.remove(); showToast(L('공유를 끊었어요','Sharing stopped'));
+  };
+}
 
 init();
 </script>
