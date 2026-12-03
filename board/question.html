@@ -89,10 +89,10 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
   <section id="main">
     <div class="card">
       <h2>새 질문</h2>
-      <div class="hint" style="text-align:center">로그인 없이 누구나 질문할 수 있습니다. 이름과 이메일은 비워 두어도 됩니다.</div>
+      <div class="hint" style="text-align:center">로그인 없이 누구나 질문할 수 있습니다. 이름과 이메일은 꼭 적어 주세요. (이메일은 교수님만 볼 수 있고, 답변 알림에만 씁니다.)</div>
       <div class="two">
-        <div><label for="qname">이름 (선택)</label><input id="qname" maxlength="20" placeholder="비우면 익명"></div>
-        <div><label for="qemail">이메일 (선택)</label><input id="qemail" type="email" maxlength="100" placeholder="답변 알림을 받으려면 입력"></div>
+        <div><label for="qname">이름 (필수)</label><input id="qname" maxlength="20" placeholder="예) 홍길동" required></div>
+        <div><label for="qemail">이메일 (필수)</label><input id="qemail" type="email" maxlength="100" placeholder="답변 알림을 받을 이메일" required></div>
       </div>
       <label for="course">과목</label>
       <select id="course"></select>
@@ -242,6 +242,9 @@ async function load() {
 }
 $('#btnPost').onclick = async function () {
   const title = $('#qtitle').value.trim(), content = $('#qbody').value.trim();
+  const qn = $('#qname').value.trim(), qe = $('#qemail').value.trim();
+  if (!qn) return say('#postMsg', '이름을 입력해 주세요.', 'err');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(qe)) return say('#postMsg', '이메일을 올바르게 입력해 주세요.', 'err');
   if (!title) return say('#postMsg', '제목을 입력해 주세요.', 'err');
   if (!content) return say('#postMsg', '질문 내용을 적어 주세요.', 'err');
   const open = document.querySelector('input[name=vis]:checked').value === '전체';
@@ -253,7 +256,7 @@ $('#btnPost').onclick = async function () {
     $('#qtitle').value = ''; $('#qbody').value = '';
     const cb = $('#codeBox'); cb.textContent = '';
     cb.append(el('div', { text: '질문을 남겼습니다. 아래 확인 코드로 나중에 답변을 확인할 수 있습니다.' }), el('div', { class: 'code', text: r.code }),
-      el('div', { class: 'hint', text: '이 기기에는 자동 저장됩니다. 다른 기기에서 보려면 코드를 적어 두세요.' + ($('#qemail').value.trim() ? ' 답변이 달리면 메일로도 알려 드립니다.' : '') }));
+      el('div', { class: 'hint', text: '이 기기에는 자동 저장됩니다. 다른 기기에서 보려면 코드를 적어 두세요. 답변이 달리면 ' + qe + ' 로 메일도 보내 드립니다.' }));
     cb.classList.remove('hidden'); say('#postMsg', '');
     await refresh();
   } catch (e) { say('#postMsg', e.message, 'err'); }
