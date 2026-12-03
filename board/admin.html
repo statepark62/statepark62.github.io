@@ -55,6 +55,32 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
 .srow .who{flex:1;min-width:200px;color:#2a3246;font-size:17px;white-space:pre-wrap;word-break:break-word}
 .st{display:inline-block;border-radius:999px;padding:2px 12px;font-size:16px;font-weight:600;background:#e3f6ea;color:#0b7a3b}
 .st.b{background:#fdf0d5;color:#7a4b00}
+/* 주간 달력 */
+.wk-nav{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0}
+.wk-nav b{font-size:20px;min-width:210px;text-align:center}
+.wk-nav button{padding:8px 16px}
+.wk-scroll{overflow-x:auto;border:1px solid var(--tl,#c6e6d1);border-radius:12px;background:#fff}
+.wkg{display:grid;grid-template-columns:54px repeat(7,minmax(104px,1fr));min-width:820px;--row:26px}
+.wkh{padding:6px 4px;text-align:center;font-weight:700;font-size:16.5px;border-bottom:2px solid var(--tl,#c6e6d1);background:#fafdfb;position:sticky;top:0}
+.wkh.today{background:#e3f4e9;color:#0b7a3b}
+.wkh small{display:block;font-weight:500;font-size:13.5px;line-height:1.3;color:#5a6578;word-break:keep-all}
+.wkh small.hol{color:#b42318}
+.wkt{position:relative}
+.wkt span{position:absolute;right:6px;font-size:13px;color:#5a6578;transform:translateY(-50%)}
+.wkc{position:relative;border-left:1px solid #e5e9f2;cursor:cell;background-image:repeating-linear-gradient(to bottom,#e5e9f2 0,#e5e9f2 1px,transparent 1px,transparent calc(var(--row)*2))}
+.wkc.dis{background-color:#f1f3f8;cursor:not-allowed}
+.wkc.ro{cursor:default}
+.wke{position:absolute;left:2px;right:2px;border-radius:6px;overflow:hidden;font-size:13px;line-height:1.3;padding:2px 5px}
+.wkw{background:rgba(11,122,59,.22);border:1px solid #0b7a3b;border-left-width:4px;color:#075a2b;cursor:pointer;z-index:2}
+.wkw:hover{background:rgba(180,35,24,.16);border-color:#b42318;color:#8a1a10}
+.wkx{background:repeating-linear-gradient(45deg,rgba(90,101,120,.30) 0 6px,rgba(90,101,120,.18) 6px 12px);border:1px solid #8b95a8;color:#2a3246;pointer-events:none;z-index:3}
+.wkb{background:#fdf0d5;border:1px solid #b45309;color:#6b3a05;z-index:4;font-weight:600}
+.wkb.ok{background:#e8eefc;border-color:#2a5bd7;color:#1d44a8}
+.wks{background:rgba(42,91,215,.18);border:2px dashed #2a5bd7;z-index:5;pointer-events:none}
+.wk-bar{margin:10px 0;padding:10px 14px;border-radius:12px;background:#eef3ff;border:1px solid #cfdcfa;text-align:center}
+.wk-bar button{margin:4px 4px 0}
+.wk-legend{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-size:15px;color:#5a6578;margin:10px 0 4px}
+.wk-legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px;border:1px solid}
 /* 영역별 박스 테마 */
 .card.t{border-top:6px solid var(--tc);background:var(--tb);border-color:var(--tl);border-top-color:var(--tc)}
 .card.t h2{color:var(--tc);padding-bottom:10px;margin-bottom:14px;border-bottom:2px solid var(--tl)}
@@ -67,6 +93,7 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
 .t-consult{--tc:#0b7a3b;--tb:#f4fbf6;--tl:#c6e6d1}
 .t-qa{--tc:#b45309;--tb:#fffaf2;--tl:#f1d9b4}
 .t-list{--tc:#6d3fc4;--tb:#faf7ff;--tl:#dccff3}
+.t-board{--tc:#0e7490;--tb:#f3fafc;--tl:#c3e3ec}
 .hidden{display:none}
 .logo{display:block;margin:0 auto 4px;width:64px;height:64px}
 .toplink{text-align:center;margin:0 0 24px}
@@ -80,6 +107,13 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
 #busy .spin{width:44px;height:44px;margin:0 auto 14px;border:5px solid #dbe3f7;border-top-color:#2a5bd7;border-radius:50%;animation:bs .8s linear infinite}
 #busy .sub{font-size:16px;font-weight:400;color:#5a6578;margin-top:6px}
 @keyframes bs{to{transform:rotate(360deg)}}
+/* 새로고침 버튼 */
+.card,.list{position:relative}
+.rf{position:absolute;top:16px;right:16px;padding:6px 14px;font-size:15px;font-weight:600;line-height:1.4;background:#fff!important;color:var(--tc,#2a5bd7)!important;border:1px solid var(--tc,#2a5bd7)!important;border-radius:999px;cursor:pointer;z-index:2}
+.rf:hover:not(:disabled){background:var(--tl,#e8eefc)!important;filter:none!important}
+.rf:disabled{opacity:.55;cursor:progress}
+.rf.inline{position:static;display:inline-block;padding:12px 22px;font-size:inherit;border-radius:10px}
+@media(max-width:700px){.rf:not(.inline){position:static;display:block;margin:0 0 10px auto}}
 </style>
 </head>
 <body>
@@ -125,6 +159,14 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
         아래에서 추가한 상담 가능 시간은 구글 캘린더의 <b>'상담가능'</b> 캘린더에 일정으로 기록됩니다. 캘린더에서 직접 만들거나 지워도 됩니다. 기간·시간 단위 등은 구글 시트의 <b>'설정'</b> 탭에서 바꿉니다.</div>
       <div id="consultWarn" class="msg err"></div>
       <h3 style="margin:18px 0 8px;text-align:center;font-size:21px">상담 시간 관리</h3>
+      <div class="hint" style="text-align:center">달력에서 <b>빈 칸을 눌러 시작 시각</b>, 같은 날 <b>다른 칸을 눌러 끝 시각</b>을 정하면 상담 시간으로 추가됩니다. <b>초록색 칸을 누르면</b> 그 상담 시간을 삭제합니다. 모두 구글 캘린더 '상담가능'에 바로 반영됩니다.</div>
+      <div class="wk-nav"><button class="ghost" id="wkPrev" type="button">‹ 이전 주</button><b id="wkLabel"></b><button class="ghost" id="wkToday" type="button">이번 주</button><button class="ghost" id="wkNext" type="button">다음 주 ›</button></div>
+      <div id="wkErr" class="msg err"></div>
+      <div class="wk-scroll"><div id="wk" class="wkg"></div></div>
+      <div id="wkBar" class="wk-bar hidden"></div>
+      <div id="wkMsg" class="msg"></div>
+      <div class="wk-legend"><span><i style="background:rgba(11,122,59,.22);border-color:#0b7a3b"></i>열어 둔 상담 시간(누르면 삭제)</span><span><i style="background:#fdf0d5;border-color:#b45309"></i>신청됨(확인 대기)</span><span><i style="background:#e8eefc;border-color:#2a5bd7"></i>신청됨(확인함 ✔)</span><span><i style="background:rgba(90,101,120,.3);border-color:#8b95a8"></i>교수님 다른 일정</span></div>
+      <h3 style="margin:22px 0 8px;text-align:center;font-size:19px">숫자로 직접 입력 (매주 반복도 가능)</h3>
       <div class="grid4">
         <div><label>날짜</label><input id="wDate" type="date"></div>
         <div><label>시작</label><input id="wStart" type="time" value="14:00"></div>
@@ -146,6 +188,13 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
       <label class="check"><input type="checkbox" id="qOnlyPending" checked> 답변 대기 질문만 보기</label>
       <div id="qList" style="margin-top:10px"></div>
       <div id="qMsg" class="msg"></div>
+    </div>
+
+    <div class="card t t-board">
+      <h2 data-ic="🗨️">공지 댓글 <span id="cmCount" class="hint"></span></h2>
+      <div class="hint" style="text-align:center">공지에 학생이 남긴 댓글입니다(최근 200개). 학생 화면에는 이름이 "익명"으로 보이고, 여기서는 이름이 보입니다. 새 댓글이 달리면 알림 메일이 옵니다(하루 10통까지).</div>
+      <div id="cmList" style="margin-top:10px"></div>
+      <div id="cmMsg" class="msg"></div>
     </div>
 
     <div class="card t t-list">
@@ -170,6 +219,19 @@ function el(tag, attrs, ...kids) {
   kids.forEach(c => e.append(c));
   return e;
 }
+/* 새로고침 버튼: 누르면 다시 불러오고, 결과를 버튼 글자로 잠깐 알려 줍니다 */
+function addRefresh(host, fn, inline) {
+  if (!host) return null;
+  const b = el('button', { type: 'button', class: 'rf' + (inline ? ' inline' : ''), text: '🔄 새로고침', title: '최신 내용으로 다시 불러옵니다' });
+  const t0 = b.textContent;
+  b.onclick = async () => {
+    b.disabled = true; b.textContent = '불러오는 중...'; b.title = '';
+    try { await fn(); const d = new Date(); b.textContent = '✔ ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ' 갱신'; }
+    catch (e) { b.textContent = '⚠ 실패 · 다시 시도'; b.title = e && e.message ? e.message : ''; }
+    b.disabled = false; clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = t0; }, 3000);
+  };
+  host.append(b); return b;
+}
 async function rawApi(action, payload) {
   if (API_URL.startsWith('여기에')) throw new Error('API_URL이 설정되지 않았습니다. 파일 상단의 API_URL에 웹앱 주소를 넣어 주세요.');
   const res = await fetch(API_URL, {
@@ -183,8 +245,9 @@ async function rawApi(action, payload) {
 }
 /* 모든 서버 요청을 감싸 "처리 중" 화면을 띄웁니다. 쓰기 요청은 즉시, 읽기 요청은 0.3초 넘게 걸릴 때만 표시합니다. */
 const BUSY_TEXT = {
-  consultBook: '상담을 신청하는 중입니다', consultCancel: '상담 신청을 취소하는 중입니다', adminBookingCancel: '상담을 취소하는 중입니다',
-  adminWindowAdd: '상담 시간을 캘린더에 기록하는 중입니다', questionPost: '질문을 등록하는 중입니다', questionDelete: '질문을 삭제하는 중입니다',
+  consultBook: '상담을 신청하는 중입니다', consultCancel: '상담 신청을 취소하는 중입니다', adminBookingCancel: '상담을 취소하는 중입니다', adminBookingConfirm: '상담을 확인하고 학생에게 알리는 중입니다',
+  commentPost: '댓글을 등록하는 중입니다', adminComment: '댓글을 등록하는 중입니다', adminCommentDelete: '댓글을 삭제하는 중입니다',
+  adminWindowAdd: '상담 시간을 캘린더에 기록하는 중입니다', adminWindowDelete: '상담 시간을 삭제하는 중입니다', questionPost: '질문을 등록하는 중입니다', questionDelete: '질문을 삭제하는 중입니다',
   adminAnswer: '답변을 등록하는 중입니다', adminQuestionDelete: '질문을 삭제하는 중입니다', adminPost: '공지를 게시하는 중입니다',
   adminDelete: '공지를 삭제하는 중입니다', requestCode: '인증번호를 보내는 중입니다', verifyCode: '확인하는 중입니다', logout: '로그아웃하는 중입니다'
 };
@@ -271,6 +334,7 @@ async function load() {
   render();
   await loadConsult();
   try { await loadQuestions(); } catch (e) { say('#qMsg', e.message, 'err'); }
+  try { await loadComments(); } catch (e) { say('#cmMsg', e.message, 'err'); }
 }
 
 $('#btnLogin').onclick = async function () {
@@ -316,6 +380,7 @@ function todayStr() {
 async function loadConsult() {
   consult = await api('adminConsult');
   renderConsult();
+  try { await loadWeek(); } catch (e) { say('#wkErr', '주간 달력을 불러오지 못했습니다. ' + e.message, 'err'); }
 }
 function renderConsult() {
   const c = consult;
@@ -336,11 +401,25 @@ function renderConsult() {
       if (!confirm(s.name + ' 학생의 ' + dayLabel(s.date) + ' ' + s.start + ' 상담을 취소할까요?\n학생에게 취소 안내 메일이 가고, 캘린더 일정도 지워집니다.')) return;
       try { await api('adminBookingCancel', { id: s.id }); await loadConsult(); await refreshQuota(); } catch (e) { alert(e.message); }
     };
-    list.append(el('div', { class: 'srow' },
+    const row = el('div', { class: 'srow' },
       el('span', { class: 't', text: s.start + '~' + s.end }),
-      el('span', { class: 'st b', text: '신청됨' }),
-      el('span', { class: 'who', text: s.name + ' (' + s.sid + ') · ' + s.course + '\n' + s.memo }),
-      del));
+      el('span', { class: s.confirmedAt ? 'st' : 'st b', text: s.confirmedAt ? '확인함 ' + s.confirmedAt.slice(5) : '확인 대기' }),
+      el('span', { class: 'who', text: s.name + ' (' + s.sid + ') · ' + s.course + '\n' + s.memo }));
+    if (!s.confirmedAt) {
+      const ok = el('button', { type: 'button', text: '확인' });
+      ok.onclick = async () => {
+        const note = prompt(s.name + ' 학생의 ' + dayLabel(s.date) + ' ' + s.start + ' 상담을 확인했다고 알립니다.\n학생에게 함께 전할 말이 있으면 입력하세요. (없으면 비워 두고 확인)', '');
+        if (note === null) return;
+        try {
+          const r = await api('adminBookingConfirm', { id: s.id, note });
+          await loadConsult(); await refreshQuota();
+          if (!r.notified) alert('확인은 기록했지만 학생에게 메일은 보내지 못했습니다. (오늘 메일 한도를 확인하세요.)');
+        } catch (e) { alert(e.message); }
+      };
+      row.append(ok);
+    }
+    row.append(del);
+    list.append(row);
   });
 
   const pv = $('#previewList'); pv.textContent = '';
@@ -354,6 +433,128 @@ function renderConsult() {
 
 /* ───── 질문 게시판 ───── */
 let questions = null;
+/* ───── 주간 달력 (상담 시간 추가·삭제) ───── */
+const wk = { monday: '', data: null, sel: null, hover: null, pend: null, STEP: 30, ROW: 26, lo: 480 };
+const WKD = ['일', '월', '화', '수', '목', '금', '토'];
+const hmText = m => ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2);
+const mdText = d => { const p = d.split('-'); return Number(p[1]) + '/' + Number(p[2]) + '(' + WKD[new Date(Date.UTC(+p[0], p[1] - 1, +p[2], 12)).getUTCDay()] + ')'; };
+async function loadWeek(start) {
+  const d = await api('adminWeek', (start || wk.monday) ? { start: start || wk.monday } : {});
+  wk.data = d; wk.monday = d.monday; wk.sel = wk.hover = wk.pend = null;
+  say('#wkErr', d.error, 'err'); $('#wkErr').style.whiteSpace = 'pre-wrap';
+  renderWeek();
+}
+function shiftDate(d, n) { const t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
+function renderWeek() {
+  const d = wk.data, g = $('#wk'); g.textContent = '';
+  $('#wkLabel').textContent = mdText(d.days[0].date) + ' ~ ' + mdText(d.days[6].date);
+  let lo = 480, hi = 1140;
+  d.days.forEach(x => [].concat(x.windows, x.bookings, x.busy).forEach(e => { lo = Math.min(lo, Math.floor(e.s / 60) * 60); hi = Math.max(hi, Math.ceil(e.e / 60) * 60); }));
+  wk.lo = lo; const rows = (hi - lo) / wk.STEP;
+  g.style.setProperty('--row', wk.ROW + 'px');
+  g.append(el('div', { class: 'wkh' }));
+  d.days.forEach(x => {
+    const h = el('div', { class: 'wkh' + (x.date === d.today ? ' today' : ''), text: mdText(x.date) });
+    x.holidays.forEach(t => h.append(el('small', { class: 'hol', text: '🎌 ' + t })));
+    x.allDay.forEach(t => h.append(el('small', { text: '종일 · ' + t })));
+    if (!x.inPeriod) h.append(el('small', { text: '상담 기간 아님' }));
+    g.append(h);
+  });
+  const tcol = el('div', { class: 'wkt', style: 'height:' + rows * wk.ROW + 'px' });
+  for (let m = lo; m < hi; m += 60) tcol.append(el('span', { style: 'top:' + ((m - lo) / wk.STEP) * wk.ROW + 'px', text: hmText(m) }));
+  g.append(tcol);
+  d.days.forEach(x => {
+    const can = d.editable && !x.past && x.inPeriod;
+    const col = el('div', { class: 'wkc' + (can ? '' : (d.editable ? ' dis' : ' ro')), 'data-date': x.date, style: 'height:' + rows * wk.ROW + 'px' });
+    const box = (e, cls, text, title) => { const b = el('div', { class: 'wke ' + cls, style: 'top:' + ((e.s - lo) / wk.STEP) * wk.ROW + 'px;height:' + Math.max(((e.e - e.s) / wk.STEP) * wk.ROW - 2, 14) + 'px', title: title || '' }); b.textContent = text; return b; };
+    x.windows.forEach(w => {
+      const b = box(w, 'wkw', hmText(w.s) + '~' + hmText(w.e) + ' 열림', d.editable ? '누르면 이 상담 시간을 삭제합니다' : '');
+      if (d.editable) b.onclick = ev => { ev.stopPropagation(); delWindow(x.date, w); };
+      col.append(b);
+    });
+    x.busy.forEach(e => col.append(box(e, 'wkx', e.t, hmText(e.s) + '~' + hmText(e.e) + ' ' + e.t)));
+    x.bookings.forEach(e => col.append(box(e, 'wkb' + (e.ok ? ' ok' : ''), (e.ok ? '✔ ' : '') + e.name, hmText(e.s) + '~' + hmText(e.e) + ' ' + e.name + ' · ' + e.course + (e.ok ? ' (확인함)' : ' (확인 대기)'))));
+    if (can) {
+      const at = ev => { const r = col.getBoundingClientRect(); return wk.lo + Math.min(rows - 1, Math.max(0, Math.floor((ev.clientY - r.top) / wk.ROW))) * wk.STEP; };
+      col.onclick = ev => pickCell(x.date, at(ev));
+      col.onmousemove = ev => { if (wk.sel && !wk.pend && wk.sel.date === x.date) { const m = at(ev); if (!wk.hover || wk.hover.m !== m) { wk.hover = { date: x.date, m }; drawSel(); } } };
+    }
+    g.append(col);
+  });
+  drawSel(); drawBar();
+}
+function selRange() {
+  if (wk.pend) return wk.pend;
+  if (wk.sel) { const m = wk.hover && wk.hover.date === wk.sel.date ? wk.hover.m : wk.sel.a; return { date: wk.sel.date, s: Math.min(wk.sel.a, m), e: Math.max(wk.sel.a, m) + wk.STEP }; }
+  return null;
+}
+function drawSel() {
+  document.querySelectorAll('#wk .wks').forEach(n => n.remove());
+  const r = selRange(); if (!r) return;
+  const col = document.querySelector('#wk .wkc[data-date="' + r.date + '"]'); if (!col) return;
+  col.append(el('div', { class: 'wke wks', style: 'top:' + ((r.s - wk.lo) / wk.STEP) * wk.ROW + 'px;height:' + ((r.e - r.s) / wk.STEP) * wk.ROW + 'px', text: hmText(r.s) + '~' + hmText(r.e) }));
+}
+function pickCell(date, m) {
+  say('#wkMsg', '');
+  if (wk.pend || !wk.sel || wk.sel.date !== date) { wk.pend = null; wk.hover = null; wk.sel = { date, a: m }; }
+  else { wk.pend = { date, s: Math.min(wk.sel.a, m), e: Math.max(wk.sel.a, m) + wk.STEP }; wk.sel = null; wk.hover = null; }
+  drawSel(); drawBar();
+}
+function drawBar() {
+  const bar = $('#wkBar'); bar.textContent = '';
+  const r = wk.pend, d = wk.data;
+  if (!r && !wk.sel) return bar.classList.add('hidden');
+  bar.classList.remove('hidden');
+  if (!r) { bar.append(el('span', { text: mdText(wk.sel.date) + ' ' + hmText(wk.sel.a) + ' 부터 — 끝나는 시간의 칸을 눌러 주세요. (그 칸까지 포함됩니다)' }), el('button', { class: 'ghost', type: 'button', text: '취소' })); bar.lastChild.onclick = clearSel; return; }
+  const short = r.e - r.s < d.slotMin;
+  bar.append(el('b', { text: mdText(r.date) + ' ' + hmText(r.s) + '~' + hmText(r.e) }), el('span', { text: ' 을(를) 상담 시간으로 추가할까요?' }), document.createElement('br'));
+  if (short) bar.append(el('span', { style: 'color:#b42318', text: '한 번에 ' + (d.slotMin % 60 === 0 ? d.slotMin / 60 + '시간' : d.slotMin + '분') + ' 이상이어야 합니다. 끝 시각을 더 늦게 골라 주세요. ' }));
+  const add = (repeat) => async () => {
+    try {
+      const x = await api('adminWindowAdd', { date: r.date, start: hmText(r.s), end: hmText(r.e), repeat });
+      say('#wkMsg', x.added ? '상담가능 캘린더에 ' + x.added + '건 기록했습니다.' + (x.skipped ? ' (이미 있는 ' + x.skipped + '건 제외)' : '') + (repeat === 'weekly' && x.last ? ' (마지막: ' + mdText(x.last) + ')' : '') : '이미 열려 있는 시간입니다.', x.added ? 'ok' : '');
+      clearSel(); await loadConsult();
+    } catch (e) { say('#wkMsg', e.message, 'err'); }
+  };
+  const b1 = el('button', { type: 'button', text: '이 날짜만 추가' }), b2 = el('button', { type: 'button', text: '매주 반복 추가 (학기 끝까지)' }), b3 = el('button', { class: 'ghost', type: 'button', text: '취소' });
+  b1.disabled = b2.disabled = short; b1.onclick = add('once'); b2.onclick = add('weekly'); b3.onclick = clearSel;
+  bar.append(b1, b2, b3);
+}
+function clearSel() { wk.sel = wk.hover = wk.pend = null; drawSel(); drawBar(); }
+async function delWindow(date, w) {
+  if (!confirm(mdText(date) + ' ' + hmText(w.s) + '~' + hmText(w.e) + ' 상담 가능 시간을 삭제할까요?\n구글 캘린더 \'상담가능\'의 이 일정이 지워집니다. (이미 신청된 상담은 그대로 남습니다.)')) return;
+  try { await api('adminWindowDelete', { id: w.id }); say('#wkMsg', '삭제했습니다.', 'ok'); await loadConsult(); }
+  catch (e) { say('#wkMsg', e.message, 'err'); }
+}
+$('#wkPrev').onclick = () => loadWeek(shiftDate(wk.monday, -7)).catch(e => say('#wkErr', e.message, 'err'));
+$('#wkNext').onclick = () => loadWeek(shiftDate(wk.monday, 7)).catch(e => say('#wkErr', e.message, 'err'));
+$('#wkToday').onclick = () => { wk.monday = ''; loadWeek().catch(e => say('#wkErr', e.message, 'err')); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && (wk.sel || wk.pend)) clearSel(); });
+
+/* ───── 공지 댓글 ───── */
+async function loadComments() {
+  const r = await api('adminComments'); const box = $('#cmList'); box.textContent = '';
+  $('#cmCount').textContent = r.comments.length ? '(' + r.comments.length + '개)' : '';
+  if (!r.comments.length) box.append(el('div', { class: 'hint', style: 'text-align:center', text: '댓글이 없습니다.' }));
+  r.comments.forEach(c => {
+    const del = el('button', { class: 'danger', type: 'button', text: '삭제' });
+    del.onclick = async () => {
+      if (!confirm('이 댓글을 삭제할까요?\n' + c.content.slice(0, 60))) return;
+      try { await api('adminCommentDelete', { id: c.id }); await loadComments(); } catch (e) { alert(e.message); }
+    };
+    const rin = el('input', { maxlength: '300', placeholder: '이 공지에 교수님 댓글 달기', style: 'flex:1;min-width:200px' });
+    const rb = el('button', { type: 'button', text: '댓글 등록' });
+    rb.onclick = async () => {
+      if (!rin.value.trim()) return say('#cmMsg', '댓글 내용을 입력해 주세요.', 'err');
+      try { await api('adminComment', { noticeId: c.noticeId, content: rin.value }); await loadComments(); say('#cmMsg', '교수님 댓글을 등록했습니다.', 'ok'); }
+      catch (e) { say('#cmMsg', e.message, 'err'); }
+    };
+    box.append(el('div', { class: 'srow', style: 'display:block' },
+      el('div', { class: 'hint', text: '[' + c.noticeTitle + '] · ' + c.date + ' · ' + (c.prof ? '교수님' : c.name) }),
+      el('div', { style: 'white-space:pre-wrap;word-break:break-word;margin:4px 0 8px', text: c.content }),
+      el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;align-items:center' }, rin, rb, del)));
+  });
+}
 async function loadQuestions() { questions = await api('adminQuestions'); renderQuestions(); }
 function renderQuestions() {
   const box = $('#qList'); box.textContent = '';
@@ -399,6 +600,13 @@ $('#btnWinAdd').onclick = async function () {
   } catch (e) { say('#winMsg', e.message, 'err'); }
   this.disabled = false;
 };
+
+const reloadInfo = async () => { info = await api('adminInfo'); render(); };
+addRefresh($('#stats').closest('.card'), reloadInfo);
+addRefresh($('#bookList').closest('.card'), loadConsult);
+addRefresh($('#qList').closest('.card'), loadQuestions);
+addRefresh($('#cmList').closest('.card'), loadComments);
+addRefresh($('#list').closest('.card'), reloadInfo);
 </script>
 </body>
 </html>

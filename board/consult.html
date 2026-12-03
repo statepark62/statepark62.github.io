@@ -73,6 +73,15 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
 .t-consult{--tc:#0b7a3b;--tb:#f4fbf6;--tl:#c6e6d1}
 .t-qa{--tc:#b45309;--tb:#fffaf2;--tl:#f1d9b4}
 .t-board{--tc:#0e7490;--tb:#f3fafc;--tl:#c3e3ec}
+.cbadge{display:inline-block;border-radius:999px;padding:1px 12px;font-size:15.5px;font-weight:600;margin-left:6px;vertical-align:middle}
+.cbadge.ok{background:#e3f4e9;color:#0b7a3b}.cbadge.wait{background:#f0f0f4;color:#555}
+/* 새로고침 버튼 */
+.card,.list{position:relative}
+.rf{position:absolute;top:16px;right:16px;padding:6px 14px;font-size:15px;font-weight:600;line-height:1.4;background:#fff!important;color:var(--tc,#2a5bd7)!important;border:1px solid var(--tc,#2a5bd7)!important;border-radius:999px;cursor:pointer;z-index:2}
+.rf:hover:not(:disabled){background:var(--tl,#e8eefc)!important;filter:none!important}
+.rf:disabled{opacity:.55;cursor:progress}
+.rf.inline{position:static;display:inline-block;padding:12px 22px;font-size:inherit;border-radius:10px}
+@media(max-width:700px){.rf:not(.inline){position:static;display:block;margin:0 0 10px auto}}
 </style>
 </head>
 <body>
@@ -143,6 +152,19 @@ function el(tag, attrs, ...kids) {
   });
   kids.forEach(c => e.append(c));
   return e;
+}
+/* 새로고침 버튼: 누르면 다시 불러오고, 결과를 버튼 글자로 잠깐 알려 줍니다 */
+function addRefresh(host, fn, inline) {
+  if (!host) return null;
+  const b = el('button', { type: 'button', class: 'rf' + (inline ? ' inline' : ''), text: '🔄 새로고침', title: '최신 내용으로 다시 불러옵니다' });
+  const t0 = b.textContent;
+  b.onclick = async () => {
+    b.disabled = true; b.textContent = '불러오는 중...'; b.title = '';
+    try { await fn(); const d = new Date(); b.textContent = '✔ ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ' 갱신'; }
+    catch (e) { b.textContent = '⚠ 실패 · 다시 시도'; b.title = e && e.message ? e.message : ''; }
+    b.disabled = false; clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = t0; }, 3000);
+  };
+  host.append(b); return b;
 }
 async function rawApi(action, payload) {
   const res = await fetch(API_URL, {
@@ -225,7 +247,9 @@ function render() {
     } else right.append(el('span', { class: 'hint', text: s.past ? '지난 상담' : '취소 불가 (1시간 이내)' }));
     ml.append(el('div', { class: 'mine' + (s.past ? ' past' : '') },
       el('div', {},
-        el('div', { class: 'when', text: dayLabel(s.date) + ' ' + s.start + '~' + s.end }),
+        (() => { const w = el('div', { class: 'when', text: dayLabel(s.date) + ' ' + s.start + '~' + s.end + ' ' });
+          if (!s.past) w.append(el('span', { class: 'cbadge ' + (s.confirmedAt ? 'ok' : 'wait'), text: s.confirmedAt ? '✔ 교수님 확인 완료' : '확인 대기' }));
+          return w; })(),
         el('div', { class: 'memo', text: s.course + ' · ' + s.memo })),
       right));
   });
@@ -328,6 +352,9 @@ $('#email').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btnSen
 $('#code').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btnVerify').click(); });
 
 load();
+const refreshMine = async () => { try { await refresh(); } catch (e) { if (!authFail(e)) throw e; } };
+addRefresh($('#mineCard'), refreshMine);
+addRefresh($('#slotList').closest('.card'), refreshMine);
 </script>
 </body>
 </html>
