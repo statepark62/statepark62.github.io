@@ -65,6 +65,7 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:700px){.two{grid-template-columns:1fr}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.note{background:#eef3ff;border:1px solid #cfdcfa;border-radius:12px;padding:12px 18px;margin-top:16px;text-align:left;font-size:17px}
 .codebox{background:#fff8e6;border:1px solid #f0d58a;border-radius:12px;padding:16px 20px;margin-top:14px;text-align:center}
 .codebox .code{font-size:34px;font-weight:800;letter-spacing:6px;color:#8a4b00;margin:6px 0;font-family:"Consolas","D2Coding",monospace;user-select:all}
 .lookup{display:flex;gap:10px;max-width:520px;margin:12px auto 6px}
@@ -101,31 +102,16 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
       <label for="qbody">질문 내용</label>
       <textarea id="qbody" maxlength="1000" placeholder="궁금한 점을 구체적으로 적어 주세요. (1000자 이내)"></textarea>
       <div class="hp" aria-hidden="true"><label>웹사이트<input id="qweb" tabindex="-1" autocomplete="off"></label></div>
-      <label>공개 범위</label>
-      <div class="radios">
-        <label><input type="radio" name="vis" value="교수님" checked><span><b>교수님께만</b> — 교수님만 볼 수 있습니다. 답변은 <b>확인 코드</b>로 확인합니다.</span></label>
-        <label><input type="radio" name="vis" value="전체"><span><b>전체 공개</b> — 누구나 질문과 답변을 볼 수 있습니다. 이름은 보이지 않습니다.</span></label>
-      </div>
-      <div class="hint">성적·연락처 등 개인정보는 쓰지 마세요. 질문을 남기면 <b>확인 코드</b>가 나오니 꼭 적어 두세요. (이 기기에는 자동으로 저장됩니다.)</div>
+      <div class="note">질문은 <b>모든 수강생에게 공개</b>됩니다. 이름과 이메일은 보이지 않고 "익명"으로 표시되며, 답변도 이 아래 목록에서 함께 볼 수 있습니다.<br>
+      성적·연락처 등 <b>개인정보나 비공개로 묻고 싶은 내용</b>은 <a href="consult.html">상담 신청</a>을 이용해 주세요.</div>
       <div class="row"><button id="btnPost">질문 남기기</button></div>
       <div id="postMsg" class="msg"></div>
-      <div id="codeBox" class="codebox hidden"></div>
     </div>
 
     <div class="card">
-      <h2>내 질문</h2>
-      <div class="hint" style="text-align:center">이 기기에서 남긴 질문과, 확인 코드로 찾은 질문이 나옵니다.</div>
-      <div class="lookup">
-        <input id="lookCode" maxlength="12" placeholder="확인 코드 8자리" autocomplete="off" style="text-transform:uppercase">
-        <button id="btnLook" class="ghost" type="button">코드로 찾기</button>
-      </div>
-      <div id="mineList"></div>
-      <div id="delMsg" class="msg"></div>
-    </div>
-
-    <div class="card">
-      <h2>공개 질문</h2>
+      <h2>질문과 답변</h2>
       <div id="otherList"></div>
+      <div id="delMsg" class="msg"></div>
     </div>
   </section>
 </div>
@@ -197,45 +183,27 @@ function dayLabel(d) {
 }
 
 let data = null;
-const MYQ_KEY = 'sb_myq';
-function myCodes() { try { return JSON.parse(localStorage.getItem(MYQ_KEY) || '[]'); } catch (_) { return []; } }
-function saveCodes(a) { try { localStorage.setItem(MYQ_KEY, JSON.stringify(a.slice(0, 30))); } catch (_) {} }
-function addCode(c) { const a = myCodes().filter(x => x !== c); a.unshift(c); saveCodes(a); }
 
-function qItem(q, mine) {
+function qItem(q) {
   const t = el('div', { class: 'qt', text: q.title });
-  if (mine) t.append(el('span', { class: 'badge ' + (q.open ? 'o' : 'p'), text: q.open ? '전체 공개' : '교수님께만' }));
   t.append(el('span', { class: 'badge ' + (q.status === '답변완료' ? 'd' : 'p'), text: q.status === '답변완료' ? '답변 완료' : '답변 대기' }));
   const box = el('div', { class: 'qitem' }, t,
-    el('div', { class: 'qmeta', text: q.date + ' · ' + q.course + (mine ? '' : ' · 익명') }),
+    el('div', { class: 'qmeta', text: q.date + ' · ' + q.course + ' · 익명' }),
     el('div', { class: 'qbody', text: q.content }));
   if (q.answer) box.append(el('div', { class: 'ans' }, el('b', { text: '교수님 답변' }), el('span', { class: 'qmeta', text: '  ' + q.answeredAt }), document.createElement('br'), q.answer));
-  else if (mine) {
-    box.append(el('div', { class: 'wait', text: '아직 답변이 없습니다.' }));
-    const b = el('button', { class: 'danger', type: 'button', text: '질문 삭제', style: 'margin-top:8px' });
-    b.onclick = () => del(q);
-    box.append(b);
-  }
+  else box.append(el('div', { class: 'wait', text: '아직 답변이 없습니다.' }));
   return box;
 }
 function render() {
   const sel = $('#course'); const keep = sel.value; sel.textContent = '';
-  data.pub.courses.forEach(c => sel.append(el('option', { value: c, text: c })));
+  data.courses.forEach(c => sel.append(el('option', { value: c, text: c })));
   sel.append(el('option', { value: '기타', text: '기타 (과목 외 질문)' }));
   if (keep) sel.value = keep;
-  const ml = $('#mineList'); ml.textContent = '';
-  if (!data.mine.length) ml.append(el('div', { class: 'empty', text: '남긴 질문이 없습니다.' }));
-  data.mine.forEach(q => ml.append(qItem(q, true)));
   const ol = $('#otherList'); ol.textContent = '';
-  if (!data.pub.questions.length) ol.append(el('div', { class: 'empty', text: '아직 공개된 질문이 없습니다.' }));
-  data.pub.questions.forEach(q => ol.append(qItem(q, false)));
+  if (!data.questions.length) ol.append(el('div', { class: 'empty', text: '아직 올라온 질문이 없습니다.' }));
+  data.questions.forEach(q => ol.append(qItem(q)));
 }
-async function refresh() {
-  const codes = myCodes();
-  const [pub, mine] = await Promise.all([api('questionPublic'), codes.length ? api('questionMine', { codes }) : Promise.resolve({ questions: [] })]);
-  data = { pub, mine: mine.questions };
-  render();
-}
+async function refresh() { data = await api('questionPublic'); render(); }
 async function load() {
   try { await refresh(); }
   catch (e) { say('#postMsg', '불러오지 못했습니다. ' + e.message, 'err'); }
@@ -247,36 +215,15 @@ $('#btnPost').onclick = async function () {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(qe)) return say('#postMsg', '이메일을 올바르게 입력해 주세요.', 'err');
   if (!title) return say('#postMsg', '제목을 입력해 주세요.', 'err');
   if (!content) return say('#postMsg', '질문 내용을 적어 주세요.', 'err');
-  const open = document.querySelector('input[name=vis]:checked').value === '전체';
-  if (open && !confirm('전체 공개로 올리면 누구나 이 질문과 답변을 볼 수 있습니다. (이름은 보이지 않습니다)\n계속할까요?')) return;
-  this.disabled = true; say('#postMsg', '등록 중...'); $('#codeBox').classList.add('hidden');
+  if (!confirm('이 질문은 모든 수강생에게 공개됩니다. (이름과 이메일은 보이지 않습니다)\n개인정보가 들어 있지 않은지 확인하고, 올릴까요?')) return;
+  this.disabled = true; say('#postMsg', '등록 중...');
   try {
-    const r = await api('questionPost', { course: $('#course').value, title, content, open, name: $('#qname').value, email: $('#qemail').value, website: $('#qweb').value });
-    addCode(r.code);
+    await api('questionPost', { course: $('#course').value, title, content, name: qn, email: qe, website: $('#qweb').value });
     $('#qtitle').value = ''; $('#qbody').value = '';
-    const cb = $('#codeBox'); cb.textContent = '';
-    cb.append(el('div', { text: '질문을 남겼습니다. 아래 확인 코드로 나중에 답변을 확인할 수 있습니다.' }), el('div', { class: 'code', text: r.code }),
-      el('div', { class: 'hint', text: '이 기기에는 자동 저장됩니다. 다른 기기에서 보려면 코드를 적어 두세요. 답변이 달리면 ' + qe + ' 로 메일도 보내 드립니다.' }));
-    cb.classList.remove('hidden'); say('#postMsg', '');
-    await refresh();
+    await refresh(); say('#postMsg', '질문을 올렸습니다. 답변이 달리면 ' + qe + ' 로 메일을 보내 드리고, 아래 목록에도 나타납니다.', 'ok');
   } catch (e) { say('#postMsg', e.message, 'err'); }
   this.disabled = false;
 };
-$('#btnLook').onclick = async function () {
-  const c = $('#lookCode').value.trim().toUpperCase().replace(/[\s-]/g, '');
-  if (c.length < 8) return say('#delMsg', '확인 코드 8자리를 입력해 주세요.', 'err');
-  try {
-    const r = await api('questionMine', { codes: [c] });
-    if (!r.questions.length) return say('#delMsg', '해당 코드의 질문을 찾을 수 없습니다. 코드를 다시 확인해 주세요.', 'err');
-    addCode(c); $('#lookCode').value = ''; await refresh(); say('#delMsg', '질문을 찾아 이 기기에 저장했습니다.', 'ok');
-  } catch (e) { say('#delMsg', e.message, 'err'); }
-};
-$('#lookCode').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btnLook').click(); });
-async function del(q) {
-  if (!confirm('"' + q.title + '" 질문을 삭제할까요?')) return;
-  try { await api('questionDelete', { id: q.id, code: q.code }); await refresh(); say('#delMsg', '질문을 삭제했습니다.', 'ok'); }
-  catch (e) { say('#delMsg', e.message, 'err'); try { await refresh(); } catch (_) {} }
-}
 load();
 </script>
 </body>
