@@ -27,6 +27,7 @@ button.ghost{background:#fff;color:var(--pri);border:1px solid var(--pri)}
 button.ghost:hover{background:var(--chip)}
 button.danger{background:#fff;color:var(--warn);border:1px solid var(--warn);padding:6px 14px;font-size:16px}
 button.danger:hover{background:#fdeceb}
+button.sm,button.danger.sm{padding:3px 11px;font-size:14px;border-radius:8px;font-weight:600}
 button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-allowed}
 .row{display:flex;gap:10px;margin-top:16px;justify-content:center;flex-wrap:wrap}
 .msg{margin-top:14px;text-align:center;min-height:1.5em;font-size:17.5px}
@@ -298,19 +299,19 @@ function render() {
   const list = $('#list'); list.textContent = '';
   if (!info.notices.length) list.append(el('div', { class: 'hint', text: '등록된 공지가 없습니다.' }));
   info.notices.forEach(n => {
-    const del = el('button', { class: 'danger', text: '삭제' });
+    const del = el('button', { class: 'danger sm', text: '삭제' });
     del.onclick = async () => {
       if (!confirm('이 공지를 삭제할까요?\n(이미 발송된 메일은 취소되지 않습니다.)')) return;
       try { await api('adminDelete', { id: n.id }); await load(); } catch (e) { alert(e.message); }
     };
-    const cbtn = el('button', { class: 'ghost', type: 'button', 'aria-expanded': 'false' });
+    const cbtn = el('button', { class: 'ghost sm', type: 'button', 'aria-expanded': 'false' });
     const cpanel = commentPanel(n, cbtn);
     list.append(el('div', { class: 'item' },
       el('div', { class: 'meta' }, el('span', { class: 'chip', text: n.target === '전체' ? '전체 공지' : n.target }),
         document.createTextNode(n.date + (n.sent ? ' · 메일 ' + n.sent + '명 발송' : ' · 메일 미발송'))),
       el('h3', { text: n.title }),
       el('div', { class: 'body', text: n.content }),
-      el('div', { style: 'margin-top:8px;display:flex;gap:8px;flex-wrap:wrap' }, cbtn, del),
+      el('div', { style: 'margin-top:8px;display:flex;gap:6px;flex-wrap:wrap' }, cbtn, del),
       cpanel));
   });
 }
@@ -374,7 +375,7 @@ function renderConsult() {
   say('#consultWarn', c.warnings.concat(c.calendarError ? [c.calendarError] : []).join('\n'), 'err');
   $('#consultWarn').style.whiteSpace = 'pre-wrap';
 
-  $('#wHint').textContent = '한 번에 ' + (c.slotMin >= 60 && c.slotMin % 60 === 0 ? c.slotMin / 60 + '시간' : c.slotMin + '분') + ' 단위로 칸이 만들어집니다. 추가한 시간은 \'상담가능\' 캘린더에 기록됩니다.';
+  $('#wHint').textContent = '달력 한 칸이 1시간입니다. 칸을 눌러 시작, 다른 칸을 눌러 끝을 정하면 1시간 단위로 상담 시간이 만들어집니다. 추가한 시간은 \'상담가능\' 캘린더에 기록됩니다.';
   const list = $('#bookList'); list.textContent = '';
   const today = todayStr();
   const items = c.bookings.filter(s => s.date >= today);   // 지난 상담은 시트에만 남김
@@ -420,7 +421,7 @@ function renderConsult() {
 /* ───── 질문 게시판 ───── */
 let questions = null;
 /* ───── 주간 달력 (상담 시간 추가·삭제) ───── */
-const wk = { monday: '', data: null, sel: null, hover: null, pend: null, STEP: 30, ROW: 26, lo: 480 };
+const wk = { monday: '', data: null, sel: null, hover: null, pend: null, STEP: 60, ROW: 44, lo: 480 };
 const WKD = ['일', '월', '화', '수', '목', '금', '토'];
 const hmText = m => ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2);
 const mdText = d => { const p = d.split('-'); return Number(p[1]) + '/' + Number(p[2]) + '(' + WKD[new Date(Date.UTC(+p[0], p[1] - 1, +p[2], 12)).getUTCDay()] + ')'; };
@@ -522,7 +523,7 @@ function commentPanel(n, btn) {
   const wrap = el('div', { class: 'cmwrap hidden', style: 'margin-top:10px;padding:12px;border:1px solid #c3e3ec;border-radius:12px;background:#f3fafc' });
   const list = el('div'), msg = el('div', { class: 'msg' });
   const rin = el('textarea', { maxlength: '300', placeholder: '이 공지에 교수님 댓글 달기 (300자 이내)', style: 'width:100%;min-height:64px' });
-  const rb = el('button', { type: 'button', text: '교수님 댓글 등록' });
+  const rb = el('button', { type: 'button', class: 'sm', text: '교수님 댓글 등록' });
   const label = () => { btn.textContent = '💬 댓글' + (n.comments ? ' (' + n.comments + ')' : ''); };
   async function loadC() {
     const r = await api('adminComments', { noticeId: n.id });
@@ -530,7 +531,7 @@ function commentPanel(n, btn) {
     n.comments = items.length; label(); list.textContent = '';
     if (!items.length) list.append(el('div', { class: 'hint', text: '아직 댓글이 없습니다.' }));
     items.forEach(c => {
-      const del = el('button', { class: 'danger', type: 'button', text: '삭제' });
+      const del = el('button', { class: 'danger sm', type: 'button', text: '삭제' });
       del.onclick = async () => {
         if (!confirm('이 댓글을 삭제할까요?\n' + c.content.slice(0, 60))) return;
         try { await api('adminCommentDelete', { id: c.id }); await loadC(); } catch (e) { say(msg, e.message, 'err'); }
