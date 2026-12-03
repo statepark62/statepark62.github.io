@@ -1805,13 +1805,13 @@ async function loadShareData(){
     }
     state.shareError = null;
   }catch(e){
-    console.error(e);
+    console.error(e); state.shareDetail = String((e&&e.message)||e).replace(/\s+/g,' ').slice(0,300);
     state.shareError = L('공유가 끝났거나 링크가 바뀌었어요. 여행 작성자에게 새 링크를 요청해 주세요.','This share has ended or the link has changed. Ask the trip owner for a new link.');
   }
 }
 function renderShareView(){
   if(state.shareError){
-    app.innerHTML = `<div class="setup-empty">${langSwitcherHtml()}<h2>${t('shareErrorTitle')}</h2><p>${escapeHtml(state.shareError)}</p></div>`;
+    app.innerHTML = `<div class="setup-empty">${langSwitcherHtml()}<h2>${t('shareErrorTitle')}</h2><p>${escapeHtml(state.shareError)}</p><p style="font-size:11px;color:var(--ink-soft);word-break:break-all;margin-top:14px;">${escapeHtml(state.shareDetail||'')}</p></div>`;
     bindLangSwitcher(app);
     return;
   }
@@ -3600,7 +3600,19 @@ createShareLink = async function(){
       state.shareMap[tripId] = sid; persist('shares', state.shareMap);
     }
     await syncShareSheet_(tripId, sid, state.trip);
-  }catch(e){ console.error(e); if(e && e.authExpired){ openReconnectModal(); return; } showToast(L('공유 링크를 만들지 못했어요','Could not create the share link')); return; }
+    // 공개 읽기가 실제로 되는지 확인(권한 반영에 몇 초 걸릴 수 있어 재시도)
+    let lastErr = null, okRead = false;
+    for(let i=0;i<5 && !okRead;i++){
+      try{ const kv = await publicReadAllKv(sid); if(kv && kv['trip:' + tripId]) okRead = true; else lastErr = new Error('공유 시트에 여행 데이터가 비어 있어요'); }catch(e){ lastErr = e; }
+      if(!okRead) await new Promise(r=>setTimeout(r, 1500));
+    }
+    if(!okRead){
+      const msg = String((lastErr&&lastErr.message)||lastErr||'').replace(/\s+/g,' ').slice(0,400);
+      const ov = document.createElement('div'); ov.className = 'overlay';
+      ov.innerHTML = '<div class="sheet"><h3>' + L('공유 링크를 열 수 없어요','The share link cannot be opened') + '</h3><p style="font-size:12.5px;line-height:1.7;">' + L('공유 시트는 만들었지만 로그인 없이 읽을 수 없습니다. 아래 내용을 박상태 교수에게 알려 주세요.','The share sheet was created but cannot be read without signing in. Please report the text below.') + '</p><p style="font-size:11px;word-break:break-all;color:var(--ink-soft);">' + escapeHtml(msg) + '</p><div class="sheet-actions"><button class="btn btn-primary" id="shdiag_close">' + L('닫기','Close') + '</button></div></div>';
+      document.body.appendChild(ov); ov.querySelector('#shdiag_close').onclick = ()=>ov.remove(); console.error('공유 읽기 확인 실패', lastErr); return;
+    }
+  }catch(e){ console.error(e); if(e && e.authExpired){ openReconnectModal(); return; } showToast(L('공유 링크를 만들지 못했어요','Could not create the share link') + ' · ' + String((e&&e.message)||e).slice(0,120)); return; }
   openShareLinkModal2_(location.origin + location.pathname + '?share=' + sid, tripId);
 };
 function openShareLinkModal2_(url, tripId){
