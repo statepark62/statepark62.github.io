@@ -44,6 +44,14 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
 .item .meta{color:var(--sub);font-size:16.5px}
 .item h3{margin:4px 0 6px;font-size:21px}
 .item .body{white-space:pre-wrap;word-break:break-word;color:#2a3246;max-height:9em;overflow:auto}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.sday{margin:16px 0 4px;font-weight:700;font-size:20px}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.srow .t{font-weight:700;min-width:120px}
+.srow .who{flex:1;min-width:200px;color:#2a3246;font-size:17px;white-space:pre-wrap;word-break:break-word}
+.st{display:inline-block;border-radius:999px;padding:2px 12px;font-size:16px;font-weight:600;background:#e3f6ea;color:#0b7a3b}
+.st.b{background:#fdf0d5;color:#7a4b00}
 .hidden{display:none}
 .logo{display:block;margin:0 auto 4px;width:64px;height:64px}
 .toplink{text-align:center;margin:0 0 24px}
@@ -86,6 +94,22 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
       <label class="check"><input type="checkbox" id="sendMail" checked> 이메일로도 발송</label>
       <div class="row"><button id="btnPost">게시하기</button></div>
       <div id="postMsg" class="msg"></div>
+    </div>
+
+    <div class="card">
+      <h2>상담 시간 관리</h2>
+      <div class="grid">
+        <div><label for="sDate">날짜</label><input id="sDate" type="date"></div>
+        <div><label for="sStart">시작</label><input id="sStart" type="time" step="1800" value="14:00"></div>
+        <div><label for="sEnd">종료</label><input id="sEnd" type="time" step="1800" value="16:00"></div>
+        <div><label for="sWeeks">반복</label>
+          <select id="sWeeks"><option value="1">이 날짜만</option><option value="2">매주, 2주</option><option value="4">매주, 4주</option><option value="8">매주, 8주</option><option value="16">매주, 16주</option></select></div>
+      </div>
+      <div class="hint" id="slotHint">30분 단위로 칸이 만들어집니다. 예) 14:00~16:00 → 4칸</div>
+      <div class="row"><button id="btnAddSlots">상담 시간 추가</button></div>
+      <div id="slotMsg" class="msg"></div>
+      <label class="check"><input type="checkbox" id="showPast"> 지난 시간도 보기</label>
+      <div id="slotList" style="margin-top:10px"></div>
     </div>
 
     <div class="card">
@@ -172,6 +196,7 @@ async function load() {
   $('#login').classList.add('hidden');
   $('#panel').classList.remove('hidden');
   render();
+  await loadSlots();
 }
 
 $('#btnLogin').onclick = async function () {
@@ -201,6 +226,67 @@ $('#btnPost').onclick = async function () {
     await load();
     say('#postMsg', '게시했습니다.' + (r.sent ? ' 메일 ' + r.sent + '명 발송 완료.' : ''), 'ok');
   } catch (e) { say('#postMsg', e.message, 'err'); }
+  this.disabled = false;
+};
+
+/* ───── 상담 시간 관리 ───── */
+const WD = ['일', '월', '화', '수', '목', '금', '토'];
+let slots = [];
+function dayLabel(d) {
+  const [y, m, dd] = d.split('-').map(Number);
+  return m + '월 ' + dd + '일 (' + WD[new Date(Date.UTC(y, m - 1, dd, 12)).getUTCDay()] + ')';
+}
+function todayStr() {
+  const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  return p;   // yyyy-mm-dd
+}
+async function loadSlots() {
+  slots = (await api('adminSlots')).slots;
+  renderSlots();
+}
+function renderSlots() {
+  const list = $('#slotList'); list.textContent = '';
+  const today = todayStr(), showPast = $('#showPast').checked;
+  const items = slots.filter(s => showPast || s.date >= today);
+  if (!items.length) { list.append(el('div', { class: 'hint', text: '등록된 상담 시간이 없습니다.' })); return; }
+  const open = items.filter(s => !s.booked).length, booked = items.length - open;
+  list.append(el('div', { class: 'hint', text: '신청 가능 ' + open + '칸 · 신청됨 ' + booked + '칸' }));
+  let last = '';
+  items.forEach(s => {
+    if (s.date !== last) { list.append(el('div', { class: 'sday', text: dayLabel(s.date) + (s.date < today ? ' (지난 날짜)' : '') })); last = s.date; }
+    const del = el('button', { class: 'danger', type: 'button', text: '삭제' });
+    del.onclick = async () => {
+      const q = s.booked
+        ? s.name + ' 학생이 신청한 시간입니다.\n삭제하면 학생에게 취소 안내 메일이 갑니다. 삭제할까요?'
+        : dayLabel(s.date) + ' ' + s.start + ' 칸을 삭제할까요?';
+      if (!confirm(q)) return;
+      try { await api('adminSlotDelete', { id: s.id }); await loadSlots(); await refreshQuota(); } catch (e) { alert(e.message); }
+    };
+    list.append(el('div', { class: 'srow' },
+      el('span', { class: 't', text: s.start + '~' + s.end }),
+      el('span', { class: 'st' + (s.booked ? ' b' : ''), text: s.booked ? '신청됨' : '가능' }),
+      el('span', { class: 'who', text: s.booked ? s.name + ' (' + s.sid + ') · ' + s.course + '\n' + s.memo : '' }),
+      del));
+  });
+}
+async function refreshQuota() { try { info = await api('adminInfo'); render(); } catch (_) {} }
+function slotPreview() {
+  const [a, b] = [$('#sStart').value, $('#sEnd').value].map(v => { const m = /^(\d\d):(\d\d)$/.exec(v || ''); return m ? +m[1] * 60 + +m[2] : -1; });
+  const n = a >= 0 && b > a ? Math.floor((b - a) / 30) : 0, w = +$('#sWeeks').value;
+  $('#slotHint').textContent = '30분 단위로 칸이 만들어집니다.' + (n ? ' 하루 ' + n + '칸' + (w > 1 ? ' × ' + w + '주 = 최대 ' + n * w + '칸' : '') : '');
+}
+['#sStart', '#sEnd', '#sWeeks'].forEach(s => $(s).addEventListener('change', slotPreview));
+$('#sDate').min = todayStr(); slotPreview();
+$('#showPast').onchange = renderSlots;
+$('#btnAddSlots').onclick = async function () {
+  const date = $('#sDate').value, start = $('#sStart').value, end = $('#sEnd').value, weeks = $('#sWeeks').value;
+  if (!date || !start || !end) return say('#slotMsg', '날짜, 시작, 종료 시간을 모두 입력해 주세요.', 'err');
+  this.disabled = true; say('#slotMsg', '추가 중...');
+  try {
+    const r = await api('adminSlotsAdd', { date, start, end, weeks });
+    await loadSlots();
+    say('#slotMsg', r.added + '칸을 추가했습니다.' + (r.skipped ? ' (이미 있는 ' + r.skipped + '칸은 건너뜀)' : ''), 'ok');
+  } catch (e) { say('#slotMsg', e.message, 'err'); }
   this.disabled = false;
 };
 </script>
