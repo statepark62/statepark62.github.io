@@ -869,7 +869,7 @@ function renderShareView(){
         <div class="trip-dates"><span class="mono">${state.trip.startDate}</span> → <span class="mono">${state.trip.endDate}</span></div>
       </div>
     </div>
-    <div class="notif-banner"><span>👀 실시간 공유 보기(읽기 전용) · 약 30초마다 자동 새로고침돼요.</span></div>
+    <div class="notif-banner"><span>👀 실시간 공유 보기(읽기 전용) · 약 3시간마다 자동 새로고침돼요. 바로 보려면 ↻ 새로고침을 누르세요.</span></div>
     ${renderBoard()}
     ${renderTabs()}
     ${renderTimeline()}
@@ -884,7 +884,11 @@ async function initShareView(spreadsheetId){
   await loadShareData();
   renderShareView();
   setInterval(tick, 1000);
-  // 자동 갱신(30초)은 없앰: 상단의 '새로고침' 버튼을 눌렀을 때만 다시 불러옴
+  // 자동 새로고침: 3시간마다(그리고 3시간 넘게 숨겨져 있다가 다시 열렸을 때). 바로 보려면 상단의 '새로고침' 버튼
+  const SHARE_REFRESH_MS = 3 * 60 * 60 * 1000; let _shareLast = Date.now();
+  const _shareReload = async ()=>{ try{ photoMissing.clear(); await loadShareData(); renderShareView(); _shareLast = Date.now(); }catch(e){ console.error(e); } };
+  setInterval(_shareReload, SHARE_REFRESH_MS);
+  document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && Date.now() - _shareLast > SHARE_REFRESH_MS) _shareReload(); });
 }
 async function createShareLink(){
   if(!googleSignedIn || !state.trip){ showToast('먼저 Google에 연결하고 여행을 열어주세요'); return; }
