@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-04",
+    "no": 150,
+    "topic_ja": "<ruby>学生<rt>がくせい</rt></ruby><ruby>映画祭<rt>えいがさい</rt></ruby>と<ruby>米国<rt>べいこく</rt></ruby>",
+    "topic_ko": "학생 영화제와 미국",
+    "url": "https://www.asahi.com/articles/DA3S16601198.html?iref=pc_rensai_long_61_article",
+    "memo": "주제어: ‘학생 문화’, ‘가을의 기호’, ‘미국 재독해’ — 사소한 계절의 장면을 통해 세대가 세계를 해석하는 방식을 질문으로 제시하므로, 이 세 갈래가 장 전체의 키워드로 적합하다.",
+    "pattern": "Nとは〜か"
+  },
+  {
     "date": "2026-12-03",
     "no": 149,
     "topic_ja": "<ruby>鰓<rt>えら</rt></ruby>が<ruby>湿<rt>しめ</rt></ruby>る<ruby>比喩<rt>ひゆ</rt></ruby>",

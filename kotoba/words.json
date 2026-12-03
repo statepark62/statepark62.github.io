@@ -15641,5 +15641,55 @@
   "example": "詩人は静かに読者に呼びかける。",
   "exampleReading": "しじんはしずかにどくしゃによびかける",
   "exampleMeaning": "시인은 조용히 독자에게 말을 건다."
+ },
+ {
+  "id": "tj715",
+  "word": "封筒",
+  "reading": "ふうとう",
+  "meaning": "봉투",
+  "level": "N3",
+  "example": "灰色の封筒が机の上にあった。",
+  "exampleReading": "はいいろのふうとうがつくえのうえにあった。",
+  "exampleMeaning": "회색 봉투가 책상 위에 있었다."
+ },
+ {
+  "id": "tj716",
+  "word": "案内",
+  "reading": "あんない",
+  "meaning": "안내",
+  "level": "N3",
+  "example": "学部から映画祭の案内が届いた。",
+  "exampleReading": "がくぶからえいがさいのあんないがとどいた。",
+  "exampleMeaning": "학부에서 영화제 안내가 도착했다."
+ },
+ {
+  "id": "tj717",
+  "word": "企画",
+  "reading": "きかく",
+  "meaning": "기획",
+  "level": "N2",
+  "example": "学生が企画した特集が注目を集めた。",
+  "exampleReading": "がくせいがきかくしたとくしゅうがちゅうもくをあつめた。",
+  "exampleMeaning": "학생이 기획한 특집이 주목을 받았다."
+ },
+ {
+  "id": "tj718",
+  "word": "主題",
+  "reading": "しゅだい",
+  "meaning": "주제, 주제어",
+  "level": "N2",
+  "example": "今年の主題は歴史を見直すことだ。",
+  "exampleReading": "ことしのしゅだいはれきしをみなおすことだ。",
+  "exampleMeaning": "올해의 주제는 역사를 다시 바라보자는 것이다."
+ },
+ {
+  "id": "tj719",
+  "word": "興味",
+  "reading": "きょうみ",
+  "meaning": "흥미, 관심",
+  "level": "N3",
+  "example": "手紙を開けて急に興味が湧いた。",
+  "exampleReading": "てがみをあけてきゅうにきょうみがわいた。",
+  "exampleMeaning": "편지를 열자 갑자기 흥미가 솟았다."
  }
 ]
