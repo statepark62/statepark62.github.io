@@ -115,7 +115,6 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
       <div class="hint" id="wHint" style="text-align:center"></div>
       <div class="row"><button id="btnWinAdd" type="button">상담 시간 추가</button></div>
       <div id="winMsg" class="msg"></div>
-      <div id="winList" style="margin-top:8px"></div>
       <label class="check"><input type="checkbox" id="showPast"> 지난 상담도 보기</label>
       <div id="bookList" style="margin-top:10px"></div>
       <h3 style="margin:26px 0 4px;text-align:center;font-size:21px">앞으로 상담 가능한 시간 (학생에게 보이는 시간)</h3>
@@ -270,19 +269,6 @@ function renderConsult() {
   $('#consultWarn').style.whiteSpace = 'pre-wrap';
 
   $('#wHint').textContent = '한 번에 ' + (c.slotMin >= 60 && c.slotMin % 60 === 0 ? c.slotMin / 60 + '시간' : c.slotMin + '분') + ' 단위로 칸이 만들어집니다. 추가한 시간은 \'상담가능\' 캘린더에 기록됩니다.';
-  const wl = $('#winList'); wl.textContent = '';
-  wl.append(el('div', { class: 'hint', style: 'text-align:center', text: c.windows.length ? '추가된 상담 가능 시간 (오늘부터 4개월)' : '추가된 상담 가능 시간이 없습니다.' }));
-  let wlast = '';
-  c.windows.forEach(w => {
-    if (w.date !== wlast) { wl.append(el('div', { class: 'sday', text: dayLabel(w.date) })); wlast = w.date; }
-    const del = el('button', { class: 'danger', type: 'button', text: '삭제' });
-    del.onclick = async () => {
-      if (!confirm(dayLabel(w.date) + ' ' + w.start + '~' + w.end + ' 상담 가능 시간을 삭제할까요?')) return;
-      try { await api('adminWindowDelete', { id: w.id }); await loadConsult(); } catch (e) { alert(e.message); }
-    };
-    wl.append(el('div', { class: 'srow' }, el('span', { class: 't', text: w.start + '~' + w.end }), el('span', { class: 'who', text: '상담 가능' }), del));
-  });
-
   const list = $('#bookList'); list.textContent = '';
   const today = todayStr(), showPast = $('#showPast').checked;
   const items = c.bookings.filter(s => showPast || s.date >= today);
