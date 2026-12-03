@@ -55,6 +55,18 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
 .srow .who{flex:1;min-width:200px;color:#2a3246;font-size:17px;white-space:pre-wrap;word-break:break-word}
 .st{display:inline-block;border-radius:999px;padding:2px 12px;font-size:16px;font-weight:600;background:#e3f6ea;color:#0b7a3b}
 .st.b{background:#fdf0d5;color:#7a4b00}
+/* 영역별 박스 테마 */
+.card.t{border-top:6px solid var(--tc);background:var(--tb);border-color:var(--tl);border-top-color:var(--tc)}
+.card.t h2{color:var(--tc);padding-bottom:10px;margin-bottom:14px;border-bottom:2px solid var(--tl)}
+.card.t h2::before{content:attr(data-ic);margin-right:8px}
+.card.t button:not(.ghost):not(.danger){background:var(--tc)}
+.card.t button:not(.ghost):not(.danger):hover:not(:disabled){filter:brightness(.88)}
+.card.t input:focus,.card.t select:focus,.card.t textarea:focus{outline-color:var(--tc);border-color:var(--tc)}
+.t-stat{--tc:#475569;--tb:#f6f7f9;--tl:#d9dee6}
+.t-post{--tc:#2a5bd7;--tb:#f5f8ff;--tl:#cfdcfa}
+.t-consult{--tc:#0b7a3b;--tb:#f4fbf6;--tl:#c6e6d1}
+.t-qa{--tc:#b45309;--tb:#fffaf2;--tl:#f1d9b4}
+.t-list{--tc:#6d3fc4;--tb:#faf7ff;--tl:#dccff3}
 .hidden{display:none}
 .logo{display:block;margin:0 auto 4px;width:64px;height:64px}
 .toplink{text-align:center;margin:0 0 24px}
@@ -78,14 +90,14 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
   </section>
 
   <section id="panel" class="hidden">
-    <div class="card">
-      <h2>현황</h2>
+    <div class="card t t-stat">
+      <h2 data-ic="📊">현황</h2>
       <div class="stats" id="stats"></div>
       <p class="hint" style="text-align:center">오늘 남은 메일 한도는 (받는 사람 수 + 1통)씩 줄어듭니다. 개인 Gmail은 하루 약 100통입니다.</p>
     </div>
 
-    <div class="card">
-      <h2>새 공지 작성</h2>
+    <div class="card t t-post">
+      <h2 data-ic="📝">새 공지 작성</h2>
       <label for="target">과목 선택</label>
       <select id="target"></select>
       <div class="hint" id="targetHint"></div>
@@ -99,8 +111,8 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
       <div id="postMsg" class="msg"></div>
     </div>
 
-    <div class="card">
-      <h2>상담 신청 현황</h2>
+    <div class="card t t-consult">
+      <h2 data-ic="📅">상담 신청 현황</h2>
       <div class="hint" style="text-align:center">상담 가능 시간 = <span id="srcText">-</span> 중 교수님 다른 일정이 없는 시간<br>
         상담 기간: <b id="periodText">-</b><br>
         아래에서 추가한 상담 가능 시간은 구글 캘린더의 <b>'상담가능'</b> 캘린더에 일정으로 기록됩니다. 캘린더에서 직접 만들거나 지워도 됩니다. 기간·시간 단위 등은 구글 시트의 <b>'설정'</b> 탭에서 바꿉니다.</div>
@@ -121,16 +133,16 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
       <div id="previewList"></div>
     </div>
 
-    <div class="card">
-      <h2>질문 게시판 <span id="qPending" class="hint"></span></h2>
+    <div class="card t t-qa">
+      <h2 data-ic="💬">질문 게시판 <span id="qPending" class="hint"></span></h2>
       <div class="hint" style="text-align:center">학생이 남긴 질문입니다. 답변을 쓰면 질문자에게 메일이 가고, '전체 공개' 질문은 다른 수강생도 볼 수 있습니다(이름은 숨김).</div>
       <label class="check"><input type="checkbox" id="qOnlyPending" checked> 답변 대기 질문만 보기</label>
       <div id="qList" style="margin-top:10px"></div>
       <div id="qMsg" class="msg"></div>
     </div>
 
-    <div class="card">
-      <h2>등록된 공지</h2>
+    <div class="card t t-list">
+      <h2 data-ic="📋">등록된 공지</h2>
       <div id="list"></div>
     </div>
     <div class="row"><button class="ghost" id="btnLogout">로그아웃</button></div>
