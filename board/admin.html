@@ -65,9 +65,10 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
 
     <div class="card">
       <h2>새 공지 작성</h2>
-      <label for="target">대상</label>
+      <label for="target">과목 선택</label>
       <select id="target"></select>
       <div class="hint" id="targetHint"></div>
+      <div class="hint">게시판은 로그인 없이 누구나 볼 수 있습니다. 성적·연락처 등 개인정보는 쓰지 마세요.</div>
       <label for="title">제목</label>
       <input id="title" maxlength="100">
       <label for="content">내용</label>
@@ -119,7 +120,10 @@ function recipientCount() {
   return c ? c.count : 0;
 }
 function updateHint() {
-  $('#targetHint').textContent = '수신 대상: ' + recipientCount() + '명';
+  const t = $('#target').value;
+  $('#targetHint').textContent = (t === '전체'
+    ? '게시판에 "전체 공지"로 표시됩니다. '
+    : '게시판에 "' + t + '" 표시가 붙습니다. ') + '이메일 수신 대상: ' + recipientCount() + '명';
 }
 function render() {
   const st = $('#stats'); st.textContent = '';
@@ -132,8 +136,8 @@ function render() {
 
   const prev = $('#target').value;
   const sel = $('#target'); sel.textContent = '';
-  sel.append(el('option', { value: '전체', text: '전체 수강생' }));
-  info.courses.forEach(c => sel.append(el('option', { value: c.name, text: c.name })));
+  sel.append(el('option', { value: '전체', text: '선택 안 함 (전체 공지)' }));
+  info.courses.forEach(c => sel.append(el('option', { value: c.name, text: c.name + ' 공지' })));
   if (prev) sel.value = prev;
   updateHint();
 
@@ -146,7 +150,7 @@ function render() {
       try { await api('adminDelete', { id: n.id }); await load(); } catch (e) { alert(e.message); }
     };
     list.append(el('div', { class: 'item' },
-      el('div', { class: 'meta' }, el('span', { class: 'chip', text: n.target }),
+      el('div', { class: 'meta' }, el('span', { class: 'chip', text: n.target === '전체' ? '전체 공지' : n.target }),
         document.createTextNode(n.date + (n.sent ? ' · 메일 ' + n.sent + '명 발송' : ' · 메일 미발송'))),
       el('h3', { text: n.title }),
       el('div', { class: 'body', text: n.content }),
@@ -177,7 +181,7 @@ $('#btnPost').onclick = async function () {
   if (!title || !content) return say('#postMsg', '제목과 내용을 모두 입력해 주세요.', 'err');
   const n = recipientCount();
   const q = sendMail
-    ? '[' + (target === '전체' ? '전체 수강생' : target) + '] ' + n + '명에게 이메일을 발송하고 게시합니다.\n\n제목: ' + title + '\n\n진행할까요?'
+    ? '[' + (target === '전체' ? '전체 공지' : target) + '] ' + n + '명에게 이메일을 발송하고 게시합니다.\n\n제목: ' + title + '\n\n진행할까요?'
     : '이메일 발송 없이 게시판에만 올립니다.\n\n제목: ' + title + '\n\n진행할까요?';
   if (!confirm(q)) return;
   this.disabled = true; say('#postMsg', sendMail ? '발송 중... (잠시 기다려 주세요)' : '게시 중...');
