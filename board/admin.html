@@ -166,16 +166,7 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
       <div id="wkBar" class="wk-bar hidden"></div>
       <div id="wkMsg" class="msg"></div>
       <div class="wk-legend"><span><i style="background:rgba(11,122,59,.22);border-color:#0b7a3b"></i>열어 둔 상담 시간(누르면 삭제)</span><span><i style="background:#fdf0d5;border-color:#b45309"></i>신청됨(확인 대기)</span><span><i style="background:#e8eefc;border-color:#2a5bd7"></i>신청됨(확인함 ✔)</span><span><i style="background:rgba(90,101,120,.3);border-color:#8b95a8"></i>교수님 다른 일정</span></div>
-      <h3 style="margin:22px 0 8px;text-align:center;font-size:19px">숫자로 직접 입력 (매주 반복도 가능)</h3>
-      <div class="grid4">
-        <div><label>날짜</label><input id="wDate" type="date"></div>
-        <div><label>시작</label><input id="wStart" type="time" value="14:00"></div>
-        <div><label>종료</label><input id="wEnd" type="time" value="16:00"></div>
-        <div><label>반복</label><select id="wRepeat"><option value="once">이 날짜만</option><option value="weekly">매주 (학기 끝까지)</option></select></div>
-      </div>
       <div class="hint" id="wHint" style="text-align:center"></div>
-      <div class="row"><button id="btnWinAdd" type="button">상담 시간 추가</button></div>
-      <div id="winMsg" class="msg"></div>
       <div id="bookList" style="margin-top:10px"></div>
       <h3 style="margin:26px 0 4px;text-align:center;font-size:21px">앞으로 상담 가능한 시간 (학생에게 보이는 시간)</h3>
       <div class="hint" id="previewHint" style="text-align:center"></div>
@@ -188,13 +179,6 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
       <label class="check"><input type="checkbox" id="qOnlyPending" checked> 답변 대기 질문만 보기</label>
       <div id="qList" style="margin-top:10px"></div>
       <div id="qMsg" class="msg"></div>
-    </div>
-
-    <div class="card t t-board">
-      <h2 data-ic="🗨️">공지 댓글 <span id="cmCount" class="hint"></span></h2>
-      <div class="hint" style="text-align:center">공지에 학생이 남긴 댓글입니다(최근 200개). 학생 화면에는 이름이 "익명"으로 보이고, 여기서는 이름이 보입니다. 새 댓글이 달리면 알림 메일이 옵니다(하루 10통까지).</div>
-      <div id="cmList" style="margin-top:10px"></div>
-      <div id="cmMsg" class="msg"></div>
     </div>
 
     <div class="card t t-list">
@@ -281,7 +265,7 @@ async function api(action, payload) {
   }
   finally { busyEnd(); }
 }
-function say(id, text, kind) { const m = $(id); m.textContent = text || ''; m.className = 'msg' + (kind ? ' ' + kind : ''); }
+function say(id, text, kind) { const m = typeof id === 'string' ? $(id) : id; m.textContent = text || ''; m.className = 'msg' + (kind ? ' ' + kind : ''); }
 
 function recipientCount() {
   const t = $('#target').value;
@@ -319,12 +303,15 @@ function render() {
       if (!confirm('이 공지를 삭제할까요?\n(이미 발송된 메일은 취소되지 않습니다.)')) return;
       try { await api('adminDelete', { id: n.id }); await load(); } catch (e) { alert(e.message); }
     };
+    const cbtn = el('button', { class: 'ghost', type: 'button', 'aria-expanded': 'false' });
+    const cpanel = commentPanel(n, cbtn);
     list.append(el('div', { class: 'item' },
       el('div', { class: 'meta' }, el('span', { class: 'chip', text: n.target === '전체' ? '전체 공지' : n.target }),
         document.createTextNode(n.date + (n.sent ? ' · 메일 ' + n.sent + '명 발송' : ' · 메일 미발송'))),
       el('h3', { text: n.title }),
       el('div', { class: 'body', text: n.content }),
-      el('div', { style: 'margin-top:8px' }, del)));
+      el('div', { style: 'margin-top:8px;display:flex;gap:8px;flex-wrap:wrap' }, cbtn, del),
+      cpanel));
   });
 }
 async function load() {
@@ -334,7 +321,6 @@ async function load() {
   render();
   await loadConsult();
   try { await loadQuestions(); } catch (e) { say('#qMsg', e.message, 'err'); }
-  try { await loadComments(); } catch (e) { say('#cmMsg', e.message, 'err'); }
 }
 
 $('#btnLogin').onclick = async function () {
@@ -531,30 +517,45 @@ $('#wkNext').onclick = () => loadWeek(shiftDate(wk.monday, 7)).catch(e => say('#
 $('#wkToday').onclick = () => { wk.monday = ''; loadWeek().catch(e => say('#wkErr', e.message, 'err')); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && (wk.sel || wk.pend)) clearSel(); });
 
-/* ───── 공지 댓글 ───── */
-async function loadComments() {
-  const r = await api('adminComments'); const box = $('#cmList'); box.textContent = '';
-  $('#cmCount').textContent = r.comments.length ? '(' + r.comments.length + '개)' : '';
-  if (!r.comments.length) box.append(el('div', { class: 'hint', style: 'text-align:center', text: '댓글이 없습니다.' }));
-  r.comments.forEach(c => {
-    const del = el('button', { class: 'danger', type: 'button', text: '삭제' });
-    del.onclick = async () => {
-      if (!confirm('이 댓글을 삭제할까요?\n' + c.content.slice(0, 60))) return;
-      try { await api('adminCommentDelete', { id: c.id }); await loadComments(); } catch (e) { alert(e.message); }
-    };
-    const rin = el('input', { maxlength: '300', placeholder: '이 공지에 교수님 댓글 달기', style: 'flex:1;min-width:200px' });
-    const rb = el('button', { type: 'button', text: '댓글 등록' });
-    rb.onclick = async () => {
-      if (!rin.value.trim()) return say('#cmMsg', '댓글 내용을 입력해 주세요.', 'err');
-      try { await api('adminComment', { noticeId: c.noticeId, content: rin.value }); await loadComments(); say('#cmMsg', '교수님 댓글을 등록했습니다.', 'ok'); }
-      catch (e) { say('#cmMsg', e.message, 'err'); }
-    };
-    box.append(el('div', { class: 'srow', style: 'display:block' },
-      el('div', { class: 'hint', text: '[' + c.noticeTitle + '] · ' + c.date + ' · ' + (c.prof ? '교수님' : c.name) }),
-      el('div', { style: 'white-space:pre-wrap;word-break:break-word;margin:4px 0 8px', text: c.content }),
-      el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;align-items:center' }, rin, rb, del)));
-  });
+/* ───── 공지별 댓글 (등록된 공지의 "댓글" 버튼) ───── */
+function commentPanel(n, btn) {
+  const wrap = el('div', { class: 'cmwrap hidden', style: 'margin-top:10px;padding:12px;border:1px solid #c3e3ec;border-radius:12px;background:#f3fafc' });
+  const list = el('div'), msg = el('div', { class: 'msg' });
+  const rin = el('textarea', { maxlength: '300', placeholder: '이 공지에 교수님 댓글 달기 (300자 이내)', style: 'width:100%;min-height:64px' });
+  const rb = el('button', { type: 'button', text: '교수님 댓글 등록' });
+  const label = () => { btn.textContent = '💬 댓글' + (n.comments ? ' (' + n.comments + ')' : ''); };
+  async function loadC() {
+    const r = await api('adminComments', { noticeId: n.id });
+    const items = r.comments.slice().reverse();          // 오래된 댓글부터
+    n.comments = items.length; label(); list.textContent = '';
+    if (!items.length) list.append(el('div', { class: 'hint', text: '아직 댓글이 없습니다.' }));
+    items.forEach(c => {
+      const del = el('button', { class: 'danger', type: 'button', text: '삭제' });
+      del.onclick = async () => {
+        if (!confirm('이 댓글을 삭제할까요?\n' + c.content.slice(0, 60))) return;
+        try { await api('adminCommentDelete', { id: c.id }); await loadC(); } catch (e) { say(msg, e.message, 'err'); }
+      };
+      list.append(el('div', { class: 'srow', style: 'display:block;margin:6px 0' },
+        el('div', { class: 'hint', text: c.date + ' · ' + (c.prof ? '교수님' : c.name + ' (학생 화면에는 익명)') }),
+        el('div', { style: 'white-space:pre-wrap;word-break:break-word;margin:4px 0 6px', text: c.content }), del));
+    });
+  }
+  rb.onclick = async () => {
+    if (!rin.value.trim()) return say(msg, '댓글 내용을 입력해 주세요.', 'err');
+    try { await api('adminComment', { noticeId: n.id, content: rin.value }); rin.value = ''; await loadC(); say(msg, '교수님 댓글을 등록했습니다.', 'ok'); }
+    catch (e) { say(msg, e.message, 'err'); }
+  };
+  wrap.append(list, rin, el('div', { class: 'row', style: 'justify-content:flex-start;margin-top:6px' }, rb), msg);
+  label();
+  let loaded = false;
+  btn.onclick = async () => {
+    const open = wrap.classList.toggle('hidden') === false;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && !loaded) { loaded = true; try { await loadC(); } catch (e) { loaded = false; say(msg, e.message, 'err'); } }
+  };
+  return wrap;
 }
+
 async function loadQuestions() { questions = await api('adminQuestions'); renderQuestions(); }
 function renderQuestions() {
   const box = $('#qList'); box.textContent = '';
@@ -590,22 +591,10 @@ function renderQuestions() {
 }
 $('#qOnlyPending').onchange = () => questions && renderQuestions();
 async function refreshQuota() { try { info = await api('adminInfo'); render(); } catch (_) {} }
-$('#btnWinAdd').onclick = async function () {
-  this.disabled = true; say('#winMsg', '');
-  try {
-    const r = await api('adminWindowAdd', { date: $('#wDate').value, start: $('#wStart').value, end: $('#wEnd').value, repeat: $('#wRepeat').value });
-    say('#winMsg', r.added ? ('상담가능 캘린더에 ' + r.added + '건 기록했습니다.' + (r.skipped ? ' (이미 있는 ' + r.skipped + '건 제외)' : '') +
-      (r.added > 1 ? ' ' + dayLabel(r.first) + ' ~ ' + dayLabel(r.last) : '') + (r.capped ? ' 한 번에 30주까지만 추가됩니다. 이후는 다시 추가해 주세요.' : '')) : '이미 같은 시간이 등록되어 있습니다.', 'ok');
-    await loadConsult();
-  } catch (e) { say('#winMsg', e.message, 'err'); }
-  this.disabled = false;
-};
-
 const reloadInfo = async () => { info = await api('adminInfo'); render(); };
 addRefresh($('#stats').closest('.card'), reloadInfo);
 addRefresh($('#bookList').closest('.card'), loadConsult);
 addRefresh($('#qList').closest('.card'), loadQuestions);
-addRefresh($('#cmList').closest('.card'), loadComments);
 addRefresh($('#list').closest('.card'), reloadInfo);
 </script>
 </body>

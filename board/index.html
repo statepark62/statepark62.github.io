@@ -58,8 +58,13 @@ button:disabled{background:#c9cfdc;color:#fff;cursor:not-allowed}
 .list.t .head:hover,.list.t .item.open .head{background:#e8eefc}
 .list.t .body{background:#fff}
 /* 댓글 */
+.hidden{display:none!important}
 .cc{flex:none;color:var(--pri);font-size:16px;font-weight:600;white-space:nowrap}
 .ctext{white-space:pre-wrap;word-break:break-word}
+.cbar{white-space:normal;margin-top:14px}
+.cbtn{font:inherit;font-size:16.5px;font-weight:600;padding:6px 18px;border-radius:999px;background:#fff;color:var(--pri);border:1px solid var(--pri);cursor:pointer}
+.cbtn:hover{background:var(--tl,#e8eefc)}
+.cbtn[aria-expanded=true]{background:var(--pri);color:#fff}
 .cm{white-space:normal;margin-top:18px;padding-top:14px;border-top:2px dashed var(--tl,#cfdcfa)}
 .cm h3{margin:0 0 8px;font-size:19px;color:var(--pri-d)}
 .cmi{background:#fff;border:1px solid var(--tl,#cfdcfa);border-radius:12px;padding:10px 14px;margin:8px 0}
@@ -188,8 +193,8 @@ function pageList(cur, total) {
   return out;
 }
 
-function commentBox(n, ccEl) {
-  const box = el('div', { class: 'cm' });
+function commentBox(n, ccEl, cbtn) {
+  const box = el('div', { class: 'cm hidden' });
   const title = el('h3', { text: '댓글' });
   const list = el('div');
   const msg = el('div', { class: 'cmsg' });
@@ -198,6 +203,8 @@ function commentBox(n, ccEl) {
   const text = el('textarea', { maxlength: '300', placeholder: '댓글을 입력하세요. (300자 이내)', 'aria-label': '댓글 내용' });
   const hp = el('input', { tabindex: '-1', autocomplete: 'off' });
   const btn = el('button', { type: 'button', text: '댓글 등록' });
+  const setLabel = () => { cbtn.textContent = '💬 댓글' + (n.comments ? ' (' + n.comments + ')' : ''); };
+  setLabel();
   const say = (t, k) => { msg.textContent = t || ''; msg.className = 'cmsg' + (k ? ' ' + k : ''); };
   function draw(items) {
     list.textContent = '';
@@ -208,7 +215,7 @@ function commentBox(n, ccEl) {
       const body = el('div', { class: 'ctx' }); body.textContent = c.content;
       list.append(el('div', { class: 'cmi' + (c.prof ? ' prof' : '') }, meta, body));
     });
-    n.comments = items.length; if (ccEl) ccEl.textContent = items.length ? '💬 ' + items.length : '';
+    n.comments = items.length; if (ccEl) ccEl.textContent = items.length ? '💬 ' + items.length : ''; setLabel();
   }
   async function loadC() {
     try { draw((await api('commentList', { noticeId: n.id })).comments); }
@@ -253,12 +260,17 @@ function render() {
       el('span', { class: 'cc', text: n.comments ? '💬 ' + n.comments : '' }),
       el('span', { class: 'date', text: n.date }),
       el('span', { class: 'arrow', 'aria-hidden': 'true', text: '▸' }));
-    const cm = commentBox(n, head.querySelector('.cc'));
-    const item = el('div', { class: 'item' }, head, el('div', { class: 'body' }, el('div', { class: 'ctext', text: n.content }), cm));
-    let loaded = false;
+    const cbtn = el('button', { type: 'button', class: 'cbtn', 'aria-expanded': 'false' });
+    const cm = commentBox(n, head.querySelector('.cc'), cbtn);
+    const item = el('div', { class: 'item' }, head, el('div', { class: 'body' }, el('div', { class: 'ctext', text: n.content }), el('div', { class: 'cbar' }, cbtn), cm));
     head.onclick = () => {
       const open = item.classList.toggle('open');
       head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    let loaded = false;
+    cbtn.onclick = () => {
+      const open = cm.classList.toggle('hidden') === false;
+      cbtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open && !loaded) { loaded = true; cm.load(); }
     };
     box.append(item);
