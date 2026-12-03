@@ -73,6 +73,13 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
 .btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:600;border-radius:10px;padding:12px 22px;text-decoration:none}
 .btn.ghost{background:#fff;color:var(--pri);border:1px solid var(--pri)}
 .btn.ghost:hover{background:var(--chip)}
+/* 처리 중 표시: 서버 응답을 기다리는 동안 화면을 잠가 중복 클릭·다른 작업을 막습니다 */
+#busy{position:fixed;inset:0;z-index:9999;background:rgba(244,246,251,.78);display:none;align-items:center;justify-content:center;cursor:progress}
+#busy.on{display:flex}
+#busy .box{background:#fff;border:1px solid #d5dbea;border-radius:16px;padding:26px 38px;box-shadow:0 8px 30px rgba(20,40,90,.18);text-align:center;font-size:20px;font-weight:600;color:#1c2333;max-width:90vw}
+#busy .spin{width:44px;height:44px;margin:0 auto 14px;border:5px solid #dbe3f7;border-top-color:#2a5bd7;border-radius:50%;animation:bs .8s linear infinite}
+#busy .sub{font-size:16px;font-weight:400;color:#5a6578;margin-top:6px}
+@keyframes bs{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -163,7 +170,7 @@ function el(tag, attrs, ...kids) {
   kids.forEach(c => e.append(c));
   return e;
 }
-async function api(action, payload) {
+async function rawApi(action, payload) {
   if (API_URL.startsWith('여기에')) throw new Error('API_URL이 설정되지 않았습니다. 파일 상단의 API_URL에 웹앱 주소를 넣어 주세요.');
   const res = await fetch(API_URL, {
     method: 'POST',
@@ -173,6 +180,43 @@ async function api(action, payload) {
   const j = await res.json();
   if (!j.ok) throw new Error(j.error);
   return j.data;
+}
+/* 모든 서버 요청을 감싸 "처리 중" 화면을 띄웁니다. 쓰기 요청은 즉시, 읽기 요청은 0.3초 넘게 걸릴 때만 표시합니다. */
+const BUSY_TEXT = {
+  consultBook: '상담을 신청하는 중입니다', consultCancel: '상담 신청을 취소하는 중입니다', adminBookingCancel: '상담을 취소하는 중입니다',
+  adminWindowAdd: '상담 시간을 캘린더에 기록하는 중입니다', questionPost: '질문을 등록하는 중입니다', questionDelete: '질문을 삭제하는 중입니다',
+  adminAnswer: '답변을 등록하는 중입니다', adminQuestionDelete: '질문을 삭제하는 중입니다', adminPost: '공지를 게시하는 중입니다',
+  adminDelete: '공지를 삭제하는 중입니다', requestCode: '인증번호를 보내는 중입니다', verifyCode: '확인하는 중입니다', logout: '로그아웃하는 중입니다'
+};
+const BUSY_WRITE = Object.keys(BUSY_TEXT);
+let busyN = 0, busyTimer = null, busyHide = null;
+function busyEl() {
+  let b = document.getElementById('busy');
+  if (!b) {
+    b = document.createElement('div'); b.id = 'busy'; b.setAttribute('role', 'status'); b.setAttribute('aria-live', 'polite');
+    b.innerHTML = '<div class="box"><div class="spin"></div><div id="busyMsg"></div><div class="sub">잠시만 기다려 주세요. 끝날 때까지 다른 버튼은 누르지 마세요.</div></div>';
+    document.body.appendChild(b);
+  }
+  return b;
+}
+function busyStart(action) {
+  busyN++; clearTimeout(busyHide);
+  const show = () => { const b = busyEl(); if (!b.classList.contains('on') || BUSY_TEXT[action]) b.querySelector('#busyMsg').textContent = (BUSY_TEXT[action] || '불러오는 중입니다') + '...'; b.classList.add('on'); };
+  if (BUSY_WRITE.indexOf(action) >= 0) { clearTimeout(busyTimer); show(); }
+  else if (busyN === 1) busyTimer = setTimeout(show, 300);
+}
+function busyEnd() {
+  busyN = Math.max(0, busyN - 1);
+  if (busyN === 0) { clearTimeout(busyTimer); busyHide = setTimeout(() => { if (!busyN) { const b = document.getElementById('busy'); if (b) b.classList.remove('on'); } }, 120); }
+}
+async function api(action, payload) {
+  busyStart(action);
+  try { return await rawApi(action, payload); }
+  catch (e) {
+    if (e instanceof TypeError) throw new Error('서버에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.');
+    throw e;
+  }
+  finally { busyEnd(); }
 }
 function say(id, text, kind) { const m = $(id); m.textContent = text || ''; m.className = 'msg' + (kind ? ' ' + kind : ''); }
 
