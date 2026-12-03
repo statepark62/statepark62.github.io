@@ -21,10 +21,27 @@ button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 22p
 button:disabled{background:#c9cfdc;color:#fff;cursor:not-allowed}
 .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:6px 0 24px}
 .filter{max-width:360px;margin:0 auto 22px}
-.notice{margin-bottom:16px}
-.notice .meta{display:flex;gap:10px;align-items:center;color:var(--sub);font-size:16.5px}
-.notice h3{margin:6px 0 10px;font-size:23px}
-.notice .body{white-space:pre-wrap;word-break:break-word}
+.list{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(20,40,90,.05);overflow:hidden}
+.item{border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.head{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;color:var(--ink);border-radius:0;padding:16px 22px;font-weight:600;font-size:20px}
+.head:hover{background:#f7f9fe}
+.head .chip{flex:none;white-space:nowrap}
+.head .title{flex:1;min-width:0;overflow-wrap:anywhere}
+.head .date{color:var(--sub);font-weight:400;font-size:16.5px;white-space:nowrap}
+.head .arrow{color:var(--sub);transition:transform .15s}
+.item.open .arrow{transform:rotate(90deg)}
+.item.open .head{background:#f7f9fe}
+.body{white-space:pre-wrap;word-break:break-word;padding:6px 26px 22px 26px;background:#f7f9fe}
+.item:not(.open) .body{display:none}
+.pager{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin:22px 0 4px}
+.pager button{background:#fff;color:var(--pri);border:1px solid #c6cddd;padding:8px 14px;min-width:44px;font-weight:600}
+.pager button:hover:not(:disabled){background:var(--chip)}
+.pager button.cur{background:var(--pri);color:#fff;border-color:var(--pri)}
+.pager button:disabled{background:#f1f3f8;color:#a3abbb;border-color:#e1e6f0}
+.pager .gap{color:var(--sub);padding:0 4px}
+.count{text-align:center;color:var(--sub);font-size:16.5px;margin-top:8px}
+@media(max-width:560px){.head{flex-wrap:wrap;padding:14px 16px}.head .date{order:3;width:100%}}
 .chip{display:inline-block;background:var(--chip);color:var(--pri-d);border-radius:999px;padding:2px 12px;font-size:16.5px;font-weight:600}
 .chip.all{background:var(--all);color:var(--all-ink)}
 .empty,.msg{text-align:center;color:var(--sub);padding:40px 0}
@@ -44,6 +61,8 @@ button:disabled{background:#c9cfdc;color:#fff;cursor:not-allowed}
   </div>
   <div class="filter"><select id="filter" aria-label="공지 구분" disabled></select></div>
   <div id="list"><div class="msg">불러오는 중...</div></div>
+  <div id="pager" class="pager"></div>
+  <div id="count" class="count"></div>
 </div>
 
 <script>
@@ -72,21 +91,59 @@ async function api(action, payload) {
 }
 
 let notices = [];
+let page = 1;
+const PAGE_SIZE = 10;
+
+function pageList(cur, total) {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const s = new Set([1, total, cur - 1, cur, cur + 1]);
+  const a = [...s].filter(n => n >= 1 && n <= total).sort((x, y) => x - y);
+  const out = [];
+  a.forEach((n, i) => { if (i && n - a[i - 1] > 1) out.push('…'); out.push(n); });
+  return out;
+}
 
 function render() {
   const f = $('#filter').value;
-  const list = $('#list'); list.textContent = '';
   const items = notices.filter(n => !f || (f === ALL ? n.target === ALL : n.target === f));
+  const pages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+  page = Math.min(Math.max(1, page), pages);
+  const list = $('#list'), pager = $('#pager');
+  list.textContent = ''; pager.textContent = '';
+  $('#count').textContent = items.length ? '총 ' + items.length + '건 · ' + page + ' / ' + pages + ' 페이지' : '';
   if (!items.length) { list.append(el('div', { class: 'empty', text: '등록된 공지가 없습니다.' })); return; }
-  items.forEach(n => {
+
+  const box = el('div', { class: 'list' });
+  items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).forEach(n => {
     const isAll = n.target === ALL;
-    list.append(el('article', { class: 'card notice' },
-      el('div', { class: 'meta' },
-        el('span', { class: 'chip' + (isAll ? ' all' : ''), text: isAll ? '전체 공지' : n.target }),
-        el('span', { text: n.date })),
-      el('h3', { text: n.title }),
-      el('div', { class: 'body', text: n.content })));
+    const head = el('button', { class: 'head', type: 'button', 'aria-expanded': 'false' },
+      el('span', { class: 'chip' + (isAll ? ' all' : ''), text: isAll ? '전체 공지' : n.target }),
+      el('span', { class: 'title', text: n.title }),
+      el('span', { class: 'date', text: n.date }),
+      el('span', { class: 'arrow', 'aria-hidden': 'true', text: '▸' }));
+    const item = el('div', { class: 'item' }, head, el('div', { class: 'body', text: n.content }));
+    head.onclick = () => {
+      const open = item.classList.toggle('open');
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    box.append(item);
   });
+  list.append(box);
+
+  if (pages > 1) {
+    const go = p => { page = p; render(); $('#list').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    const prev = el('button', { type: 'button', text: '이전' }); prev.disabled = page === 1; prev.onclick = () => go(page - 1);
+    const next = el('button', { type: 'button', text: '다음' }); next.disabled = page === pages; next.onclick = () => go(page + 1);
+    pager.append(prev);
+    pageList(page, pages).forEach(p => {
+      if (p === '…') return pager.append(el('span', { class: 'gap', text: '…' }));
+      const b = el('button', { type: 'button', text: String(p), 'aria-label': p + ' 페이지' });
+      if (p === page) { b.className = 'cur'; b.setAttribute('aria-current', 'page'); }
+      b.onclick = () => go(p);
+      pager.append(b);
+    });
+    pager.append(next);
+  }
 }
 
 async function load() {
@@ -104,7 +161,7 @@ async function load() {
     $('#list').append(el('div', { class: 'msg err', text: '공지를 불러오지 못했습니다. ' + e.message }));
   }
 }
-$('#filter').onchange = render;
+$('#filter').onchange = () => { page = 1; render(); };
 load();
 </script>
 </body>
