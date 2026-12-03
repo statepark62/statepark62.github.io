@@ -48,6 +48,15 @@ button:disabled{background:#c9cfdc;color:#fff;cursor:not-allowed}
 .logo{display:block;margin:0 auto 4px;width:64px;height:64px}
 .btn{display:inline-block;font:inherit;font-weight:600;border-radius:10px;padding:12px 22px;background:var(--pri);color:#fff;text-decoration:none}
 .btn:hover{background:var(--pri-d)}
+.btn.c{background:#0b7a3b}.btn.c:hover{background:#086130}
+.btn.q{background:#b45309}.btn.q:hover{background:#8f4207}
+.list.t{--tc:#2a5bd7;--tb:#f5f8ff;--tl:#cfdcfa;background:var(--tb);border-color:var(--tl);border-top:6px solid var(--tc)}
+.list.t .lt{color:var(--tc);font-size:26px;font-weight:700;text-align:center;padding:18px 20px 12px;border-bottom:2px solid var(--tl)}
+.list.t .item{border-top-color:var(--tl)}
+.list.t .lt+.item{border-top:0}
+.list.t .head{background:transparent}
+.list.t .head:hover,.list.t .item.open .head{background:#e8eefc}
+.list.t .body{background:#fff}
 </style>
 </head>
 <body>
@@ -57,8 +66,8 @@ button:disabled{background:#c9cfdc;color:#fff;cursor:not-allowed}
   <p class="sub">공지사항 · 상담 신청 · 질문</p>
 
   <div class="actions">
-    <a class="btn" href="consult.html">상담 신청</a>
-    <a class="btn" href="question.html">질문하기</a>
+    <a class="btn c" href="consult.html">🗓️ 상담 신청</a>
+    <a class="btn q" href="question.html">✍️ 질문하기</a>
   </div>
   <div id="list"><div class="msg">불러오는 중...</div></div>
   <div id="pager" class="pager"></div>
@@ -112,7 +121,7 @@ function render() {
   $('#count').textContent = items.length ? '총 ' + items.length + '건 · ' + page + ' / ' + pages + ' 페이지' : '';
   if (!items.length) { list.append(el('div', { class: 'empty', text: '등록된 공지가 없습니다.' })); return; }
 
-  const box = el('div', { class: 'list' });
+  const box = el('div', { class: 'list t' }, el('div', { class: 'lt', text: '📢 공지사항' }));
   items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).forEach(n => {
     const isAll = n.target === ALL;
     const head = el('button', { class: 'head', type: 'button', 'aria-expanded': 'false' },

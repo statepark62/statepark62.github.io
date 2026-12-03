@@ -55,6 +55,24 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
 #busy .spin{width:44px;height:44px;margin:0 auto 14px;border:5px solid #dbe3f7;border-top-color:#2a5bd7;border-radius:50%;animation:bs .8s linear infinite}
 #busy .sub{font-size:16px;font-weight:400;color:#5a6578;margin-top:6px}
 @keyframes bs{to{transform:rotate(360deg)}}
+/* 영역별 박스 테마 (관리자 화면과 같은 색 체계: 공지=파랑, 상담=초록, 질문=주황/청록) */
+.card.t{border-top:6px solid var(--tc);background:var(--tb);border-color:var(--tl);border-top-color:var(--tc)}
+.card.t h2{color:var(--tc);padding-bottom:10px;margin-bottom:14px;border-bottom:2px solid var(--tl)}
+.card.t h2::before{content:attr(data-ic);margin-right:8px}
+.card.t button:not(.ghost):not(.danger){background:var(--tc)}
+.card.t button:not(.ghost):not(.danger):hover:not(:disabled){filter:brightness(.88)}
+.card.t button:disabled{background:#c9cfdc!important;filter:none}
+.card.t button.ghost{color:var(--tc);border-color:var(--tc)}
+.card.t button.ghost:hover:not(:disabled){background:var(--tl)}
+.card.t button.slot:not(.ghost):not(.danger){background:#fff;color:var(--tc);border:1px solid var(--tc)}
+.card.t button.slot.sel:not(.ghost):not(.danger){background:var(--tc);color:#fff}
+.card.t input:focus,.card.t select:focus,.card.t textarea:focus{outline-color:var(--tc);border-color:var(--tc)}
+.card.t .selbox{background:#fff;border-color:var(--tl)}
+.card.t .qitem,.card.t .mine{border-top-color:var(--tl)}
+.t-post{--tc:#2a5bd7;--tb:#f5f8ff;--tl:#cfdcfa}
+.t-consult{--tc:#0b7a3b;--tb:#f4fbf6;--tl:#c6e6d1}
+.t-qa{--tc:#b45309;--tb:#fffaf2;--tl:#f1d9b4}
+.t-board{--tc:#0e7490;--tb:#f3fafc;--tl:#c3e3ec}
 </style>
 </head>
 <body>
@@ -65,7 +83,7 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
   <p class="sub">교수님의 상담 가능 시간을 확인하고 신청하세요</p>
 
   <!-- 로그인 -->
-  <section id="login" class="card login hidden">
+  <section id="login" class="card t t-consult login hidden">
     <p class="hint" style="margin:0 0 6px;text-align:center">수강생 명단에 등록된 이메일로 본인 확인을 합니다.</p>
     <div id="stepEmail">
       <label for="email">이메일</label>
@@ -87,14 +105,14 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
       <button id="btnLogout" class="ghost">로그아웃</button>
     </div>
 
-    <div class="card" id="mineCard">
-      <h2>내 상담 신청</h2>
+    <div class="card t t-consult" id="mineCard">
+      <h2 data-ic="📋">내 상담 신청</h2>
       <div id="mineList"></div>
       <div id="cancelMsg" class="msg"></div>
     </div>
 
-    <div class="card">
-      <h2>상담 가능 시간</h2>
+    <div class="card t t-consult">
+      <h2 data-ic="🗓️">상담 가능 시간</h2>
       <div class="hint" style="text-align:center"><span id="lenHint">상담은 한 번에 1시간이며,</span> 시작 1시간 전까지 신청·취소할 수 있습니다. 동시에 2건까지 신청할 수 있습니다.</div>
       <div class="hint" id="ruleHint" style="text-align:center"></div>
       <div id="slotList"></div>
