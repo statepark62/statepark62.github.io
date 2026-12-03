@@ -169,9 +169,10 @@ function render() {
   });
 
   if (data.slotMin) $('#lenHint').textContent = '상담은 한 번에 ' + (data.slotMin % 60 === 0 ? data.slotMin / 60 + '시간' : data.slotMin + '분') + '이며,';
-  $('#ruleHint').textContent = data.rule ? '상담 가능 시간: ' + data.rule : '';
+  $('#ruleHint').textContent = (data.rule ? '상담 가능 시간: ' + data.rule : '') + (data.period ? '\n상담 기간: ' + data.period : '');
+  $('#ruleHint').style.whiteSpace = 'pre-line';
   const sl = $('#slotList'); sl.textContent = '';
-  if (!data.available.length) sl.append(el('div', { class: 'empty', text: '현재 신청할 수 있는 시간이 없습니다. 교수님 일정이 바뀌면 여기에 나타나니 며칠 뒤 다시 확인해 주세요.' }));
+  if (!data.available.length) sl.append(el('div', { class: 'empty', text: data.note || '현재 신청할 수 있는 시간이 없습니다. 교수님 일정이 바뀌면 여기에 나타나니 며칠 뒤 다시 확인해 주세요.' }));
   const byDay = {};
   data.available.forEach(s => (byDay[s.date] = byDay[s.date] || []).push(s));
   Object.keys(byDay).sort().forEach(d => {
