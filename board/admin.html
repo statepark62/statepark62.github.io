@@ -124,6 +124,14 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
     </div>
 
     <div class="card">
+      <h2>질문 게시판 <span id="qPending" class="hint"></span></h2>
+      <div class="hint" style="text-align:center">학생이 남긴 질문입니다. 답변을 쓰면 질문자에게 메일이 가고, '전체 공개' 질문은 다른 수강생도 볼 수 있습니다(이름은 숨김).</div>
+      <label class="check"><input type="checkbox" id="qOnlyPending" checked> 답변 대기 질문만 보기</label>
+      <div id="qList" style="margin-top:10px"></div>
+      <div id="qMsg" class="msg"></div>
+    </div>
+
+    <div class="card">
       <h2>등록된 공지</h2>
       <div id="list"></div>
     </div>
@@ -208,6 +216,7 @@ async function load() {
   $('#panel').classList.remove('hidden');
   render();
   await loadConsult();
+  try { await loadQuestions(); } catch (e) { say('#qMsg', e.message, 'err'); }
 }
 
 $('#btnLogin').onclick = async function () {
@@ -301,6 +310,43 @@ function renderConsult() {
       el('span', { class: 'who', text: p.count ? p.ranges : (p.blocked ? '상담 없음 (공휴일·종일 일정)' : '상담 없음 (모두 다른 일정 또는 신청됨)') })));
   });
 }
+
+/* ───── 질문 게시판 ───── */
+let questions = null;
+async function loadQuestions() { questions = await api('adminQuestions'); renderQuestions(); }
+function renderQuestions() {
+  const box = $('#qList'); box.textContent = '';
+  $('#qPending').textContent = questions.pending ? '(답변 대기 ' + questions.pending + '건)' : '';
+  const items = questions.questions.filter(q => !$('#qOnlyPending').checked || q.status === '접수');
+  if (!items.length) box.append(el('div', { class: 'hint', style: 'text-align:center', text: $('#qOnlyPending').checked ? '답변 대기 중인 질문이 없습니다.' : '질문이 없습니다.' }));
+  items.forEach(q => {
+    const done = q.status === '답변완료';
+    const wrap = el('div', { class: 'srow', style: 'display:block' },
+      el('div', { style: 'font-weight:700', text: q.title + '  ' }),
+      el('div', { class: 'hint', text: q.date + ' · ' + q.name + ' (' + q.sid + ') · ' + q.course + ' · ' + (q.open ? '전체 공개' : '교수님께만') + ' · ' + (done ? '답변 완료' : '답변 대기') }),
+      el('div', { style: 'white-space:pre-wrap;word-break:break-word;margin:6px 0', text: q.content }));
+    const ta = el('textarea', { style: 'min-height:90px', maxlength: '5000', placeholder: '답변을 입력하세요.' });
+    ta.value = q.answer;
+    const mail = el('input', { type: 'checkbox' }); mail.checked = !done;
+    const btn = el('button', { type: 'button', text: done ? '답변 수정' : '답변 등록' });
+    const del = el('button', { class: 'danger', type: 'button', text: '질문 삭제' });
+    btn.onclick = async () => {
+      if (!ta.value.trim()) return alert('답변을 입력해 주세요.');
+      btn.disabled = true;
+      try {
+        const r = await api('adminAnswer', { id: q.id, answer: ta.value, sendMail: mail.checked });
+        await loadQuestions(); say('#qMsg', '답변을 등록했습니다.' + (mail.checked ? (r.mailed ? ' 질문자에게 메일을 보냈습니다.' : ' (메일은 보내지 못했습니다.)') : ''), 'ok'); await refreshQuota();
+      } catch (e) { alert(e.message); btn.disabled = false; }
+    };
+    del.onclick = async () => {
+      if (!confirm('"' + q.title + '" 질문을 삭제할까요? 학생 화면에서도 사라집니다.')) return;
+      try { await api('adminQuestionDelete', { id: q.id }); await loadQuestions(); } catch (e) { alert(e.message); }
+    };
+    wrap.append(ta, el('label', { class: 'check', style: 'margin:6px 0' }, mail, document.createTextNode(' 답변을 질문자에게 이메일로 알림')), el('div', { class: 'row', style: 'justify-content:flex-start' }, btn, del));
+    box.append(wrap);
+  });
+}
+$('#qOnlyPending').onchange = () => questions && renderQuestions();
 async function refreshQuota() { try { info = await api('adminInfo'); render(); } catch (_) {} }
 $('#showPast').onchange = renderConsult;
 $('#btnWinAdd').onclick = async function () {
