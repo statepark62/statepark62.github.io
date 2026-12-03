@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231c2333%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2213%22%20width%3D%2234%22%20height%3D%2240%22%20rx%3D%224%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%2226%22%20width%3D%2222%22%20height%3D%223.5%22%20rx%3D%221.75%22%20fill%3D%22%239db5f0%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%2233%22%20width%3D%2222%22%20height%3D%223.5%22%20rx%3D%221.75%22%20fill%3D%22%239db5f0%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%2240%22%20width%3D%2214%22%20height%3D%223.5%22%20rx%3D%221.75%22%20fill%3D%22%239db5f0%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2213%22%20r%3D%225.5%22%20fill%3D%22%23f5a623%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E">
 <title>수강생 게시판 - 관리자</title>
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--ink:#1c2333;--sub:#5a6578;--line:#e1e6f0;--pri:#2a5bd7;--pri-d:#1d44a8;--warn:#b42318;--ok:#0b7a3b;--chip:#e8eefc}
@@ -42,12 +43,19 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
 .item h3{margin:4px 0 6px;font-size:21px}
 .item .body{white-space:pre-wrap;word-break:break-word;color:#2a3246;max-height:9em;overflow:auto}
 .hidden{display:none}
+.logo{display:block;margin:0 auto 4px;width:64px;height:64px}
+.toplink{text-align:center;margin:0 0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:600;border-radius:10px;padding:12px 22px;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--pri);border:1px solid var(--pri)}
+.btn.ghost:hover{background:var(--chip)}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <svg class="logo" role="img" aria-label="수강생 게시판 아이콘" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1c2333"/><rect x="15" y="13" width="34" height="40" rx="4" fill="#fff"/><rect x="21" y="26" width="22" height="3.5" rx="1.75" fill="#9db5f0"/><rect x="21" y="33" width="22" height="3.5" rx="1.75" fill="#9db5f0"/><rect x="21" y="40" width="14" height="3.5" rx="1.75" fill="#9db5f0"/><circle cx="32" cy="13" r="5.5" fill="#f5a623" stroke="#fff" stroke-width="2"/></svg>
   <h1>관리자</h1>
   <p class="sub">공지 작성 · 이메일 발송</p>
+  <p class="toplink"><a class="btn ghost" href="index.html" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>게시판 보기 (새 창)</a></p>
 
   <section id="login" class="card login">
     <label for="pw">관리자 비밀번호</label>
