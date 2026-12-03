@@ -142,7 +142,7 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
 
     <div class="card t t-qa">
       <h2 data-ic="💬">질문 게시판 <span id="qPending" class="hint"></span></h2>
-      <div class="hint" style="text-align:center">학생이 남긴 질문입니다. 답변을 쓰면 질문자에게 메일이 가고, '전체 공개' 질문은 다른 수강생도 볼 수 있습니다(이름은 숨김).</div>
+      <div class="hint" style="text-align:center">로그인 없이 누구나 남긴 질문입니다. 이메일을 남긴 질문은 답변을 쓰면 메일이 가고, '전체 공개' 질문은 다른 수강생도 볼 수 있습니다(이름은 숨김).</div>
       <label class="check"><input type="checkbox" id="qOnlyPending" checked> 답변 대기 질문만 보기</label>
       <div id="qList" style="margin-top:10px"></div>
       <div id="qMsg" class="msg"></div>
@@ -364,11 +364,11 @@ function renderQuestions() {
     const done = q.status === '답변완료';
     const wrap = el('div', { class: 'srow', style: 'display:block' },
       el('div', { style: 'font-weight:700', text: q.title + '  ' }),
-      el('div', { class: 'hint', text: q.date + ' · ' + q.name + ' (' + q.sid + ') · ' + q.course + ' · ' + (q.open ? '전체 공개' : '교수님께만') + ' · ' + (done ? '답변 완료' : '답변 대기') }),
+      el('div', { class: 'hint', text: q.date + ' · ' + q.name + (q.email ? ' <' + q.email + '>' : '') + ' · ' + q.course + ' · ' + (q.open ? '전체 공개' : '교수님께만') + ' · ' + (done ? '답변 완료' : '답변 대기') }),
       el('div', { style: 'white-space:pre-wrap;word-break:break-word;margin:6px 0', text: q.content }));
     const ta = el('textarea', { style: 'min-height:90px', maxlength: '5000', placeholder: '답변을 입력하세요.' });
     ta.value = q.answer;
-    const mail = el('input', { type: 'checkbox' }); mail.checked = !done;
+    const mail = el('input', { type: 'checkbox' }); mail.checked = !done && !!q.email; mail.disabled = !q.email;
     const btn = el('button', { type: 'button', text: done ? '답변 수정' : '답변 등록' });
     const del = el('button', { class: 'danger', type: 'button', text: '질문 삭제' });
     btn.onclick = async () => {
@@ -383,7 +383,7 @@ function renderQuestions() {
       if (!confirm('"' + q.title + '" 질문을 삭제할까요? 학생 화면에서도 사라집니다.')) return;
       try { await api('adminQuestionDelete', { id: q.id }); await loadQuestions(); } catch (e) { alert(e.message); }
     };
-    wrap.append(ta, el('label', { class: 'check', style: 'margin:6px 0' }, mail, document.createTextNode(' 답변을 질문자에게 이메일로 알림')), el('div', { class: 'row', style: 'justify-content:flex-start' }, btn, del));
+    wrap.append(ta, el('label', { class: 'check', style: 'margin:6px 0' }, mail, document.createTextNode(q.email ? ' 답변을 질문자에게 이메일로 알림' : ' (이메일을 남기지 않은 질문이라 알림 메일은 보낼 수 없습니다)')), el('div', { class: 'row', style: 'justify-content:flex-start' }, btn, del));
     box.append(wrap);
   });
 }
