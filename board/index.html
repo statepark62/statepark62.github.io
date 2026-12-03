@@ -17,7 +17,7 @@ h1{text-align:center;font-size:clamp(30px,5vw,46px);margin:14px 0 6px;letter-spa
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 28px;box-shadow:0 2px 10px rgba(20,40,90,.05)}
 select{width:100%;font:inherit;padding:12px 14px;border:1px solid #c6cddd;border-radius:10px;background:#fff}
 select:focus{outline:2px solid var(--pri);border-color:var(--pri)}
-button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:3px 11px;font-size:14px;line-height:1.5;background:var(--pri);color:#fff;cursor:pointer}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:6px 16px;font-size:17px;line-height:1.5;background:var(--pri);color:#fff;cursor:pointer}
 button:disabled{background:#c9cfdc;color:#fff;cursor:not-allowed}
 .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:6px 0 24px}
 .list{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(20,40,90,.05);overflow:hidden}
@@ -34,7 +34,7 @@ button:disabled{background:#c9cfdc;color:#fff;cursor:not-allowed}
 .body{white-space:pre-wrap;word-break:break-word;padding:6px 26px 22px 26px;background:#f7f9fe}
 .item:not(.open) .body{display:none}
 .pager{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin:22px 0 4px}
-.pager button{background:#fff;color:var(--pri);border:1px solid #c6cddd;padding:3px 11px;min-width:32px;font-weight:600}
+.pager button{background:#fff;color:var(--pri);border:1px solid #c6cddd;padding:6px 16px;min-width:42px;font-weight:600}
 .pager button:hover:not(:disabled){background:var(--chip)}
 .pager button.cur{background:var(--pri);color:#fff;border-color:var(--pri)}
 .pager button:disabled{background:#f1f3f8;color:#a3abbb;border-color:#e1e6f0}
@@ -46,7 +46,7 @@ button:disabled{background:#c9cfdc;color:#fff;cursor:not-allowed}
 .empty,.msg{text-align:center;color:var(--sub);padding:40px 0}
 .msg.err{color:var(--warn)}
 .logo{display:block;margin:0 auto 4px;width:64px;height:64px}
-.btn{display:inline-block;font:inherit;font-weight:600;border-radius:8px;padding:3px 11px;font-size:14px;background:var(--pri);color:#fff;text-decoration:none}
+.btn{display:inline-block;font:inherit;font-weight:600;border-radius:10px;padding:6px 16px;font-size:17px;background:var(--pri);color:#fff;text-decoration:none}
 .btn:hover{background:var(--pri-d)}
 .btn.c{background:#0b7a3b}.btn.c:hover{background:#086130}
 .btn.q{background:#b45309}.btn.q:hover{background:#8f4207}
@@ -62,7 +62,7 @@ button:disabled{background:#c9cfdc;color:#fff;cursor:not-allowed}
 .cc{flex:none;color:var(--pri);font-size:16px;font-weight:600;white-space:nowrap}
 .ctext{white-space:pre-wrap;word-break:break-word}
 .cbar{white-space:normal;margin-top:14px}
-.cbtn{font:inherit;font-size:14px;font-weight:600;padding:3px 11px;border-radius:999px;background:#fff;color:var(--pri);border:1px solid var(--pri);cursor:pointer}
+.cbtn{font:inherit;font-size:17px;font-weight:600;padding:6px 16px;border-radius:999px;background:#fff;color:var(--pri);border:1px solid var(--pri);cursor:pointer}
 .cbtn:hover{background:var(--tl,#e8eefc)}
 .cbtn[aria-expanded=true]{background:var(--pri);color:#fff}
 .cm{white-space:normal;margin-top:18px;padding-top:14px;border-top:2px dashed var(--tl,#cfdcfa)}
@@ -89,10 +89,10 @@ button:disabled{background:#c9cfdc;color:#fff;cursor:not-allowed}
 @keyframes bs{to{transform:rotate(360deg)}}
 /* 새로고침 버튼 */
 .card,.list{position:relative}
-.rf{position:absolute;top:16px;right:16px;padding:3px 11px;font-size:14px;font-weight:600;line-height:1.4;background:#fff!important;color:var(--tc,#2a5bd7)!important;border:1px solid var(--tc,#2a5bd7)!important;border-radius:999px;cursor:pointer;z-index:2}
+.rf{position:absolute;top:16px;right:16px;padding:6px 16px;font-size:17px;font-weight:600;line-height:1.4;background:#fff!important;color:var(--tc,#2a5bd7)!important;border:1px solid var(--tc,#2a5bd7)!important;border-radius:999px;cursor:pointer;z-index:2}
 .rf:hover:not(:disabled){background:var(--tl,#e8eefc)!important;filter:none!important}
 .rf:disabled{opacity:.55;cursor:progress}
-.rf.inline{position:static;display:inline-block;padding:3px 11px;font-size:14px;border-radius:999px}
+.rf.inline{position:static;display:inline-block;padding:6px 16px;font-size:17px;border-radius:999px}
 @media(max-width:700px){.rf:not(.inline){position:static;display:block;margin:0 0 10px auto}}
 </style>
 </head>
