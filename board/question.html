@@ -62,14 +62,18 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
 .radios label{font-weight:500;margin:0;display:flex;gap:10px;align-items:flex-start}
 .radios input{width:auto;margin-top:6px}
 .more{display:block;margin:12px auto 0}
+.more.hidden{display:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:700px){.two{grid-template-columns:1fr}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .note{background:#eef3ff;border:1px solid #cfdcfa;border-radius:12px;padding:12px 18px;margin-top:16px;text-align:left;font-size:17px}
 .codebox{background:#fff8e6;border:1px solid #f0d58a;border-radius:12px;padding:16px 20px;margin-top:14px;text-align:center}
 .codebox .code{font-size:34px;font-weight:800;letter-spacing:6px;color:#8a4b00;margin:6px 0;font-family:"Consolas","D2Coding",monospace;user-select:all}
-.lookup{display:flex;gap:10px;max-width:520px;margin:12px auto 6px}
-.lookup input{flex:1}
+.qsearch{display:grid;grid-template-columns:1fr 160px 190px;gap:10px;margin:10px 0 4px}
+.qsearch input,.qsearch select{margin:0}
+.qcount{color:var(--sub);font-size:16.5px;text-align:center;margin:8px 0 2px}
+mark{background:#fff1a8;color:inherit;border-radius:3px;padding:0 1px}
+@media(max-width:700px){.qsearch{grid-template-columns:1fr}}
 /* 처리 중 표시: 서버 응답을 기다리는 동안 화면을 잠가 중복 클릭·다른 작업을 막습니다 */
 #busy{position:fixed;inset:0;z-index:9999;background:rgba(244,246,251,.78);display:none;align-items:center;justify-content:center;cursor:progress}
 #busy.on{display:flex}
@@ -110,7 +114,14 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
 
     <div class="card">
       <h2>질문과 답변</h2>
+      <div class="qsearch">
+        <input id="qs" type="search" maxlength="50" placeholder="제목·내용·답변에서 검색" aria-label="질문 검색">
+        <select id="qsCourse" aria-label="과목 필터"><option value="">모든 과목</option></select>
+        <select id="qsStatus" aria-label="답변 여부 필터"><option value="">상태 전체</option><option value="done">답변 완료</option><option value="wait">답변 대기</option></select>
+      </div>
+      <div id="qCount" class="qcount"></div>
       <div id="otherList"></div>
+      <button id="btnMore" class="more hidden">더 보기</button>
       <div id="delMsg" class="msg"></div>
     </div>
   </section>
@@ -119,6 +130,7 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbxsFf5DMwNEWFWORE0T-Zgn8Fzx_paQ1a0dZXYGCuwDeta3UFNK7myRB83m_9WUJNiHlA/exec';
 const $ = s => document.querySelector(s);
+const PAGE_SIZE_ = 10;
 const WD = ['일', '월', '화', '수', '목', '금', '토'];
 
 function el(tag, attrs, ...kids) {
@@ -182,27 +194,63 @@ function dayLabel(d) {
   return m + '월 ' + dd + '일 (' + WD[new Date(Date.UTC(y, m - 1, dd, 12)).getUTCDay()] + ')';
 }
 
-let data = null;
-
-function qItem(q) {
-  const t = el('div', { class: 'qt', text: q.title });
+let data = null, shown = PAGE_SIZE_;
+function hl(text, kw) {                       // 검색어 강조 (textContent 기반이라 안전)
+  const f = document.createDocumentFragment();
+  if (!kw) { f.append(text); return f; }
+  const low = text.toLowerCase(); let i = 0, j;
+  while ((j = low.indexOf(kw, i)) >= 0) {
+    f.append(text.slice(i, j)); f.append(el('mark', { text: text.slice(j, j + kw.length) })); i = j + kw.length;
+  }
+  f.append(text.slice(i)); return f;
+}
+function qItem(q, kw) {
+  const t = el('div', { class: 'qt' }); t.append(hl(q.title, kw));
   t.append(el('span', { class: 'badge ' + (q.status === '답변완료' ? 'd' : 'p'), text: q.status === '답변완료' ? '답변 완료' : '답변 대기' }));
-  const box = el('div', { class: 'qitem' }, t,
-    el('div', { class: 'qmeta', text: q.date + ' · ' + q.course + ' · 익명' }),
-    el('div', { class: 'qbody', text: q.content }));
-  if (q.answer) box.append(el('div', { class: 'ans' }, el('b', { text: '교수님 답변' }), el('span', { class: 'qmeta', text: '  ' + q.answeredAt }), document.createElement('br'), q.answer));
-  else box.append(el('div', { class: 'wait', text: '아직 답변이 없습니다.' }));
+  const body = el('div', { class: 'qbody' }); body.append(hl(q.content, kw));
+  const box = el('div', { class: 'qitem' }, t, el('div', { class: 'qmeta', text: q.date + ' · ' + q.course + ' · 익명' }), body);
+  if (q.answer) {
+    const a = el('div', { class: 'ans' }, el('b', { text: '교수님 답변' }), el('span', { class: 'qmeta', text: '  ' + q.answeredAt }), document.createElement('br'));
+    a.append(hl(q.answer, kw)); box.append(a);
+  } else box.append(el('div', { class: 'wait', text: '아직 답변이 없습니다.' }));
   return box;
+}
+function filtered() {
+  const kw = $('#qs').value.trim().toLowerCase(), c = $('#qsCourse').value, st = $('#qsStatus').value;
+  return { kw, list: data.questions.filter(q => {
+    if (c && q.course !== c) return false;
+    if (st === 'done' && q.status !== '답변완료') return false;
+    if (st === 'wait' && q.status === '답변완료') return false;
+    if (kw && (q.title + '\n' + q.content + '\n' + (q.answer || '') + '\n' + q.course).toLowerCase().indexOf(kw) < 0) return false;
+    return true;
+  }) };
+}
+function renderList() {
+  const { kw, list } = filtered();
+  const ol = $('#otherList'); ol.textContent = '';
+  const active = kw || $('#qsCourse').value || $('#qsStatus').value;
+  $('#qCount').textContent = data.questions.length ? (active ? '검색 결과 ' + list.length + '건 (전체 ' + data.questions.length + '건)' : '전체 ' + data.questions.length + '건') : '';
+  if (!list.length) ol.append(el('div', { class: 'empty', text: data.questions.length ? '조건에 맞는 질문이 없습니다.' : '아직 올라온 질문이 없습니다.' }));
+  list.slice(0, shown).forEach(q => ol.append(qItem(q, kw)));
+  $('#btnMore').classList.toggle('hidden', list.length <= shown);
+  if (list.length > shown) $('#btnMore').textContent = '더 보기 (' + (list.length - shown) + '건 남음)';
 }
 function render() {
   const sel = $('#course'); const keep = sel.value; sel.textContent = '';
   data.courses.forEach(c => sel.append(el('option', { value: c, text: c })));
   sel.append(el('option', { value: '기타', text: '기타 (과목 외 질문)' }));
   if (keep) sel.value = keep;
-  const ol = $('#otherList'); ol.textContent = '';
-  if (!data.questions.length) ol.append(el('div', { class: 'empty', text: '아직 올라온 질문이 없습니다.' }));
-  data.questions.forEach(q => ol.append(qItem(q)));
+  const fs = $('#qsCourse'), fk = fs.value; fs.textContent = '';
+  fs.append(el('option', { value: '', text: '모든 과목' }));
+  data.courses.concat(['기타']).forEach(c => fs.append(el('option', { value: c, text: c })));
+  fs.value = fk;
+  shown = PAGE_SIZE_; renderList();
 }
+let qsTimer = null;
+function onFilter() { shown = PAGE_SIZE_; renderList(); }
+$('#qs').oninput = () => { clearTimeout(qsTimer); qsTimer = setTimeout(onFilter, 150); };
+$('#qsCourse').onchange = onFilter; $('#qsStatus').onchange = onFilter;
+$('#btnMore').onclick = () => { shown += PAGE_SIZE_; renderList(); };
 async function refresh() { data = await api('questionPublic'); render(); }
 async function load() {
   try { await refresh(); }
