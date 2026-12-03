@@ -21,6 +21,7 @@ label{display:block;font-weight:600;margin:14px 0 6px}
 input,select,textarea{width:100%;font:inherit;padding:12px 14px;border:1px solid #c6cddd;border-radius:10px;background:#fff}
 textarea{min-height:220px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);border-color:var(--pri)}
+.editbox>select,.editbox>input,.editbox>textarea{margin-top:8px}
 button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:6px 16px;font-size:17px;line-height:1.5;background:var(--pri);color:#fff;cursor:pointer;white-space:nowrap}
 button:hover{background:var(--pri-d)}
 button.ghost{background:#fff;color:var(--pri);border:1px solid var(--pri)}
@@ -234,7 +235,7 @@ const BUSY_TEXT = {
   commentPost: '댓글을 등록하는 중입니다', adminComment: '댓글을 등록하는 중입니다', adminCommentDelete: '댓글을 삭제하는 중입니다',
   adminWindowAdd: '상담 시간을 캘린더에 기록하는 중입니다', adminWindowDelete: '상담 시간을 삭제하는 중입니다', questionPost: '질문을 등록하는 중입니다', questionDelete: '질문을 삭제하는 중입니다',
   adminAnswer: '답변을 등록하는 중입니다', adminQuestionDelete: '질문을 삭제하는 중입니다', adminPost: '공지를 게시하는 중입니다',
-  adminDelete: '공지를 삭제하는 중입니다', requestCode: '인증번호를 보내는 중입니다', verifyCode: '확인하는 중입니다', logout: '로그아웃하는 중입니다'
+  adminDelete: '공지를 삭제하는 중입니다', adminNoticeEdit: '공지를 수정하는 중입니다', requestCode: '인증번호를 보내는 중입니다', verifyCode: '확인하는 중입니다', logout: '로그아웃하는 중입니다'
 };
 const BUSY_WRITE = Object.keys(BUSY_TEXT);
 let busyN = 0, busyTimer = null, busyHide = null;
@@ -306,12 +307,16 @@ function render() {
     };
     const cbtn = el('button', { class: 'ghost sm', type: 'button', 'aria-expanded': 'false' });
     const cpanel = commentPanel(n, cbtn);
+    const ebtn = el('button', { class: 'ghost sm', type: 'button', text: '수정' });
+    const view = el('div', {}, el('h3', { text: n.title }), el('div', { class: 'body', text: n.content }));
+    const form = noticeEditForm(n, () => { form.classList.add('hidden'); view.classList.remove('hidden'); ebtn.disabled = false; });
+    form.classList.add('hidden');
+    ebtn.onclick = () => { form.classList.remove('hidden'); view.classList.add('hidden'); ebtn.disabled = true; };
     list.append(el('div', { class: 'item' },
       el('div', { class: 'meta' }, el('span', { class: 'chip', text: n.target === '전체' ? '전체 공지' : n.target }),
         document.createTextNode(n.date + (n.sent ? ' · 메일 ' + n.sent + '명 발송' : ' · 메일 미발송'))),
-      el('h3', { text: n.title }),
-      el('div', { class: 'body', text: n.content }),
-      el('div', { style: 'margin-top:8px;display:flex;gap:6px;flex-wrap:wrap' }, cbtn, del),
+      view, form,
+      el('div', { style: 'margin-top:8px;display:flex;gap:6px;flex-wrap:wrap' }, cbtn, ebtn, del),
       cpanel));
   });
 }
@@ -517,6 +522,28 @@ $('#wkPrev').onclick = () => loadWeek(shiftDate(wk.monday, -7)).catch(e => say('
 $('#wkNext').onclick = () => loadWeek(shiftDate(wk.monday, 7)).catch(e => say('#wkErr', e.message, 'err'));
 $('#wkToday').onclick = () => { wk.monday = ''; loadWeek().catch(e => say('#wkErr', e.message, 'err')); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && (wk.sel || wk.pend)) clearSel(); });
+
+/* ───── 등록된 공지 수정 ───── */
+function noticeEditForm(n, close) {
+  const sel = el('select', { 'aria-label': '대상' });
+  sel.append(el('option', { value: '전체', text: '선택 안 함 (전체 공지)' }));
+  info.courses.forEach(c => sel.append(el('option', { value: c.name, text: c.name + ' 공지' })));
+  sel.value = n.target;
+  const ti = el('input', { type: 'text', maxlength: '100', value: n.title, 'aria-label': '제목' });
+  const co = el('textarea', { 'aria-label': '내용', style: 'min-height:140px' }); co.value = n.content;
+  const msg = el('div', { class: 'msg' });
+  const save = el('button', { type: 'button', class: 'sm', text: '저장' }), cancel = el('button', { type: 'button', class: 'ghost sm', text: '취소' });
+  save.onclick = async () => {
+    if (!ti.value.trim()) return say(msg, '제목을 입력해 주세요.', 'err');
+    if (!co.value.trim()) return say(msg, '내용을 입력해 주세요.', 'err');
+    try { await api('adminNoticeEdit', { id: n.id, target: sel.value, title: ti.value, content: co.value }); await load(); }
+    catch (e) { say(msg, e.message, 'err'); }
+  };
+  cancel.onclick = () => { ti.value = n.title; co.value = n.content; sel.value = n.target; say(msg, ''); close(); };
+  return el('div', { class: 'editbox', style: 'margin-top:8px' },
+    el('div', { class: 'hint', text: '수정해도 메일은 다시 발송되지 않습니다.' }), sel, ti, co,
+    el('div', { style: 'display:flex;gap:6px;margin-top:6px' }, save, cancel), msg);
+}
 
 /* ───── 공지별 댓글 (등록된 공지의 "댓글" 버튼) ───── */
 function commentPanel(n, btn) {
