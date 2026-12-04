@@ -193,7 +193,7 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
   </section>
 </div>
 
-<div class="hint" id="ver" style="text-align:center;margin:18px 0 28px;font-size:14px">화면 버전 2026-12-04 · 응답 제한 45초 · 달력 저장 1시간</div>
+<div class="hint" id="ver" style="text-align:center;margin:18px 0 28px;font-size:14px">화면 버전 2026-12-04 · 응답 제한 45초 · 달력 시트 저장 1시간</div>
 
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbxsFf5DMwNEWFWORE0T-Zgn8Fzx_paQ1a0dZXYGCuwDeta3UFNK7myRB83m_9WUJNiHlA/exec';
@@ -403,7 +403,7 @@ function renderConsult() {
   say('#consultWarn', c.warnings.concat(c.calendarError ? [c.calendarError] : []).join('\n'), 'err');
   $('#consultWarn').style.whiteSpace = 'pre-wrap';
 
-  $('#wHint').textContent = '달력 한 칸이 1시간입니다. 칸을 눌러 시작, 다른 칸을 눌러 끝을 정하면 1시간 단위로 상담 시간이 만들어집니다. 구글 캘린더 내용은 로그인 속도를 위해 최대 1시간 저장해 둡니다. 구글 캘린더에서 직접 고쳤다면 오른쪽 위 🔄 새로고침을 눌러 주세요. 추가한 시간은 \'상담가능\' 캘린더에 기록됩니다.';
+  $('#wHint').textContent = '달력 한 칸이 1시간입니다. 칸을 눌러 시작, 다른 칸을 눌러 끝을 정하면 1시간 단위로 상담 시간이 만들어집니다. 구글 캘린더 내용은 로그인 속도를 위해 시트의 \'달력저장\' 탭에 최대 1시간 저장해 둡니다. 구글 캘린더에서 직접 고쳤다면 오른쪽 위 🔄 새로고침을 눌러 주세요. 추가한 시간은 \'상담가능\' 캘린더에 기록됩니다.';
   const list = $('#bookList'); list.textContent = '';
   const today = todayStr();
   const items = c.bookings.filter(s => s.date >= today);   // 지난 상담은 시트에만 남김
