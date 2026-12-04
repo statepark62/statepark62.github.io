@@ -193,6 +193,8 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
   </section>
 </div>
 
+<div class="hint" id="ver" style="text-align:center;margin:18px 0 28px;font-size:14px">화면 버전 2026-12-04 · 응답 제한 45초 · 달력 저장 1시간</div>
+
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbxsFf5DMwNEWFWORE0T-Zgn8Fzx_paQ1a0dZXYGCuwDeta3UFNK7myRB83m_9WUJNiHlA/exec';
 const PW_KEY = 'sb_admin_pw';           // 탭을 닫으면 사라지는 sessionStorage 사용
@@ -388,10 +390,10 @@ function dayLabel(d) {
 function todayStr() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());   // yyyy-mm-dd
 }
-async function loadConsult() {
-  const weekReq = fetchWeek();                 // 상담 목록과 주간 달력을 동시에 요청
+async function loadConsult(fresh) {
+  const weekReq = fetchWeek(undefined, fresh);   // 상담 목록과 주간 달력을 동시에 요청 (fresh: 저장된 달력 내용을 건너뛰고 새로 읽기)
   weekReq.catch(() => {});
-  consult = await api('adminConsult');
+  consult = await api('adminConsult', fresh ? { fresh: true } : {});
   renderConsult();
   try { applyWeek(await weekReq); } catch (e) { say('#wkErr', '주간 달력을 불러오지 못했습니다. ' + e.message, 'err'); }
 }
@@ -401,7 +403,7 @@ function renderConsult() {
   say('#consultWarn', c.warnings.concat(c.calendarError ? [c.calendarError] : []).join('\n'), 'err');
   $('#consultWarn').style.whiteSpace = 'pre-wrap';
 
-  $('#wHint').textContent = '달력 한 칸이 1시간입니다. 칸을 눌러 시작, 다른 칸을 눌러 끝을 정하면 1시간 단위로 상담 시간이 만들어집니다. 추가한 시간은 \'상담가능\' 캘린더에 기록됩니다.';
+  $('#wHint').textContent = '달력 한 칸이 1시간입니다. 칸을 눌러 시작, 다른 칸을 눌러 끝을 정하면 1시간 단위로 상담 시간이 만들어집니다. 구글 캘린더 내용은 로그인 속도를 위해 최대 1시간 저장해 둡니다. 구글 캘린더에서 직접 고쳤다면 오른쪽 위 🔄 새로고침을 눌러 주세요. 추가한 시간은 \'상담가능\' 캘린더에 기록됩니다.';
   const list = $('#bookList'); list.textContent = '';
   const today = todayStr();
   const items = c.bookings.filter(s => s.date >= today);   // 지난 상담은 시트에만 남김
@@ -451,7 +453,7 @@ const wk = { monday: '', data: null, sel: null, hover: null, pend: null, STEP: 6
 const WKD = ['일', '월', '화', '수', '목', '금', '토'];
 const hmText = m => ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2);
 const mdText = d => { const p = d.split('-'); return Number(p[1]) + '/' + Number(p[2]) + '(' + WKD[new Date(Date.UTC(+p[0], p[1] - 1, +p[2], 12)).getUTCDay()] + ')'; };
-function fetchWeek(start) { return api('adminWeek', (start || wk.monday) ? { start: start || wk.monday } : {}); }
+function fetchWeek(start, fresh) { return api('adminWeek', Object.assign((start || wk.monday) ? { start: start || wk.monday } : {}, fresh ? { fresh: true } : {})); }
 async function loadWeek(start) { applyWeek(await fetchWeek(start)); }
 function applyWeek(d) {
   wk.data = d; wk.monday = d.monday; wk.sel = wk.hover = wk.pend = null;
@@ -646,7 +648,7 @@ $('#qOnlyPending').onchange = () => questions && renderQuestions();
 async function refreshQuota() { try { info = await api('adminInfo'); render(); } catch (_) {} }
 const reloadInfo = async () => { info = await api('adminInfo'); render(); };
 addRefresh($('#stats').closest('.card'), reloadInfo);
-addRefresh($('#bookList').closest('.card'), loadConsult);
+addRefresh($('#bookList').closest('.card'), () => loadConsult(true));
 addRefresh($('#qList').closest('.card'), loadQuestions);
 addRefresh($('#list').closest('.card'), reloadInfo);
 </script>
