@@ -194,6 +194,20 @@ td:first-child{font-weight:700;white-space:nowrap}
   </div>
 
   <div class="card">
+    <h2>(선택) 휴대폰 알림 켜기</h2>
+    <p>새 공지와 교수님 댓글을 수강생 휴대폰에 바로 알려 주는 기능입니다. 설정하지 않아도 게시판은 그대로 동작하며, 무료입니다.</p>
+    <ol>
+      <li><b>onesignal.com</b>에 가입하고 새 앱을 만듭니다. 플랫폼은 <b>Web</b>, 방식은 <b>Typical Site(Custom Code)</b>를 고릅니다.</li>
+      <li><b>Site URL</b>에는 도메인까지만(예: <code>https://statepark62.github.io</code>) 적습니다.</li>
+      <li><b>Settings → Keys &amp; IDs</b>의 <b>App ID</b>와 <b>REST API Key</b>를 Apps Script 스크립트 속성 <code>ONESIGNAL_APP_ID</code>, <code>ONESIGNAL_API_KEY</code>에 넣습니다.</li>
+      <li><code>OneSignalSDKWorker.js</code>와 <code>manifest.webmanifest</code>를 <code>index.html</code>과 같은 폴더에 올립니다.</li>
+      <li>편집기에서 <code>setup</code>을 다시 실행해 <b>외부 서비스 접속 권한을 승인</b>하고, <b>새 버전으로 다시 배포</b>합니다.</li>
+      <li>관리자 페이지 새 공지 작성에 "휴대폰 알림(푸시)도 보내기"가 켜져 있으면 끝입니다.</li>
+    </ol>
+    <div class="note ok">학생은 첫 화면의 <b>🔔 새 공지 알림 받기</b>를 한 번 누르면 됩니다. 아이폰은 사파리에서 <b>공유 버튼 → 홈 화면에 추가</b>로 설치한 아이콘으로 열어야 알림을 켤 수 있습니다(iOS 16.4 이상).</div>
+  </div>
+
+  <div class="card">
     <h2>자주 겪는 문제</h2>
     <table>
       <tr><th>증상</th><th>확인할 것</th></tr>

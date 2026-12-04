@@ -6,6 +6,8 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%232a5bd7%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2213%22%20width%3D%2234%22%20height%3D%2240%22%20rx%3D%224%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%2226%22%20width%3D%2222%22%20height%3D%223.5%22%20rx%3D%221.75%22%20fill%3D%22%239db5f0%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%2233%22%20width%3D%2222%22%20height%3D%223.5%22%20rx%3D%221.75%22%20fill%3D%22%239db5f0%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%2240%22%20width%3D%2214%22%20height%3D%223.5%22%20rx%3D%221.75%22%20fill%3D%22%239db5f0%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2213%22%20r%3D%225.5%22%20fill%3D%22%23f5a623%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E">
 <link rel="alternate icon" href="icons/favicon.ico">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2a5bd7">
 <title>수강생 게시판</title>
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--ink:#1c2333;--sub:#5a6578;--line:#e1e6f0;--pri:#2a5bd7;--pri-d:#1d44a8;--warn:#b42318;--chip:#e8eefc;--all:#fdf0d5;--all-ink:#7a4b00}
@@ -94,6 +96,9 @@ button:disabled{background:#c9cfdc;color:#fff;cursor:not-allowed}
 .rf:disabled{opacity:.55;cursor:progress}
 .rf.inline{position:static;display:inline-block;padding:6px 16px;font-size:17px;border-radius:999px}
 @media(max-width:700px){.rf:not(.inline){position:static;display:block;margin:0 0 10px auto}}
+#pushBox{text-align:center;margin:0 0 14px}
+#pushBtn.on{background:#fff;color:var(--pri);border:1px solid var(--pri)}
+#pushHint{font-size:15.5px;color:var(--sub);margin-top:6px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -106,6 +111,7 @@ button:disabled{background:#c9cfdc;color:#fff;cursor:not-allowed}
     <a class="btn c" href="consult.html">🗓️ 상담 신청</a>
     <a class="btn q" href="question.html">✍️ 질문하기</a>
   </div>
+  <div id="pushBox" class="hidden"><button type="button" id="pushBtn">🔔 새 공지 알림 받기</button><div id="pushHint"></div></div>
   <div id="list"><div class="msg">불러오는 중...</div></div>
   <div id="pager" class="pager"></div>
   <div id="count" class="count"></div>
@@ -298,10 +304,58 @@ async function load(fresh) {
     const data = await api('publicBoard', fresh ? { fresh: true } : {});
     notices = data.notices;
     render();
+    setupPush(data.push);
   } catch (e) {
     $('#list').textContent = '';
     $('#list').append(el('div', { class: 'msg err', text: '공지를 불러오지 못했습니다. ' + e.message }));
   }
+}
+/* ───── 휴대폰 알림(웹 푸시, OneSignal) ───── */
+let pushInit = false;
+function setupPush(cfg) {
+  if (!cfg || !cfg.appId || pushInit) return;
+  pushInit = true;
+  const box = $('#pushBox'), btn = $('#pushBtn'), hint = $('#pushHint');
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+  if (isIOS && !standalone) {   // 아이폰은 홈 화면에 설치한 앱에서만 푸시를 받을 수 있습니다
+    box.classList.remove('hidden'); btn.classList.add('hidden');
+    hint.textContent = '아이폰에서 알림을 받으려면 사파리 아래 공유 버튼(□↑) → "홈 화면에 추가"로 설치한 뒤, 그 아이콘으로 열어 주세요.';
+    return;
+  }
+  if (!window.isSecureContext || !('serviceWorker' in navigator) || !('Notification' in window)) return;
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  const sc = document.createElement('script');
+  sc.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js'; sc.defer = true; sc.onerror = () => {};
+  document.head.append(sc);
+  window.OneSignalDeferred.push(async function (OS) {
+    try {
+      const dir = location.pathname.replace(/[^/]*$/, '');
+      await OS.init({ appId: cfg.appId, serviceWorkerPath: dir + 'OneSignalSDKWorker.js', serviceWorkerParam: { scope: dir }, notifyButton: { enable: false } });
+      if (!OS.Notifications.isPushSupported()) return;
+      box.classList.remove('hidden');
+      const upd = () => {
+        const denied = window.Notification && Notification.permission === 'denied';
+        const on = !!(OS.Notifications.permission && OS.User.PushSubscription.optedIn);
+        btn.textContent = on ? '🔔 알림 켜짐 (누르면 끄기)' : '🔔 새 공지 알림 받기';
+        btn.classList.toggle('on', on); btn.disabled = false;
+        hint.textContent = on ? '새 공지가 올라오면 휴대폰으로 알려 드립니다.'
+          : denied ? '이 브라우저에서 알림이 차단되어 있습니다. 주소창의 자물쇠 → 알림 → 허용으로 바꾼 뒤 다시 눌러 주세요.'
+          : '새 공지가 올라오면 바로 알려 드립니다.';
+      };
+      btn.onclick = async () => {
+        btn.disabled = true;
+        try {
+          if (OS.Notifications.permission && OS.User.PushSubscription.optedIn) await OS.User.PushSubscription.optOut();
+          else { await OS.Notifications.requestPermission(); if (OS.Notifications.permission) await OS.User.PushSubscription.optIn(); }
+        } catch (e) {}
+        upd();
+      };
+      OS.User.PushSubscription.addEventListener('change', upd);
+      OS.Notifications.addEventListener('permissionChange', upd);
+      upd();
+    } catch (e) { /* 알림 서비스에 연결하지 못하면 버튼을 보이지 않습니다 */ }
+  });
 }
 load();
 addRefresh(document.querySelector('.actions'), () => load(true).then(() => { if (document.querySelector('#list .msg.err')) throw new Error('불러오지 못했습니다.'); }), true);

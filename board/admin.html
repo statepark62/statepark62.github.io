@@ -150,6 +150,8 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
       <label for="content">내용</label>
       <textarea id="content" maxlength="5000"></textarea>
       <label class="check"><input type="checkbox" id="sendMail" checked> 이메일로도 발송</label>
+      <label class="check"><input type="checkbox" id="sendPush" checked> 휴대폰 알림(푸시)도 보내기</label>
+      <div class="hint" id="pushHint"></div>
       <div class="row"><button id="btnPost">게시하기</button></div>
       <div id="postMsg" class="msg"></div>
     </div>
@@ -290,6 +292,9 @@ function render() {
   );
   info.courses.forEach(c => st.append(el('div', { class: 'stat' }, el('b', { text: String(c.count) }), document.createTextNode(c.name))));
 
+  const pr = !!info.pushReady, pc = $('#sendPush');
+  pc.disabled = !pr; if (!pr) pc.checked = false;
+  $('#pushHint').textContent = pr ? '알림을 켠 수강생에게만 전달됩니다. (이메일과 별개이며, 메일 한도를 쓰지 않습니다.)' : '푸시 알림은 아직 설정되지 않았습니다. 설치 안내의 "휴대폰 알림" 항목을 참고하세요.';
   const prev = $('#target').value;
   const sel = $('#target'); sel.textContent = '';
   sel.append(el('option', { value: '전체', text: '선택 안 함 (전체 공지)' }));
@@ -325,8 +330,11 @@ async function load() {
   $('#login').classList.add('hidden');
   $('#panel').classList.remove('hidden');
   render();
-  await loadConsult();
-  try { await loadQuestions(); } catch (e) { say('#qMsg', e.message, 'err'); }
+  // 나머지(상담·주간 달력·질문)는 동시에 요청하고, 오는 대로 화면에 채웁니다.
+  await Promise.all([
+    loadConsult(),
+    loadQuestions().catch(e => say('#qMsg', e.message, 'err'))
+  ]);
 }
 
 $('#btnLogin').onclick = async function () {
@@ -342,19 +350,19 @@ $('#btnLogout').onclick = () => { sessionStorage.removeItem(PW_KEY); location.re
 
 $('#btnPost').onclick = async function () {
   const target = $('#target').value, title = $('#title').value.trim(), content = $('#content').value.trim();
-  const sendMail = $('#sendMail').checked;
+  const sendMail = $('#sendMail').checked, push = !!(info && info.pushReady && $('#sendPush').checked);
   if (!title || !content) return say('#postMsg', '제목과 내용을 모두 입력해 주세요.', 'err');
   const n = recipientCount();
   const q = sendMail
-    ? '[' + (target === '전체' ? '전체 공지' : target) + '] ' + n + '명에게 이메일을 발송하고 게시합니다.\n\n제목: ' + title + '\n\n진행할까요?'
-    : '이메일 발송 없이 게시판에만 올립니다.\n\n제목: ' + title + '\n\n진행할까요?';
+    ? '[' + (target === '전체' ? '전체 공지' : target) + '] ' + n + '명에게 이메일을 발송하고 게시합니다.' + (push ? '\n휴대폰 알림도 보냅니다.' : '') + '\n\n제목: ' + title + '\n\n진행할까요?'
+    : '이메일 발송 없이 게시판에만 올립니다.' + (push ? '\n휴대폰 알림은 보냅니다.' : '') + '\n\n제목: ' + title + '\n\n진행할까요?';
   if (!confirm(q)) return;
   this.disabled = true; say('#postMsg', sendMail ? '발송 중... (잠시 기다려 주세요)' : '게시 중...');
   try {
-    const r = await api('adminPost', { target, title, content, sendMail });
+    const r = await api('adminPost', { target, title, content, sendMail, push });
     $('#title').value = ''; $('#content').value = '';
     await load();
-    say('#postMsg', '게시했습니다.' + (r.sent ? ' 메일 ' + r.sent + '명 발송 완료.' : ''), 'ok');
+    say('#postMsg', '게시했습니다.' + (r.sent ? ' 메일 ' + r.sent + '명 발송 완료.' : '') + (push ? (r.pushed ? ' 휴대폰 알림을 보냈습니다.' : ' (휴대폰 알림 전송에 실패했습니다. 설정을 확인해 주세요.)') : ''), push && !r.pushed ? 'err' : 'ok');
   } catch (e) { say('#postMsg', e.message, 'err'); }
   this.disabled = false;
 };
@@ -370,9 +378,11 @@ function todayStr() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());   // yyyy-mm-dd
 }
 async function loadConsult() {
+  const weekReq = fetchWeek();                 // 상담 목록과 주간 달력을 동시에 요청
+  weekReq.catch(() => {});
   consult = await api('adminConsult');
   renderConsult();
-  try { await loadWeek(); } catch (e) { say('#wkErr', '주간 달력을 불러오지 못했습니다. ' + e.message, 'err'); }
+  try { applyWeek(await weekReq); } catch (e) { say('#wkErr', '주간 달력을 불러오지 못했습니다. ' + e.message, 'err'); }
 }
 function renderConsult() {
   const c = consult;
@@ -430,8 +440,9 @@ const wk = { monday: '', data: null, sel: null, hover: null, pend: null, STEP: 6
 const WKD = ['일', '월', '화', '수', '목', '금', '토'];
 const hmText = m => ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2);
 const mdText = d => { const p = d.split('-'); return Number(p[1]) + '/' + Number(p[2]) + '(' + WKD[new Date(Date.UTC(+p[0], p[1] - 1, +p[2], 12)).getUTCDay()] + ')'; };
-async function loadWeek(start) {
-  const d = await api('adminWeek', (start || wk.monday) ? { start: start || wk.monday } : {});
+function fetchWeek(start) { return api('adminWeek', (start || wk.monday) ? { start: start || wk.monday } : {}); }
+async function loadWeek(start) { applyWeek(await fetchWeek(start)); }
+function applyWeek(d) {
   wk.data = d; wk.monday = d.monday; wk.sel = wk.hover = wk.pend = null;
   say('#wkErr', d.error, 'err'); $('#wkErr').style.whiteSpace = 'pre-wrap';
   renderWeek();
@@ -551,6 +562,9 @@ function commentPanel(n, btn) {
   const list = el('div'), msg = el('div', { class: 'msg' });
   const rin = el('textarea', { maxlength: '300', placeholder: '이 공지에 교수님 댓글 달기 (300자 이내)', style: 'width:100%;min-height:64px' });
   const rb = el('button', { type: 'button', class: 'sm', text: '교수님 댓글 등록' });
+  const pchk = el('input', { type: 'checkbox' }); pchk.checked = true;
+  const plabel = el('label', { class: 'check', style: 'margin:6px 0 0' }, pchk, document.createTextNode(' 수강생에게 휴대폰 알림도 보내기'));
+  if (!(info && info.pushReady)) plabel.classList.add('hidden');
   const label = () => { btn.textContent = '💬 댓글' + (n.comments ? ' (' + n.comments + ')' : ''); };
   async function loadC() {
     const r = await api('adminComments', { noticeId: n.id });
@@ -570,10 +584,10 @@ function commentPanel(n, btn) {
   }
   rb.onclick = async () => {
     if (!rin.value.trim()) return say(msg, '댓글 내용을 입력해 주세요.', 'err');
-    try { await api('adminComment', { noticeId: n.id, content: rin.value }); rin.value = ''; await loadC(); say(msg, '교수님 댓글을 등록했습니다.', 'ok'); }
+    try { const send = !!(info && info.pushReady && pchk.checked); const r = await api('adminComment', { noticeId: n.id, content: rin.value, push: send }); rin.value = ''; await loadC(); say(msg, '교수님 댓글을 등록했습니다.' + (send ? (r.pushed ? ' 알림을 보냈습니다.' : ' (알림 전송 실패)') : ''), send && !r.pushed ? 'err' : 'ok'); }
     catch (e) { say(msg, e.message, 'err'); }
   };
-  wrap.append(list, rin, el('div', { class: 'row', style: 'justify-content:flex-start;margin-top:6px' }, rb), msg);
+  wrap.append(list, rin, plabel, el('div', { class: 'row', style: 'justify-content:flex-start;margin-top:6px' }, rb), msg);
   label();
   let loaded = false;
   btn.onclick = async () => {
