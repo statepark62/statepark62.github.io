@@ -145,12 +145,20 @@ function addRefresh(host, fn, inline) {
 }
 async function rawApi(action, payload) {
   if (API_URL.startsWith('여기에')) throw new Error('API_URL이 설정되지 않았습니다.');
+  const ctl = new AbortController(), limit = window.API_TIMEOUT_MS || 45000, timer = setTimeout(() => ctl.abort(), limit);
+  let j;
+  try {
   const res = await fetch(API_URL, {
+    signal: ctl.signal,
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify(Object.assign({ action }, payload || {}))
   });
-  const j = await res.json();
+  j = await res.json();
+  } catch (e) {
+    if (e && e.name === 'AbortError') throw new Error('서버가 ' + Math.round(limit / 1000) + '초 넘게 응답하지 않습니다. 잠시 후 다시 시도해 주세요. (등록·수정 중이었다면 반영되었는지 목록을 새로고침해서 먼저 확인해 주세요.)');
+    throw e;
+  } finally { clearTimeout(timer); }
   if (!j.ok) throw new Error(j.error);
   return j.data;
 }
