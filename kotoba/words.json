@@ -15691,5 +15691,55 @@
   "example": "手紙を開けて急に興味が湧いた。",
   "exampleReading": "てがみをあけてきゅうにきょうみがわいた。",
   "exampleMeaning": "편지를 열자 갑자기 흥미가 솟았다."
+ },
+ {
+  "id": "tj720",
+  "word": "拡散",
+  "reading": "かくさん",
+  "meaning": "확산, 퍼뜨림",
+  "level": "N2",
+  "example": "SNSで噂が拡散した。",
+  "exampleReading": "えすえぬえすでうわさがかくさんした。",
+  "exampleMeaning": "SNS에서 소문이 확산되었다."
+ },
+ {
+  "id": "tj721",
+  "word": "宣伝",
+  "reading": "せんでん",
+  "meaning": "선전, 홍보",
+  "level": "N3",
+  "example": "企業は新製品の宣伝に力を入れる。",
+  "exampleReading": "きぎょうはしんせいひんのせんでんにちからをいれる。",
+  "exampleMeaning": "기업은 신제품 홍보에 힘을 쏟는다."
+ },
+ {
+  "id": "tj722",
+  "word": "膨大",
+  "reading": "ぼうだい",
+  "meaning": "방대함",
+  "level": "N2",
+  "example": "膨大なデータを処理する。",
+  "exampleReading": "ぼうだいなでーたをしょりする。",
+  "exampleMeaning": "방대한 데이터를 처리하다."
+ },
+ {
+  "id": "tj723",
+  "word": "見抜く",
+  "reading": "みぬく",
+  "meaning": "간파하다, 꿰뚫다",
+  "level": "N1",
+  "example": "彼は虚偽の情報を見抜いた。",
+  "exampleReading": "かれはきょぎのじょうほうをみぬいた。",
+  "exampleMeaning": "그는 허위 정보를 간파했다."
+ },
+ {
+  "id": "tj724",
+  "word": "残飯",
+  "reading": "ざんぱん",
+  "meaning": "잔반, 음식물 찌꺼기",
+  "level": "N3",
+  "example": "残飯は分別して捨ててください。",
+  "exampleReading": "ざんぱんはぶんべつしてすててください。",
+  "exampleMeaning": "음식물 쓰레기는 분리해서 버리세요."
  }
 ]

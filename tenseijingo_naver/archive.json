@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-05",
+    "no": 151,
+    "topic_ja": "スロパガンダの<ruby>時代<rt>じだい</rt></ruby>",
+    "topic_ko": "슬로파간다의 시대",
+    "url": "https://www.asahi.com/articles/DA3S16601986.html?iref=pc_rensai_long_61_article",
+    "memo": "주제어: ‘미디어 리터러시’, ‘AI와 사회’, ‘언어와 권력’ — 신조어를 매개로 정보 환경의 변화와 권력 작동 방식을 짚어, 독자의 비판적 읽기를 촉발하기 때문임.",
+    "pattern": "Nを<ruby>指<rt>さ</rt></ruby>す"
+  },
+  {
     "date": "2026-12-04",
     "no": 150,
     "topic_ja": "<ruby>学生<rt>がくせい</rt></ruby><ruby>映画祭<rt>えいがさい</rt></ruby>と<ruby>米国<rt>べいこく</rt></ruby>",
