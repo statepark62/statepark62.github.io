@@ -11,6 +11,7 @@
 :root{--cw:max(640px,50vw);--navy:#2f3170;--orange:#f39a3d;--green:#e4f1e6;--ink:#1f2340;--bg:#f6f4ef;--line:#d8d4c8;--ok:#d8f0dc;--ng:#fadbd8}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
+html{overflow-y:scroll;scrollbar-gutter:stable}
 body{background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-size:18px;line-height:1.6;text-align:center;padding-bottom:30px}
 .wrap{max-width:max(900px,66.667vw);margin:0 auto;padding:18px 16px}
 header h1{font-size:30px;margin:6px 0 0;font-weight:800}
@@ -123,7 +124,7 @@ button.chip:disabled{opacity:.4;cursor:default}
  <button data-tab="write"><span>✍️</span>글자쓰기</button>
 </nav>
 <div class="wrap">
-<header><h1>🧩 일본어 단어 놀이터</h1><p class="subt">카드로 익히고, 퍼즐로 풀고, 말로 써먹기</p><p id="stat"></p><p id="src" class="srcline"></p><p class="srcline"><a href="#" id="fbOpen" style="color:#2f3170;font-weight:700">💬 의견 보내기</a> · <a href="notice.html" style="color:#2f3170;font-weight:700">📣 안내문 · QR 코드</a> <span style="color:#9a9cb8;font-size:12px">· 버전 1206-1850</span></p></header>
+<header><h1>🧩 일본어 단어 놀이터</h1><p class="subt">카드로 익히고, 퍼즐로 풀고, 말로 써먹기</p><p id="stat"></p><p id="src" class="srcline"></p><p class="srcline"><a href="#" id="fbOpen" style="color:#2f3170;font-weight:700">💬 의견 보내기</a> · <a href="notice.html" style="color:#2f3170;font-weight:700">📣 안내문 · QR 코드</a> <span style="color:#9a9cb8;font-size:12px">· 버전 1206-1910</span></p></header>
 
 <!-- 단어 카드 -->
 <section id="tab-cards">
@@ -388,7 +389,7 @@ function renderCards(){
     <div class="card g" style="margin:12px 0 0;padding:12px"><div class="jp" style="font-size:21px">${esc(w.ex)}</div><div class="sm">${esc(w.xk)}</div></div>
     ${w.nt ? `<div class="tip">💡 ${esc(w.nt)}</div>` : ''}`;
   box.innerHTML = `<div class="prog">${CS.idx + 1} / ${dk.length}${known.has(w.k) ? ' · ✅ 알아요' : ''}</div>
-    <div class="card fade" id="theCard" style="min-height:210px;cursor:pointer">${CS.flip ? back : front}</div>
+    <div class="card fade" id="theCard" style="min-height:400px;display:flex;flex-direction:column;justify-content:center;cursor:pointer">${CS.flip ? back : front}</div>
     <div class="bar"><button class="btn alt" id="bPrev">◀ 이전</button><button class="btn alt" id="bSay">🔊 듣기</button><button class="btn alt" id="bNext">다음 ▶</button></div>
     <div class="bar"><button class="btn" id="bYes">알아요 ✓</button><button class="btn org" id="bNo">아직이에요</button><button class="btn alt" id="bShuf">섞기</button></div>`;
   $('#theCard').onclick = () => { CS.flip = !CS.flip; renderCards(); };
@@ -933,7 +934,7 @@ async function loadSheet(){
 
 
 /* ---------- 의견 보내기 ---------- */
-const APP_VER = '1206-1850';
+const APP_VER = '1206-1910';
 let fbCat = '불편·오류', fbBusy = false;
 const fbOpen = () => { $('#fbBack').classList.add('on'); $('#fbMsg').textContent = ''; $('#fbTxt').focus(); };
 const fbShut = () => $('#fbBack').classList.remove('on');
