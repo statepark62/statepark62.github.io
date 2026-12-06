@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-07",
+    "no": 153,
+    "topic_ja": "<ruby>駅<rt>えき</rt></ruby>ホームの<ruby>不安<rt>ふあん</rt></ruby>",
+    "topic_ko": "역 승강장의 불안",
+    "url": "https://www.asahi.com/articles/DA3S16602825.html?iref=pc_rensai_long_61_article",
+    "memo": "주제어: ‘도시의 불안’, ‘공공 안전’, ‘언어의 절제’ — 사건을 다루되 공포를 부풀리지 않고 일상 속 안전 감각의 변화를 성찰하기 때문에 이 장에 배치하기 적합하다.",
+    "pattern": "<ruby>心<rt>こころ</rt></ruby>なしか、〜"
+  },
+  {
     "date": "2026-12-06",
     "no": 152,
     "topic_ja": "<ruby>地雷<rt>じらい</rt></ruby><ruby>条約<rt>じょうやく</rt></ruby>と<ruby>筋<rt>すじ</rt></ruby>を<ruby>通<rt>とお</rt></ruby>す",

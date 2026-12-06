@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-07 天声人語로 배우는 일본어 — 역 승강장의 불안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Noto+Serif+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F2E9;
+    --ink:#26221C;
+    --ink-soft:#6E6558;
+    --shu:#BE3A34;      /* 朱色 — 낙관 도장의 붉은색 */
+    --ai:#33547A;       /* 藍色 — 보조 색 */
+    --line:#DCD3C2;
+    --card:#FCFAF4;
+    --ja:'Shippori Mincho','Noto Serif KR',serif;
+    --ko:'Noto Serif KR',serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  /* 후리가나(ruby) 공통 스타일 — AI가 삽입한 <ruby><rt> 태그 전체에 적용 */
+  ruby{ruby-position:over}
+  rt{font-family:var(--ko);font-size:0.5em;font-weight:500;color:var(--ink-soft);
+     letter-spacing:0;user-select:none}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--ko);
+    line-height:1.75;
+    background-image:radial-gradient(rgba(38,34,28,0.035) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  a{color:var(--ai)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
+
+  .frame{
+    max-width:1180px;margin:0 auto;padding:48px 24px 64px;
+    display:grid;grid-template-columns:96px 1fr;gap:36px;
+  }
+
+  /* ── 세로쓰기 제호 ── */
+  .mast{
+    display:flex;flex-direction:column;align-items:center;gap:20px;
+    border-right:1px solid var(--line);padding-right:28px;
+  }
+  .seal{
+    width:64px;height:64px;border:2.5px solid var(--shu);color:var(--shu);
+    display:grid;place-items:center;
+    font-family:var(--ja);font-weight:800;font-size:20px;line-height:1.15;
+    writing-mode:vertical-rl;letter-spacing:2px;
+    border-radius:4px;
+  }
+  .mast-title{
+    writing-mode:vertical-rl;
+    font-family:var(--ja);font-weight:600;font-size:26px;letter-spacing:10px;
+    color:var(--ink);
+  }
+  .mast-sub{
+    writing-mode:vertical-rl;
+    font-family:var(--mono);font-size:11px;letter-spacing:4px;color:var(--ink-soft);
+  }
+
+  /* ── 본문 열 ── */
+  .meta{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:13px;color:var(--ink-soft);
+    border-bottom:2px solid var(--ink);padding-bottom:12px;
+  }
+  .meta .no{color:var(--shu);font-weight:600}
+  h1{
+    font-family:var(--ja);font-weight:800;font-size:clamp(28px,4.2vw,40px);
+    line-height:1.6;margin:34px 0 6px;letter-spacing:1px;
+  }
+  .topic-ko{font-size:17px;color:var(--ink-soft);margin-bottom:22px}
+
+  /* 핵심 구절 인용 */
+  .keyquote{
+    margin-bottom:40px;padding:22px 20px 14px;
+    border-left:3px solid var(--shu);background:var(--card);
+  }
+  .keyquote .ja{font-family:var(--ja);font-weight:600;font-size:19px;line-height:2}
+  .keyquote .ko{font-size:13.5px;color:var(--ink-soft);margin-top:2px}
+  .keyquote .src{font-size:12px;color:var(--ink-soft)}
+
+  section{margin-bottom:44px}
+  .sec-label{
+    display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .sec-label .tag{
+    font-family:var(--ja);font-weight:600;font-size:15px;color:var(--paper);
+    background:var(--ink);padding:3px 12px;letter-spacing:3px;
+  }
+  .sec-label .tag-ko{font-size:13px;color:var(--ink-soft)}
+
+  /* 요약 (일한 병기) */
+  .summary .s-item{
+    padding:10px 0 10px 18px;border-left:3px solid var(--line);
+  }
+  .summary .s-item+.s-item{margin-top:8px}
+  .summary .s-item:first-child{border-left-color:var(--shu)}
+  .summary .ja{font-family:var(--ja);font-size:17px;line-height:1.85}
+  .summary .ko{font-size:14.5px;color:var(--ink-soft);margin-top:2px}
+
+  /* 단어장 */
+  .vocab{display:flex;flex-direction:column}
+  .vocab-item{
+    display:grid;grid-template-columns:180px 1fr;gap:20px;
+    padding:20px 4px;border-bottom:1px dashed var(--line);align-items:start;
+  }
+  .vocab-item:last-child{border-bottom:none}
+  .vocab-word{font-family:var(--ja);font-weight:600;font-size:27px;line-height:1.25}
+  .vocab-word rt{font-size:12px;font-weight:500;color:var(--shu);letter-spacing:1px}
+  .vocab-body .mean{font-size:16.5px;font-weight:600}
+  .vocab-body .level{
+    display:inline-block;font-family:var(--mono);font-size:11px;
+    color:var(--ai);border:1px solid var(--ai);border-radius:3px;
+    padding:0 6px;margin-left:8px;vertical-align:2px;
+  }
+  .vocab-body .ex{margin-top:6px;font-size:14.5px;color:var(--ink-soft)}
+  .vocab-body .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 문법 */
+  .grammar{
+    background:var(--card);border:1px solid var(--line);padding:26px 28px;
+  }
+  .grammar .pattern{
+    font-family:var(--ja);font-weight:800;font-size:24px;color:var(--shu);
+    line-height:1.9;padding-top:6px;
+  }
+  .grammar .pattern-ko{font-size:15px;color:var(--ink-soft);margin-bottom:12px}
+  .grammar .explain{font-size:15.5px;margin-bottom:12px}
+  .grammar .ex{font-size:14.5px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:12px}
+  .grammar .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 해설·배경 산문 */
+  .prose p{font-size:16px;margin-bottom:14px}
+  .prose p:last-child{margin-bottom:0}
+  .oneline{
+    margin-top:18px;padding:14px 18px;background:var(--card);
+    border:1px solid var(--line);font-size:15.5px;
+  }
+  .oneline b{color:var(--shu);font-weight:700}
+
+  /* 글쓰기 포인트 */
+  .wp p{
+    font-size:15.5px;padding:8px 0 8px 34px;position:relative;
+  }
+  .wp p .n{
+    position:absolute;left:0;top:8px;
+    font-family:var(--ja);color:var(--shu);font-weight:800;font-size:17px;
+  }
+
+  /* 오늘의 한 문장 */
+  .today{
+    text-align:center;padding:34px 20px;
+    border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  }
+  .today .ja{
+    font-family:var(--ja);font-weight:600;font-size:clamp(19px,3vw,24px);
+    line-height:1.7;display:block;margin-bottom:10px;
+  }
+  .today .ko{font-size:14.5px;color:var(--ink-soft)}
+
+  /* 푸터 */
+  footer{
+    font-size:13px;color:var(--ink-soft);line-height:1.9;
+    border-top:1px solid var(--line);padding-top:18px;
+  }
+  footer .src{font-family:var(--mono);font-size:12.5px}
+  .nav{margin-top:10px;font-family:var(--mono);font-size:12.5px}
+  .nav a{margin-right:16px}
+
+  /* ── 모바일 ── */
+  @media (max-width:680px){
+    .frame{grid-template-columns:1fr;padding:28px 18px 48px;gap:22px}
+    .mast{
+      flex-direction:row;justify-content:flex-start;
+      border-right:none;border-bottom:1px solid var(--line);
+      padding:0 0 18px;
+    }
+    .mast-title,.mast-sub{writing-mode:horizontal-tb;letter-spacing:6px}
+    .mast-title{font-size:22px}
+    .seal{width:52px;height:52px;font-size:16px}
+    .vocab-item{grid-template-columns:1fr;gap:8px}
+  }
+</style>
+  <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="tj-apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="tj-icon-192.png">
+</head>
+<body>
+<div class="frame">
+
+  <aside class="masthead" aria-label="제호">
+    <div class="seal" aria-hidden="true">天声<br>人語</div>
+    <div class="masthead-title">天声人語</div>
+    <div class="masthead-sub">で学ぶ日本語</div>
+  </aside>
+
+  <main>
+    <div class="meta">
+      <span>2026-12-07</span>
+      <span>2026년 12월 7일 (월)</span>
+    </div>
+
+    <h1><ruby>駅<rt>えき</rt></ruby>ホームの<ruby>不安<rt>ふあん</rt></ruby></h1>
+    <p class="topic-ko">역 승강장의 불안</p>
+
+    <div class="keyquote">
+      <div class="ja">「<ruby>心<rt>こころ</rt></ruby>なしか」</div>
+      <div class="ko">기분 탓인지 <span class="src">— 오늘의 핵심 구절</span></div>
+    </div>
+
+    <section class="summary" aria-labelledby="lb-summary">
+      <div class="sec-label" id="lb-summary">
+        <span class="tag">要約</span><span class="tag-ko">오늘의 칼럼, 세 문장으로</span>
+      </div>
+      <div class="s-item"><p class="ja">ホームに<ruby>立<rt>た</rt></ruby>つと、<ruby>言<rt>い</rt></ruby>いようのない<ruby>不安<rt>ふあん</rt></ruby>が<ruby>胸<rt>むね</rt></ruby>にこみ<ruby>上<rt>あ</rt></ruby>げるところから<ruby>話<rt>はな</rt></ruby>が<ruby>始<rt>はじ</rt></ruby>まる。</p><p class="ko">승강장에 서면 설명하기 어려운 불안이 밀려오는 장면에서 글은 출발한다.</p></div>
+      <div class="s-item"><p class="ja"><ruby>馬喰町<rt>ばくろちょう</rt></ruby><ruby>駅<rt>えき</rt></ruby>の<ruby>出来事<rt>できごと</rt></ruby>から<ruby>１週間<rt>いっしゅうかん</rt></ruby>、<ruby>人々<rt>ひとびと</rt></ruby>が<ruby>線路<rt>せんろ</rt></ruby>から<ruby>距離<rt>きょり</rt></ruby>を<ruby>取<rt>と</rt></ruby>って<ruby>待<rt>ま</rt></ruby>つ<ruby>様子<rt>ようす</rt></ruby>が<ruby>語<rt>かた</rt></ruby>られる。</p><p class="ko">마쿠로초 역에서 대학 신입생이 선로로 밀려 사망한 지 일주일, 사람들이 더 뒤로 물러 서서 열차를 기다리는 모습이 포착된다고 한다.</p></div>
+      <div class="s-item"><p class="ja"><ruby>容疑者<rt>ようぎしゃ</rt></ruby>が<ruby>中国<rt>ちゅうごく</rt></ruby>からの<ruby>留学生<rt>りゅうがくせい</rt></ruby>と<ruby>触<rt>ふ</rt></ruby>れつつ、<ruby>無差別<rt>むさべつ</rt></ruby>の<ruby>不安<rt>ふあん</rt></ruby>と<ruby>社会<rt>しゃかい</rt></ruby>の<ruby>緊張<rt>きんちょう</rt></ruby>を<ruby>静<rt>しず</rt></ruby>かに<ruby>見<rt>み</rt></ruby>つめる<ruby>方向<rt>ほうこう</rt></ruby>へと<ruby>舵<rt>かじ</rt></ruby>を<ruby>切<rt>き</rt></ruby>る。</p><p class="ko">용의자가 중국인 유학생이었다는 사실을 전하면서, 글은 무작위적 폭력의 공포와 사회 전체의 긴장을 차분히 성찰하는 쪽으로 방향을 튼다.</p></div>
+    </section>
+
+    <section aria-labelledby="lb-vocab">
+      <div class="sec-label" id="lb-vocab">
+        <span class="tag">語彙</span><span class="tag-ko">중요 표현 5</span>
+      </div>
+      <div class="vocab">
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>突き落とす<rt>つきおとす</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">밀쳐 떨어뜨리다</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>混雑<rt>こんざつ</rt></ruby>した<ruby>乗<rt>の</rt></ruby>り<ruby>場<rt>ば</rt></ruby>で<ruby>人<rt>ひと</rt></ruby>を<ruby>突<rt>つ</rt></ruby>き<ruby>落<rt>お</rt></ruby>とすのは<ruby>絶対<rt>ぜったい</rt></ruby>にしてはならない。</span><br>혼잡한 승강장에서 사람을 밀쳐 떨어뜨리는 일은 절대 해서는 안 된다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>逮捕<rt>たいほ</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">체포</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>警察<rt>けいさつ</rt></ruby>は<ruby>容疑者<rt>ようぎしゃ</rt></ruby>を<ruby>逮捕<rt>たいほ</rt></ruby>した。</span><br>경찰은 용의자를 체포했다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>容疑者<rt>ようぎしゃ</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">용의자</span><span class="level">N1</span>
+            <p class="ex"><span class="ja"><ruby>容疑者<rt>ようぎしゃ</rt></ruby>の<ruby>供述<rt>きょうじゅつ</rt></ruby>が<ruby>事実<rt>じじつ</rt></ruby>と<ruby>一致<rt>いっち</rt></ruby>するか<ruby>調<rt>しら</rt></ruby>べる。</span><br>용의자의 진술이 사실과 일치하는지 조사한다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>線路<rt>せんろ</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">선로, 철길</span><span class="level">N3</span>
+            <p class="ex"><span class="ja"><ruby>線路<rt>せんろ</rt></ruby>には<ruby>絶対<rt>ぜったい</rt></ruby>に<ruby>立<rt>た</rt></ruby>ち<ruby>入<rt>い</rt></ruby>ってはならない。</span><br>선로에는 절대로 들어가면 안 된다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>押し寄せる<rt>おしよせる</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">밀려오다</span><span class="level">N1</span>
+            <p class="ex"><span class="ja"><ruby>事故<rt>じこ</rt></ruby>の<ruby>後<rt>あと</rt></ruby>、<ruby>不安<rt>ふあん</rt></ruby>が<ruby>一気<rt>いっき</rt></ruby>に<ruby>押<rt>お</rt></ruby>し<ruby>寄<rt>よ</rt></ruby>せてきた。</span><br>사고 후 불안이 한꺼번에 밀려왔다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-grammar">
+      <div class="sec-label" id="lb-grammar">
+        <span class="tag">文型</span><span class="tag-ko">오늘의 문형</span>
+      </div>
+      <div class="grammar">
+        <div class="pattern"><ruby>心<rt>こころ</rt></ruby>なしか、〜</div>
+        <div class="pattern-ko">기분 탓인지, ~</div>
+        <p class="explain">화자가 확신하지 못하지만 그렇게 느껴진다는 뜻을 부드럽게 전하는 표현이다. 강한 단정 대신 체감·인상을 조심스럽게 말할 때 쓰며, 독자에게 판단의 여지를 남긴다.</p>
+        <p class="ex"><span class="ja"><ruby>心<rt>こころ</rt></ruby>なしか、<ruby>駅<rt>えき</rt></ruby>の<ruby>空気<rt>くうき</rt></ruby>が<ruby>重<rt>おも</rt></ruby>く<ruby>感<rt>かん</rt></ruby>じられる。</span><br>기분 탓인지, 역의 공기가 묵직하게 느껴진다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-comment">
+      <div class="sec-label" id="lb-comment">
+        <span class="tag">解説</span><span class="tag-ko">한국어 해설</span>
+      </div>
+      <div class="prose">
+        <p>이번 칼럼은 감각의 순간을 먼저 포착해 독자의 몸 감각을 흔들어 놓은 뒤, 사회적 사건으로 시야를 넓힌다. ‘기분 탓인지’ 같은 완곡한 단서를 통해 단정 대신 관찰을 쌓아 올리는 점이 천성인어다운 필치이다. 승강장에서 멀찍이 서는 사람들의 풍경을 구체적으로 제시해 집단 심리의 변화를 보여 주며, 감정의 파문이 어떻게 일상에 스며드는지를 드러낸다. 감상과 사실 보도가 교차하는 리듬이 글의 긴장을 유지한다.</p>
+        <p>칼럼이 남기는 핵심은 공포의 실체를 과도하게 단순화하지 말자는 절제된 시선이다. 용의자의 속성과 사건의 무작위성을 언급하면서도, 특정 집단에 대한 손쉬운 낙인보다는 공공 안전과 시민 감정의 관리라는 과제로 논점을 이동시킨다. 한국 독자에게도 대중교통 밀집 공간의 안전과 ‘우연한 폭력’에 대한 불안은 매우 익숙한 주제다. 따라서 이 글은 타인의 공포를 공감하며, 동시에 사회가 취할 언어와 태도를 성찰하게 만든다.</p>
+      </div>
+      <div class="oneline"><b>한 문장으로 —</b> 이번 천성인어는 역 플랫폼의 공포를 단서로 삼아 무작위적 폭력과 사회적 불안을 차분히 성찰하는 글이다.</div>
+    </section>
+
+    <section aria-labelledby="lb-bg">
+      <div class="sec-label" id="lb-bg">
+        <span class="tag">背景</span><span class="tag-ko">시대·문화적 배경</span>
+      </div>
+      <div class="prose">
+        <p>일본 대도시의 철도망은 세계에서 가장 조밀하며, 출퇴근 시간 승강장은 극도로 혼잡해 안전 대책이 늘 논쟁이 된다.</p>
+        <p>최근 수년간 ‘홈에서의 접촉 사고’를 막기 위한 플랫폼 스크린도어(ホームドア) 설치가 확대되고 있으나, 노선·역에 따라 보급 속도는 차이가 난다.</p>
+        <p>무작위 범죄 보도는 곧바로 불안과 혐오를 증폭시키기 쉬워, 일본 언론에서도 신중한 단어 선택과 맥락 제공의 필요성이 꾸준히 제기되어 왔다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-wp">
+      <div class="sec-label" id="lb-wp">
+        <span class="tag">作法</span><span class="tag-ko">글쓰기 포인트</span>
+      </div>
+      <div class="wp">
+        <p><span class="n">一</span>강렬한 감각적 이미지로 문을 열고, 그 감정의 원인을 사회적 맥락으로 연결한다.</p>
+        <p><span class="n">二</span>단정 대신 ‘~인 듯하다’류의 표현을 써서 독자가 스스로 해석할 여지를 남긴다.</p>
+        <p><span class="n">三</span>개별 사실을 나열하는 데 그치지 않고, 독자의 일상에 미치는 파장을 장면으로 보여 준다.</p>
+      </div>
+    </section>
+
+    <section class="today" aria-labelledby="lb-today">
+      <span class="ja" id="lb-today"><ruby>駅<rt>えき</rt></ruby>のホームでは、<ruby>周<rt>まわ</rt></ruby>りを<ruby>確<rt>たし</rt></ruby>かめ、<ruby>線路<rt>せんろ</rt></ruby>から<ruby>一歩<rt>いっぽ</rt></ruby><ruby>離<rt>はな</rt></ruby>れて<ruby>待<rt>ま</rt></ruby>とう。</span>
+      <span class="ko">역 승강장에서는 주변을 확인하고, 선로에서 한 걸음 떨어져 기다리자.</span>
+    </section>
+
+    <footer>
+      <p class="src">원문: 아사히신문 天声人語 (2026-12-07) — <a href="https://www.asahi.com/articles/DA3S16602825.html?iref=pc_rensai_long_61_article" target="_blank" rel="noopener">기사 보기</a></p>
+      <p>본 페이지의 요약·해설·예문은 학습 목적으로 새로 작성한 것이며, 원문 저작권은 아사히신문사에 있습니다.</p>
+      <p class="nav"><a href="index.html">← 전체 목록</a><a href="https://cafe.naver.com/statepark62" target="_blank" rel="noopener">네이버 카페</a></p>
+    </footer>
+  </main>
+
+</div>
+<script>
+(function(){
+  try {
+    var GAS_URL = "https://script.google.com/macros/s/AKfycbzcXdFIOuEEMrvp34WC31ba2kWz9plgNJKqr4nVINKhva4xPjHkL2rmIxV6JLLWijXI/exec";
+    var uid = localStorage.getItem("tj_uid") || "", isNew = false;
+    if (!uid) {
+      uid = (self.crypto && crypto.randomUUID) ? crypto.randomUUID()
+            : Date.now() + "-" + Math.random().toString(36).slice(2);
+      localStorage.setItem("tj_uid", uid); isNew = true;
+    }
+    var m = location.pathname.match(/(\d{4}-\d{2}-\d{2})\.html/);
+    var page = m ? m[1] : "상세";
+    var key = "tj_logged_" + page;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+    var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "모바일" : "PC";
+    var qs = "action=log&uid=" + encodeURIComponent(uid) + "&page=" + encodeURIComponent(page) + "&dev=" + encodeURIComponent(dev) +
+             "&ref=" + encodeURIComponent((document.referrer||"").slice(0,120));
+    fetch(GAS_URL + "?" + qs, {mode:"no-cors"}).catch(function(){});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

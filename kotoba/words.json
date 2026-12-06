@@ -15791,5 +15791,55 @@
   "example": "説明を聞いて、ようやく筋が通った。",
   "exampleReading": "せつめいをきいて、ようやくすじがとおった。",
   "exampleMeaning": "설명을 듣고서야 비로소 앞뒤가 맞았다."
+ },
+ {
+  "id": "tj730",
+  "word": "突き落とす",
+  "reading": "つきおとす",
+  "meaning": "밀쳐 떨어뜨리다",
+  "level": "N2",
+  "example": "混雑した乗り場で人を突き落とすのは絶対にしてはならない。",
+  "exampleReading": "こんざつしたのりばでひとをつきおとすのはぜったいにしてはならない",
+  "exampleMeaning": "혼잡한 승강장에서 사람을 밀쳐 떨어뜨리는 일은 절대 해서는 안 된다."
+ },
+ {
+  "id": "tj731",
+  "word": "逮捕",
+  "reading": "たいほ",
+  "meaning": "체포",
+  "level": "N2",
+  "example": "警察は容疑者を逮捕した。",
+  "exampleReading": "けいさつはようぎしゃをたいほした",
+  "exampleMeaning": "경찰은 용의자를 체포했다."
+ },
+ {
+  "id": "tj732",
+  "word": "容疑者",
+  "reading": "ようぎしゃ",
+  "meaning": "용의자",
+  "level": "N1",
+  "example": "容疑者の供述が事実と一致するか調べる。",
+  "exampleReading": "ようぎしゃのきょうじゅつがじじつといっちするかしらべる",
+  "exampleMeaning": "용의자의 진술이 사실과 일치하는지 조사한다."
+ },
+ {
+  "id": "tj733",
+  "word": "線路",
+  "reading": "せんろ",
+  "meaning": "선로, 철길",
+  "level": "N3",
+  "example": "線路には絶対に立ち入ってはならない。",
+  "exampleReading": "せんろにはぜったいにたちいってはならない",
+  "exampleMeaning": "선로에는 절대로 들어가면 안 된다."
+ },
+ {
+  "id": "tj734",
+  "word": "押し寄せる",
+  "reading": "おしよせる",
+  "meaning": "밀려오다",
+  "level": "N1",
+  "example": "事故の後、不安が一気に押し寄せてきた。",
+  "exampleReading": "じこのあとふあんがいっきにおしよせてきた",
+  "exampleMeaning": "사고 후 불안이 한꺼번에 밀려왔다."
  }
 ]
