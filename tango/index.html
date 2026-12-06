@@ -123,7 +123,7 @@ button.chip:disabled{opacity:.4;cursor:default}
  <button data-tab="write"><span>✍️</span>글자쓰기</button>
 </nav>
 <div class="wrap">
-<header><h1>🧩 일본어 단어 놀이터</h1><p class="subt">카드로 익히고, 퍼즐로 풀고, 말로 써먹기</p><p id="stat"></p><p id="src" class="srcline"></p><p class="srcline"><a href="#" id="fbOpen" style="color:#2f3170;font-weight:700">💬 의견 보내기</a> · <a href="notice.html" style="color:#2f3170;font-weight:700">📣 안내문 · QR 코드</a> <span style="color:#9a9cb8;font-size:12px">· 버전 1109-1130</span></p></header>
+<header><h1>🧩 일본어 단어 놀이터</h1><p class="subt">카드로 익히고, 퍼즐로 풀고, 말로 써먹기</p><p id="stat"></p><p id="src" class="srcline"></p><p class="srcline"><a href="#" id="fbOpen" style="color:#2f3170;font-weight:700">💬 의견 보내기</a> · <a href="notice.html" style="color:#2f3170;font-weight:700">📣 안내문 · QR 코드</a> <span style="color:#9a9cb8;font-size:12px">· 버전 1206-1800</span></p></header>
 
 <!-- 단어 카드 -->
 <section id="tab-cards">
@@ -232,10 +232,79 @@ const store = {
 const CATN = {v:'동사', i:'い형용사', na:'な형용사', n:'명사', t:'시간·부사'};
 const shuf = a => { for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function say(t){
-  try{ if(!('speechSynthesis' in window)) return;
-    const u = new SpeechSynthesisUtterance(t); u.lang = 'ja-JP'; u.rate = .85;
-    speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){}
+/* ---------- 듣기(일본어 음성 읽기) ---------- */
+const TTS = { ok: ('speechSynthesis' in window) && (typeof SpeechSynthesisUtterance !== 'undefined'), voice: null, nJa: 0, nAll: 0, cur: null, seq: 0, timer: 0, unlocked: false };
+function ttsPick(){
+  if(!TTS.ok) return;
+  let vs = []; try{ vs = speechSynthesis.getVoices() || []; }catch(e){}
+  TTS.nAll = vs.length;
+  const ja = vs.filter(v => /^ja([-_]|$)/i.test(v.lang || '') || /japan|日本|jpn/i.test(v.name || ''));
+  TTS.nJa = ja.length;
+  const score = v => {
+    const n = v.name || ''; let s = 0;
+    if(/^ja[-_]jp$/i.test(v.lang || '')) s += 3;
+    if(/kyoko|otoya|o-ren|nanami|haruka|sayaka|ayumi|ichiro|google|日本語/i.test(n)) s += 4;
+    if(/compact/i.test(n)) s -= 2;
+    if(v.default) s += 1;
+    return s;
+  };
+  ja.sort((a, b) => score(b) - score(a));
+  TTS.voice = ja[0] || null;
+}
+if(TTS.ok){
+  ttsPick();
+  try{ speechSynthesis.addEventListener('voiceschanged', ttsPick); }catch(e){ speechSynthesis.onvoiceschanged = ttsPick; }
+  [400, 1200, 3000].forEach(ms => setTimeout(ttsPick, ms));
+  /* 아이폰·일부 브라우저는 첫 터치에서 음성을 '열어 주어야' 이후 소리가 납니다 */
+  const unlock = () => {
+    if(TTS.unlocked) return; TTS.unlocked = true;
+    try{ const u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'ja-JP'; speechSynthesis.speak(u); }catch(e){}
+  };
+  addEventListener('pointerdown', unlock, {once: true, passive: true});
+  addEventListener('keydown', unlock, {once: true});
+}
+function ttsNote(msg){
+  let el = document.getElementById('ttsNote');
+  if(!el){
+    el = document.createElement('div'); el.id = 'ttsNote';
+    el.style.cssText = 'position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:min(92vw,520px);background:#2f3170;color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;line-height:1.55;text-align:center;z-index:99;box-shadow:0 4px 18px #0004';
+    el.onclick = () => { el.style.display = 'none'; };
+    document.body.appendChild(el);
+  }
+  el.textContent = msg; el.style.display = 'block';
+  clearTimeout(el._t); el._t = setTimeout(() => { el.style.display = 'none'; }, 9000);
+}
+function ttsHelp(why){
+  if(why === 'none') return '🔇 이 브라우저에서는 소리를 낼 수 없어요. 카카오톡·네이버 앱 안에서 열었다면 오른쪽 위 메뉴에서 ‘다른 브라우저로 열기’(Chrome·Safari)를 눌러 주세요.';
+  if(TTS.nAll && !TTS.nJa) return '🔇 이 기기에 일본어 음성이 없어요. 설정 → 언어(또는 접근성 → 음성 출력)에서 일본어 음성을 추가하면 들려요.';
+  return '🔇 소리가 나지 않아요. 휴대폰의 무음(진동) 모드와 볼륨을 확인해 보세요. 그래도 안 되면 Chrome 또는 Safari에서 열어 주세요.';
+}
+function say(raw){
+  const text = String(raw == null ? '' : raw).replace(/[〜～~…]/g, ' ').replace(/\s+/g, ' ').trim();
+  if(!text) return;
+  if(!TTS.ok){ ttsNote(ttsHelp('none')); return; }
+  const syn = speechSynthesis, seq = ++TTS.seq;
+  const go = () => {
+    if(seq !== TTS.seq) return;
+    try{
+      if(!TTS.voice) ttsPick();
+      const u = new SpeechSynthesisUtterance(text);
+      if(TTS.voice){ u.voice = TTS.voice; u.lang = TTS.voice.lang || 'ja-JP'; } else u.lang = 'ja-JP';
+      u.rate = .85; u.pitch = 1; u.volume = 1;
+      let started = false;
+      u.onstart = () => { started = true; };
+      u.onerror = ev => { if(ev && (ev.error === 'canceled' || ev.error === 'interrupted')) return; if(seq === TTS.seq) ttsNote(ttsHelp()); };
+      TTS.cur = u;                 /* 크롬에서 읽는 도중 객체가 사라져 멈추는 문제 방지 */
+      if(syn.paused) syn.resume();
+      syn.speak(u);
+      setTimeout(() => { if(seq === TTS.seq && !started && !syn.speaking) ttsNote(ttsHelp()); }, 2800);
+    }catch(e){ ttsNote(ttsHelp()); }
+  };
+  try{
+    clearTimeout(TTS.timer);
+    if(syn.speaking || syn.pending){ syn.cancel(); TTS.timer = setTimeout(go, 120); }   /* 취소 직후 바로 읽으면 크롬이 무시함 */
+    else go();                                                                         /* 아니면 터치 즉시 읽기(아이폰용) */
+  }catch(e){ go(); }
 }
 
 /* ---------- 접속 기록 (구글 Apps Script 웹앱 주소를 넣으면 켜집니다) ---------- */
@@ -305,8 +374,9 @@ function renderCards(){
   const box = $('#cardArea'), dk = CS.deck;
   if(!dk.length){ box.innerHTML = '<div class="card g">조건에 맞는 단어가 없어요. 필터를 바꿔 보세요.</div>'; return; }
   if(CS.mode === 'list'){
-    box.innerHTML = `<div class="prog">${dk.length}개 · 행을 누르면 ‘알아요’ 표시</div><div class="tw"><table><tr><th>단어</th><th>뜻</th><th>정중형</th><th>발음</th></tr>` +
-      dk.map((w,i) => `<tr data-i="${i}" class="${known.has(w.k)?'kn':''}"><td class="jp">${esc(w.k)}<br><span class="sm">${esc(w.kj)}</span></td><td>${esc(w.ko)}</td><td class="jp">${esc(w.pol)}</td><td class="sm">${esc(w.pr)}</td></tr>`).join('') + '</table></div>';
+    box.innerHTML = `<div class="prog">${dk.length}개 · 행을 누르면 ‘알아요’ 표시</div><div class="tw"><table><tr><th>단어</th><th>뜻</th><th>정중형</th><th>발음</th><th></th></tr>` +
+      dk.map((w,i) => `<tr data-i="${i}" class="${known.has(w.k)?'kn':''}"><td class="jp">${esc(w.k)}<br><span class="sm">${esc(w.kj)}</span></td><td>${esc(w.ko)}</td><td class="jp">${esc(w.pol)}</td><td class="sm">${esc(w.pr)}</td><td><button class="chip rsay" data-s="${i}" title="듣기">🔊</button></td></tr>`).join('') + '</table></div>';
+    $$('#cardArea .rsay').forEach(b => b.onclick = e => { e.stopPropagation(); say(dk[+b.dataset.s].r); });
     $$('#cardArea tr[data-i]').forEach(tr => tr.onclick = () => { const w = dk[+tr.dataset.i]; known.has(w.k) ? known.delete(w.k) : known.add(w.k); saveKnown(); tr.classList.toggle('kn'); });
     return;
   }
@@ -571,7 +641,7 @@ function renderSpeak(){
    <div class="bar"><button class="btn alt" id="sPrev">◀ 이전</button><button class="btn" id="sNext">다음 문제 ▶</button></div>`;
   $('#sHint').onclick = () => { SP.show = Math.max(SP.show, 1); renderSpeak(); };
   $('#sAns').onclick = () => { SP.show = 2; renderSpeak(); };
-  $('#sSay').onclick = () => say(q.a[0].replace(/[○（(][^）)]*[）)]/g, '').replace(/[／/].*$/, ''));
+  $('#sSay').onclick = () => say(q.a[0].replace(/[○◯（(][^）)]*[）)]/g, '').replace(/[／/].*$/, '').replace(/[○◯△□]/g, ''));
   $('#sNext').onclick = () => { seen.add(i); store.set('nh_seen', [...seen]); SP.i = (SP.i + 1) % dk.length; SP.show = 0; if(SP.i === 0 && SP.onlyNew){ buildSpeak(); } renderSpeak(); };
   $('#sPrev').onclick = () => { SP.i = (SP.i - 1 + dk.length) % dk.length; SP.show = 0; renderSpeak(); };
 }
@@ -863,7 +933,7 @@ async function loadSheet(){
 
 
 /* ---------- 의견 보내기 ---------- */
-const APP_VER = '1109-1130';
+const APP_VER = '1206-1800';
 let fbCat = '불편·오류', fbBusy = false;
 const fbOpen = () => { $('#fbBack').classList.add('on'); $('#fbMsg').textContent = ''; $('#fbTxt').focus(); };
 const fbShut = () => $('#fbBack').classList.remove('on');
