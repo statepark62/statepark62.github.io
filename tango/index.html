@@ -123,7 +123,7 @@ button.chip:disabled{opacity:.4;cursor:default}
  <button data-tab="write"><span>✍️</span>글자쓰기</button>
 </nav>
 <div class="wrap">
-<header><h1>🧩 일본어 단어 놀이터</h1><p class="subt">카드로 익히고, 퍼즐로 풀고, 말로 써먹기</p><p id="stat"></p><p id="src" class="srcline"></p><p class="srcline"><a href="#" id="fbOpen" style="color:#2f3170;font-weight:700">💬 의견 보내기</a> · <a href="notice.html" style="color:#2f3170;font-weight:700">📣 안내문 · QR 코드</a> <span style="color:#9a9cb8;font-size:12px">· 버전 1206-1830</span></p></header>
+<header><h1>🧩 일본어 단어 놀이터</h1><p class="subt">카드로 익히고, 퍼즐로 풀고, 말로 써먹기</p><p id="stat"></p><p id="src" class="srcline"></p><p class="srcline"><a href="#" id="fbOpen" style="color:#2f3170;font-weight:700">💬 의견 보내기</a> · <a href="notice.html" style="color:#2f3170;font-weight:700">📣 안내문 · QR 코드</a> <span style="color:#9a9cb8;font-size:12px">· 버전 1206-1850</span></p></header>
 
 <!-- 단어 카드 -->
 <section id="tab-cards">
@@ -383,7 +383,7 @@ function renderCards(){
   const w = dk[CS.idx];
   const front = `<div class="big jp">${esc(w.k)}</div>${w.kj ? `<div class="kj">${esc(w.kj)}</div>` : ''}<div class="sm" style="margin-top:8px">눌러서 뜻 보기</div>`;
   const back = `<div class="big jp" style="font-size:34px">${esc(w.k)}</div><div class="mean">${esc(w.ko)}</div>
-    <div><span class="tag">${CATN[w.c]}</span>${w.kj ? `<span class="tag">${esc(w.kj)}</span>` : ''}</div>
+    ${w.kj ? `<div class="kj">${esc(w.kj)}</div>` : ''}
     <div class="pron" style="margin-top:6px">${esc(w.pol)} · ${esc(w.pr)}</div>
     <div class="card g" style="margin:12px 0 0;padding:12px"><div class="jp" style="font-size:21px">${esc(w.ex)}</div><div class="sm">${esc(w.xk)}</div></div>
     ${w.nt ? `<div class="tip">💡 ${esc(w.nt)}</div>` : ''}`;
@@ -633,7 +633,7 @@ function renderSpeak(){
   const {q, i} = dk[SP.i];
   const posName = ({n:'명사', a:'형용사', v:'동사', x:'표현', b:'종합 도전'})[q.p];
   box.innerHTML = `<div class="prog">${SP.i + 1} / ${dk.length} · 푼 문제 ${D.qs.filter(x => seen.has(x.q)).length} / ${D.qs.length}</div>
-   <div class="card fade" id="sCard" style="cursor:pointer"><div><span class="tag">${posName}</span>${q.r >= 0 ? `<span class="tag">${esc(D.rounds[q.r].t.replace(/^\d+라운드 · /, ''))}</span>` : ''}</div>
+   <div class="card fade" id="sCard" style="cursor:pointer">
     <div class="say">“${esc(q.q)}”</div>
     ${SP.show >= 1 ? `<div class="hint sm">힌트: ${esc(q.h)}</div>` : ''}
     ${SP.show < 2 ? '<div class="sm" style="margin-top:10px">눌러서 정답 보기</div>' : ''}${SP.show >= 2 ? `<div class="ans">${q.a.map(a => `<div class="jp">${esc(a)}</div>`).join('')}</div>${q.t ? `<div class="tip">${q.k === 'g' ? '📘 문법' : '🎎 문화'} · ${esc(q.t)}</div>` : ''}` : ''}</div>
@@ -933,7 +933,7 @@ async function loadSheet(){
 
 
 /* ---------- 의견 보내기 ---------- */
-const APP_VER = '1206-1830';
+const APP_VER = '1206-1850';
 let fbCat = '불편·오류', fbBusy = false;
 const fbOpen = () => { $('#fbBack').classList.add('on'); $('#fbMsg').textContent = ''; $('#fbTxt').focus(); };
 const fbShut = () => $('#fbBack').classList.remove('on');
