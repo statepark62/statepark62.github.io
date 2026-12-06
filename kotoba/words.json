@@ -15741,5 +15741,55 @@
   "example": "残飯は分別して捨ててください。",
   "exampleReading": "ざんぱんはぶんべつしてすててください。",
   "exampleMeaning": "음식물 쓰레기는 분리해서 버리세요."
+ },
+ {
+  "id": "tj725",
+  "word": "条約",
+  "reading": "じょうやく",
+  "meaning": "조약",
+  "level": "N2",
+  "example": "両国は条約に調印した。",
+  "exampleReading": "りょうこくはじょうやくにちょういんした。",
+  "exampleMeaning": "양국은 조약에 조인했다."
+ },
+ {
+  "id": "tj726",
+  "word": "一方で",
+  "reading": "いっぽうで",
+  "meaning": "한편에는, 한쪽에서는",
+  "level": "N2",
+  "example": "環境を守るべきだ。一方で経済の成長も考えたい。",
+  "exampleReading": "かんきょうをまもるべきだ。いっぽうでけいざいのせいちょうもかんがえたい。",
+  "exampleMeaning": "환경을 지켜야 한다. 한편으로 경제 성장도 고려하고 싶다."
+ },
+ {
+  "id": "tj727",
+  "word": "除去",
+  "reading": "じょきょ",
+  "meaning": "제거",
+  "level": "N1",
+  "example": "錆の除去に時間が掛かった。",
+  "exampleReading": "さびのじょきょにじかんがかかった。",
+  "exampleMeaning": "녹 제거에 시간이 걸렸다."
+ },
+ {
+  "id": "tj728",
+  "word": "民間人",
+  "reading": "みんかんじん",
+  "meaning": "민간인",
+  "level": "N2",
+  "example": "戦闘で民間人が被害を受けた。",
+  "exampleReading": "せんとうでみんかんじんがひがいをうけた。",
+  "exampleMeaning": "전투에서 민간인이 피해를 입었다."
+ },
+ {
+  "id": "tj729",
+  "word": "筋が通る",
+  "reading": "すじがとおる",
+  "meaning": "앞뒤가 맞다, 일관성이 있다",
+  "level": "N2",
+  "example": "説明を聞いて、ようやく筋が通った。",
+  "exampleReading": "せつめいをきいて、ようやくすじがとおった。",
+  "exampleMeaning": "설명을 듣고서야 비로소 앞뒤가 맞았다."
  }
 ]
