@@ -281,7 +281,7 @@ function ttsHelp(why){
   return '🔇 소리가 나지 않아요. 휴대폰의 무음(진동) 모드와 볼륨을 확인해 보세요. 그래도 안 되면 Chrome 또는 Safari에서 열어 주세요.';
 }
 function ttsStop(){ TTS.seq++; clearTimeout(TTS.timer); try{ if(TTS.ok) speechSynthesis.cancel(); }catch(e){} }
-const TTS_GAP = 1600;   /* 단어를 읽고 예문을 읽기까지 쉬는 시간(ms) */
+const TTS_GAP = 1300;   /* 단어를 읽고 예문을 읽기까지 쉬는 시간(ms) */
 const ttsClean = raw => String(raw == null ? '' : raw).replace(/[〜～~…]/g, ' ').replace(/\s+/g, ' ').trim();
 function say(raw, rest){
   const text = ttsClean(raw); rest = (rest || []).map(ttsClean).filter(Boolean);
