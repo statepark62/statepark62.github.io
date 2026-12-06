@@ -123,7 +123,7 @@ button.chip:disabled{opacity:.4;cursor:default}
  <button data-tab="write"><span>✍️</span>글자쓰기</button>
 </nav>
 <div class="wrap">
-<header><h1>🧩 일본어 단어 놀이터</h1><p class="subt">카드로 익히고, 퍼즐로 풀고, 말로 써먹기</p><p id="stat"></p><p id="src" class="srcline"></p><p class="srcline"><a href="#" id="fbOpen" style="color:#2f3170;font-weight:700">💬 의견 보내기</a> · <a href="notice.html" style="color:#2f3170;font-weight:700">📣 안내문 · QR 코드</a> <span style="color:#9a9cb8;font-size:12px">· 버전 1206-1800</span></p></header>
+<header><h1>🧩 일본어 단어 놀이터</h1><p class="subt">카드로 익히고, 퍼즐로 풀고, 말로 써먹기</p><p id="stat"></p><p id="src" class="srcline"></p><p class="srcline"><a href="#" id="fbOpen" style="color:#2f3170;font-weight:700">💬 의견 보내기</a> · <a href="notice.html" style="color:#2f3170;font-weight:700">📣 안내문 · QR 코드</a> <span style="color:#9a9cb8;font-size:12px">· 버전 1206-1830</span></p></header>
 
 <!-- 단어 카드 -->
 <section id="tab-cards">
@@ -633,14 +633,14 @@ function renderSpeak(){
   const {q, i} = dk[SP.i];
   const posName = ({n:'명사', a:'형용사', v:'동사', x:'표현', b:'종합 도전'})[q.p];
   box.innerHTML = `<div class="prog">${SP.i + 1} / ${dk.length} · 푼 문제 ${D.qs.filter(x => seen.has(x.q)).length} / ${D.qs.length}</div>
-   <div class="card fade"><div><span class="tag">${posName}</span>${q.r >= 0 ? `<span class="tag">${esc(D.rounds[q.r].t.replace(/^\d+라운드 · /, ''))}</span>` : ''}</div>
+   <div class="card fade" id="sCard" style="cursor:pointer"><div><span class="tag">${posName}</span>${q.r >= 0 ? `<span class="tag">${esc(D.rounds[q.r].t.replace(/^\d+라운드 · /, ''))}</span>` : ''}</div>
     <div class="say">“${esc(q.q)}”</div>
     ${SP.show >= 1 ? `<div class="hint sm">힌트: ${esc(q.h)}</div>` : ''}
-    ${SP.show >= 2 ? `<div class="ans">${q.a.map(a => `<div class="jp">${esc(a)}</div>`).join('')}</div>${q.t ? `<div class="tip">${q.k === 'g' ? '📘 문법' : '🎎 문화'} · ${esc(q.t)}</div>` : ''}` : ''}</div>
-   <div class="bar"><button class="btn alt" id="sHint"${SP.show >= 1 ? ' disabled' : ''}>힌트</button><button class="btn org" id="sAns"${SP.show >= 2 ? ' disabled' : ''}>정답 보기</button><button class="btn alt" id="sSay"${SP.show >= 2 ? '' : ' disabled'}>🔊 듣기</button></div>
+    ${SP.show < 2 ? '<div class="sm" style="margin-top:10px">눌러서 정답 보기</div>' : ''}${SP.show >= 2 ? `<div class="ans">${q.a.map(a => `<div class="jp">${esc(a)}</div>`).join('')}</div>${q.t ? `<div class="tip">${q.k === 'g' ? '📘 문법' : '🎎 문화'} · ${esc(q.t)}</div>` : ''}` : ''}</div>
+   <div class="bar"><button class="btn alt" id="sHint"${SP.show >= 1 ? ' disabled' : ''}>힌트</button><button class="btn alt" id="sSay"${SP.show >= 2 ? '' : ' disabled'}>🔊 듣기</button></div>
    <div class="bar"><button class="btn alt" id="sPrev">◀ 이전</button><button class="btn" id="sNext">다음 문제 ▶</button></div>`;
   $('#sHint').onclick = () => { SP.show = Math.max(SP.show, 1); renderSpeak(); };
-  $('#sAns').onclick = () => { SP.show = 2; renderSpeak(); };
+  $('#sCard').onclick = () => { if(SP.show >= 2){ SP.show = SP.pre || 0; } else { SP.pre = SP.show; SP.show = 2; } renderSpeak(); };
   $('#sSay').onclick = () => say(q.a[0].replace(/[○◯（(][^）)]*[）)]/g, '').replace(/[／/].*$/, '').replace(/[○◯△□]/g, ''));
   $('#sNext').onclick = () => { seen.add(i); store.set('nh_seen', [...seen]); SP.i = (SP.i + 1) % dk.length; SP.show = 0; if(SP.i === 0 && SP.onlyNew){ buildSpeak(); } renderSpeak(); };
   $('#sPrev').onclick = () => { SP.i = (SP.i - 1 + dk.length) % dk.length; SP.show = 0; renderSpeak(); };
@@ -933,7 +933,7 @@ async function loadSheet(){
 
 
 /* ---------- 의견 보내기 ---------- */
-const APP_VER = '1206-1800';
+const APP_VER = '1206-1830';
 let fbCat = '불편·오류', fbBusy = false;
 const fbOpen = () => { $('#fbBack').classList.add('on'); $('#fbMsg').textContent = ''; $('#fbTxt').focus(); };
 const fbShut = () => $('#fbBack').classList.remove('on');
