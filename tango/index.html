@@ -124,7 +124,7 @@ button.chip:disabled{opacity:.4;cursor:default}
  <button data-tab="write"><span>✍️</span>글자쓰기</button>
 </nav>
 <div class="wrap">
-<header><h1>🧩 일본어 단어 놀이터</h1><p class="subt">카드로 익히고, 퍼즐로 풀고, 말로 써먹기</p><p id="stat"></p><p id="src" class="srcline"></p><p class="srcline"><a href="#" id="fbOpen" style="color:#2f3170;font-weight:700">💬 의견 보내기</a> · <a href="notice.html" style="color:#2f3170;font-weight:700">📣 안내문 · QR 코드</a> <span style="color:#9a9cb8;font-size:12px">· 버전 1206-1950</span></p></header>
+<header><h1>🧩 일본어 단어 놀이터</h1><p class="subt">카드로 익히고, 퍼즐로 풀고, 말로 써먹기</p><p id="stat"></p><p id="src" class="srcline"></p><p class="srcline"><a href="#" id="fbOpen" style="color:#2f3170;font-weight:700">💬 의견 보내기</a> · <a href="notice.html" style="color:#2f3170;font-weight:700">📣 안내문 · QR 코드</a> <span style="color:#9a9cb8;font-size:12px">· 버전 1206-2020</span></p></header>
 
 <!-- 단어 카드 -->
 <section id="tab-cards">
@@ -280,12 +280,15 @@ function ttsHelp(why){
   if(TTS.nAll && !TTS.nJa) return '🔇 이 기기에 일본어 음성이 없어요. 설정 → 언어(또는 접근성 → 음성 출력)에서 일본어 음성을 추가하면 들려요.';
   return '🔇 소리가 나지 않아요. 휴대폰의 무음(진동) 모드와 볼륨을 확인해 보세요. 그래도 안 되면 Chrome 또는 Safari에서 열어 주세요.';
 }
-function say(raw){
-  const text = String(raw == null ? '' : raw).replace(/[〜～~…]/g, ' ').replace(/\s+/g, ' ').trim();
+function ttsStop(){ TTS.seq++; clearTimeout(TTS.timer); try{ if(TTS.ok) speechSynthesis.cancel(); }catch(e){} }
+const TTS_GAP = 1600;   /* 단어를 읽고 예문을 읽기까지 쉬는 시간(ms) */
+const ttsClean = raw => String(raw == null ? '' : raw).replace(/[〜～~…]/g, ' ').replace(/\s+/g, ' ').trim();
+function say(raw, rest){
+  const text = ttsClean(raw); rest = (rest || []).map(ttsClean).filter(Boolean);
   if(!text) return;
   if(!TTS.ok){ ttsNote(ttsHelp('none')); return; }
   const syn = speechSynthesis, seq = ++TTS.seq;
-  const go = () => {
+  const play = (text, more, first) => {
     if(seq !== TTS.seq) return;
     try{
       if(!TTS.voice) ttsPick();
@@ -294,13 +297,15 @@ function say(raw){
       u.rate = .85; u.pitch = 1; u.volume = 1;
       let started = false;
       u.onstart = () => { started = true; };
+      u.onend = () => { if(more.length && seq === TTS.seq){ TTS.timer = setTimeout(() => play(more[0], more.slice(1), false), TTS_GAP); } };
       u.onerror = ev => { if(ev && (ev.error === 'canceled' || ev.error === 'interrupted')) return; if(seq === TTS.seq) ttsNote(ttsHelp()); };
       TTS.cur = u;                 /* 크롬에서 읽는 도중 객체가 사라져 멈추는 문제 방지 */
       if(syn.paused) syn.resume();
       syn.speak(u);
-      setTimeout(() => { if(seq === TTS.seq && !started && !syn.speaking) ttsNote(ttsHelp()); }, 2800);
+      if(first) setTimeout(() => { if(seq === TTS.seq && !started && !syn.speaking) ttsNote(ttsHelp()); }, 2800);
     }catch(e){ ttsNote(ttsHelp()); }
   };
+  const go = () => play(text, rest, true);
   try{
     clearTimeout(TTS.timer);
     if(syn.speaking || syn.pending){ syn.cancel(); TTS.timer = setTimeout(go, 120); }   /* 취소 직후 바로 읽으면 크롬이 무시함 */
@@ -393,9 +398,9 @@ function renderCards(){
     <div class="bar"><button class="btn alt" id="bPrev">◀ 이전</button><button class="btn alt" id="bSay">🔊 듣기</button><button class="btn alt" id="bNext">다음 ▶</button></div>
     <div class="bar"><button class="btn" id="bYes">알아요 ✓</button><button class="btn org" id="bNo">아직이에요</button><button class="btn alt" id="bShuf">섞기</button></div>`;
   $('#theCard').onclick = () => { CS.flip = !CS.flip; renderCards(); };
-  $('#bPrev').onclick = () => { CS.idx = (CS.idx - 1 + dk.length) % dk.length; CS.flip = false; renderCards(); };
-  $('#bNext').onclick = () => { CS.idx = (CS.idx + 1) % dk.length; CS.flip = false; renderCards(); };
-  $('#bSay').onclick = () => say(w.r + (CS.flip ? '。' + w.ex : ''));
+  $('#bPrev').onclick = () => { ttsStop(); CS.idx = (CS.idx - 1 + dk.length) % dk.length; CS.flip = false; renderCards(); };
+  $('#bNext').onclick = () => { ttsStop(); CS.idx = (CS.idx + 1) % dk.length; CS.flip = false; renderCards(); };
+  $('#bSay').onclick = () => (CS.flip && w.ex) ? say(w.r, [w.ex]) : say(w.r);
   $('#bYes').onclick = () => { known.add(w.k); saveKnown(); CS.idx = (CS.idx + 1) % dk.length; CS.flip = false; if(CS.unk) buildDeck(); renderCards(); };
   $('#bNo').onclick = () => { known.delete(w.k); saveKnown(); CS.idx = (CS.idx + 1) % dk.length; CS.flip = false; renderCards(); };
   $('#bShuf').onclick = () => { shuf(CS.deck); CS.idx = 0; CS.flip = false; renderCards(); };
@@ -934,7 +939,7 @@ async function loadSheet(){
 
 
 /* ---------- 의견 보내기 ---------- */
-const APP_VER = '1206-1950';
+const APP_VER = '1206-2020';
 let fbCat = '불편·오류', fbBusy = false;
 const fbOpen = () => { $('#fbBack').classList.add('on'); $('#fbMsg').textContent = ''; $('#fbTxt').focus(); };
 const fbShut = () => $('#fbBack').classList.remove('on');
