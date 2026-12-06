@@ -44,6 +44,7 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
 .item{border-top:1px solid var(--line);padding:16px 0}
 .item:first-child{border-top:0}
 .item .meta{color:var(--sub);font-size:16.5px}
+.item .rdcnt{display:inline-block;color:var(--pri);font-weight:700}
 .item h3{margin:4px 0 6px;font-size:21px}
 .item .body{white-space:pre-wrap;word-break:break-word;color:#2a3246;max-height:9em;overflow:auto}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
@@ -123,7 +124,7 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
   <svg class="logo" role="img" aria-label="수강생 게시판 아이콘" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1c2333"/><rect x="15" y="13" width="34" height="40" rx="4" fill="#fff"/><rect x="21" y="26" width="22" height="3.5" rx="1.75" fill="#9db5f0"/><rect x="21" y="33" width="22" height="3.5" rx="1.75" fill="#9db5f0"/><rect x="21" y="40" width="14" height="3.5" rx="1.75" fill="#9db5f0"/><circle cx="32" cy="13" r="5.5" fill="#f5a623" stroke="#fff" stroke-width="2"/></svg>
   <h1>관리자</h1>
   <p class="sub">공지 작성 · 이메일 발송 · 상담 신청 현황</p>
-  <p class="toplink"><a class="btn ghost" href="index.html" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>게시판 보기 (새 창)</a></p>
+  <p class="toplink"><a class="btn ghost" href="index.html?nr=1" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>게시판 보기 (새 창)</a></p>
 
   <section id="login" class="card login">
     <label for="pw">관리자 비밀번호</label>
@@ -332,7 +333,7 @@ function render() {
     ebtn.onclick = () => { form.classList.remove('hidden'); view.classList.add('hidden'); ebtn.disabled = true; };
     list.append(el('div', { class: 'item' },
       el('div', { class: 'meta' }, el('span', { class: 'chip', text: n.target === '전체' ? '전체 공지' : n.target }),
-        document.createTextNode(n.date + (n.sent ? ' · 메일 ' + n.sent + '명 발송' : ' · 메일 미발송'))),
+        document.createTextNode(n.date + (n.sent ? ' · 메일 ' + n.sent + '명 발송' : ' · 메일 미발송') + ' · '), el('span', { class: 'rdcnt', title: '이 공지를 연 브라우저 수(한 사람이 휴대폰과 PC로 열면 2로 셉니다). 누가 읽었는지는 저장하지 않습니다.', text: '👁 읽음 ' + (n.reads || 0) + '명' })),
       view, form,
       el('div', { style: 'margin-top:8px;display:flex;gap:6px;flex-wrap:wrap' }, cbtn, ebtn, del),
       cpanel));
