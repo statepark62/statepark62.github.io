@@ -104,14 +104,32 @@ def strip_ruby(s):
 # ══════════════════════════════════════════════════════════
 # 1단계: 크롤링
 # ══════════════════════════════════════════════════════════
-def fetch_article():
+def http_get(url, tries=5):
+    """아사히 접속이 일시적으로 막히거나(403/429) 느릴 때를 대비해 재시도한다."""
     import requests
+    last = None
+    for i in range(1, tries + 1):
+        try:
+            r = requests.get(url, headers=HEADERS, timeout=30)
+            if r.status_code in (403, 408, 429) or r.status_code >= 500:
+                last = RuntimeError(f"HTTP {r.status_code}: {url}")
+            else:
+                r.raise_for_status()
+                return r
+        except requests.RequestException as e:
+            last = e
+        print(f"      수집 재시도 {i}/{tries} — {last}")
+        if i < tries:
+            time.sleep(10 * i)
+    raise last
+
+
+def fetch_article():
     from bs4 import BeautifulSoup
 
     article_url = os.environ.get("ARTICLE_URL")
     if not article_url:
-        r = requests.get(LIST_URL, headers=HEADERS, timeout=20)
-        r.raise_for_status()
+        r = http_get(LIST_URL)
         soup = BeautifulSoup(r.text, "html.parser")
         link = None
         for sel in LINK_SELECTOR_CANDIDATES:
@@ -126,8 +144,7 @@ def fetch_article():
             )
         article_url = link if link.startswith("http") else "https://www.asahi.com" + link
 
-    r = requests.get(article_url, headers=HEADERS, timeout=20)
-    r.raise_for_status()
+    r = http_get(article_url)
     soup = BeautifulSoup(r.text, "html.parser")
 
     text = ""
@@ -499,10 +516,19 @@ def main():
         print("[1/4] 천성인어 무료 서두 수집 중...")
         article_text, source_url = fetch_article()
 
-        # 휴간일 감지: 이 기사 주소로 이미 발행한 적이 있으면 새 칼럼이 없는 날
+        # 휴간일 감지: 이 기사 주소로 이미 발행한 적이 있으면 새 칼럼이 없는 날.
+        # 단, 이른 아침(한국 시간 8시 전)에는 새 칼럼이 곧 올라올 수 있으므로
+        # 5분 간격으로 최대 4번(약 20분) 다시 확인한 뒤에 포기한다.
         if ARCHIVE.exists() and not target:
             records = json.loads(ARCHIVE.read_text(encoding="utf-8"))
-            if any(r.get("url") == source_url for r in records):
+            known = {r.get("url") for r in records}
+            waited = 0
+            while source_url in known and datetime.now(KST).hour < 8 and waited < 4:
+                waited += 1
+                print(f"      아직 새 칼럼이 없습니다 — 5분 뒤 다시 확인 ({waited}/4)")
+                time.sleep(300)
+                article_text, source_url = fetch_article()
+            if source_url in known:
                 print("이미 발행한 칼럼입니다 (휴간일로 추정) — 오늘은 건너뜁니다.")
                 return
         print(f"      수집 완료 ({len(article_text)}자) ← {source_url}")
