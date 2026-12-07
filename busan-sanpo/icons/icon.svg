@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b7fae"/>
+      <stop offset="1" stop-color="#123f5a"/>
+    </linearGradient>
+    <clipPath id="sky"><rect x="0" y="0" width="512" height="336"/></clipPath>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#sea)"/>
+  <!-- 朝日 -->
+  <g clip-path="url(#sky)">
+    <circle cx="256" cy="258" r="92" fill="#d2603f"/>
+  </g>
+  <!-- 波 -->
+  <g fill="none" stroke="#ffffff" stroke-width="24" stroke-linecap="round">
+    <path d="M84 338 Q127 304 170 338 T256 338 T342 338 T428 338" opacity="1"/>
+    <path d="M84 396 Q127 362 170 396 T256 396 T342 396 T428 396" opacity=".72"/>
+    <path d="M84 454 Q127 420 170 454 T256 454 T342 454 T428 454" opacity=".45"/>
+  </g>
+</svg>

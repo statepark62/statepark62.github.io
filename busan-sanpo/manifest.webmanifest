@@ -1,0 +1,31 @@
+{
+  "name": "釜山歴史さんぽ",
+  "short_name": "釜山さんぽ",
+  "lang": "ja",
+  "description": "日韓交流の足跡を、日本語で。釜山の歴史散歩ガイド。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d5f86",
+  "theme_color": "#1d5f86",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
