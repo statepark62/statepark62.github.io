@@ -63,10 +63,10 @@
   .detail{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:17.5px;text-align:left}
   .detail ul{list-style:disc;padding:0 0 0 1.3em;margin:8px 0}
   .detail li{margin:6px 0}
-  table{margin:16px 0;border-collapse:collapse;width:100%;max-width:760px;font-size:18px}
+  table{margin:16px 0;border-collapse:collapse;width:100%;font-size:18px}
   th,td{border:1px solid var(--line);padding:10px 14px;background:#fff}
   th{background:var(--soft);white-space:nowrap;text-align:left}
-  .note{background:#fff7e3;border:1px solid #e8cf88;border-radius:12px;padding:14px 18px;font-size:17.5px;margin:22px 0;max-width:860px}
+  .note{background:#fff7e3;border:1px solid #e8cf88;border-radius:12px;padding:14px 18px;font-size:17.5px;margin:22px 0}
   .quiet{font-size:17px;color:var(--sub)}
   .contact-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 20px;margin-top:18px}
   footer{margin-top:70px;background:var(--sea-d);color:#dbe8f0;padding:34px max(20px,calc((100% - 1140px)/2));font-size:16.5px}
@@ -77,7 +77,7 @@
   .lang button{font:inherit;font-size:15px;padding:2px 12px;border:1px solid var(--sea);border-radius:999px;background:#fff;color:var(--sea);cursor:pointer;line-height:1.5}
   .lang button.on{background:var(--sea);color:#fff;font-weight:700}
   html[lang="ko"] body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans JP",system-ui,sans-serif}
-  .pcard{max-width:860px;margin:0;display:flex;align-items:stretch;justify-content:center;gap:0;padding:28px 12px}
+  .pcard{margin:0;display:flex;align-items:stretch;justify-content:center;gap:0;padding:28px 12px}
   .pcard .ptext{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:4px 32px;text-align:left}
   .pcard .ptext div{line-height:1.95;overflow-wrap:break-word}
   html[lang="ko"] .pcard .ptext div{word-break:keep-all}
@@ -93,14 +93,14 @@
     .pcard .pqr svg{margin-left:0}
   }
   /* ===== 掲示板 ===== */
-  .formcard{max-width:900px;margin:12px 0;padding:12px 20px;text-align:left}
+  .formcard{margin:12px 0;padding:12px 20px;text-align:left}
   input,select,textarea{width:100%;font:inherit;font-size:18px;padding:10px 12px;margin:6px 0;border:1px solid #c4cfd8;border-radius:10px;background:#fff;color:var(--ink);text-align:left}
   textarea{resize:vertical}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   @media(max-width:700px){.row{grid-template-columns:1fr}}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-  #boardCount{max-width:900px;margin:16px 0 0;text-align:right;font-size:16.5px;color:var(--sub);scroll-margin-top:70px}
-  #postList{max-width:900px;margin:0;text-align:left}
+  #boardCount{margin:16px 0 0;text-align:right;font-size:16.5px;color:var(--sub);scroll-margin-top:70px}
+  #postList{margin:0;text-align:left}
   .post{background:#fff;border:1px solid #d8dee4;border-radius:12px;padding:12px 18px;margin:8px 0;text-align:left;line-height:1.6}
   .phead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:16.5px;color:#5b6773}
   .phead .no{font-weight:700;color:var(--ink)}
@@ -123,10 +123,10 @@
   .formcard>summary{cursor:pointer;font-weight:700;color:var(--sea-d);font-size:19px;list-style:none;text-align:left}
   .formcard>summary::-webkit-details-marker{display:none}
   .formcard[open]>summary{margin-bottom:8px}
-  .adminrow{text-align:right;max-width:900px;margin:6px 0 0}
+  .adminrow{text-align:right;margin:6px 0 0}
   .adminrow[hidden]{display:none}
-  .adminbar{background:#fdecea;border:1px solid #e6a9a3;color:#7a1a14;border-radius:12px;padding:10px 16px;margin:14px 0;max-width:900px;font-size:17.5px}
-  .pager{display:flex;flex-wrap:wrap;justify-content:flex-start;max-width:900px;align-items:center;gap:6px;margin:18px 0 6px}
+  .adminbar{background:#fdecea;border:1px solid #e6a9a3;color:#7a1a14;border-radius:12px;padding:10px 16px;margin:14px 0;font-size:17.5px}
+  .pager{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:6px;margin:18px 0 6px}
   .pager button{font:inherit;font-size:17px;min-width:44px;padding:6px 14px;background:#fff;color:var(--sea-d);border:1px solid #c4cfd8;border-radius:10px;cursor:pointer}
   .pager button.cur{background:var(--sea);color:#fff;border-color:var(--sea);font-weight:700}
   .pager button:disabled{opacity:.4;cursor:default}
