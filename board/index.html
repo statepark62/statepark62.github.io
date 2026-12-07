@@ -50,6 +50,10 @@
     text-decoration:none;font-weight:700;font-size:18px;border:2px solid #fff;cursor:pointer}
   .btn.ghost{background:transparent;color:#fff}
   .btn.main{background:var(--sea);color:#fff;border-color:var(--sea)}
+  .btn.busy{opacity:.75;cursor:progress}
+  .btn.busy::before{content:"";display:inline-block;width:.9em;height:.9em;margin-right:.55em;vertical-align:-.12em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:bsSpin .8s linear infinite}
+  @keyframes bsSpin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.btn.busy::before{animation:none;border-right-color:currentColor}}
   .btn.line{background:#06c755;border-color:#06c755;color:#fff}
   .btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
   /* sections */
@@ -441,7 +445,7 @@
       ph_nick:"ニックネーム（省略可）", ph_cmt:"コメント", ph_pw:"修正用パスワード（数字4桁まで・任意）", cmtBtn:"コメントする",
       pwTitle:"修正用パスワード", ph_pw2:"パスワード（数字）", ok:"確認", close:"閉じる", cancel:"キャンセル", save:"保存",
       editPost:"投稿を修正", editCmt:"コメントを修正", ph_nick2:"ニックネーム", ph_title:"タイトル", ph_body:"内容",
-      posted:"投稿しました。ありがとうございます。",
+      posted:"投稿しました。ありがとうございます。", posting:"投稿中…",
       admLogin:"管理者ログイン", ph_admpw:"管理者パスワード", login:"ログイン", ph_reply:"管理者としての回答",
       confDel:"削除しますか？（シートには記録が残ります）", confRDel:"回答を削除しますか？",
       e_required:"タイトルと内容を入力してください。", e_pw:"パスワードは数字4桁までで入力してください。",
@@ -468,7 +472,7 @@
       ph_nick:"닉네임（생략 가능）", ph_cmt:"댓글", ph_pw:"수정용 비밀번호（숫자 4자리까지·선택）", cmtBtn:"댓글 등록",
       pwTitle:"수정용 비밀번호", ph_pw2:"비밀번호（숫자）", ok:"확인", close:"닫기", cancel:"취소", save:"저장",
       editPost:"게시글 수정", editCmt:"댓글 수정", ph_nick2:"닉네임", ph_title:"제목", ph_body:"내용",
-      posted:"등록되었습니다. 감사합니다.",
+      posted:"등록되었습니다. 감사합니다.", posting:"등록 중…",
       admLogin:"관리자 로그인", ph_admpw:"관리자 비밀번호", login:"로그인", ph_reply:"관리자 답변",
       confDel:"삭제하시겠습니까?（시트에는 기록이 남습니다）", confRDel:"답변을 삭제하시겠습니까?",
       e_required:"제목과 내용을 입력해 주세요.", e_pw:"비밀번호는 숫자 4자리까지 입력해 주세요.",
@@ -1282,10 +1286,11 @@ var COURSES = [
   /* ---------- 新規投稿 ---------- */
   $("postForm").addEventListener("submit",function(ev){
     ev.preventDefault();
-    var m=$("pfMsg"), b=$("pfBtn"); m.textContent=""; b.disabled=true;
+    var m=$("pfMsg"), b=$("pfBtn"); m.style.color=""; m.textContent=t("posting"); m.setAttribute("role","status");
+    b.disabled=true; b.classList.add("busy"); b.textContent=t("posting");
     call({action:"addPost",name:$("pfName").value,category:$("pfCat").value,title:$("pfTitle").value,
           body:$("pfBody").value,pw:$("pfPw").value,hp:$("pfHp").value}).then(function(r){
-      b.disabled=false;
+      b.disabled=false; b.classList.remove("busy"); b.textContent=(I18N.lang==="ko"?"등록하기":"投稿する"); m.textContent="";
       if(r.ok){ $("postForm").reset(); m.style.color="#1d5f86"; m.textContent=t("posted"); m.setAttribute("data-posted","1"); $("postBox").open=false; load(false); }
       else { m.style.color=""; m.textContent=errText(r); }
     });
