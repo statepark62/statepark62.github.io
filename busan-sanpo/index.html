@@ -77,12 +77,20 @@
   .lang button{font:inherit;font-size:15px;padding:2px 12px;border:1px solid var(--sea);border-radius:999px;background:#fff;color:var(--sea);cursor:pointer;line-height:1.5}
   .lang button.on{background:var(--sea);color:#fff;font-weight:700}
   html[lang="ko"] body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans JP",system-ui,sans-serif}
-  .pcard{max-width:860px;margin:0 auto;display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap}
-  .pcard .ptext{flex:1 1 380px;min-width:0}
-  .pcard .pqr{flex:0 0 210px;width:210px;max-width:100%;text-align:center}
-  .pcard .pqr svg{width:170px;height:170px;display:block;margin:0 auto 8px;border:1px solid var(--line);border-radius:10px;background:#fff}
-  .pcard .pqr .qcap{font-size:15px;line-height:1.5;color:var(--sub);margin:0 0 10px;white-space:normal;overflow-wrap:anywhere}
-  .pcard .pqr a.btn{font-size:16px;padding:8px 16px;display:inline-block;white-space:normal}
+  .pcard{max-width:860px;margin:0 auto;display:flex;align-items:stretch;justify-content:center;gap:0;padding:28px 12px}
+  .pcard .ptext{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:4px 32px;text-align:left}
+  .pcard .ptext div{line-height:1.95;overflow-wrap:break-word}
+  html[lang="ko"] .pcard .ptext div{word-break:keep-all}
+  .nw{white-space:nowrap}
+  .pcard .pqr{flex:0 0 240px;width:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px 24px;border-left:1px solid var(--line)}
+  .pcard .pqr svg{width:170px;height:170px;display:block;margin:0 auto 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .pcard .pqr .qcap{font-size:15px;line-height:1.5;color:var(--sub);margin:0 0 10px}
+  .pcard .pqr a.btn{font-size:16px;padding:8px 22px;display:inline-block;white-space:nowrap}
+  @media (max-width:720px){
+    .pcard{flex-direction:column;align-items:center;padding:22px 14px}
+    .pcard .ptext{padding:0 4px 18px;text-align:center}
+    .pcard .pqr{flex:0 0 auto;width:100%;border-left:0;border-top:1px solid var(--line);padding:20px 0 0}
+  }
   /* ===== 掲示板 ===== */
   .formcard{max-width:900px;margin:12px auto;padding:12px 20px;text-align:center}
   input,select,textarea{width:100%;font:inherit;font-size:18px;padding:10px 12px;margin:6px 0;border:1px solid #c4cfd8;border-radius:10px;background:#fff;color:var(--ink);text-align:left}
@@ -269,14 +277,12 @@
   <p class="subtitle" data-i="s_profile">パク・サンテ（朴相泰）</p>
   <div class="card pcard">
     <div class="ptext">
-    <p data-i="p_profile">国立公州大学校 師範大学 物理教育科 教授。<br>
-    かつて東京工業大学で研究に従事し、2024〜2025年には奈良女子大学で交換教授を務めました。<br>
-    日本で暮らした経験から、日韓の「橋渡し」になれる歴史案内を目指しています。</p>
+    <div data-i="p_profile">国立公州大学校 師範大学 物理教育科 教授。<br>かつて東京工業大学で研究に従事し、<span class="nw">2024〜2025年</span>には奈良女子大学で交換教授を務めました。<br>日本で暮らした経験から、日韓の「橋渡し」になれる歴史案内を目指しています。</div>
     </div>
     <div class="pqr">
       <svg role="img" aria-label="QR" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" class="segno"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#000" d="M2 2.5h7m2 0h4m5 0h1m3 0h7m-29 1h1m5 0h1m2 0h4m5 0h3m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h3m1 0h4m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h2m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m4 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h3m1 0h4m2 0h3m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m1 0h1m1 0h1m2 0h3m1 0h1m-20 1h1m2 0h1m1 0h1m1 0h3m1 0h4m1 0h1m1 0h3m1 0h2m1 0h1m-27 1h2m1 0h1m3 0h4m2 0h3m2 0h1m1 0h5m1 0h3m-27 1h1m1 0h1m1 0h1m2 0h2m2 0h1m2 0h3m2 0h1m4 0h1m1 0h1m-28 1h3m1 0h1m2 0h3m3 0h1m2 0h1m1 0h1m1 0h1m1 0h2m2 0h2m-28 1h1m1 0h1m1 0h3m3 0h1m2 0h4m1 0h1m3 0h1m4 0h1m-27 1h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h1m1 0h3m-29 1h1m2 0h1m2 0h2m5 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m-26 1h3m1 0h1m5 0h1m1 0h5m1 0h3m1 0h1m-26 1h1m4 0h2m2 0h1m3 0h3m1 0h5m6 0h1m-29 1h2m2 0h2m2 0h2m2 0h2m2 0h1m1 0h1m3 0h5m1 0h1m-26 1h5m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m-27 1h1m1 0h2m2 0h2m2 0h1m4 0h2m1 0h1m6 0h1m-28 1h2m1 0h2m1 0h3m2 0h3m1 0h3m1 0h7m1 0h2m-21 1h1m1 0h2m2 0h4m2 0h1m3 0h1m1 0h1m1 0h1m-29 1h7m2 0h1m1 0h2m1 0h2m2 0h3m1 0h1m1 0h1m3 0h1m-29 1h1m5 0h1m2 0h2m1 0h9m3 0h2m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h1m4 0h2m3 0h7m-25 1h1m1 0h3m1 0h1m2 0h3m6 0h1m4 0h1m3 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h3m1 0h3m4 0h3m-29 1h1m5 0h1m1 0h2m4 0h4m1 0h3m1 0h1m1 0h1m1 0h2m-29 1h7m3 0h3m1 0h1m2 0h1m2 0h1m3 0h2m1 0h1"/></svg>
-      <p class="qcap" data-i="qr_cap">QRコードから、さらに詳しいプロフィールをご覧いただけます。</p>
-      <a class="btn main" href="https://statepark62.github.io/" target="_blank" rel="noopener" data-i="qr_btn">詳しいプロフィールを見る</a>
+      <p class="qcap" data-i="qr_cap">QRで詳しいプロフィールへ</p>
+      <a class="btn main" href="https://statepark62.github.io/" target="_blank" rel="noopener" data-i="qr_btn">詳しく見る</a>
     </div>
   </div>
 </section>
@@ -391,7 +397,7 @@
     q_access:"운항편과 시간은 바뀔 수 있습니다. 이용하시는 항공사·선박 회사의 최신 정보를 확인해 주세요.",
     h_profile:"프로필",
     s_profile:"박상태（朴相泰）",
-    p_profile:"국립공주대학교 사범대학 물리교육과 교수.<br>일찍이 도쿄공업대학에서 연구에 종사했고, 2024~2025년에는 나라여자대학에서 교환교수로 지냈습니다.<br>일본에서 생활한 경험을 바탕으로 한일의 ‘다리’가 될 수 있는 역사 안내를 목표로 합니다.",
+    p_profile:"국립공주대학교 사범대학 물리교육과 교수.<br>일찍이 도쿄공업대학에서 연구에 종사했고, <span class='nw'>2024~2025년</span>에는 나라여자대학에서 교환교수로 지냈습니다.<br>일본에서 생활한 경험을 바탕으로 한일의 ‘다리’가 될 수 있는 역사 안내를 목표로 합니다.",
     h_board:"게시판",
     s_board:"의견·질문·요청을 남겨 주세요.",
     note_board:"이 게시판의 내용은 <b>누구나 읽을 수 있습니다</b>.<br>개인적인 상담이나 개인정보（전화번호·주소·이메일 주소 등）가 포함된 연락은 게시판이 아닌 <a href=\"#contact\">LINE 또는 이메일</a>로 보내 주세요（관리자만 확인합니다）.<br>게시글은 관리자가 확인하며, 부적절한 내용은 삭제될 수 있습니다.",
@@ -407,7 +413,7 @@
     ct_note:"답변까지 시간이 걸릴 수 있습니다.<br>보내 주신 내용은 문의 대응 외의 용도로는 사용하지 않습니다.",
     f_adm:"관리자",
     f_p2:"본 사이트는 역사·문화 정보 제공을 목적으로 하며, 투어 판매·유료 가이드는 하지 않습니다.",
-    qr_cap:"QR 코드로 더 자세한 프로필을 보실 수 있습니다.", qr_btn:"자세한 프로필 보기",
+    qr_cap:"QR로 자세한 프로필 보기", qr_btn:"자세히 보기",
     f_p3:"게재 정보는 변경될 수 있습니다. 방문 전에 각 시설의 공식 정보를 확인해 주세요."
   };
   var KOP = {
