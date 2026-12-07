@@ -127,13 +127,39 @@ jobs:
             echo "pushed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: GitHub Pages 배포 트리거
-        # GITHUB_TOKEN으로 한 push는 다른 워크플로의 on:push를 깨우지 못하므로,
-        # 실제로 새 커밋을 푸시했을 때만 deploy-pages.yml을 직접 실행시켜준다.
-        if: steps.commit.outputs.pushed == 'true'
+      - name: GitHub Pages 배포 트리거 (실패 시 재시도 + 공개 사이트 확인)
+        # GITHUB_TOKEN으로 한 push는 다른 워크플로의 on:push를 깨우지 못하므로 deploy-pages.yml을 직접 실행시킨다.
+        #  - 방금 새 커밋을 푸시했으면 배포를 요청한다 (일시 오류에 대비해 최대 4번 재시도).
+        #  - 푸시할 것이 없어도, 오늘자 페이지가 공개 사이트에 아직 없으면(이전 배포 실패 등) 다시 배포를 요청한다.
+        #    → 아침에 여러 번 도는 실행이 서로의 실패를 메워 준다.
+        if: ${{ !cancelled() && steps.generate.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run deploy-pages.yml --ref main
+        run: |
+          TODAY="${{ steps.kst_date.outputs.date }}"
+          NEED=false
+          if [ "${{ steps.commit.outputs.pushed }}" = "true" ]; then
+            NEED=true
+          elif [ "${{ steps.page_check.outputs.exists }}" = "true" ]; then
+            CODE=$(curl -s -o /dev/null -w '%{http_code}' "https://statepark62.github.io/tenseijingo_naver/${TODAY}.html?t=$(date +%s)" || true)
+            if [ "$CODE" != "200" ]; then
+              echo "공개 사이트에 ${TODAY} 페이지가 없습니다 (HTTP $CODE) — 배포를 다시 요청합니다."
+              NEED=true
+            else
+              echo "공개 사이트에 ${TODAY} 페이지가 이미 있습니다."
+            fi
+          fi
+          if [ "$NEED" = "true" ]; then
+            OK=false
+            for i in 1 2 3 4; do
+              if gh workflow run deploy-pages.yml --ref main; then OK=true; break; fi
+              echo "배포 요청 실패 — 재시도 $i/4"
+              sleep $((15 * i))
+            done
+            if [ "$OK" != "true" ]; then
+              echo "::warning::GitHub Pages 배포 요청에 모두 실패했습니다. Actions에서 'Deploy to GitHub Pages'를 직접 실행하세요."
+            fi
+          fi
 
       - name: Threads에 요약 + 학습 카드 게시
         # 푸시가 끝난 뒤에 실행해야 카드 이미지가 인터넷(GitHub 원본 주소)에 올라가 있다.
