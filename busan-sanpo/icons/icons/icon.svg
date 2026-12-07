@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f86b6"/>
+      <stop offset="1" stop-color="#14455f"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#sea)"/>
+  <g transform="translate(0.0,0.0) scale(1.0)">
+    <!-- 핀 -->
+    <g transform="translate(256 215) scale(1.16) translate(-256 -221)"><path d="M256 70 C190 70 142 118 142 182 C142 250 214 304 256 372 C298 304 370 250 370 182 C370 118 322 70 256 70 Z" fill="#ffffff"/>
+    <circle cx="256" cy="182" r="52" fill="#1d5f86"/>
+    <circle cx="256" cy="182" r="24" fill="#f4c25b"/></g>
+    <!-- 파도 -->
+    <g fill="none" stroke="#ffffff" stroke-width="34" stroke-linecap="round">
+      <path d="M70 410 Q120 366 170 410 T270 410 T370 410 T442 410"/>
+      <path d="M70 476 Q120 432 170 476 T270 476 T370 476 T442 476" opacity=".55"/>
+    </g>
+  </g>
+</svg>
