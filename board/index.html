@@ -1,1369 +1,394 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>釜山歴史さんぽ ― 日韓交流の足跡を、日本語で</title>
-<meta id="metaDesc" name="description" content="朝鮮通信使、倭館、壬辰倭乱。釜山に残る日韓交流の歴史を、日本語でていねいに紹介する歴史散歩サイトです。">
-<meta property="og:title" content="釜山歴史さんぽ">
-<meta property="og:description" content="日韓交流の足跡を、日本語で。釜山の歴史散歩コース案内。">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#1d5f86">
-<link rel="icon" href="icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%232a5bd7%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2213%22%20width%3D%2234%22%20height%3D%2240%22%20rx%3D%224%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%2226%22%20width%3D%2222%22%20height%3D%223.5%22%20rx%3D%221.75%22%20fill%3D%22%239db5f0%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%2233%22%20width%3D%2222%22%20height%3D%223.5%22%20rx%3D%221.75%22%20fill%3D%22%239db5f0%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%2240%22%20width%3D%2214%22%20height%3D%223.5%22%20rx%3D%221.75%22%20fill%3D%22%239db5f0%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2213%22%20r%3D%225.5%22%20fill%3D%22%23f5a623%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E">
+<link rel="alternate icon" href="icons/favicon.ico">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="釜山さんぽ">
-<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2a5bd7">
+<title>수강생 게시판</title>
 <style>
-  :root{
-    --ink:#1d2733; --sub:#55646f; --line:#dde4ea; --bg:#f7f5f0;
-    --sea:#1d5f86; --sea-d:#144460; --brick:#a24a30; --card:#ffffff; --soft:#eef4f8;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic","Noto Sans KR",system-ui,sans-serif;
-    font-size:18.5px;line-height:1.9;text-align:left}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-  /* nav */
-  nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:4px 22px;padding:10px 20px}
-  nav a{color:var(--ink);text-decoration:none;font-size:17px;padding:4px 2px}
-  nav a:hover{color:var(--sea)}
-  nav .brand{font-weight:700;color:var(--sea-d)}
-  .navlinks{display:contents}
-  .navtoggle{display:none;font:inherit;font-size:22px;line-height:1;width:42px;height:38px;border:1px solid #c4cfd8;border-radius:10px;background:#fff;color:var(--sea-d);cursor:pointer;margin-left:auto}
-  @media(max-width:720px){
-    nav .wrap{flex-wrap:wrap;gap:6px 10px}
-    .navtoggle{display:block}
-    .navlinks{display:none;order:9;width:100%;flex-wrap:wrap;gap:2px 18px;padding:4px 0 6px;border-top:1px solid var(--line)}
-    .navlinks.open{display:flex}
-    .navlinks a{padding:8px 2px}
-  }
-  /* hero */
-  .hero{background:linear-gradient(160deg,var(--sea-d),var(--sea) 70%);color:#fff;padding:84px max(20px,calc((100% - 1140px)/2)) 76px}
-  .hero h1{font-size:clamp(34px,6vw,50px);line-height:1.3;margin:0 0 14px;letter-spacing:.04em}
-  .hero .lead{font-size:19.5px;margin:0 0 26px;max-width:760px;opacity:.96}
-  .btn{display:inline-block;background:#fff;color:var(--sea-d);border-radius:999px;padding:12px 30px;margin:6px 12px 6px 0;
-    text-decoration:none;font-weight:700;font-size:18px;border:2px solid #fff;cursor:pointer}
-  .btn.ghost{background:transparent;color:#fff}
-  .btn.main{background:var(--sea);color:#fff;border-color:var(--sea)}
-  .btn.busy{opacity:.75;cursor:progress}
-  .btn.busy::before{content:"";display:inline-block;width:.9em;height:.9em;margin-right:.55em;vertical-align:-.12em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:bsSpin .8s linear infinite}
-  @keyframes bsSpin{to{transform:rotate(360deg)}}
-  @media (prefers-reduced-motion:reduce){.btn.busy::before{animation:none;border-right-color:currentColor}}
-  .btn.line{background:#06c755;border-color:#06c755;color:#fff}
-  .btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
-  /* sections */
-  section{padding:64px 0 8px}
-  h2{font-size:28px;margin:0 0 6px;color:var(--sea-d);letter-spacing:.06em}
-  h2::after{content:"";display:block;width:56px;height:3px;background:var(--brick);margin:12px 0 0}
-  .subtitle{font-size:19.5px;color:var(--sub);margin:14px 0 26px}
-  h3{font-size:21px;margin:18px 0 6px;color:var(--brick)}
-  p{margin:10px 0}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px}
-  @media(max-width:900px){.grid{grid-template-columns:1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 22px;box-shadow:0 2px 8px rgba(20,60,90,.05)}
-  .card .tag{display:inline-block;background:var(--sea);color:#fff;border-radius:999px;padding:1px 16px;font-size:16px;margin-bottom:6px}
-  .card h3{margin-top:6px;color:var(--sea-d)}
-  .meta{font-size:17px;color:var(--sub)}
-  details{margin-top:14px;text-align:left}
-  summary{cursor:pointer;color:var(--sea);font-weight:700;list-style:none;font-size:17.5px}
-  summary::-webkit-details-marker{display:none}
-  details[open] summary{margin-bottom:10px}
-  .detail{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:17.5px;text-align:left}
-  .detail ul{list-style:disc;padding:0 0 0 1.3em;margin:8px 0}
-  .detail li{margin:6px 0}
-  table{margin:16px 0;border-collapse:collapse;width:100%;font-size:18px}
-  th,td{border:1px solid var(--line);padding:10px 14px;background:#fff}
-  th{background:var(--soft);text-align:left;width:15em;vertical-align:top}
-  @media(max-width:700px){th{width:auto}}
-  .note{background:#fff7e3;border:1px solid #e8cf88;border-radius:12px;padding:14px 18px;font-size:17.5px;margin:22px 0}
-  .car-dots[hidden],.car-btn[hidden]{display:none}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}
-  .chip{font:inherit;font-size:16.5px;border:1px solid var(--line);background:#fff;color:var(--sea-d);border-radius:999px;padding:5px 16px;cursor:pointer}
-  .chip:hover{border-color:var(--sea)}
-  .chip[aria-pressed="true"]{background:var(--sea);color:#fff;border-color:var(--sea)}
-  .chip:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
-  .fcard.more-hidden{display:none}
-  .flist{display:grid;gap:12px;margin:16px 0 6px}
-  .fcard{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 8px rgba(20,60,90,.05)}
-  .fhead{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:16px 20px;cursor:pointer;border-radius:16px}
-  .fhead:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
-  .fmain{flex:1;min-width:0}
-  .fname{display:block;font-weight:700;font-size:20px;color:var(--sea-d);line-height:1.5}
-  .fsub{display:block;font-size:17px;color:var(--sub);margin-top:2px}
-  .fbadge{display:inline-block;border-radius:999px;padding:0 12px;font-size:15px;font-weight:700;margin-right:8px;vertical-align:2px;background:var(--soft);color:var(--sea-d)}
-  .fbadge.on{background:#e3f2e8;color:#1f6b3b}
-  .fchev{font-size:15px;color:var(--sea);transition:transform .2s}
-  .fcard.open .fchev{transform:rotate(180deg)}
-  .fbody{padding:0 20px 18px;font-size:17.5px}
-  .fbody p{margin:0 0 10px}
-  .fbody ul{list-style:disc;padding:0 0 0 1.3em;margin:0 0 10px}
-  .fbody .frow{margin:5px 0}
-  .fbody .frow b{color:var(--sea-d);margin-right:.6em}
-  .fbody a{color:var(--sea)}
-  .textbtn{font:inherit;font-size:17px;font-weight:700;color:var(--sea);background:none;border:0;padding:6px 0;cursor:pointer}
-  .textbtn:hover{text-decoration:underline}
-  .pbody.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .quiet{font-size:17px;color:var(--sub)}
-  .mailrow{margin:12px 0 0}
-  .mailrow a{color:var(--sea)}
-  .contact-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 20px;margin-top:18px}
-  footer{margin-top:70px;background:var(--sea-d);color:#dbe8f0;padding:34px max(20px,calc((100% - 1140px)/2));font-size:16.5px}
-  footer a{color:#fff}
-
-  /* ===== 回転カード ===== */
-  .car-stage{display:grid}
-  .car-slide{grid-area:1/1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 30px 20px;box-shadow:0 2px 8px rgba(20,60,90,.05);
-    opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
-  .car-slide.on{opacity:1;visibility:visible}
-  .car-slide .cs-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-bottom:10px}
-  .car-slide .cs-head .tag{display:inline-block;background:var(--sea);color:#fff;border-radius:999px;padding:1px 16px;font-size:16px}
-  .car-slide h3{margin:0;font-size:23px;color:var(--sea-d);line-height:1.5}
-  .car-slide .cs-no{font-size:15px;color:var(--sub);margin-left:auto}
-  .car-slide .cs-body p{margin:0 0 12px}
-  .car-slide .cs-more[hidden]{display:none}
-  .car-slide .cs-sub{margin:-2px 0 10px;font-size:17px;color:var(--sub)}
-  .car-slide .cs-route{margin:0 0 8px}
-  .car-slide .cs-list{margin:0 0 12px;padding-left:1.3em}
-  .car-slide .cs-list li{margin:4px 0}
-  .car-slide .cs-info{background:var(--soft);border-radius:12px;padding:12px 16px;font-size:17.5px;margin:0 0 8px}
-  .car-slide .cs-src{font-size:15px;color:var(--sub);margin:4px 0 0}
-  .car-slide .cs-toggle{font:inherit;font-size:17px;font-weight:700;color:var(--sea);background:none;border:0;padding:4px 0;cursor:pointer}
-  .car-slide .cs-toggle:hover{text-decoration:underline}
-  .car-ctrl{display:flex;align-items:center;gap:10px;margin-top:14px}
-  .car-btn{font:inherit;font-size:20px;line-height:1;width:44px;height:44px;border-radius:50%;border:1px solid #c4cfd8;background:#fff;color:var(--sea-d);cursor:pointer}
-  .car-btn:hover{background:var(--soft)}
-  .car-pause{font-size:13px;margin-left:auto}
-  .car-dots{display:flex;gap:2px;align-items:center}
-  .car-dots button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
-  .car-dots button::before{content:"";width:11px;height:11px;border-radius:50%;background:#c4cfd8;transition:background .2s,transform .2s}
-  .car-dots button[aria-current="true"]::before{background:var(--sea);transform:scale(1.25)}
-  @media(max-width:800px){.car-slide{padding:20px 18px 16px}}
-  @media(prefers-reduced-motion:reduce){.car-slide{transition:none}}
-  /* ===== 言語切替 ===== */
-  .lang{display:inline-flex;gap:4px;margin-left:6px}
-  .lang button{font:inherit;font-size:15px;padding:2px 12px;border:1px solid var(--sea);border-radius:999px;background:#fff;color:var(--sea);cursor:pointer;line-height:1.5}
-  .lang button.on{background:var(--sea);color:#fff;font-weight:700}
-  html[lang="ko"] body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans JP",system-ui,sans-serif}
-  .pcard{margin:0;display:flex;align-items:stretch;justify-content:center;gap:0;padding:28px 12px}
-  .pcard .ptext{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:4px 32px;text-align:left}
-  .pcard .ptext div{line-height:1.95;overflow-wrap:break-word}
-  html[lang="ko"] .pcard .ptext div{word-break:keep-all}
-  .nw{white-space:nowrap}
-  .pcard .pqr{flex:0 0 170px;width:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:4px 0 4px 24px;border-left:1px solid var(--line);text-decoration:none;color:var(--sea-d)}
-  .pcard .pqr svg{width:112px;height:112px;display:block;border:1px solid var(--line);border-radius:8px;background:#fff}
-  .pcard .pqr .qlab{font-size:15px;color:var(--sea)}
-  .pcard .pqr:hover .qlab{text-decoration:underline}
-  @media (max-width:720px){
-    .pcard{flex-direction:column;align-items:center;padding:22px 14px}
-    .pcard .ptext{padding:0 4px 18px;text-align:left}
-    .pcard .pqr{flex:0 0 auto;width:100%;border-left:0;border-top:1px solid var(--line);padding:18px 0 0;align-items:flex-start}
-  }
-  /* ===== 掲示板 ===== */
-  .formcard{margin:12px 0;padding:12px 20px;text-align:left}
-  input,select,textarea{width:100%;font:inherit;font-size:18px;padding:10px 12px;margin:6px 0;border:1px solid #c4cfd8;border-radius:10px;background:#fff;color:var(--ink);text-align:left}
-  textarea{resize:vertical}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  @media(max-width:700px){.row{grid-template-columns:1fr}}
-  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-  #boardCount{margin:16px 0 0;text-align:right;font-size:16.5px;color:var(--sub);scroll-margin-top:70px}
-  #postList{margin:0;text-align:left}
-  .post{background:#fff;border:1px solid #d8dee4;border-radius:12px;padding:12px 18px;margin:8px 0;text-align:left;line-height:1.6}
-  .phead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:16.5px;color:#5b6773}
-  .phead .no{font-weight:700;color:var(--ink)}
-  .pill{display:inline-block;border-radius:999px;padding:1px 13px;font-size:15.5px;background:#e8effa;color:#3f5f8e}
-  .pill.wait{background:#efefef;color:#6b6b6b}
-  .pill.cat{background:#fff;border:1px solid #c9d3de;color:#55646f}
-  .ptitle{font-size:20px;font-weight:700;margin:4px 0 0}
-  .pbody,.rbody,.cbody{white-space:pre-wrap;word-break:break-word}
-  .pbody{margin:0}
-  .reply{margin:8px 0 2px;border-left:4px solid #2f5d8a;background:#f0f4f9;border-radius:0 10px 10px 0;padding:8px 14px}
-  .reply .rhead{font-weight:700;color:#2f5d8a;font-size:16px;margin-bottom:0}
-  .actions{margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 0}
-  .mini{font:inherit;font-size:15.5px;background:#fff;color:var(--sea);border:1px solid var(--sea);border-radius:999px;padding:1px 14px;margin:0 6px 0 0;cursor:pointer;line-height:1.5}
-  .mini.sm{font-size:14.5px;padding:0 10px;margin-left:8px}
-  .mini.del{color:#b3261e;border-color:#b3261e}
-  .cmts{margin-top:8px;border-top:1px dashed var(--line);padding-top:2px}
-  .cmt{padding:5px 0;border-bottom:1px solid #eef1f4;font-size:17px;line-height:1.55}
-  .cmt .cmeta{font-size:15.5px;color:#6b7782}
-  .cform{margin-top:6px;text-align:left}
-  .formcard>summary{cursor:pointer;font-weight:700;color:var(--sea-d);font-size:19px;list-style:none;text-align:left}
-  .formcard>summary::-webkit-details-marker{display:none}
-  .formcard[open]>summary{margin-bottom:8px}
-  .adminrow{text-align:right;margin:6px 0 0}
-  .adminrow[hidden]{display:none}
-  .adminbar{background:#fdecea;border:1px solid #e6a9a3;color:#7a1a14;border-radius:12px;padding:10px 16px;margin:14px 0;font-size:17.5px}
-  .pager{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:6px;margin:18px 0 6px}
-  .pager button{font:inherit;font-size:17px;min-width:44px;padding:6px 14px;background:#fff;color:var(--sea-d);border:1px solid #c4cfd8;border-radius:10px;cursor:pointer}
-  .pager button.cur{background:var(--sea);color:#fff;border-color:var(--sea);font-weight:700}
-  .pager button:disabled{opacity:.4;cursor:default}
-  .pager .dots{color:var(--sub);padding:0 2px}
-  dialog{border:none;border-radius:16px;padding:24px 22px;max-width:560px;width:92%;box-shadow:0 10px 40px rgba(0,0,0,.3);text-align:left;font-size:18px}
-  dialog::backdrop{background:rgba(0,0,0,.45)}
-  .err{color:#b3261e;font-size:17px;min-height:1.2em}
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1c2333;--sub:#5a6578;--line:#e1e6f0;--pri:#2a5bd7;--pri-d:#1d44a8;--warn:#b42318;--chip:#e8eefc;--all:#fdf0d5;--all-ink:#7a4b00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:18.5px;line-height:1.7}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 70px}
+h1{text-align:center;font-size:clamp(30px,5vw,46px);margin:14px 0 6px;letter-spacing:-.5px}
+.sub{text-align:center;color:var(--sub);font-size:19.5px;margin:0 0 30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 28px;box-shadow:0 2px 10px rgba(20,40,90,.05)}
+select{width:100%;font:inherit;padding:12px 14px;border:1px solid #c6cddd;border-radius:10px;background:#fff}
+select:focus{outline:2px solid var(--pri);border-color:var(--pri)}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:6px 16px;font-size:17px;line-height:1.5;background:var(--pri);color:#fff;cursor:pointer}
+button:disabled{background:#c9cfdc;color:#fff;cursor:not-allowed}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:6px 0 24px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(20,40,90,.05);overflow:hidden}
+.item{border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.head{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;color:var(--ink);border-radius:0;padding:16px 22px;font-weight:600;font-size:20px}
+.head:hover{background:#f7f9fe}
+.head .chip{flex:none;white-space:nowrap}
+.head .title{flex:1;min-width:0;overflow-wrap:anywhere}
+.head .date{color:var(--sub);font-weight:400;font-size:16.5px;white-space:nowrap}
+.head .arrow{color:var(--sub);transition:transform .15s}
+.item.open .arrow{transform:rotate(90deg)}
+.item.open .head{background:#f7f9fe}
+.body{white-space:pre-wrap;word-break:break-word;padding:6px 26px 22px 26px;background:#f7f9fe}
+.item:not(.open) .body{display:none}
+.pager{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin:22px 0 4px}
+.pager button{background:#fff;color:var(--pri);border:1px solid #c6cddd;padding:6px 16px;min-width:42px;font-weight:600}
+.pager button:hover:not(:disabled){background:var(--chip)}
+.pager button.cur{background:var(--pri);color:#fff;border-color:var(--pri)}
+.pager button:disabled{background:#f1f3f8;color:#a3abbb;border-color:#e1e6f0}
+.pager .gap{color:var(--sub);padding:0 4px}
+.count{text-align:center;color:var(--sub);font-size:16.5px;margin-top:8px}
+@media(max-width:560px){.head{flex-wrap:wrap;padding:14px 16px}.head .date{order:3;width:100%}}
+.chip{display:inline-block;background:var(--chip);color:var(--pri-d);border-radius:999px;padding:2px 12px;font-size:16.5px;font-weight:600}
+.chip.all{background:var(--all);color:var(--all-ink)}
+.empty,.msg{text-align:center;color:var(--sub);padding:40px 0}
+.msg.err{color:var(--warn)}
+.logo{display:block;margin:0 auto 4px;width:64px;height:64px}
+.btn{display:inline-block;font:inherit;font-weight:600;border-radius:10px;padding:6px 16px;font-size:17px;background:var(--pri);color:#fff;text-decoration:none}
+.btn:hover{background:var(--pri-d)}
+.btn.c{background:#0b7a3b}.btn.c:hover{background:#086130}
+.btn.q{background:#b45309}.btn.q:hover{background:#8f4207}
+.list.t{--tc:#2a5bd7;--tb:#f5f8ff;--tl:#cfdcfa;background:var(--tb);border-color:var(--tl);border-top:6px solid var(--tc)}
+.list.t .lt{color:var(--tc);font-size:26px;font-weight:700;text-align:center;padding:18px 20px 12px;border-bottom:2px solid var(--tl)}
+.list.t .item{border-top-color:var(--tl)}
+.list.t .lt+.item{border-top:0}
+.list.t .head{background:transparent}
+.list.t .head:hover,.list.t .item.open .head{background:#e8eefc}
+.list.t .body{background:#fff}
+/* 댓글 */
+.hidden{display:none!important}
+.cc{flex:none;color:var(--pri);font-size:16px;font-weight:600;white-space:nowrap}
+.ctext{white-space:pre-wrap;word-break:break-word}
+.cbar{white-space:normal;margin-top:14px}
+.cbtn{font:inherit;font-size:17px;font-weight:600;padding:6px 16px;border-radius:999px;background:#fff;color:var(--pri);border:1px solid var(--pri);cursor:pointer}
+.cbtn:hover{background:var(--tl,#e8eefc)}
+.cbtn[aria-expanded=true]{background:var(--pri);color:#fff}
+.cm{white-space:normal;margin-top:18px;padding-top:14px;border-top:2px dashed var(--tl,#cfdcfa)}
+.cm h3{margin:0 0 8px;font-size:19px;color:var(--pri-d)}
+.cmi{background:#fff;border:1px solid var(--tl,#cfdcfa);border-radius:12px;padding:10px 14px;margin:8px 0}
+.cmi.prof{background:#f1f8f3;border-color:#cfe6d6}
+.cmi .cmeta{color:var(--sub);font-size:15.5px}
+.cmi .cmeta b{color:var(--ink)}
+.cmi.prof .cmeta b{color:#0b7a3b}
+.cmi .ctx{white-space:pre-wrap;word-break:break-word}
+.cmform{margin-top:12px;display:grid;gap:8px}
+.cmform input,.cmform textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #c6cddd;border-radius:10px;background:#fff}
+.cmform textarea{min-height:76px;resize:vertical}
+.cmform .row2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cmform .row2 input{flex:1;min-width:140px}
+.cmsg{font-size:16px;min-height:1.2em}.cmsg.err{color:var(--warn)}.cmsg.ok{color:#0b7a3b}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* 처리 중 표시 */
+#busy{position:fixed;inset:0;z-index:9999;background:rgba(244,246,251,.78);display:none;align-items:center;justify-content:center;cursor:progress}
+#busy.on{display:flex}
+#busy .box{background:#fff;border:1px solid #d5dbea;border-radius:16px;padding:26px 38px;box-shadow:0 8px 30px rgba(20,40,90,.18);text-align:center;font-size:20px;font-weight:600;color:#1c2333;max-width:90vw}
+#busy .spin{width:44px;height:44px;margin:0 auto 14px;border:5px solid #dbe3f7;border-top-color:#2a5bd7;border-radius:50%;animation:bs .8s linear infinite}
+#busy .sub{font-size:16px;font-weight:400;color:#5a6578;margin-top:6px}
+@keyframes bs{to{transform:rotate(360deg)}}
+/* 새로고침 버튼 */
+.card,.list{position:relative}
+.rf{position:absolute;top:16px;right:16px;padding:6px 16px;font-size:17px;font-weight:600;line-height:1.4;background:#fff!important;color:var(--tc,#2a5bd7)!important;border:1px solid var(--tc,#2a5bd7)!important;border-radius:999px;cursor:pointer;z-index:2}
+.rf:hover:not(:disabled){background:var(--tl,#e8eefc)!important;filter:none!important}
+.rf:disabled{opacity:.55;cursor:progress}
+.rf.inline{position:static;display:inline-block;padding:6px 16px;font-size:17px;border-radius:999px}
+@media(max-width:700px){.rf:not(.inline){position:static;display:block;margin:0 0 10px auto}}
+#pushBox{text-align:center;margin:0 0 14px}
+#pushBtn.on{background:#fff;color:var(--pri);border:1px solid var(--pri)}
+#pushHint{font-size:15.5px;color:var(--sub);margin-top:6px;line-height:1.6}
 </style>
 </head>
 <body>
+<div class="wrap">
+  <svg class="logo" role="img" aria-label="수강생 게시판 아이콘" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#2a5bd7"/><rect x="15" y="13" width="34" height="40" rx="4" fill="#fff"/><rect x="21" y="26" width="22" height="3.5" rx="1.75" fill="#9db5f0"/><rect x="21" y="33" width="22" height="3.5" rx="1.75" fill="#9db5f0"/><rect x="21" y="40" width="14" height="3.5" rx="1.75" fill="#9db5f0"/><circle cx="32" cy="13" r="5.5" fill="#f5a623" stroke="#fff" stroke-width="2"/></svg>
+  <h1>수강생 게시판</h1>
+  <p class="sub">공지사항 · 상담 신청 · 질문</p>
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top" data-i="brand">釜山歴史さんぽ</a>
-    <div class="navlinks" id="navLinks">
-      <a href="#courses" data-i="n_courses">コース</a>
-      <a href="#columns" data-i="n_columns">読みもの</a>
-      <a href="#news" data-i="n_news">最新情報</a>
-      <a href="#access" data-i="n_access">アクセス</a>
-      <a href="#profile" data-i="n_profile">プロフィール</a>
-      <a href="#board" data-i="n_board">掲示板</a>
-      <a href="#contact" data-i="n_contact">お問い合わせ</a>
-    </div>
-    <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="ja">日本語</button><button type="button" data-lang="ko">한국어</button></span>
-    <button type="button" class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">☰</button>
+  <div class="actions">
+    <a class="btn c" href="consult.html">🗓️ 상담 신청</a>
+    <a class="btn q" href="question.html">✍️ 질문하기</a>
   </div>
-</nav>
-
-<header class="hero" id="top">
-  <h1 data-i="brand">釜山歴史さんぽ</h1>
-  <p class="lead" data-i="h_lead">日韓交流の足跡を、日本語で。<br>
-  倭館、朝鮮通信使、そして壬辰倭乱。<br>
-  釜山という「国境の街」に刻まれた歴史を、一つひとつていねいに歩きます。</p>
-  <a class="btn" href="#courses" data-i="b_courses">散歩コースを見る</a>
-  <a class="btn ghost" href="#contact" data-i="b_contact">お問い合わせ</a>
-</header>
-
-<main class="wrap">
-
-<!-- 紹介 -->
-<section id="about">
-  <h2 data-i="h_about">このサイトについて</h2>
-  <p class="subtitle" data-i="s_about">釜山は昔から、日本とつながる「関門」でした。</p>
-  <p data-i="p_about">朝鮮時代、釜山には日本人が暮らし交易を行う「倭館」が置かれ、釜山から日本へは朝鮮通信使が旅立ちました。<br>
-  一方で、戦いの最前線となった歴史も残っています。<br>
-  このサイトでは、釜山に残る日韓交流の歴史を、<b>日本語で、事実に基づいて</b>紹介します。</p>
-  <div class="note" data-i="note_site">当サイトは歴史・文化情報の提供を目的としています。ツアーの販売や有償ガイドは行っておりません。</div>
-</section>
-
-<!-- コース -->
-<section id="courses">
-  <h2 data-i="h_courses">散歩コース</h2>
-  <p class="subtitle" data-i="s_courses">テーマ別のコースをご用意しました。カテゴリーで絞り込めます。</p>
-
-  <div class="chips" id="courseCats" role="group"></div>
-  <div class="car" id="courseCar" role="region" aria-roledescription="carousel" aria-label="散歩コース" tabindex="0">
-    <div class="car-stage" id="courseStage"></div>
-    <div class="car-ctrl">
-      <button type="button" class="car-btn" id="coursePrev" aria-label="前へ">‹</button>
-      <div class="car-dots" id="courseDots"></div>
-      <button type="button" class="car-btn" id="courseNext" aria-label="次へ">›</button>
-      <button type="button" class="car-btn car-pause" id="coursePause" aria-label="自動切替の一時停止">❚❚</button>
-    </div>
-  </div>
-  <p class="quiet" style="margin-top:22px" data-i="p_combo">コースは、福岡からの2泊3日の旅にも組み合わせられます。</p>
-</section>
-
-<!-- 読みもの -->
-<section id="columns">
-  <h2 data-i="h_columns">読みもの</h2>
-  <p class="subtitle" data-i="s_columns">歩く前に読んでおきたい、短いコラムです。</p>
-  <div class="car" id="colCar" role="region" aria-roledescription="carousel" aria-label="読みもの" tabindex="0">
-    <div class="car-stage" id="colStage"></div>
-    <div class="car-ctrl">
-      <button type="button" class="car-btn" id="carPrev" aria-label="前へ">‹</button>
-      <div class="car-dots" id="carDots"></div>
-      <button type="button" class="car-btn" id="carNext" aria-label="次へ">›</button>
-      <button type="button" class="car-btn car-pause" id="carPause" aria-label="自動切替の一時停止">❚❚</button>
-    </div>
-  </div>
-</section>
-
-<!-- 最新情報 -->
-<section id="news">
-  <h2 data-i="h_news">最新情報</h2>
-  <p class="subtitle" data-i="s_news">釜山・蔚山・慶南でこれから開かれる行事です。カードを押すと、くわしい情報が開きます。</p>
-  <div class="flist" id="fest" aria-live="polite"></div>
-  <button type="button" class="textbtn" id="festMore" aria-expanded="false" hidden></button>
-  <p class="quiet" data-i="nw_note">日程・内容は変更されることがあります。行事情報は公開データをもとに自動で更新しています。お出かけの前に、各主催者の公式案内をご確認ください。</p>
-</section>
-
-<!-- アクセス -->
-<section id="access">
-  <h2 data-i="h_access">アクセス</h2>
-  <p class="subtitle" data-i="s_access">日本から釜山へ</p>
-  <p data-i="p_access">福岡から高速船で約3時間〜3時間40分。東京・大阪からは飛行機で1〜2時間ほどです。</p>
-  <p class="quiet" data-i="q_access">便や時間は変わることがあります。ご利用の航空会社・船会社の最新情報をご確認ください。</p>
-</section>
-
-<!-- プロフィール -->
-<section id="profile">
-  <h2 data-i="h_profile">プロフィール</h2>
-  <p class="subtitle" data-i="s_profile">パク・サンテ（朴相泰）</p>
-  <div class="card pcard">
-    <div class="ptext">
-    <div data-i="p_profile">国立公州大学校 師範大学 物理教育科 教授。<br>かつて東京工業大学で研究に従事し、<span class="nw">2024〜2025年</span>には奈良女子大学で交換教授を務めました。<br>日本で暮らした経験から、日韓の「橋渡し」になれる歴史案内を目指しています。</div>
-    </div>
-    <a class="pqr" href="https://statepark62.github.io/" target="_blank" rel="noopener" aria-label="詳しいプロフィール / 자세한 프로필">
-      <svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" class="segno"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#000" d="M2 2.5h7m2 0h4m5 0h1m3 0h7m-29 1h1m5 0h1m2 0h4m5 0h3m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h3m1 0h4m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h2m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m4 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h3m1 0h4m2 0h3m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m1 0h1m1 0h1m2 0h3m1 0h1m-20 1h1m2 0h1m1 0h1m1 0h3m1 0h4m1 0h1m1 0h3m1 0h2m1 0h1m-27 1h2m1 0h1m3 0h4m2 0h3m2 0h1m1 0h5m1 0h3m-27 1h1m1 0h1m1 0h1m2 0h2m2 0h1m2 0h3m2 0h1m4 0h1m1 0h1m-28 1h3m1 0h1m2 0h3m3 0h1m2 0h1m1 0h1m1 0h1m1 0h2m2 0h2m-28 1h1m1 0h1m1 0h3m3 0h1m2 0h4m1 0h1m3 0h1m4 0h1m-27 1h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h1m1 0h3m-29 1h1m2 0h1m2 0h2m5 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m-26 1h3m1 0h1m5 0h1m1 0h5m1 0h3m1 0h1m-26 1h1m4 0h2m2 0h1m3 0h3m1 0h5m6 0h1m-29 1h2m2 0h2m2 0h2m2 0h2m2 0h1m1 0h1m3 0h5m1 0h1m-26 1h5m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m-27 1h1m1 0h2m2 0h2m2 0h1m4 0h2m1 0h1m6 0h1m-28 1h2m1 0h2m1 0h3m2 0h3m1 0h3m1 0h7m1 0h2m-21 1h1m1 0h2m2 0h4m2 0h1m3 0h1m1 0h1m1 0h1m-29 1h7m2 0h1m1 0h2m1 0h2m2 0h3m1 0h1m1 0h1m3 0h1m-29 1h1m5 0h1m2 0h2m1 0h9m3 0h2m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h1m4 0h2m3 0h7m-25 1h1m1 0h3m1 0h1m2 0h3m6 0h1m4 0h1m3 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h3m1 0h3m4 0h3m-29 1h1m5 0h1m1 0h2m4 0h4m1 0h3m1 0h1m1 0h1m1 0h2m-29 1h7m3 0h3m1 0h1m2 0h1m2 0h1m3 0h2m1 0h1"/></svg>
-      <span class="qlab" data-i="qr_btn">詳細 ↗</span>
-    </a>
-  </div>
-</section>
-
-<!-- 掲示板 -->
-<section id="board">
-  <h2 data-i="h_board">掲示板</h2>
-  <p class="subtitle" data-i="s_board">ご意見・ご質問・ご要望をお寄せください。</p>
-  <div class="note" data-i="note_board">この掲示板の内容は、<b>どなたでも読めます</b>。<br>個人的なご相談や、個人情報（電話番号・住所・メールアドレスなど）を含むご連絡は、掲示板ではなく<a href="#contact">LINEまたはメール</a>でお送りください（管理者のみが確認します）。<br>投稿は管理者が確認し、不適切な内容は削除することがあります。</div>
-
-  <p class="adminrow"><button id="adminBtn" class="mini" type="button" data-i="adm_btn">🔒 管理者モード</button></p>
-
-  <div id="adminBar" class="adminbar" hidden><span data-i="adm_msg">管理者モードです。投稿・コメントを削除できます。</span>
-    <button id="adminOut" class="mini" type="button" data-i="adm_end">終了</button></div>
-
-  <details id="postBox" class="card formcard">
-    <summary data-i="box_sum">＋ 新しい投稿を書く</summary>
-    <form id="postForm" autocomplete="off">
-      <div class="row">
-        <input id="pfName" maxlength="20" placeholder="ニックネーム（省略可）" data-ip="ph_name">
-        <select id="pfCat" aria-label="カテゴリ">
-          <option value="ご質問" data-i="cat1">ご質問</option><option value="ご要望" data-i="cat2">ご要望</option><option value="ご感想" data-i="cat3">ご感想</option><option value="その他" data-i="cat4">その他</option>
-        </select>
-      </div>
-      <input id="pfTitle" maxlength="60" placeholder="タイトル" data-ip="ph_title" required>
-      <textarea id="pfBody" maxlength="2000" rows="5" placeholder="内容" data-ip="ph_body" required></textarea>
-      <input id="pfPw" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="修正用パスワード（数字4桁まで・任意）" data-ip="ph_pw" autocomplete="new-password">
-      <input id="pfHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="quiet" data-i="pf_note">修正用パスワード（数字4桁まで）は<b>任意</b>です。設定した場合のみ、あとで投稿を修正できます。忘れないようにしてください。</p>
-      <button class="btn main" type="submit" id="pfBtn" data-i="pf_btn">投稿する</button>
-      <p id="pfMsg" class="err" role="status"></p>
-    </form>
-  </details>
-
-  <p id="boardStatus" class="quiet"></p>
-  <p id="boardCount"></p>
-  <div id="postList"></div>
+  <div id="pushBox" class="hidden"><button type="button" id="pushBtn">🔔 새 공지 알림 받기</button><div id="pushHint"></div></div>
+  <div id="list"><div class="msg">불러오는 중...</div></div>
   <div id="pager" class="pager"></div>
-</section>
-<dialog id="dlg"></dialog>
-
-<!-- お問い合わせ -->
-<section id="contact">
-  <h2 data-i="h_contact">お問い合わせ</h2>
-  <p class="subtitle" data-i="s_contact">個人的なご相談・ご質問は、LINEまたはメールで直接お送りください。</p>
-  <p data-i="p_contact">こちらの内容は<b>公開されず</b>、管理者のみが確認します。<br>みなさまと共有できるご意見・ご要望は、<a href="#board">掲示板</a>をご利用ください。</p>
-  <div class="contact-box">
-    <a id="lineBtn" class="btn line" href="#" aria-disabled="true">LINEで相談する</a>
-    <p class="mailrow"><span data-i="ml_lab">メール：</span><a id="mailLink" href="#"></a></p>
-    <p class="quiet" style="margin-top:14px" data-i="ct_note">お返事までお時間をいただく場合があります。<br>
-    いただいた内容は、お問い合わせへの対応以外には使用しません。</p>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <p>© <span id="yr"></span> <span data-i="brand">釜山歴史さんぽ</span>　<a href="#" id="adminLink" style="font-size:14px;opacity:.7" data-i="f_adm">管理者</a></p>
-  <p data-i="f_p2">当サイトは歴史・文化情報の提供を目的としており、ツアーの販売・有償ガイドは行っておりません。</p>
-  <p class="quiet" style="color:#b7cbd8" data-i="f_p4">アクセス状況を把握するため、閲覧日時・端末・言語・国の目安を匿名で記録しています。IPアドレスや氏名など個人を特定できる情報は保存しません。</p>
-  <p class="quiet" style="color:#b7cbd8" data-i="f_p3">掲載情報は変更される場合があります。訪問前に各施設の公式情報をご確認ください。</p>
-</footer>
+  <div id="count" class="count"></div>
+</div>
 
 <script>
-  /* ===== 公開前に、ここだけ書き換えてください ===== */
-  var CONFIG = {
-    lineUrl: "https://line.me/ti/p/xsY3amCYjq",   /* 例: "https://lin.ee/xxxxxxx"  (LINE公式アカウントの友だち追加URL) */
-    email:   "statepark62@gmail.com",   /* 例: "name@example.com" */
-    boardApi: "https://script.google.com/macros/s/AKfycby04ecFLZhpe_hf_7-gza8PUOr5cLoTDT32XQo3ffDlLS__nMiOGozm9bPE_TTF17RKFA/exec"   /* Apps Script ウェブアプリのURL（…/exec） */
-  };
-  /* ============================================== */
-  document.getElementById("yr").textContent = new Date().getFullYear();
-</script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbxsFf5DMwNEWFWORE0T-Zgn8Fzx_paQ1a0dZXYGCuwDeta3UFNK7myRB83m_9WUJNiHlA/exec';
+const $ = s => document.querySelector(s);
+const ALL = '전체';
 
-<script>
-/* ===== 日本語／한국어 切替 ===== */
-  var KO = {
-    brand:"부산역사산책",
-    n_courses:"코스", n_columns:"읽을거리", n_news:"최신 소식", n_access:"찾아오는 길", n_profile:"프로필", n_board:"게시판", n_contact:"문의",
-    h_lead:"한일 교류의 발자취를, 일본어로.<br>왜관, 조선통신사, 그리고 임진왜란.<br>부산이라는 ‘국경의 도시’에 새겨진 역사를 하나하나 정성껏 걷습니다.",
-    b_courses:"산책 코스 보기", b_contact:"문의하기",
-    h_about:"이 사이트에 대하여",
-    s_about:"부산은 예로부터 일본으로 통하는 ‘관문’이었습니다.",
-    p_about:"조선시대 부산에는 일본인이 살며 교역하던 ‘왜관’이 있었고, 부산에서 일본으로 조선통신사가 출발했습니다.<br>한편으로는 전쟁의 최전선이 된 역사도 남아 있습니다.<br>이 사이트에서는 부산에 남은 한일 교류의 역사를 <b>일본어로, 사실에 근거하여</b> 소개합니다.",
-    note_site:"본 사이트는 역사·문화 정보 제공을 목적으로 합니다. 투어 판매나 유료 가이드는 하지 않습니다.",
-    h_courses:"산책 코스",
-    s_courses:"테마별 코스를 준비했습니다. 카테고리로 골라볼 수 있습니다.",
-    p_combo:"코스는 후쿠오카에서 출발하는 2박 3일 여행에도 조합할 수 있습니다.",
-    h_columns:"읽을거리",
-    s_columns:"걷기 전에 읽어 두면 좋은 짧은 칼럼입니다.",
-    h_news:"최신 소식",
-    s_news:"부산·울산·경남에서 앞으로 열리는 행사입니다. 카드를 누르면 자세한 정보가 열립니다.",
-    nw_note:"일정·내용은 변경될 수 있습니다. 행사 정보는 공개 데이터를 바탕으로 자동 갱신됩니다. 방문 전에 각 주최 측의 공식 안내를 확인해 주세요.",
-    h_access:"찾아오는 길",
-    s_access:"일본에서 부산으로",
-    p_access:"후쿠오카에서 고속선으로 약 3시간~3시간 40분. 도쿄·오사카에서는 비행기로 1~2시간 정도입니다.",
-    q_access:"운항편과 시간은 바뀔 수 있습니다. 이용하시는 항공사·선박 회사의 최신 정보를 확인해 주세요.",
-    h_profile:"프로필",
-    s_profile:"박상태（朴相泰）",
-    p_profile:"국립공주대학교 사범대학 물리교육과 교수.<br>일찍이 도쿄공업대학에서 연구에 종사했고, <span class='nw'>2024~2025년</span>에는 나라여자대학에서 교환교수로 지냈습니다.<br>일본에서 생활한 경험을 바탕으로 한일의 ‘다리’가 될 수 있는 역사 안내를 목표로 합니다.",
-    h_board:"게시판",
-    s_board:"의견·질문·요청을 남겨 주세요.",
-    note_board:"이 게시판의 내용은 <b>누구나 읽을 수 있습니다</b>.<br>개인적인 상담이나 개인정보（전화번호·주소·이메일 주소 등）가 포함된 연락은 게시판이 아닌 <a href=\"#contact\">LINE 또는 이메일</a>로 보내 주세요（관리자만 확인합니다）.<br>게시글은 관리자가 확인하며, 부적절한 내용은 삭제될 수 있습니다.",
-    adm_btn:"🔒 관리자 모드",
-    adm_msg:"관리자 모드입니다. 게시글·댓글을 삭제할 수 있습니다.", adm_end:"종료",
-    box_sum:"＋ 새 글 쓰기",
-    cat1:"질문", cat2:"요청", cat3:"감상", cat4:"기타",
-    pf_note:"수정용 비밀번호（숫자 4자리까지）는 <b>선택</b>입니다. 설정한 경우에만 나중에 글을 수정할 수 있습니다. 잊지 않도록 해 주세요.",
-    pf_btn:"등록하기",
-    h_contact:"문의",
-    s_contact:"개인적인 상담·질문은 LINE 또는 이메일로 직접 보내 주세요.",
-    p_contact:"이 내용은 <b>공개되지 않으며</b> 관리자만 확인합니다.<br>여러분과 공유할 수 있는 의견·요청은 <a href=\"#board\">게시판</a>을 이용해 주세요.",
-    ml_lab:"이메일：",
-    ct_note:"답변까지 시간이 걸릴 수 있습니다.<br>보내 주신 내용은 문의 대응 외의 용도로는 사용하지 않습니다.",
-    f_adm:"관리자",
-    f_p2:"본 사이트는 역사·문화 정보 제공을 목적으로 하며, 투어 판매·유료 가이드는 하지 않습니다.",
-    qr_btn:"자세히 ↗",
-    f_p4:"접속 현황을 파악하기 위해 접속 일시·기기·언어·국가(추정)를 익명으로 기록합니다. IP 주소나 이름 등 개인을 식별할 수 있는 정보는 저장하지 않습니다.",
-    f_p3:"게재 정보는 변경될 수 있습니다. 방문 전에 각 시설의 공식 정보를 확인해 주세요."
-  };
-  var KOP = {
-    ph_name:"닉네임（생략 가능）", ph_title:"제목", ph_body:"내용", ph_pw:"수정용 비밀번호（숫자 4자리까지·선택）"
-  };
-  var UI = {
-    ja:{
-      title:"釜山歴史さんぽ ― 日韓交流の足跡を、日本語で",
-      desc:"朝鮮通信使、倭館、壬辰倭乱。釜山に残る日韓交流の歴史を、日本語でていねいに紹介する歴史散歩サイトです。",
-      line:"LINEで相談する", lineWait:"LINE（準備中）", mail:"メールで問い合わせる", mailWait:"メール（準備中）",
-      subj:"【釜山歴史さんぽ】お問い合わせ",
-      bd_prep:"掲示板は現在準備中です。", loading:"読み込み中…", empty:"まだ投稿がありません。最初の投稿をお待ちしています。",
-      loadfail:"読み込みに失敗しました。しばらくしてからお試しください。",
-      count:"全{n}件　{p} / {t} ページ", prev:"‹ 前へ", next:"次へ ›",
-      no:"{n}番", edited:"（修正済み）", answered:"回答済み", waiting:"回答待ち", rhead:"管理者の回答 ・ ",
-      edit:"修正", del:"削除", cmtWrite:"コメント（{n}）", rEdit:"回答を修正", rWrite:"回答を書く", rDel:"回答を削除",
-      ph_nick:"ニックネーム（省略可）", ph_cmt:"コメント", ph_pw:"修正用パスワード（数字4桁まで・任意）", cmtBtn:"コメントする",
-      pwTitle:"修正用パスワード", ph_pw2:"パスワード（数字）", ok:"確認", close:"閉じる", cancel:"キャンセル", save:"保存",
-      editPost:"投稿を修正", editCmt:"コメントを修正", ph_nick2:"ニックネーム", ph_title:"タイトル", ph_body:"内容",
-      posted:"投稿しました。ありがとうございます。", posting:"投稿中…",
-      admLogin:"管理者ログイン", ph_admpw:"管理者パスワード", login:"ログイン", ph_reply:"管理者としての回答",
-      confDel:"削除しますか？（シートには記録が残ります）", confRDel:"回答を削除しますか？",
-      e_required:"タイトルと内容を入力してください。", e_pw:"パスワードは数字4桁までで入力してください。",
-      e_nopw:"この投稿はパスワードが設定されていないため、修正できません。", e_wrong:"パスワードが違います。",
-      e_locked:"試行回数が多すぎます。しばらく時間をおいてからお試しください。", e_busy:"投稿が集中しています。しばらくしてからお試しください。",
-      e_notfound:"対象が見つかりません。ページを更新してください。", e_server:"エラーが発生しました。しばらくしてからお試しください。",
-      e_net:"通信に失敗しました。ネットワークをご確認ください。",
-      fest_on:"開催中", fest_soon:"開催予定", fest_none:"いま掲載できる行事はありません。", fest_act:"おすすめの楽しみ方",
-      fest_place:"会場", fest_addr:"住所", fest_tel:"電話", fest_site:"公式サイト", fest_map:"地図で見る", fest_open:"詳細を開く",
-      fest_B:"釜山", fest_G:"慶南", fest_U:"蔚山",
-      more:"続きを読む ▼", less:"閉じる ▲", newsMore:"すべての行事を見る（あと{n}件）▼", newsLess:"閉じる ▲", menu:"メニュー",
-      cats:{"ご質問":"ご質問","ご要望":"ご要望","ご感想":"ご感想","その他":"その他"}
-    },
-    ko:{
-      title:"부산역사산책 ― 한일 교류의 발자취를, 일본어로",
-      desc:"조선통신사, 왜관, 임진왜란. 부산에 남은 한일 교류의 역사를 일본어로 정성껏 소개하는 역사 산책 사이트입니다.",
-      line:"LINE으로 상담하기", lineWait:"LINE（준비 중）", mail:"이메일로 문의하기", mailWait:"이메일（준비 중）",
-      subj:"【부산역사산책】문의",
-      bd_prep:"게시판은 현재 준비 중입니다.", loading:"불러오는 중…", empty:"아직 게시글이 없습니다. 첫 글을 기다리고 있습니다.",
-      loadfail:"불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",
-      count:"전체 {n}건　{p} / {t} 페이지", prev:"‹ 이전", next:"다음 ›",
-      no:"{n}번", edited:"（수정됨）", answered:"답변 완료", waiting:"답변 대기", rhead:"관리자 답변 ・ ",
-      edit:"수정", del:"삭제", cmtWrite:"댓글（{n}）", rEdit:"답변 수정", rWrite:"답변 쓰기", rDel:"답변 삭제",
-      ph_nick:"닉네임（생략 가능）", ph_cmt:"댓글", ph_pw:"수정용 비밀번호（숫자 4자리까지·선택）", cmtBtn:"댓글 등록",
-      pwTitle:"수정용 비밀번호", ph_pw2:"비밀번호（숫자）", ok:"확인", close:"닫기", cancel:"취소", save:"저장",
-      editPost:"게시글 수정", editCmt:"댓글 수정", ph_nick2:"닉네임", ph_title:"제목", ph_body:"내용",
-      posted:"등록되었습니다. 감사합니다.", posting:"등록 중…",
-      admLogin:"관리자 로그인", ph_admpw:"관리자 비밀번호", login:"로그인", ph_reply:"관리자 답변",
-      confDel:"삭제하시겠습니까?（시트에는 기록이 남습니다）", confRDel:"답변을 삭제하시겠습니까?",
-      e_required:"제목과 내용을 입력해 주세요.", e_pw:"비밀번호는 숫자 4자리까지 입력해 주세요.",
-      e_nopw:"이 글은 비밀번호가 설정되어 있지 않아 수정할 수 없습니다.", e_wrong:"비밀번호가 틀렸습니다.",
-      e_locked:"시도 횟수가 너무 많습니다. 잠시 후 다시 시도해 주세요.", e_busy:"글이 몰리고 있습니다. 잠시 후 다시 시도해 주세요.",
-      e_notfound:"대상을 찾을 수 없습니다. 페이지를 새로고침해 주세요.", e_server:"오류가 발생했습니다. 잠시 후 다시 시도해 주세요.",
-      e_net:"통신에 실패했습니다. 네트워크를 확인해 주세요.",
-      fest_on:"진행 중", fest_soon:"개최 예정", fest_none:"지금 소개할 행사가 없습니다.", fest_act:"추천 즐길 거리",
-      fest_place:"장소", fest_addr:"주소", fest_tel:"전화", fest_site:"공식 사이트", fest_map:"지도 보기", fest_open:"자세히 열기",
-      fest_B:"부산", fest_G:"경남", fest_U:"울산",
-      more:"더 보기 ▼", less:"접기 ▲", newsMore:"모든 행사 보기（{n}건 더）▼", newsLess:"접기 ▲", menu:"메뉴",
-      cats:{"ご質問":"질문","ご要望":"요청","ご感想":"감상","その他":"기타"}
-    }
-  };
-
-(function(){
-  var cur = "ja", JA = {}, JAP = {};
-  var nodes = document.querySelectorAll("[data-i]"), pnodes = document.querySelectorAll("[data-ip]");
-  Array.prototype.forEach.call(nodes,function(n){ var k=n.getAttribute("data-i"); if(!(k in JA)) JA[k]=n.innerHTML; });
-  Array.prototype.forEach.call(pnodes,function(n){ JAP[n.getAttribute("data-ip")]=n.getAttribute("placeholder"); });
-  var metaJa = {desc:document.getElementById("metaDesc").content};
-  function t(key, v){
-    var s = (UI[cur][key] != null ? UI[cur][key] : UI.ja[key]) || "";
-    if(v) for(var k in v) s = s.replace("{"+k+"}", v[k]);
-    return s;
-  }
-  function catLabel(c){ return UI[cur].cats[c] || c; }
-  function contactBtns(){
-    var l=document.getElementById("lineBtn"), m=document.getElementById("mailLink"), row=m.parentNode;
-    if(CONFIG.lineUrl){ l.href=CONFIG.lineUrl; l.removeAttribute("aria-disabled"); l.target="_blank"; l.rel="noopener"; l.textContent=t("line"); }
-    else { l.textContent=t("lineWait"); }
-    if(CONFIG.email){ m.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent(t("subj")); m.textContent=CONFIG.email; row.hidden=false; }
-    else row.hidden=true;
-  }
-  function apply(lang, fromUser){
-    cur = (lang==="ko") ? "ko" : "ja";
-    document.documentElement.lang = cur;
-    Array.prototype.forEach.call(nodes,function(n){
-      var k=n.getAttribute("data-i"); n.innerHTML = (cur==="ko" && KO[k]!=null) ? KO[k] : JA[k];
-    });
-    Array.prototype.forEach.call(pnodes,function(n){
-      var k=n.getAttribute("data-ip"); n.placeholder = (cur==="ko" && KOP[k]!=null) ? KOP[k] : JAP[k];
-    });
-    document.title = t("title");
-    document.getElementById("metaDesc").content = (cur==="ja") ? metaJa.desc : t("desc");
-    Array.prototype.forEach.call(document.querySelectorAll(".lang button"),function(b){
-      var on = b.getAttribute("data-lang")===cur; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on?"true":"false");
-    });
-    contactBtns();
-    if(fromUser){ try{ localStorage.setItem("bsLang",cur); }catch(e){} }
-    document.dispatchEvent(new CustomEvent("langchange"));
-  }
-  window.I18N = { t:t, cat:catLabel, get lang(){ return cur; }, set:function(l){ apply(l,true); } };
-  Array.prototype.forEach.call(document.querySelectorAll(".lang button"),function(b){
-    b.addEventListener("click",function(){ apply(b.getAttribute("data-lang"),true); });
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  Object.entries(attrs || {}).forEach(([k, v]) => {
+    if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else e.setAttribute(k, v);
   });
-  var init = "ja";
-  try{
-    var q = /[?&]lang=(ja|ko)/.exec(location.search);
-    init = q ? q[1] : (localStorage.getItem("bsLang") || "ja");
-  }catch(e){}
-  window.__i18nInit = init;
-})();
-</script>
-
-<script>
-/* ===== 読みもの：回転カード ===== */
-/* 新しいコラムは、下の COLUMNS に1件追加するだけで、カード・ドット表示が自動で増えます。
-   body は段落の配列です。ja / ko を両方書いてください。 */
-var COLUMNS = [
-  {
-    tag:   { ja:"歴史", ko:"역사" },
-    title: { ja:"釜山はなぜ「国境の街」なのか", ko:"부산은 왜 ‘국경의 도시’인가" },
-    body: {
-      ja:[
-        "朝鮮王朝が日本人の居住を認めた場所は、釜山の「倭館」だけでした。対馬藩の管理のもと、1607年に豆毛浦（現在の東区）に置かれ、1678年に草梁（現在の龍頭山公園一帯）へ移ります。",
-        "新しい草梁倭館は約33万㎡（約10万坪）。貿易と外交の実務が行われ、日本人の商人や役人が暮らす「日本人の町」でした。",
-        "一方、朝鮮通信使は釜山に集まり、海神祭を行ってから日本へ旅立ちました。人も物も行き交い、ときには戦いの最前線にもなった釜山。それが「国境の街」と呼ばれるゆえんです。"
-      ],
-      ko:[
-        "조선 왕조가 일본인의 거주를 허용한 곳은 부산의 ‘왜관’뿐이었습니다. 쓰시마번의 관리 아래 1607년 두모포(현재의 동구)에 설치되었고, 1678년 초량(현재의 용두산공원 일대)으로 옮겨 갑니다.",
-        "새 초량왜관은 약 33만㎡(약 10만 평). 무역과 외교 실무가 이루어졌고, 일본인 상인과 관리가 살던 ‘일본인 마을’이었습니다.",
-        "한편 조선통신사는 부산에 모여 해신제를 지낸 뒤 일본으로 떠났습니다. 사람과 물자가 오가고, 때로는 전쟁의 최전선이 되기도 한 부산. ‘국경의 도시’라 불리는 까닭입니다."
-      ]
-    },
-    src: { ja:"参考：釜山広域市の公式案内、倭館に関する研究文献", ko:"참고: 부산광역시 공식 안내, 왜관 관련 연구 문헌" }
-  },
-  {
-    tag:   { ja:"ことば", ko:"말" },
-    title: { ja:"「通信使」の「通信」とは", ko:"‘통신사’의 ‘통신’이란" },
-    body: {
-      ja:[
-        "朝鮮通信使は、1607年から1811年まで計12回、日本へ派遣された使節団です。「通信」は、ふつう「信（まこと）を通わせる」と説明され、国土交通省の観光資料でも、相互の善意を表す言葉と紹介されています。",
-        "使節団のメンバーは多彩で、日本の学者や文人、僧侶、医者、画家らと盛んに交流しました。外交の場であると同時に、文化交流の場でもあったのです。",
-        "2017年10月、日韓の民間団体が共同申請した「朝鮮通信使に関する記録」（111件333点）が、ユネスコ「世界の記憶」に登録されました。対馬の儒学者・雨森芳洲が釜山で朝鮮語を学んだように、釜山は交流を支えた現場でもありました。"
-      ],
-      ko:[
-        "조선통신사는 1607년부터 1811년까지 모두 12회 일본에 파견된 사절단입니다. ‘통신’은 흔히 ‘신(信)을 통하게 한다’는 뜻으로 설명되며, 일본 국토교통성의 관광 자료도 서로의 선의를 나타내는 말로 소개합니다.",
-        "사절단의 구성원은 다채로워서, 일본의 학자·문인·승려·의원·화가 등과 활발히 교류했습니다. 외교의 자리이자 문화 교류의 자리이기도 했던 것입니다.",
-        "2017년 10월, 한일 민간단체가 공동 신청한 「조선통신사에 관한 기록」(111건 333점)이 유네스코 ‘세계의 기억’에 등재되었습니다. 쓰시마의 유학자 아메노모리 호슈가 부산에서 조선어를 배웠듯, 부산은 교류를 뒷받침한 현장이기도 했습니다."
-      ]
-    },
-    src: { ja:"参考：文部科学省、国土交通省、静岡市などの公開資料", ko:"참고: 일본 문부과학성·국토교통성·시즈오카시 등의 공개 자료" }
-  },
-  {
-    tag:   { ja:"アクセス", ko:"가는 법" },
-    title: { ja:"福岡から釜山へ、船で行く", ko:"후쿠오카에서 부산으로, 배로 가다" },
-    body: {
-      ja:[
-        "博多港から釜山港へは、JR九州高速船の高速船で、およそ3時間〜3時間40分。ほかに、カメリアラインのフェリー（博多発で約6時間）もあります。",
-        "釜山港は繁華街の南浦洞に近く、倭館の跡がある龍頭山公園や光復路へも便利です。歴史散歩の出発点にぴったりです。",
-        "飛行機なら、福岡〜金海空港は約1時間。便や所要時間は変わることがあるので、ご利用前に各社の最新情報をご確認ください。"
-      ],
-      ko:[
-        "하카타항에서 부산항까지는 JR규슈 고속선의 고속선으로 약 3시간~3시간 40분. 그 밖에 카멜리아라인 페리(하카타 출발 약 6시간)도 있습니다.",
-        "부산항은 번화가인 남포동과 가까워, 왜관 터가 있는 용두산공원이나 광복로로 가기에도 편리합니다. 역사 산책의 출발점으로 안성맞춤입니다.",
-        "비행기라면 후쿠오카~김해공항이 약 1시간. 운항편과 소요 시간은 바뀔 수 있으니, 이용 전에 각 회사의 최신 정보를 확인해 주세요."
-      ]
-    },
-    src: { ja:"参考：福岡県「国際旅客定期航路一覧」、各社の公式案内", ko:"참고: 후쿠오카현 「국제 여객 정기항로 일람」, 각 회사 공식 안내" }
+  kids.forEach(c => e.append(c));
+  return e;
+}
+/* 새로고침 버튼: 누르면 다시 불러오고, 결과를 버튼 글자로 잠깐 알려 줍니다 */
+function addRefresh(host, fn, inline) {
+  if (!host) return null;
+  const b = el('button', { type: 'button', class: 'rf' + (inline ? ' inline' : ''), text: '🔄 새로고침', title: '최신 내용으로 다시 불러옵니다' });
+  const t0 = b.textContent;
+  b.onclick = async () => {
+    b.disabled = true; b.textContent = '불러오는 중...'; b.title = '';
+    try { await fn(); const d = new Date(); b.textContent = '✔ ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ' 갱신'; }
+    catch (e) { b.textContent = '⚠ 실패 · 다시 시도'; b.title = e && e.message ? e.message : ''; }
+    b.disabled = false; clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = t0; }, 3000);
+  };
+  host.append(b); return b;
+}
+async function rawApi(action, payload) {
+  if (API_URL.startsWith('여기에')) throw new Error('API_URL이 설정되지 않았습니다.');
+  const ctl = new AbortController(), limit = window.API_TIMEOUT_MS || 45000, timer = setTimeout(() => ctl.abort(), limit);
+  let j;
+  try {
+  const res = await fetch(API_URL, {
+    signal: ctl.signal,
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({ action }, payload || {}))
+  });
+  j = await res.json();
+  } catch (e) {
+    if (e && e.name === 'AbortError') throw new Error('서버가 ' + Math.round(limit / 1000) + '초 넘게 응답하지 않습니다. 잠시 후 다시 시도해 주세요. (등록·수정 중이었다면 반영되었는지 목록을 새로고침해서 먼저 확인해 주세요.)');
+    throw e;
+  } finally { clearTimeout(timer); }
+  if (!j.ok) throw new Error(j.error);
+  return j.data;
+}
+/* 서버 요청 중 "처리 중" 화면: 쓰기는 즉시, 읽기는 0.3초 넘게 걸릴 때만 */
+const BUSY_TEXT = { commentPost: '댓글을 등록하는 중입니다' };
+let busyN = 0, busyTimer = null, busyHide = null;
+function busyEl() {
+  let b = document.getElementById('busy');
+  if (!b) {
+    b = document.createElement('div'); b.id = 'busy'; b.setAttribute('role', 'status'); b.setAttribute('aria-live', 'polite');
+    b.innerHTML = '<div class="box"><div class="spin"></div><div id="busyMsg"></div><div class="sub">잠시만 기다려 주세요.</div></div>';
+    document.body.appendChild(b);
   }
-];
-</script>
-
-<script>
-/* ===== 散歩コース：回転カード ===== */
-/* 新しいコースは COURSES に1件追加するだけで増えます。ja / ko を両方書いてください。 */
-var COURSE_CATS = [
-  { k:"all",     ja:"すべて",           ko:"전체" },
-  { k:"history", ja:"歴史・日韓交流",   ko:"역사·한일 교류" },
-  { k:"sea",     ja:"海と景色",         ko:"바다와 풍경" },
-  { k:"temple",  ja:"寺と山",           ko:"절과 산" },
-  { k:"market",  ja:"市場・港まち",     ko:"시장·항구 마을" }
-];
-var COURSES = [
-  {
-    cat:   "history",
-    tag:   { ja:"コースA", ko:"코스 A" },
-    title: { ja:"倭館をたどる", ko:"왜관을 따라서" },
-    meta:  { ja:"約3〜4時間 ／ 開港前後の日韓交流", ko:"약 3~4시간 ／ 개항 전후의 한일 교류" },
-    intro: { ja:"草梁倭館の跡から龍頭山公園、光復路へ。日本人居留地として街が姿を変えた過程を、地形と地名からたどります。",
-             ko:"초량왜관 터에서 용두산공원, 광복로까지. 일본인 거류지로 도시가 모습을 바꾼 과정을 지형과 지명으로 따라갑니다." },
-    route: { ja:"釜山駅 → 草梁倭館跡 → 龍頭山公園 → 光復路 → 南浦洞", ko:"부산역 → 초량왜관 터 → 용두산공원 → 광복로 → 남포동" },
-    points:{ ja:["倭館の中を流れていた川は、開港後に日本人が住むと川沿いに桜が植えられ「桜川」と呼ばれました。",
-                 "居住者が1万人を超えると衛生が悪化し、川を覆う工事が議論されるようになります。",
-                 "龍頭山公園一帯では、日本人の居住によって変わった地形を確かめることができます。"],
-             ko:["왜관 안을 흐르던 하천은 개항 후 일본인이 살면서 강변에 벚나무가 심겨 ‘사쿠라가와(벚꽃내)’라고 불렸습니다.",
-                 "거주자가 1만 명을 넘자 위생이 악화되어 하천을 덮는 공사가 논의되기 시작합니다.",
-                 "용두산공원 일대에서는 일본인 거주로 달라진 지형을 확인할 수 있습니다."] }
-  },
-  {
-    cat:   "history",
-    tag:   { ja:"コースB", ko:"코스 B" },
-    title: { ja:"朝鮮通信使の足跡", ko:"조선통신사의 발자취" },
-    meta:  { ja:"半日〜1日 ／ 平和をつないだ使節", ko:"반나절~하루 ／ 평화를 이은 사절" },
-    intro: { ja:"国交回復のため日本へ送られた使節団。その旅の出発点・釜山で、「信(まこと)を通わせる」心を訪ねます。",
-             ko:"국교 회복을 위해 일본으로 파견된 사절단. 그 여정의 출발점 부산에서 ‘신(信)을 통하게 한’ 마음을 찾아갑니다." },
-    route: { ja:"朝鮮通信使歴史館（自城台公園） → 永嘉台跡 → 東莱", ko:"조선통신사역사관(자성대공원) → 영가대 터 → 동래" },
-    points:{ ja:["朝鮮通信使は、壬辰倭乱のあと1607年から1811年まで計12回、日本へ派遣された公式の外交使節です。",
-                 "東莱では、府使が日本の使節を迎え、儀礼を行いました。",
-                 "通信使に関する記録は、ユネスコ「世界の記憶」に登録されています。"],
-             ko:["조선통신사는 임진왜란 이후 1607년부터 1811년까지 모두 12회 일본에 파견된 공식 외교 사절입니다.",
-                 "동래에서는 부사가 일본 사절을 맞아 의례를 행했습니다.",
-                 "통신사 관련 기록은 유네스코 ‘세계의 기억’에 등재되어 있습니다."] },
-    info:  { ja:{ title:"朝鮮通信使歴史館",
-                  lines:["釜山広域市東区 自城路99（凡一洞）","9:00〜18:00（入館は17:30まで）／ 月曜・1月1日休館 ／ 無料"],
-                  note:"※2026年9月時点の情報です。訪問前に公式情報をご確認ください。" },
-             ko:{ title:"조선통신사역사관",
-                  lines:["부산광역시 동구 자성로 99（범일동）","9:00~18:00（입관은 17:30까지）／ 월요일·1월 1일 휴관 ／ 무료"],
-                  note:"※2026년 9월 기준 정보입니다. 방문 전에 공식 정보를 확인해 주세요." } }
-  },
-  {
-    cat:   "history",
-    tag:   { ja:"コースC", ko:"코스 C" },
-    title: { ja:"戦争から平和へ", ko:"전쟁에서 평화로" },
-    meta:  { ja:"半日 ／ 壬辰倭乱と東莱", ko:"반나절 ／ 임진왜란과 동래" },
-    intro: { ja:"1592年、釜山と東莱は戦いの最前線となりました。現地に残る記憶をたどり、のちの国交回復までの歩みを考えます。",
-             ko:"1592년, 부산과 동래는 전쟁의 최전선이 되었습니다. 현지에 남은 기억을 따라가며 이후 국교 회복에 이르는 걸음을 생각해 봅니다." },
-    route: { ja:"釜山鎮（自城台） → 東莱邑城・東莱府東軒 → 忠烈祠", ko:"부산진(자성대) → 동래읍성·동래부 동헌 → 충렬사" },
-    points:{ ja:["韓国では「壬辰倭乱」、日本では「文禄の役」と呼ばれる戦争です。呼び名や語り方の違いにも触れます。",
-                 "どちらかを裁くのではなく、現地に残された事実と記憶を静かに見つめます。",
-                 "コースBの朝鮮通信使とあわせて歩くと、「戦争から平和へ」の流れがつながります。"],
-             ko:["한국에서는 ‘임진왜란’, 일본에서는 ‘분로쿠의 역(文禄の役)’이라고 부르는 전쟁입니다. 호칭과 서술 방식의 차이도 함께 다룹니다.",
-                 "어느 한쪽을 심판하기보다 현지에 남은 사실과 기억을 조용히 바라봅니다.",
-                 "코스 B의 조선통신사와 함께 걸으면 ‘전쟁에서 평화로’의 흐름이 이어집니다."] }
-  },
-  {
-    cat:   "history",
-    tag:   { ja:"コースD", ko:"코스 D" },
-    title: { ja:"水営城と二十五義勇", ko:"수영성과 25의용" },
-    meta:  { ja:"約2〜3時間 ／ 水軍の城と市民の抵抗", ko:"약 2~3시간 ／ 수군의 성과 시민의 항전" },
-    intro: { ja:"釜山の東、水営区に残る「慶尚左水営」の城跡。壬辰倭乱のとき、水軍と住民が抵抗を続けたと伝わる場所をたどります。",
-             ko:"부산 동쪽 수영구에 남은 ‘경상좌수영’ 성터. 임진왜란 때 수군과 주민이 항전을 이어갔다고 전해지는 곳을 따라갑니다." },
-    route: { ja:"水営史跡公園 → 二十五義勇壇 → 安龍福の祠 → 広安里ビーチ", ko:"수영사적공원 → 25의용단 → 안용복 사당 → 광안리 해변" },
-    points:{ ja:["慶尚左水営は、朝鮮が東南の海を守るために置いた水軍の本営でした。公園一帯が、その城跡にあたります。",
-                 "壬辰倭乱のとき、水軍と城の住民あわせて25人が城門の外の「誓いの岩」に集まり、7年にわたりゲリラ戦で抵抗を続けたと伝わります。",
-                 "戦後17年ほどたった1609年、東莱府使が25人の事績を調べて顕彰しました。現在は釜山広域市の記念物（第12号）で、毎年、追悼の祭礼が行われています。",
-                 "公園には、17世紀に日本との交渉にかかわった漁民・安龍福（アン・ヨンボク）を祀る祠もあります。"],
-             ko:["경상좌수영은 조선이 동남쪽 바다를 지키기 위해 둔 수군의 본영이었습니다. 공원 일대가 그 성터에 해당합니다.",
-                 "임진왜란 때 수군과 성의 주민 25명이 성문 밖 ‘선서바위’에 모여 7년 동안 유격전으로 항전했다고 전해집니다.",
-                 "전쟁이 끝난 지 17년쯤 지난 1609년, 동래부사가 25인의 행적을 찾아 기렸습니다. 지금은 부산광역시 기념물 제12호이며, 해마다 추모 제례가 열립니다.",
-                 "공원에는 17세기에 일본과의 교섭에 관여한 어부 안용복을 모신 사당도 있습니다."] },
-    src:   { ja:"参考：韓国学中央研究院『韓国民族文化大百科事典』（25義勇壇）、韓国観光公社の公開情報",
-             ko:"참고：한국학중앙연구원 『한국민족문화대백과사전』（25의용단）, 한국관광공사 공개 정보" }
-  },
-  {
-    cat:   "sea",
-    tag:   { ja:"コースE", ko:"코스 E" },
-    title: { ja:"冬柏島から月迎えの丘へ", ko:"동백섬에서 달맞이고개로" },
-    meta:  { ja:"約3〜4時間 ／ 海辺の遊歩道", ko:"약 3~4시간 ／ 해안 산책로" },
-    intro: { ja:"海に突き出た冬柏島（トンベクソム）をひと回りし、海雲台のビーチをはさんで、月の名所・タルマジ峠（月迎えの丘）へ。ゆっくり景色を楽しむコースです。",
-             ko:"바다로 뻗은 동백섬을 한 바퀴 돌고, 해운대 해변을 지나 달맞이 명소 달맞이고개로. 천천히 풍경을 즐기는 코스입니다." },
-    route: { ja:"海雲台駅 → 冬柏島 → ヌリマルAPECハウス → 海雲台ビーチ → 尾浦 → ムンタンロード → 海月亭", ko:"해운대역 → 동백섬 → 누리마루 APEC하우스 → 해운대 해변 → 미포 → 문탠로드 → 해월정" },
-    points:{ ja:["冬柏島は、長い年月の堆積で陸続きになった島です。新羅の学者・崔致遠（チェ・チウォン）ゆかりの石刻（海雲台刻字）や銅像、詩碑があります。",
-                 "2005年11月、島の先端にあるヌリマルAPECハウスでAPEC首脳会議が開かれました。現在は無料で見学できます。",
-                 "尾浦からタルマジ峠へ。松林の遊歩道「ムンタンロード」（月光浴の道）は全体で約2.5km、1〜2時間ほどです。",
-                 "タルマジ峠は海雲台からソンジョンへ向かう約8kmの曲がり道で、満月の月の出の名所・海月亭（ヘウォルジョン）があります。かつて「大韓八景」にも数えられました。"],
-             ko:["동백섬은 오랜 세월의 퇴적으로 육지와 이어진 섬입니다. 신라의 학자 최치원과 인연이 깊은 석각(해운대 각자)과 동상, 시비가 있습니다.",
-                 "2005년 11월, 섬 끝의 누리마루 APEC하우스에서 APEC 정상회의가 열렸습니다. 지금은 무료로 관람할 수 있습니다.",
-                 "미포에서 달맞이고개로. 솔숲 산책로 ‘문탠로드’(달빛을 즐기는 길)는 전체 약 2.5km, 1~2시간 정도 걸립니다.",
-                 "달맞이고개는 해운대에서 송정으로 이어지는 약 8km의 굽잇길로, 보름달 달맞이 명소인 해월정이 있습니다. 한때 ‘대한팔경’에도 꼽혔습니다."] },
-    info:  { ja:{ title:"ヌリマルAPECハウス",
-                  lines:["9:00〜18:00（入館は17:00まで）／ 毎月第1月曜休館 ／ 無料"],
-                  note:"※2026年9月の報道に基づきます。訪問前に公式情報をご確認ください。" },
-             ko:{ title:"누리마루 APEC하우스",
-                  lines:["9:00~18:00（입장은 17:00까지）／ 매월 첫째 주 월요일 휴관 ／ 무료"],
-                  note:"※2026년 9월 보도 기준입니다. 방문 전에 공식 정보를 확인해 주세요." } },
-    src:   { ja:"参考：韓国観光公社、釜山広域市（ヌリマルAPECハウス）、海雲台区の公開情報",
-             ko:"참고：한국관광공사, 부산광역시(누리마루 APEC하우스), 해운대구 공개 정보" }
-  },
-  {
-    cat:   "sea",
-    tag:   { ja:"コースF", ko:"코스 F" },
-    title: { ja:"広安里と広安大橋の夜景", ko:"광안리와 광안대교 야경" },
-    meta:  { ja:"約1〜2時間（夕方〜夜） ／ 海辺の夜景", ko:"약 1~2시간（저녁~밤） ／ 해변 야경" },
-    intro: { ja:"広安里ビーチから、海に浮かぶ広安大橋を眺める夕べのコース。夜は、ドローンの光が橋の空を彩ります。",
-             ko:"광안리 해변에서 바다 위 광안대교를 바라보는 저녁 코스. 밤에는 드론의 빛이 다리 위 하늘을 수놓습니다." },
-    route: { ja:"広安里ビーチ → 浜辺の展望ポイント → 夜のドローンライトショー", ko:"광안리 해변 → 해변 전망 포인트 → 밤의 드론 라이트쇼" },
-    points:{ ja:["広安大橋は2003年1月に開通した、全長約7.42kmの二層式の海上橋で、愛称は「ダイヤモンドブリッジ」です。",
-                 "自動車専用道路のため、歩いて渡ることはできません。ビーチや海沿いの道から眺めます。",
-                 "夜は「広安里 M ドローンライトショー」が人気です。公開情報では毎週土曜の夜2回、約12分（冬季は19時・21時）。天候などで変更されることがあり、実施期間は年ごとに変わります。",
-                 "昼は、近くの水営史跡公園（コースD）とあわせて歩くのもおすすめです。"],
-             ko:["광안대교는 2003년 1월에 개통한 총길이 약 7.42km의 2층 해상교량으로, 애칭은 ‘다이아몬드 브리지’입니다.",
-                 "자동차 전용도로라서 걸어서 건널 수는 없습니다. 해변이나 해안길에서 바라봅니다.",
-                 "밤에는 ‘광안리 M 드론 라이트쇼’가 인기입니다. 공개 정보에 따르면 매주 토요일 밤 2회, 약 12분(겨울철은 19시·21시)입니다. 날씨 등으로 바뀔 수 있고, 운영 기간은 해마다 달라집니다.",
-                 "낮에는 가까운 수영사적공원(코스 D)과 함께 걸어도 좋습니다."] },
-    src:   { ja:"参考：釜山広域市「広安大橋10年」資料、韓国観光公社の公開情報（ドローンライトショー）",
-             ko:"참고：부산광역시 「광안대교 10년」 자료, 한국관광공사 공개 정보(드론 라이트쇼)" }
-  },
-  {
-    cat:   "temple",
-    tag:   { ja:"コースG", ko:"코스 G" },
-    title: { ja:"梵魚寺と金井山城", ko:"범어사와 금정산성" },
-    meta:  { ja:"半日〜1日 ／ 山寺と山城（山道あり）", ko:"반나절~하루 ／ 산사와 산성(산길 포함)" },
-    intro: { ja:"釜山の北、金井山の麓にある古刹・梵魚寺と、山の尾根をめぐる山城。かつての東莱を守った「山の備え」をたどります。",
-             ko:"부산 북쪽 금정산 자락의 고찰 범어사와 산 능선을 두른 산성. 옛 동래를 지킨 ‘산의 방비’를 따라갑니다." },
-    route: { ja:"梵魚寺 → 金井山の登山道 → 金井山城 → 山城マウル（山城村）", ko:"범어사 → 금정산 등산로 → 금정산성 → 산성마을" },
-    points:{ ja:["梵魚寺は678年、新羅の僧・義湘（ウィサン）が創建したと伝わる名刹で、「華厳十刹」の一つです。倭寇を鎮める「裨補寺刹」としても重んじられました。",
-                 "豊臣秀吉軍の侵攻（壬辰倭乱）でほぼ焼失し、1613年に再建されました。大雄殿は国の宝物に指定されています。",
-                 "金井山城は国の史跡（第215号）で、国内最大規模の山城です。1703年に築かれ、東莱府使が守備を担ったと伝わり、「東莱山城」とも呼ばれます。",
-                 "全長は約18.8km。尾根から洛東江の河口と東莱一帯を見渡せる要衝です。山道なので、体力や天候に合わせて、寺だけ・山城の一部だけでも楽しめます。"],
-             ko:["범어사는 678년 신라의 승려 의상이 창건했다고 전해지는 명찰로, ‘화엄십찰’의 하나입니다. 왜구를 누르는 ‘비보사찰’로도 중요하게 여겨졌습니다.",
-                 "임진왜란 때 거의 불타 없어졌다가 1613년에 중창되었습니다. 대웅전은 국가 보물로 지정되어 있습니다.",
-                 "금정산성은 국가 사적(제215호)이며 국내 최대 규모의 산성입니다. 1703년에 쌓았고 동래부사가 수비를 맡았다고 전하며, ‘동래산성’이라고도 부릅니다.",
-                 "전체 길이는 약 18.8km. 능선에서 낙동강 하구와 동래 일대가 내려다보이는 요충지입니다. 산길이므로 체력과 날씨에 맞게 절만, 또는 산성 일부만 다녀와도 좋습니다."] },
-    info:  { ja:{ title:"梵魚寺",
-                  lines:["釜山広域市金井区 梵魚寺路250","8:00〜17:00 ／ 年中無休"],
-                  note:"※公開情報（韓国観光公社）に基づきます。訪問前に公式情報をご確認ください。" },
-             ko:{ title:"범어사",
-                  lines:["부산광역시 금정구 범어사로 250","8:00~17:00 ／ 연중무휴"],
-                  note:"※공개 정보(한국관광공사) 기준입니다. 방문 전에 공식 정보를 확인해 주세요." } },
-    src:   { ja:"参考：『韓国民族文化大百科事典』（金井山城・梵魚寺）、韓国観光公社・釜山日報の公開情報",
-             ko:"참고：『한국민족문화대백과사전』（금정산성·범어사）, 한국관광공사·부산일보 공개 정보" }
-  },
-  {
-    cat:   "market",
-    tag:   { ja:"コースH", ko:"코스 H" },
-    title: { ja:"チャガルチ市場とくらしの歴史", ko:"자갈치시장과 삶의 역사" },
-    meta:  { ja:"約1〜2時間 ／ 港まちの魚市場", ko:"약 1~2시간 ／ 항구 마을의 수산시장" },
-    intro: { ja:"釜山を代表する魚市場。にぎわいの背景には、港の発展と、朝鮮戦争のときに身を寄せた人びとの暮らしがあります。",
-             ko:"부산을 대표하는 수산시장. 활기의 배경에는 항구의 발전과, 한국전쟁 때 피란 온 사람들의 삶이 있습니다." },
-    route: { ja:"南浦洞 → チャガルチ市場（海岸通り） → 新東亜水産市場", ko:"남포동 → 자갈치시장(해안로) → 신동아수산시장" },
-    points:{ ja:["地名の由来には、「砂利（チャガル）の浜」説と、魚の名「チャガルチ」説の二つがあります。",
-                 "韓国観光公社の説明によると、1889年に日本人が設立した釜山水産会社をきっかけに魚市場が発展し、のちに南港周辺の小さな商人たちが集まって、現在のチャガルチ市場になりました。",
-                 "朝鮮戦争（1950〜53年）のとき、避難してきた人びとが海辺で小さな商いを始め、市場の暮らしを支えました。",
-                 "名物は、コムジャンオ（ぬたうなぎ）の焼き物。海沿いの店や市場内の食堂で味わえます（値段は店で確認を）。"],
-             ko:["지명 유래로는 ‘자갈 해안’ 설과 어종 이름 ‘자갈치’ 설이 있습니다.",
-                 "한국관광공사 설명에 따르면, 1889년 일본인이 세운 부산수산주식회사를 계기로 어시장이 발전했고, 이후 남항 주변의 영세 상인들이 모여 지금의 자갈치시장을 이루었습니다.",
-                 "한국전쟁(1950~53년) 때 피란 온 사람들이 바닷가에서 작은 장사를 시작하며 시장의 삶을 이끌었습니다.",
-                 "명물은 곰장어구이. 해안가 가게와 시장 안 식당에서 맛볼 수 있습니다(가격은 가게에서 확인)."] },
-    info:  { ja:{ title:"チャガルチ市場",
-                  lines:["釜山広域市中区 チャガルチ海岸路52","5:00〜22:00（店ごとに異なります）／ 第1・第3火曜休みの案内あり"],
-                  note:"※公開情報（韓国観光公社）に基づきます。休業日は店によって違うため、ご確認ください。" },
-             ko:{ title:"자갈치시장",
-                  lines:["부산광역시 중구 자갈치해안로 52","5:00~22:00（가게마다 다릅니다）／ 첫째·셋째 화요일 휴무 안내가 있음"],
-                  note:"※공개 정보(한국관광공사) 기준입니다. 휴무일은 가게마다 다르니 확인해 주세요." } },
-    src:   { ja:"参考：韓国観光公社（チャガルチ市場）、KNN・中央日報の報道",
-             ko:"참고：한국관광공사(자갈치시장), KNN·중앙일보 보도" }
-  },
-  {
-    cat:   "market",
-    tag:   { ja:"コースI", ko:"코스 I" },
-    title: { ja:"影島、港と船のまち", ko:"영도, 항구와 배의 마을" },
-    meta:  { ja:"半日 ／ 橋・造船・海沿いの道", ko:"반나절 ／ 다리·조선·해안길" },
-    intro: { ja:"釜山港の南に浮かぶ影島（ヨンド）。古い橋を渡り、造船のまちと、崖沿いの海辺の道を歩きます。",
-             ko:"부산항 남쪽에 떠 있는 영도. 오래된 다리를 건너 조선소 마을과 절벽 옆 해안길을 걷습니다." },
-    route: { ja:"影島大橋 → 大平洞（カンカンイ芸術村） → フィンヨウルム文化村 → 絶影海岸散策路", ko:"영도대교 → 대평동(깡깡이예술마을) → 흰여울문화마을 → 절영해안산책로" },
-    points:{ ja:["影島大橋は1934年に完成した、釜山で最初の陸と島を結ぶ橋で、片側を跳ね上げる「跳開橋」として知られます。1966年に跳開が止まり、2013年に復元されました。跳開行事は設備点検で中断されることがあるため、実施の有無を事前にご確認ください。",
-                 "朝鮮戦争のとき、橋のたもとは避難民の待ち合わせ場所になり、橋の下には占いの店が並ぶ「占い横丁（チョムバチ横丁）」が生まれました。",
-                 "影島は昔「絶影島（チョリョンド）」と呼ばれました。1592年、釜山鎮の責任者・鄭撥（チョン・バル）がこの島で狩りをしていて、日本の船団への備えが遅れたという記録が伝えられています。",
-                 "1887年に日本人が田中造船所を開いたことが、影島の近代造船業の出発点とされ、大平洞などに造船所と鉄工所が集まりました。"],
-             ko:["영도대교는 1934년에 완공된 부산 최초의 연륙교로, 한쪽 상판을 들어 올리는 ‘도개교’로 유명합니다. 1966년에 도개가 멈췄다가 2013년에 복원되었습니다. 도개 행사는 설비 점검으로 중단될 수 있으니 시행 여부를 미리 확인하세요.",
-                 "한국전쟁 때 다리 어귀는 피란민의 만남의 장소였고, 다리 아래에는 점집이 늘어선 ‘점바치골목’이 생겼습니다.",
-                 "영도는 옛날 ‘절영도’라 불렸습니다. 1592년 부산진 첨사 정발이 이 섬에서 사냥하다가 일본 선단에 대한 대비가 늦었다는 기록이 전해집니다.",
-                 "1887년 일본인이 다나카 조선소를 연 것이 영도 근대 조선업의 출발점으로 알려져 있으며, 대평동 등에 조선소와 철공소가 모였습니다."] },
-    src:   { ja:"参考：釜山広域市「避難首都・釜山」公開資料、ニュース1・KNN・内日新聞の報道",
-             ko:"참고：부산광역시 「피란수도 부산」 공개 자료, 뉴스1·KNN·내일신문 보도" }
+  return b;
+}
+/* ───── 공지 읽음 수: 이 브라우저의 무작위 번호로 공지마다 한 번만 알립니다 (이름·이메일과 연결되지 않음) ───── */
+try { if (/[?&]nr=1\b/.test(location.search)) sessionStorage.setItem('sb_nr', '1'); } catch (e) {}   // 관리자 화면에서 연 창은 세지 않음
+function readId() {
+  try {
+    let r = localStorage.getItem('sb_rid');
+    if (!r) {
+      const a = new Uint8Array(18); crypto.getRandomValues(a);
+      r = btoa(String.fromCharCode.apply(null, a)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      localStorage.setItem('sb_rid', r);
+    }
+    return r;
+  } catch (e) { return ''; }
+}
+function markRead(n) {
+  try {
+    if (sessionStorage.getItem('sb_nr')) return;
+    const key = 'sb_read_' + n.id, rid = readId();
+    if (!rid || localStorage.getItem(key)) return;
+    rawApi('noticeRead', { noticeId: n.id, rid }).then(() => { try { localStorage.setItem(key, '1'); } catch (e) {} }).catch(() => {});
+  } catch (e) {}
+}
+function busyStart(action) {
+  busyN++; clearTimeout(busyHide);
+  const show = () => { const b = busyEl(); b.querySelector('#busyMsg').textContent = (BUSY_TEXT[action] || '불러오는 중입니다') + '...'; b.classList.add('on'); };
+  if (BUSY_TEXT[action]) { clearTimeout(busyTimer); show(); }
+  else if (busyN === 1) busyTimer = setTimeout(show, 300);
+}
+function busyEnd() {
+  busyN = Math.max(0, busyN - 1);
+  if (busyN === 0) { clearTimeout(busyTimer); busyHide = setTimeout(() => { if (!busyN) { const b = document.getElementById('busy'); if (b) b.classList.remove('on'); } }, 120); }
+}
+async function api(action, payload) {
+  busyStart(action);
+  try { return await rawApi(action, payload); }
+  catch (e) {
+    if (e instanceof TypeError) throw new Error('서버에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.');
+    throw e;
   }
-];
-</script>
+  finally { busyEnd(); }
+}
 
-<script>
-(function(){
-  var LAB={ ja:{prev:"前へ",next:"次へ",pause:"自動切替を一時停止",play:"自動切替を再開",dot:"{n}件目を表示",of:"{n} / {t}",more:"くわしく見る ▼",less:"閉じる ▲",route:"ルート"},
-            ko:{prev:"이전",next:"다음",pause:"자동 전환 일시정지",play:"자동 전환 재개",dot:"{n}번째 보기",of:"{n} / {t}",more:"자세히 보기 ▼",less:"접기 ▲",route:"루트"} };
-  function L(k,v){ var s=(LAB[I18N.lang]||LAB.ja)[k]; if(v) for(var x in v) s=s.replace("{"+x+"}",v[x]); return s; }
-  function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
-  function pick(o){ return (o && (o[I18N.lang]!=null ? o[I18N.lang] : o.ja)) || ""; }
-  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+let notices = [];
+let page = 1;
+const PAGE_SIZE = 10;
 
-  /* 回転カード共通部品：data=項目の配列, fill(item)→{tag,title,sub,main:[node],more:[node]} */
-  function Carousel(cfg){
-    var $=function(id){ return document.getElementById(id); };
-    var box=$(cfg.box), stage=$(cfg.stage), dots=$(cfg.dots), prev=$(cfg.prev), next=$(cfg.next), pauseBtn=$(cfg.pause);
-    var idx=0, timer=null, paused=reduce, hover=false, INTERVAL=9000, slides=[], dotEls=[];
-    function build(){
-      stage.textContent=""; dots.textContent=""; slides=[]; dotEls=[];
-      var data=cfg.data(), n=data.length;
-      data.forEach(function(item,i){
-        var f=cfg.fill(item), s=el("article","car-slide");
-        s.setAttribute("role","group"); s.setAttribute("aria-roledescription","slide"); s.setAttribute("aria-label",L("of",{n:i+1,t:n}));
-        var head=el("div","cs-head"); head.appendChild(el("span","tag",f.tag)); head.appendChild(el("h3",null,f.title));
-        head.appendChild(el("div","cs-no",L("of",{n:i+1,t:n}))); s.appendChild(head);
-        if(f.sub) s.appendChild(el("p","cs-sub",f.sub));
-        var body=el("div","cs-body"); f.main.forEach(function(x){ body.appendChild(x); });
-        if(f.more && f.more.length){
-          var more=el("div","cs-more"); more.hidden=true; more.id=cfg.box+"_m"+i;
-          f.more.forEach(function(x){ more.appendChild(x); });
-          var tg=el("button","cs-toggle",L("more")); tg.type="button"; tg.setAttribute("aria-expanded","false"); tg.setAttribute("aria-controls",more.id);
-          tg.addEventListener("click",function(){ toggle(i); });
-          body.appendChild(more); body.appendChild(tg);
-        }
-        s.appendChild(body); stage.appendChild(s); slides.push(s);
-        var d=el("button"); d.type="button"; d.setAttribute("aria-label",L("dot",{n:i+1})); d.addEventListener("click",function(){ go(i,true); });
-        dots.appendChild(d); dotEls.push(d);
-      });
-      var multi=n>1; prev.hidden=next.hidden=pauseBtn.hidden=dots.hidden=!multi;
-      prev.setAttribute("aria-label",L("prev")); next.setAttribute("aria-label",L("next")); setPauseLabel(); show(idx);
-    }
-    function isOpen(){ return !!stage.querySelector(".cs-toggle[aria-expanded='true']"); }
-    function collapseAll(){
-      Array.prototype.forEach.call(stage.querySelectorAll(".cs-toggle"),function(t){
-        t.setAttribute("aria-expanded","false"); t.textContent=L("more");
-        var m=document.getElementById(t.getAttribute("aria-controls")); if(m) m.hidden=true;
-      });
-    }
-    function toggle(i){
-      var s=slides[i], t=s.querySelector(".cs-toggle"), m=s.querySelector(".cs-more"); if(!t) return;
-      var open=t.getAttribute("aria-expanded")!=="true";
-      t.setAttribute("aria-expanded",open?"true":"false"); t.textContent=open?L("less"):L("more"); m.hidden=!open;
-    }
-    function show(i){
-      if(!slides.length) return;
-      collapseAll(); idx=(i+slides.length)%slides.length;
-      slides.forEach(function(s,k){ var on=k===idx; s.classList.toggle("on",on); s.setAttribute("aria-hidden",on?"false":"true"); });
-      dotEls.forEach(function(d,k){ if(k===idx) d.setAttribute("aria-current","true"); else d.removeAttribute("aria-current"); });
-    }
-    function go(i,user){ show(i); if(user) restart(); }
-    function setPauseLabel(){ pauseBtn.textContent = paused ? "▶" : "❚❚"; pauseBtn.setAttribute("aria-label", paused ? L("play") : L("pause")); }
-    function tick(){ if(!paused && !hover && !document.hidden && !isOpen()) show(idx+1); }
-    function restart(){ clearInterval(timer); if(slides.length>1 && !paused) timer=setInterval(tick,INTERVAL); }
-    prev.addEventListener("click",function(){ go(idx-1,true); });
-    next.addEventListener("click",function(){ go(idx+1,true); });
-    pauseBtn.addEventListener("click",function(){ paused=!paused; setPauseLabel(); restart(); });
-    box.addEventListener("mouseenter",function(){ hover=true; });
-    box.addEventListener("mouseleave",function(){ hover=false; });
-    box.addEventListener("focusin",function(){ hover=true; });
-    box.addEventListener("focusout",function(){ hover=false; });
-    box.addEventListener("keydown",function(e){
-      if(e.key==="ArrowLeft"){ go(idx-1,true); e.preventDefault(); } else if(e.key==="ArrowRight"){ go(idx+1,true); e.preventDefault(); }
+function pageList(cur, total) {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const s = new Set([1, total, cur - 1, cur, cur + 1]);
+  const a = [...s].filter(n => n >= 1 && n <= total).sort((x, y) => x - y);
+  const out = [];
+  a.forEach((n, i) => { if (i && n - a[i - 1] > 1) out.push('…'); out.push(n); });
+  return out;
+}
+
+function commentBox(n, ccEl, cbtn) {
+  const box = el('div', { class: 'cm hidden' });
+  const title = el('h3', { text: '댓글' });
+  const list = el('div');
+  const msg = el('div', { class: 'cmsg' });
+  const name = el('input', { maxlength: '20', placeholder: '이름 (필수 · 화면에는 익명으로 표시)', 'aria-label': '이름' });
+  try { name.value = localStorage.getItem('sb_cname') || ''; } catch (_) {}
+  const text = el('textarea', { maxlength: '300', placeholder: '댓글을 입력하세요. (300자 이내)', 'aria-label': '댓글 내용' });
+  const hp = el('input', { tabindex: '-1', autocomplete: 'off' });
+  const btn = el('button', { type: 'button', text: '댓글 등록' });
+  const setLabel = () => { cbtn.textContent = '💬 댓글' + (n.comments ? ' (' + n.comments + ')' : ''); };
+  setLabel();
+  const say = (t, k) => { msg.textContent = t || ''; msg.className = 'cmsg' + (k ? ' ' + k : ''); };
+  function draw(items) {
+    list.textContent = '';
+    title.textContent = '댓글 ' + items.length + '개';
+    if (!items.length) list.append(el('div', { class: 'hint', style: 'color:#5a6578', text: '아직 댓글이 없습니다.' }));
+    items.forEach(c => {
+      const meta = el('div', { class: 'cmeta' }, el('b', { text: c.prof ? '교수님' : '익명' }), el('span', { text: '  ' + c.date }));
+      const body = el('div', { class: 'ctx' }); body.textContent = c.content;
+      list.append(el('div', { class: 'cmi' + (c.prof ? ' prof' : '') }, meta, body));
     });
-    var sx=null;
-    stage.addEventListener("touchstart",function(e){ sx=e.touches[0].clientX; hover=true; },{passive:true});
-    stage.addEventListener("touchend",function(e){
-      hover=false; if(sx==null) return; var dx=e.changedTouches[0].clientX-sx; sx=null;
-      if(Math.abs(dx)>50) go(dx<0?idx+1:idx-1,true);
-    },{passive:true});
-    document.addEventListener("langchange",build);
-    build(); restart();
-    return { rebuild:function(){ idx=0; build(); restart(); } };
+    n.comments = items.length; if (ccEl) ccEl.textContent = items.length ? '💬 ' + items.length : ''; setLabel();
   }
-
-  /* 読みもの */
-  var colCar=Carousel({ box:"colCar", stage:"colStage", dots:"carDots", prev:"carPrev", next:"carNext", pause:"carPause",
-    data:function(){ return COLUMNS; },
-    fill:function(c){
-      var ps=c.body[I18N.lang]||c.body.ja, more=ps.slice(1).map(function(p){ return el("p",null,p); });
-      if(c.src) more.push(el("p","cs-src",pick(c.src)));
-      return { tag:pick(c.tag), title:pick(c.title), main:ps.length?[el("p",null,ps[0])]:[], more:more };
-    } });
-
-  /* 散歩コース */
-  var courseCat="all";
-  var courseCar=Carousel({ box:"courseCar", stage:"courseStage", dots:"courseDots", prev:"coursePrev", next:"courseNext", pause:"coursePause",
-    data:function(){ return COURSES.filter(function(c){ return courseCat==="all" || c.cat===courseCat; }); },
-    fill:function(c){
-      var more=[], r=el("p","cs-route"); r.appendChild(el("b",null,L("route")+"：")); r.appendChild(document.createTextNode(pick(c.route))); more.push(r);
-      var pts=(c.points[I18N.lang]||c.points.ja), ul=el("ul","cs-list"); pts.forEach(function(p){ ul.appendChild(el("li",null,p)); }); more.push(ul);
-      if(c.info){
-        var inf=c.info[I18N.lang]||c.info.ja, d=el("div","cs-info"); d.appendChild(el("b",null,inf.title));
-        inf.lines.forEach(function(x){ d.appendChild(el("div",null,x)); });
-        if(inf.note) d.appendChild(el("div","quiet",inf.note)); more.push(d);
-      }
-      if(c.src) more.push(el("p","cs-src",pick(c.src)));
-      return { tag:pick(c.tag), title:pick(c.title), sub:pick(c.meta), main:[el("p",null,pick(c.intro))], more:more };
-    } });
-
-  /* 散歩コース：カテゴリーで絞り込み */
-  var chipBox=document.getElementById("courseCats");
-  function paintChips(){
-    chipBox.textContent=""; chipBox.setAttribute("aria-label", I18N.lang==="ko"?"카테고리":"カテゴリー");
-    COURSE_CATS.forEach(function(g){
-      var n=COURSES.filter(function(c){ return g.k==="all"||c.cat===g.k; }).length; if(!n) return;
-      var b=el("button","chip",pick(g)+"（"+n+"）"); b.type="button"; b.setAttribute("aria-pressed",courseCat===g.k?"true":"false");
-      b.addEventListener("click",function(){ if(courseCat===g.k) return; courseCat=g.k; paintChips(); courseCar.rebuild(); });
-      chipBox.appendChild(b);
-    });
+  async function loadC() {
+    try { draw((await api('commentList', { noticeId: n.id })).comments); }
+    catch (e) { list.textContent = ''; list.append(el('div', { class: 'cmsg err', text: '댓글을 불러오지 못했습니다. ' + e.message })); }
   }
-  paintChips(); document.addEventListener("langchange",paintChips);
+  btn.onclick = async () => {
+    const nm = name.value.trim(), ct = text.value.trim();
+    if (!nm) return say('이름을 입력해 주세요.', 'err');
+    if (!ct) return say('댓글 내용을 입력해 주세요.', 'err');
+    btn.disabled = true; say('');
+    try {
+      await api('commentPost', { noticeId: n.id, name: nm, content: ct, website: hp.value });
+      try { localStorage.setItem('sb_cname', nm); } catch (_) {}
+      text.value = ''; await loadC(); say('댓글을 등록했습니다.', 'ok');
+    } catch (e) { say(e.message, 'err'); }
+    btn.disabled = false;
+  };
+  const form = el('div', { class: 'cmform' }, name, text, el('div', { class: 'hp', 'aria-hidden': 'true' }, hp),
+    el('div', { class: 'row2' }, btn, el('span', { class: 'hint', style: 'color:#5a6578;font-size:15.5px', text: '이름은 교수님만 볼 수 있고, 개인정보는 쓰지 마세요.' })), msg);
+  const rb = el('button', { type: 'button', class: 'rf inline', text: '🔄 댓글 새로고침' });
+  rb.onclick = async () => { rb.disabled = true; await loadC(); rb.disabled = false; };
+  box.append(el('div', { style: 'display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap' }, title, rb), list, form);
+  box.load = loadC;
+  return box;
+}
 
-  /* 内容はシート（コース／読みもの／カテゴリ）が元データ。取得できれば差し替え、できなければ上の内蔵データを表示 */
-  (function(){
-    var A=(typeof CONFIG!=="undefined"&&CONFIG.boardApi)||""; if(!A||!window.fetch) return;
-    fetch(A+"?action=content").then(function(r){ return r.json(); }).then(function(res){
-      var d=res&&res.ok&&res.data; if(!d||!d.courses||!d.courses.length||!d.columns||!d.columns.length||!d.cats||!d.cats.length) return;
-      function ok(x){ return x&&x.title&&x.title.ja; }
-      if(!d.courses.every(ok)||!d.columns.every(ok)) return;
-      COURSES.length=0; d.courses.forEach(function(c){ COURSES.push(c); });
-      COLUMNS.length=0; d.columns.forEach(function(c){ COLUMNS.push(c); });
-      COURSE_CATS.length=0; d.cats.forEach(function(c){ COURSE_CATS.push(c); });
-      if(!COURSE_CATS.some(function(g){ return g.k===courseCat; })) courseCat="all";
-      paintChips(); courseCar.rebuild(); colCar.rebuild();
-    }).catch(function(){});
-  })();
-})();
-</script>
+function render() {
+  const items = notices;      // 전체 공지와 과목별 공지를 모두 보여 줌
+  const pages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+  page = Math.min(Math.max(1, page), pages);
+  const list = $('#list'), pager = $('#pager');
+  list.textContent = ''; pager.textContent = '';
+  $('#count').textContent = items.length ? '총 ' + items.length + '건 · ' + page + ' / ' + pages + ' 페이지' : '';
+  if (!items.length) { list.append(el('div', { class: 'empty', text: '등록된 공지가 없습니다.' })); return; }
 
-<script>
-(function(){
-  /* モバイル用メニュー */
-  var nt=document.getElementById("navToggle"), nl=document.getElementById("navLinks");
-  nt.addEventListener("click",function(){ var o=nl.classList.toggle("open"); nt.setAttribute("aria-expanded",o?"true":"false"); nt.textContent=o?"✕":"☰"; });
-  nl.addEventListener("click",function(e){ if(e.target.tagName==="A"){ nl.classList.remove("open"); nt.setAttribute("aria-expanded","false"); nt.textContent="☰"; } });
-})();
-</script>
-
-<script>
-(function(){
-  var SHEET="1-LPtXfQA4JOj5zYRL3faYtjGatQ9gpwrl_Q1CO--Qgw", SHOW=4;
-  /* 通信できないときの予備データ（シートの内容の写し） */
-  var SNAP=[{"id":"F00020","s":"2026-01-01","e":"2026-12-31","d":"B","ad":"부산광역시 수영구 광안해변로 219 (광안동)","la":"35.15377279","lo":"129.1185199","u":"https://www.gwangallimdrone.co.kr/","t":"051-610-6518","k":{"n":"광안리 M(Marvelous) 드론 라이트쇼","gu":"수영구","pl":"","in":"2022년부터 개최된 광안리 M(Marvelous) 드론 라이트쇼는 \"M\"은 '놀라운, 경이로운'이라는 뜻의 'Marvelous'를 의미하는 것으로 드론이 뿜어내는 불빛이 부산의 랜드마크인 광안대교의 야경과 어우러져 광안리를 찾는 방문객들에게 경이로움과 신비로움을 선사함을 나타낸다. 매주 토요일 저녁 2회 (동절기 10월~2월, 19시·21시 / 하절기 3월~9월 20시·22시) 12분 내외로 상연되며 광안리 해변 어디서나 관람이 가능하다. 매주 1,100대의 드론으로 펼쳐지는 상설공연부터 카운트다운·설·추석 등에는 최대 3,000대 규모까지 다양한 규모의 드론쇼가 개최되고 있다.\n* 기상상황 등에 따라 공연 일정 변경 가능","ac":"광안대교 야경과 어우러진 드론 라이트쇼 관람\n매주 토요일 저녁 드론쇼 2회 공연 감상\n카운트다운과 설·추석 특별 드론쇼 관람"},"j":{"n":"クァンアンリ M(マーベラス) ドローンライトショー (광안리 M(Marvelous) 드론 라이트쇼)","gu":"スヨン区","pl":"","in":"2022年から開催されたクァンアンリ M(マーベラス) ドローンライトショーは、「M」は「素晴らしい、驚異的な」という意味の「Marvelous」を意味するもので、ドローンが放つ光がプサンのランドマークであるクァンアン大橋の夜景と調和し、クァンアンリを訪れる来訪者に驚異と神秘性をもたらすことを表している。毎週土曜日の夜2回（冬季10月～2月、19時・21時／夏季3月～9月20時・22時）12分程度で上演され、クァンアンリ海辺のどこからでも観覧が可能である。毎週1,100台のドローンで繰り広げられる常設公演から、カウントダウン・正月・秋夕などには最大3,000台規模まで様々な規模のドローンショーが開催されている。\n※気象状況などにより公演日程の変更が可能","ac":"クァンアン大橋の夜景と調和したドローンライトショーを観覧する\n毎週土曜日の夜のドローンショー2回公演を鑑賞する\nカウントダウンと正月・秋夕の特別ドローンショーを観覧する"}},{"id":"F00070","s":"2026-12-06","e":"2026-12-06","d":"B","ad":"부산광역시 해운대구 APEC로 55 (우동)","la":"35.16906372","lo":"129.1360183","u":"","t":"070-4111-5620","k":{"n":"부산브릿지마라톤","gu":"해운대구","pl":"","in":"부산브릿지마라톤은 아름다운 해양 도시 부산의 매력을 만끽할 수 있는 러닝 축제이다.  행사 집결지는 부산의 랜드마크인 벡스코 제1전시장이며, 전국의 러너들이 모여 활기찬 열기를 나누는 화합의 장이다. 대회 종목은 자신의 체력과 목표에 맞추어 선택할 수 있도록 구성되어 있다. 자신의 한계에 도전하는 풀코스와 누구나 건강하게 즐길 수 있는 10㎞로 운영된다. 특히 풀코스의 경우, 안전하고 내실 있는 대회를 위해 타 대회 공식 기록증 기준 4시간 30분 이내의 완주 기록을 소지해야하며  10㎞ 코스는 만 18세 이상의 건강한 남녀라면 누구나 참여할 수 있다.","ac":"풀코스 마라톤에 참여하기\n10㎞ 마라톤에 참여하기"},"j":{"n":"釜山ブリッジマラソン (부산브릿지마라톤)","gu":"海雲台区","pl":"","in":"釜山ブリッジマラソンは、美しい海洋都市釜山の魅力を満喫できるランニングフェスティバルです。イベントの集合地は釜山のランドマークであるBEXCO第1展示場であり、全国のランナーが集まり活気に満ちた交流の場となっています。大会種目は自分の体力と目標に合わせて選択できるように構成されています。自分の限界に挑戦するフルコースと誰もが健康的に楽しめる10㎞で運営されます。特にフルコースの場合、安全で実のある大会のため、他の大会の公式記録証基準4時間30分以内の完走記録を保有する必要があり、10㎞コースは満18歳以上の健康な男女であれば誰でも参加できます。","ac":"フルコースマラソンに参加する\n10㎞マラソンに参加する"}},{"id":"F00269","s":"2026-12-24","e":"2027-01-31","d":"G","ad":"경상남도 고성군 고성읍 동외리 312-34","la":"","lo":"","u":"","t":"","k":{"n":"빛으로 만나는 문화축제","gu":"고성군","pl":"동외광장","in":"전시","ac":""},"j":{"n":"빛으로 만나는 문화축제","gu":"","pl":"","in":"","ac":""}},{"id":"F00304","s":"2026-12-31","e":"2026-12-31","d":"B","ad":"부산광역시 중구 용두산길 37-55(광복동2가)","la":"35.100209","lo":"129.032278","u":"https://festivalbusan.com/","t":"051-888-5224","k":{"n":"부산시민의종 타종식","gu":"중구","pl":"용두산공원","in":"시민의종 타종+문화공연","ac":""},"j":{"n":"釜山市民の鐘打鐘式 (부산시민의종 타종식)","gu":"中区","pl":"龍頭山公園","in":"市民の鐘打鐘+文化公演","ac":""}},{"id":"F00326","s":"2027-02-21","e":"2027-02-21","d":"B","ad":"부산광역시 금정구 중앙대로 1777","la":"35.2420498","lo":"129.0924585","u":"","t":"051-519-4062","k":{"n":"2027 정월대보름 달집태우기 행사","gu":"금정구","pl":"금정구민 운동장","in":"지신밟기+ 문화공연+ 풍물판 굿+ 개회식+ 기원제+ 달집태우기 대동한마당+ 강강술래","ac":"지신밟기 참여하기\n문화공연 관람하기\n풍물판 굿 감상하기\n강강술래 참여하기"},"j":{"n":"2027年正月大満月 月小屋焚き行事 (2027 정월대보름 달집태우기 행사)","gu":"クムジョング","pl":"クムジョング市民運動場","in":"地神踏み+文化公演+風物板クッ+開会式+祈願祭+月小屋焚き大同ハマダン+カンガンスルレ","ac":"地神踏みに参加する\n文化公演を鑑賞する\n風物板クッを鑑賞する\nカンガンスルレに参加する"}},{"id":"F00348","s":"2026-12-04","e":"2027-01-31","d":"B","ad":"부산광역시 중구 광복중앙로 2","la":"35.0995432","lo":"129.0314651","u":"","t":"051-600-4085","k":{"n":"광복로겨울빛트리축제","gu":"중구","pl":"광복로 및 중구 관내 일원","in":"크리스마스트리장식+성탄음악행사+시민참여행사+점등식 등","ac":""},"j":{"n":"光復路ウィンターライトツリーフェスティバル (광복로겨울빛트리축제)","gu":"中区","pl":"光復路及び中区管内一帯","in":"クリスマスツリー装飾+クリスマス音楽イベント+市民参加イベント+点灯式など","ac":""}},{"id":"F00399","s":"2026-12-31","e":"2026-12-31","d":"G","ad":"경상남도 거제시 장승로 146-12","la":"34.866879","lo":"128.726047","u":"","t":"055-639-3534","k":{"n":"장승포항송년불꽃축제","gu":"거제시","pl":"장승포항 수변공원 일원","in":"식전공연+개막식+불꽃연출+식후공연+부대행사 등","ac":""},"j":{"n":"チャンスンポハン送年花火祭 (장승포항송년불꽃축제)","gu":"コジェ市","pl":"チャンスンポハン水辺公園一帯","in":"式前公演+開幕式+花火演出+式後公演+付帯行事など","ac":""}}];
-  var SD={"부산광역시":"B","경상남도":"G","울산광역시":"U"};
-  var REG={ko:["부산광역시","경상남도","울산광역시"], ja:["釜山広域市","キョンサンナムド","ウルサン広域市"]};
-  var root=document.getElementById("fest"), more=document.getElementById("festMore");
-  if(!root) return;
-  var t=I18N.t, state={data:SNAP, open:{}, all:false};
-  var HAN=/[\uac00-\ud7a3]/;
-  function today(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
-  function nd(s){ var m=/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/.exec(s||""); return m? m[1]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[3]).slice(-2) : ""; }
-  function cl(s){ return String(s==null?"":s).replace(/\\n/g,"\n").trim(); }
-  function parseCsv(x){
-    var rows=[], r=[], c="", q=false, i=0, ch;
-    for(;i<x.length;i++){ ch=x[i];
-      if(q){ if(ch==='"'){ if(x[i+1]==='"'){ c+='"'; i++; } else q=false; } else c+=ch; }
-      else if(ch==='"') q=true;
-      else if(ch===","){ r.push(c); c=""; }
-      else if(ch==="\n"){ r.push(c); rows.push(r); r=[]; c=""; }
-      else if(ch!=="\r") c+=ch;
-    }
-    if(c!==""||r.length){ r.push(c); rows.push(r); }
-    return rows;
-  }
-  function getSheet(name,regs){
-    var tq="select A,B,C,D,E,F,G,H,I,J,K,L,M,R where "+regs.map(function(r){ return "E='"+r+"'"; }).join(" or ");
-    var url="https://docs.google.com/spreadsheets/d/"+SHEET+"/gviz/tq?tqx=out:csv&sheet="+encodeURIComponent(name)+"&tq="+encodeURIComponent(tq);
-    return fetch(url).then(function(r){ if(!r.ok) throw new Error("http"); return r.text(); }).then(function(x){
-      var rows=parseCsv(x).slice(1).filter(function(r){ return /^F\d+/.test(r[0]||""); });
-      if(!rows.length) throw new Error("empty");
-      return rows;
-    });
-  }
-  function pack(r){ return {n:cl(r[1]),gu:cl(r[5]),pl:cl(r[6]),"in":cl(r[10]),ac:cl(r[13])}; }
-  function load(){
-    if(typeof fetch!=="function") return;
-    Promise.all([getSheet("축제",REG.ko), getSheet("ja",REG.ja).catch(function(){ return []; })]).then(function(res){
-      var jm={}; res[1].forEach(function(r){ jm[r[0]]=r; });
-      var out=res[0].map(function(r){
-        var j=jm[r[0]]||[];
-        return {id:r[0],s:nd(r[2]),e:nd(r[3]),d:SD[r[4]]||"B",ad:cl(r[7]),la:cl(r[8]),lo:cl(r[9]),u:cl(r[11]),t:cl(r[12]),k:pack(r),j:j.length?pack(j):{n:"",gu:"",pl:"",in:"",ac:""}};
-      }).filter(function(o){ return o.s&&o.e; });
-      if(out.length){ state.data=out; render(); }
-    }).catch(function(){ /* 予備データのまま表示 */ });
-  }
-  function noHan(s){ return s && !HAN.test(s) ? s : ""; }
-  function view(o,lang){
-    var K=o.k, J=o.j, ja=(lang!=="ko");
-    var name = ja ? (J.n.replace(/\s+\((?=[^)]*[\uac00-\ud7a3])[\s\S]*\)\s*$/,"")||K.n) : K.n;
-    return {
-      name:name,
-      gu: ja? noHan(J.gu) : K.gu,
-      pl: ja? noHan(J.pl) : K.pl,
-      intro: ja? noHan(J.in) : K.in,
-      act: (ja? noHan(J.ac) : K.ac).split("\n").map(function(x){ return x.trim(); }).filter(Boolean).slice(0,3)
+  const box = el('div', { class: 'list t' }, el('div', { class: 'lt', text: '📢 공지사항' }));
+  items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).forEach(n => {
+    const isAll = n.target === ALL;
+    const head = el('button', { class: 'head', type: 'button', 'aria-expanded': 'false' },
+      el('span', { class: 'chip' + (isAll ? ' all' : ''), text: isAll ? '전체 공지' : n.target }),
+      el('span', { class: 'title', text: n.title }),
+      el('span', { class: 'cc', text: n.comments ? '💬 ' + n.comments : '' }),
+      el('span', { class: 'date', text: n.date }),
+      el('span', { class: 'arrow', 'aria-hidden': 'true', text: '▸' }));
+    const cbtn = el('button', { type: 'button', class: 'cbtn', 'aria-expanded': 'false' });
+    const cm = commentBox(n, head.querySelector('.cc'), cbtn);
+    const item = el('div', { class: 'item' }, head, el('div', { class: 'body' }, el('div', { class: 'ctext', text: n.content }), el('div', { class: 'cbar' }, cbtn), cm));
+    head.onclick = () => {
+      const open = item.classList.toggle('open');
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) markRead(n);
     };
-  }
-  function fmt(d,lang){
-    var p=d.split("-"), y=+p[0], m=+p[1], dd=+p[2];
-    return lang==="ko" ? y+"년 "+m+"월 "+dd+"일" : y+"年"+m+"月"+dd+"日";
-  }
-  function range(o,lang){ return o.s===o.e ? fmt(o.s,lang) : fmt(o.s,lang)+(lang==="ko"?"~":"〜")+fmt(o.e,lang); }
-  function el(tag,cls,txt){ var n=document.createElement(tag); if(cls) n.className=cls; if(txt!=null) n.textContent=txt; return n; }
-  function row(label,child){ var d=el("div","frow"); d.appendChild(el("b",null,label)); d.appendChild(typeof child==="string"?document.createTextNode(child):child); return d; }
-  function link(href,txt){ var a=el("a",null,txt); a.href=href; a.target="_blank"; a.rel="noopener"; return a; }
-  function card(o,lang,td){
-    var v=view(o,lang), c=el("div","fcard"+(state.open[o.id]?" open":""));
-    var h=el("button","fhead"); h.type="button"; h.setAttribute("aria-expanded",state.open[o.id]?"true":"false");
-    var m=el("span","fmain"), nm=el("span","fname");
-    var on=o.s<=td; var bd=el("span","fbadge"+(on?" on":""),t(on?"fest_on":"fest_soon")); nm.appendChild(bd); nm.appendChild(document.createTextNode(v.name));
-    var area=t("fest_"+o.d)+(v.gu?(lang==="ko"?" ":"・")+v.gu:"");
-    m.appendChild(nm); m.appendChild(el("span","fsub",range(o,lang)+"　"+area));
-    h.appendChild(m); h.appendChild(el("span","fchev","▼")); h.setAttribute("aria-label",v.name+" — "+t("fest_open"));
-    var b=el("div","fbody"); b.hidden=!state.open[o.id];
-    if(v.intro){ var it=v.intro.length>240? v.intro.slice(0,240).replace(/\s+\S*$/,"")+"…" : v.intro; b.appendChild(el("p",null,it)); }
-    if(v.act.length){ var ul=el("ul"); v.act.forEach(function(a){ ul.appendChild(el("li",null,a)); }); b.appendChild(el("p",null,t("fest_act"))).style.fontWeight="700"; b.appendChild(ul); }
-    if(v.pl) b.appendChild(row(t("fest_place"),v.pl));
-    if(o.ad) b.appendChild(row(t("fest_addr"),o.ad));
-    if(o.t) b.appendChild(row(t("fest_tel"),o.t));
-    if(/^https?:\/\//.test(o.u)) b.appendChild(row(t("fest_site"),link(o.u,o.u.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))));
-    var q=(o.la&&o.lo)? o.la+","+o.lo : o.ad;
-    if(q) b.appendChild(row(t("fest_map"),link("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q),"Google Maps")));
-    h.addEventListener("click",function(){ var op=!c.classList.contains("open"); c.classList.toggle("open",op); state.open[o.id]=op; b.hidden=!op; h.setAttribute("aria-expanded",op?"true":"false"); });
-    c.appendChild(h); c.appendChild(b); return c;
-  }
-  function render(){
-    var lang=I18N.lang, td=today();
-    var list=state.data.filter(function(o){ return o.e>=td && (lang==="ko" || !HAN.test(view(o,lang).name)); }).sort(function(a,b){
-      var ao=a.s<=td, bo=b.s<=td; if(ao!==bo) return ao?-1:1;
-      return ao ? (a.e<b.e?-1:a.e>b.e?1:0) : (a.s<b.s?-1:a.s>b.s?1:0);
-    });
-    root.textContent="";
-    if(!list.length){ root.appendChild(el("p","quiet",t("fest_none"))); more.hidden=true; return; }
-    list.forEach(function(o,i){ var c=card(o,lang,td); if(i>=SHOW&&!state.all) c.classList.add("more-hidden"); root.appendChild(c); });
-    if(list.length>SHOW){ more.hidden=false; more.textContent=state.all? t("newsLess") : t("newsMore",{n:list.length-SHOW}); more.setAttribute("aria-expanded",state.all?"true":"false"); }
-    else more.hidden=true;
-  }
-  more.addEventListener("click",function(){ state.all=!state.all; render(); });
-  document.addEventListener("langchange",render);
-  render(); load();
-  window.__festState=state;
-})();
-</script>
-
-<script>
-(function(){
-  /* アクセス記録：日時・端末・言語・国の目安だけを匿名で送信（IPや個人情報は送らない・保存しない） */
-  var API=(typeof CONFIG!=="undefined"&&CONFIG.boardApi)||"";
-  try{
-    if(/[?&]nolog=1/.test(location.search)) localStorage.setItem("bsNoLog","1");   /* 管理者の端末を除外: ?nolog=1 で一度開く */
-    if(/[?&]nolog=0/.test(location.search)) localStorage.removeItem("bsNoLog");
-  }catch(e){}
-  function skip(){
-    try{ if(localStorage.getItem("bsNoLog")==="1") return true; }catch(e){}
-    try{ if(sessionStorage.getItem("bsHit")==="1") return true; }catch(e){}
-    var ua=navigator.userAgent||"";
-    return !API || location.protocol==="file:" || /^(localhost|127\.)/.test(location.hostname) || navigator.webdriver || /bot|crawl|spider|slurp|headless/i.test(ua);
-  }
-  var TZC={"Asia/Tokyo":"JP","Asia/Seoul":"KR","Asia/Shanghai":"CN","Asia/Chongqing":"CN","Asia/Hong_Kong":"HK","Asia/Taipei":"TW","Asia/Singapore":"SG","Asia/Bangkok":"TH","Asia/Manila":"PH","Asia/Ho_Chi_Minh":"VN","Asia/Kuala_Lumpur":"MY","Asia/Jakarta":"ID","Asia/Kolkata":"IN","Europe/London":"GB","Europe/Paris":"FR","Europe/Berlin":"DE","Australia/Sydney":"AU","America/New_York":"US","America/Chicago":"US","America/Denver":"US","America/Los_Angeles":"US","America/Toronto":"CA","America/Vancouver":"CA","Pacific/Honolulu":"US"};
-  function country(tz){ return TZC[tz] || (tz? "他("+tz.split("/")[0]+")" : "不明"); }
-  function device(ua){ return /iPad|Tablet/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua)) ? "タブレット" : /Mobi|iPhone|Android/i.test(ua) ? "スマホ" : "PC"; }
-  function os(ua){ return /iPhone|iPad|iPod/i.test(ua)?"iOS": /Android/i.test(ua)?"Android": /Windows/i.test(ua)?"Windows": /Mac OS X|Macintosh/i.test(ua)?"macOS": /CrOS/i.test(ua)?"ChromeOS": /Linux/i.test(ua)?"Linux":"その他"; }
-  function browser(ua){
-    return /\bLine\//i.test(ua)?"LINEアプリ内": /KAKAOTALK/i.test(ua)?"カカオトークアプリ内": /Instagram|FBAN|FBAV/i.test(ua)?"SNSアプリ内":
-      /Edg\//.test(ua)?"Edge": /SamsungBrowser/i.test(ua)?"Samsung": /OPR\/|Opera/i.test(ua)?"Opera": /Firefox|FxiOS/i.test(ua)?"Firefox": /Chrome|CriOS/i.test(ua)?"Chrome": /Safari/i.test(ua)?"Safari":"その他";
-  }
-  function refHost(){ try{ var h=new URL(document.referrer).hostname; return (!h||h===location.hostname)?"直接": h.replace(/^www\./,""); }catch(e){ return "直接"; } }
-  function send(){
-    if(skip()) return;
-    var ua=navigator.userAgent||"", vid="", ret=false, tz="", q={}, local="";
-    try{ vid=localStorage.getItem("bsVid")||""; ret=!!vid; if(!vid){ vid=(Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).slice(0,14); localStorage.setItem("bsVid",vid); } }catch(e){ vid=Math.random().toString(36).slice(2,16); }
-    try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""; }catch(e){}
-    try{ var d=new Date(); local=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)+" "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2); }catch(e){}
-    try{ sessionStorage.setItem("bsHit","1"); }catch(e){}
-    var u=(location.search.match(/[?&]utm_source=([^&]+)/)||[])[1]||"";
-    var body={action:"hit",vid:vid,ret:ret,country:country(tz),tz:tz,lang:navigator.language||"",ui:(window.I18N&&I18N.lang)||"ja",
-      device:device(ua),os:os(ua),browser:browser(ua),screen:(screen.width||0)+"x"+(screen.height||0),ref:refHost(),landing:location.pathname+(u?" ?utm_source="+decodeURIComponent(u):""),local:local};
-    try{ fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),keepalive:true}).catch(function(){}); }catch(e){}
-  }
-  window.addEventListener("load",function(){ setTimeout(send,1200); });
-})();
-</script>
-
-<script>
-(function(){
-  var API = (typeof CONFIG !== "undefined" && CONFIG.boardApi) || "";
-  var PAGE_SIZE = 10;
-  var state = { posts: [], page: 1, adminPw: "", status: "", open: {} };
-  var CATS = ["ご質問","ご要望","ご感想","その他"];
-  var t = I18N.t;
-  function setStatus(k){ state.status = k || ""; $("boardStatus").textContent = k ? t(k) : ""; }
-  function $(id){ return document.getElementById(id); }
-  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
-  function fmt(iso){
-    var d=new Date(iso); if(isNaN(d)) return iso||"";
-    var p={};
-    new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit",hour:"numeric",minute:"2-digit",hourCycle:"h23"})
-      .formatToParts(d).forEach(function(x){ p[x.type]=x.value; });
-    return p.year+"-"+p.month+"-"+p.day+" "+parseInt(p.hour,10)+":"+p.minute;
-  }
-  function call(payload){
-    return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
-      .then(function(r){ return r.json(); })
-      .catch(function(){ return {ok:false,error:"net"}; });
-  }
-  function errText(r){ var c=r && r.error; return (["required","pw","nopw","wrong","locked","busy","notfound","net"].indexOf(c)>=0) ? t("e_"+c) : t("e_server"); }
-  function btn(text,cls,fn){ var b=el("button",cls,text); b.type="button"; b.addEventListener("click",fn); return b; }
-  function field(tag,ph,max,type){ var f=el(tag); f.placeholder=ph; if(max) f.maxLength=max; if(type) f.type=type; return f; }
-  function numeric(inp){
-    inp.setAttribute("inputmode","numeric"); inp.setAttribute("pattern","[0-9]*");
-    inp.addEventListener("input",function(){ inp.value = inp.value.replace(/\D/g,"").slice(0,4); });
-    return inp;
-  }
-  numeric($("pfPw"));
-
-  /* ---------- 読み込み ---------- */
-  function load(keepPage){
-    if(!API){ setStatus("bd_prep"); setFormEnabled(false); return; }
-    setStatus("loading");
-    fetch(API+"?action=list").then(function(r){ return r.json(); }).then(function(res){
-      if(!res.ok) throw new Error("x");
-      state.posts = res.data;
-      if(!keepPage) state.page = 1;
-      setStatus(state.posts.length ? "" : "empty");
-      render();
-    }).catch(function(){ setStatus("loadfail"); });
-  }
-  function setFormEnabled(on){ var f=$("postForm"); for(var i=0;i<f.elements.length;i++) f.elements[i].disabled=!on; }
-
-  /* ---------- 描画 ---------- */
-  function totalPages(){ return Math.max(1, Math.ceil(state.posts.length / PAGE_SIZE)); }
-  function render(){
-    var pages = totalPages();
-    if(state.page > pages) state.page = pages;
-    if(state.page < 1) state.page = 1;
-    var box = $("postList"); box.textContent = "";
-    var start = (state.page - 1) * PAGE_SIZE;
-    state.posts.slice(start, start + PAGE_SIZE).forEach(function(p){ box.appendChild(postNode(p)); });
-    $("boardCount").textContent = state.posts.length ? t("count",{n:state.posts.length,p:state.page,t:pages}) : "";
-    renderPager(pages);
-    $("adminBar").hidden = !state.adminPw;
-    $("adminBtn").parentNode.hidden = !!state.adminPw;
-  }
-  function gotoPage(n){
-    state.page = n; render();
-    $("boardCount").scrollIntoView({behavior:"smooth",block:"start"});
-  }
-  function renderPager(pages){
-    var box = $("pager"); box.textContent = "";
-    if(pages <= 1) return;
-    function pb(label, n, cls, dis){
-      var b = el("button", cls || "", label); b.type = "button";
-      if(dis) b.disabled = true; else b.addEventListener("click", function(){ gotoPage(n); });
-      box.appendChild(b);
-    }
-    pb(t("prev"), state.page - 1, "", state.page === 1);
-    var s = Math.max(1, state.page - 2), e = Math.min(pages, state.page + 2);
-    if(s > 1){ pb("1", 1); if(s > 2) box.appendChild(el("span","dots","…")); }
-    for(var i = s; i <= e; i++) pb(String(i), i, i === state.page ? "cur" : "");
-    if(e < pages){ if(e < pages - 1) box.appendChild(el("span","dots","…")); pb(String(pages), pages); }
-    pb(t("next"), state.page + 1, "", state.page === pages);
-  }
-
-  function postNode(p){
-    var card = el("article","post");
-    var h = el("div","phead");
-    h.appendChild(el("span","no", t("no",{n:p.no})));
-    h.appendChild(el("span",null,p.name));
-    h.appendChild(el("span",null, fmt(p.createdAt) + (p.updatedAt && p.updatedAt !== p.createdAt ? t("edited") : "")));
-    h.appendChild(el("span","pill" + (p.reply ? "" : " wait"), p.reply ? t("answered") : t("waiting")));
-    h.appendChild(el("span","pill cat", I18N.cat(p.category)));
-    card.appendChild(h);
-    card.appendChild(el("div","ptitle",p.title));
-    var pb = el("div","pbody",p.body);
-    card.appendChild(pb);
-    if(p.body.length > 150 || (p.body.match(/\n/g)||[]).length >= 3){
-      pb.classList.add("clamp");
-      var rm = btn(t("more"),"mini",function(){ var c=pb.classList.toggle("clamp"); rm.textContent = c ? t("more") : t("less"); });
-      card.appendChild(rm);
-    }
-
-    if(p.reply){
-      var r = el("div","reply");
-      r.appendChild(el("div","rhead",t("rhead") + fmt(p.replyAt)));
-      r.appendChild(el("div","rbody",p.reply));
-      card.appendChild(r);
-    }
-
-    var cwrap = el("div","cwrap"); cwrap.hidden = !state.open[p.id];
-    if(p.comments.length){
-      var cm = el("div","cmts");
-      p.comments.forEach(function(c){
-        var n = el("div","cmt");
-        var m = el("div","cmeta", c.name + "　" + fmt(c.createdAt) + (c.updatedAt && c.updatedAt !== c.createdAt ? t("edited") : ""));
-        if(c.hasPw) m.appendChild(btn(t("edit"),"mini sm",function(){ startEdit("comment",c); }));
-        if(state.adminPw) m.appendChild(btn(t("del"),"mini sm del",function(){ adminDelete("comment",c.id); }));
-        n.appendChild(m);
-        n.appendChild(el("div","cbody",c.body));
-        cm.appendChild(n);
-      });
-      cwrap.appendChild(cm);
-    }
-    var act = el("div","actions");
-    if(p.hasPw) act.appendChild(btn(t("edit"),"mini",function(){ startEdit("post",p); }));
-    var form = commentForm(p.id);
-    act.appendChild(btn(t("cmtWrite",{n:p.comments.length}),"mini",function(){ cwrap.hidden = !cwrap.hidden; if(cwrap.hidden) delete state.open[p.id]; else state.open[p.id] = true; }));
-    if(state.adminPw){
-      act.appendChild(btn(p.reply ? t("rEdit") : t("rWrite"),"mini",function(){ replyDialog(p); }));
-      if(p.reply) act.appendChild(btn(t("rDel"),"mini del",function(){ replyDelete(p); }));
-      act.appendChild(btn(t("del"),"mini del",function(){ adminDelete("post",p.id); }));
-    }
-    card.appendChild(act);
-    cwrap.appendChild(form);
-    card.appendChild(cwrap);
-    return card;
-  }
-
-  function commentForm(postId){
-    var f = el("div","cform");
-    var name = field("input",t("ph_nick"),20);
-    var body = field("textarea",t("ph_cmt"),1000); body.rows = 3;
-    var pw = numeric(field("input",t("ph_pw"),4,"password")); pw.autocomplete = "new-password";
-    var hp = field("input","",50); hp.className = "hp"; hp.tabIndex = -1;
-    var msg = el("p","err");
-    var go = btn(t("cmtBtn"),"btn main",function(){
-      msg.textContent = ""; go.disabled = true;
-      call({action:"addComment",postId:postId,name:name.value,body:body.value,pw:pw.value,hp:hp.value}).then(function(r){
-        go.disabled = false;
-        if(r.ok) load(true); else msg.textContent = errText(r);
-      });
-    });
-    [name,body,pw,hp,go,msg].forEach(function(x){ f.appendChild(x); });
-    return f;
-  }
-
-  /* ---------- ダイアログ ---------- */
-  function dialog(build){ var d=$("dlg"); d.textContent=""; build(d); if(!d.open) d.showModal(); }
-  function closeDlg(){ var d=$("dlg"); if(d.open) d.close(); }
-
-  function startEdit(type,item){
-    dialog(function(d){
-      d.appendChild(el("h3",null,t("pwTitle")));
-      var pw = numeric(field("input",t("ph_pw2"),4,"password"));
-      var msg = el("p","err");
-      var ok = btn(t("ok"),"btn main",function(){
-        msg.textContent = ""; ok.disabled = true;
-        call({action:"verify",type:type,id:item.id,pw:pw.value}).then(function(r){
-          ok.disabled = false;
-          if(!r.ok){ msg.textContent = errText(r); return; }
-          editForm(type,item.id,pw.value,r.data);
-        });
-      });
-      d.appendChild(pw); d.appendChild(ok); d.appendChild(btn(t("close"),"mini",closeDlg)); d.appendChild(msg);
-    });
-  }
-  function editForm(type,id,pwVal,data){
-    dialog(function(d){
-      d.appendChild(el("h3",null,type==="post" ? t("editPost") : t("editCmt")));
-      var name = field("input",t("ph_nick2"),20); name.value = data.name;
-      var title, cat;
-      if(type === "post"){
-        cat = el("select");
-        CATS.forEach(function(c){ var o=el("option",null,I18N.cat(c)); o.value=c; if(c===data.category) o.selected=true; cat.appendChild(o); });
-        title = field("input",t("ph_title"),60); title.value = data.title;
-      }
-      var body = field("textarea",t("ph_body"), type==="post" ? 2000 : 1000); body.rows = 6; body.value = data.body;
-      var msg = el("p","err");
-      var save = btn(t("save"),"btn main",function(){
-        msg.textContent = ""; save.disabled = true;
-        var payload = type === "post"
-          ? {action:"editPost",id:id,pw:pwVal,name:name.value,category:cat.value,title:title.value,body:body.value}
-          : {action:"editComment",id:id,pw:pwVal,name:name.value,body:body.value};
-        call(payload).then(function(r){
-          save.disabled = false;
-          if(r.ok){ closeDlg(); load(true); } else msg.textContent = errText(r);
-        });
-      });
-      d.appendChild(name); if(type==="post"){ d.appendChild(cat); d.appendChild(title); }
-      d.appendChild(body); d.appendChild(save); d.appendChild(btn(t("cancel"),"mini",closeDlg)); d.appendChild(msg);
-    });
-  }
-
-  /* ---------- 新規投稿 ---------- */
-  $("postForm").addEventListener("submit",function(ev){
-    ev.preventDefault();
-    var m=$("pfMsg"), b=$("pfBtn"); m.style.color=""; m.textContent=t("posting"); m.setAttribute("role","status");
-    b.disabled=true; b.classList.add("busy"); b.textContent=t("posting");
-    call({action:"addPost",name:$("pfName").value,category:$("pfCat").value,title:$("pfTitle").value,
-          body:$("pfBody").value,pw:$("pfPw").value,hp:$("pfHp").value}).then(function(r){
-      b.disabled=false; b.classList.remove("busy"); b.textContent=(I18N.lang==="ko"?"등록하기":"投稿する"); m.textContent="";
-      if(r.ok){ $("postForm").reset(); m.style.color="#1d5f86"; m.textContent=t("posted"); m.setAttribute("data-posted","1"); $("postBox").open=false; load(false); }
-      else { m.style.color=""; m.textContent=errText(r); }
-    });
+    let loaded = false;
+    cbtn.onclick = () => {
+      const open = cm.classList.toggle('hidden') === false;
+      cbtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open && !loaded) { loaded = true; cm.load(); }
+    };
+    box.append(item);
   });
+  list.append(box);
 
-  /* ---------- 管理者 ---------- */
-  function setAdmin(pw){
-    state.adminPw = pw || "";
-    try{ if(pw) sessionStorage.setItem("bsAdmin",pw); else sessionStorage.removeItem("bsAdmin"); }catch(e){}
-    render();
-  }
-  function openLogin(ev){
-    if(ev) ev.preventDefault();
-    if(!API) return;
-    dialog(function(d){
-      d.appendChild(el("h3",null,t("admLogin")));
-      var pw = field("input",t("ph_admpw"),100,"password");
-      var msg = el("p","err");
-      var ok = btn(t("login"),"btn main",function(){
-        msg.textContent = ""; ok.disabled = true;
-        call({action:"adminLogin",adminPw:pw.value}).then(function(r){
-          ok.disabled = false;
-          if(r.ok){ setAdmin(pw.value); closeDlg(); } else msg.textContent = errText(r);
-        });
-      });
-      d.appendChild(pw); d.appendChild(ok); d.appendChild(btn(t("close"),"mini",closeDlg)); d.appendChild(msg);
+  if (pages > 1) {
+    const go = p => { page = p; render(); $('#list').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    const prev = el('button', { type: 'button', text: '이전' }); prev.disabled = page === 1; prev.onclick = () => go(page - 1);
+    const next = el('button', { type: 'button', text: '다음' }); next.disabled = page === pages; next.onclick = () => go(page + 1);
+    pager.append(prev);
+    pageList(page, pages).forEach(p => {
+      if (p === '…') return pager.append(el('span', { class: 'gap', text: '…' }));
+      const b = el('button', { type: 'button', text: String(p), 'aria-label': p + ' 페이지' });
+      if (p === page) { b.className = 'cur'; b.setAttribute('aria-current', 'page'); }
+      b.onclick = () => go(p);
+      pager.append(b);
     });
+    pager.append(next);
   }
-  $("adminLink").addEventListener("click",openLogin);
-  $("adminBtn").addEventListener("click",openLogin);
-  $("adminOut").addEventListener("click",function(){ setAdmin(""); });
-  function adminDelete(type,id){
-    if(!confirm(t("confDel"))) return;
-    call({action:"adminDelete",type:type,id:id,adminPw:state.adminPw}).then(function(r){
-      if(r.ok) load(true); else alert(errText(r));
-    });
-  }
-  function replyDialog(p){
-    dialog(function(d){
-      d.appendChild(el("h3",null,p.reply ? t("rEdit") : t("rWrite")));
-      var ta = field("textarea",t("ph_reply"),2000); ta.rows = 6; ta.value = p.reply || "";
-      var msg = el("p","err");
-      var save = btn(t("save"),"btn main",function(){
-        msg.textContent = ""; save.disabled = true;
-        call({action:"adminReply",id:p.id,text:ta.value,adminPw:state.adminPw}).then(function(r){
-          save.disabled = false;
-          if(r.ok){ closeDlg(); load(true); } else msg.textContent = errText(r);
-        });
-      });
-      d.appendChild(ta); d.appendChild(save); d.appendChild(btn(t("cancel"),"mini",closeDlg)); d.appendChild(msg);
-    });
-  }
-  function replyDelete(p){
-    if(!confirm(t("confRDel"))) return;
-    call({action:"adminReply",id:p.id,del:true,adminPw:state.adminPw}).then(function(r){
-      if(r.ok) load(true); else alert(errText(r));
-    });
-  }
+}
 
-  /* ---------- 起動 ---------- */
-  try{
-    var saved = sessionStorage.getItem("bsAdmin");
-    if(saved && API) call({action:"adminLogin",adminPw:saved}).then(function(r){ if(r.ok) setAdmin(saved); else setAdmin(""); });
-  }catch(e){}
-  document.addEventListener("langchange",function(){
-    var d=$("dlg"); if(d.open) d.close();
-    $("pfMsg").textContent="";
-    setStatus(state.status);
+async function load(fresh) {
+  try {
+    const data = await api('publicBoard', fresh ? { fresh: true } : {});
+    notices = data.notices;
     render();
+    setupPush(data.push);
+  } catch (e) {
+    $('#list').textContent = '';
+    $('#list').append(el('div', { class: 'msg err', text: '공지를 불러오지 못했습니다. ' + e.message }));
+  }
+}
+/* ───── 휴대폰 알림(웹 푸시, OneSignal) ───── */
+let pushInit = false;
+function setupPush(cfg) {
+  if (!cfg || !cfg.appId || pushInit) return;
+  pushInit = true;
+  const box = $('#pushBox'), btn = $('#pushBtn'), hint = $('#pushHint');
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+  if (isIOS && !standalone) {   // 아이폰은 홈 화면에 설치한 앱에서만 푸시를 받을 수 있습니다
+    box.classList.remove('hidden'); btn.classList.add('hidden');
+    hint.textContent = '아이폰에서 알림을 받으려면 사파리 아래 공유 버튼(□↑) → "홈 화면에 추가"로 설치한 뒤, 그 아이콘으로 열어 주세요.';
+    return;
+  }
+  if (!window.isSecureContext || !('serviceWorker' in navigator) || !('Notification' in window)) return;
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  const sc = document.createElement('script');
+  sc.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js'; sc.defer = true; sc.onerror = () => {};
+  document.head.append(sc);
+  window.OneSignalDeferred.push(async function (OS) {
+    try {
+      const dir = location.pathname.replace(/[^/]*$/, '');
+      await OS.init({ appId: cfg.appId, serviceWorkerPath: dir + 'OneSignalSDKWorker.js', serviceWorkerParam: { scope: dir }, notifyButton: { enable: false } });
+      if (!OS.Notifications.isPushSupported()) return;
+      box.classList.remove('hidden');
+      const upd = () => {
+        const denied = window.Notification && Notification.permission === 'denied';
+        const on = !!(OS.Notifications.permission && OS.User.PushSubscription.optedIn);
+        btn.textContent = on ? '🔔 알림 켜짐 (누르면 끄기)' : '🔔 새 공지 알림 받기';
+        btn.classList.toggle('on', on); btn.disabled = false;
+        hint.textContent = on ? '새 공지가 올라오면 휴대폰으로 알려 드립니다.'
+          : denied ? '이 브라우저에서 알림이 차단되어 있습니다. 주소창의 자물쇠 → 알림 → 허용으로 바꾼 뒤 다시 눌러 주세요.'
+          : '새 공지가 올라오면 바로 알려 드립니다.';
+      };
+      btn.onclick = async () => {
+        btn.disabled = true;
+        try {
+          if (OS.Notifications.permission && OS.User.PushSubscription.optedIn) await OS.User.PushSubscription.optOut();
+          else { await OS.Notifications.requestPermission(); if (OS.Notifications.permission) await OS.User.PushSubscription.optIn(); }
+        } catch (e) {}
+        upd();
+      };
+      OS.User.PushSubscription.addEventListener('change', upd);
+      OS.Notifications.addEventListener('permissionChange', upd);
+      upd();
+    } catch (e) { /* 알림 서비스에 연결하지 못하면 버튼을 보이지 않습니다 */ }
   });
-  I18N.set.call(null, window.__i18nInit); 
-  load(false);
-})();
+}
+load();
+addRefresh(document.querySelector('.actions'), () => load(true).then(() => { if (document.querySelector('#list .msg.err')) throw new Error('불러오지 못했습니다.'); }), true);
 </script>
 </body>
 </html>
