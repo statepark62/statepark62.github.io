@@ -73,37 +73,38 @@
   footer a{color:#fff}
 
   /* ===== 掲示板 ===== */
-  .formcard{max-width:860px;margin:18px auto;text-align:center}
+  .formcard{max-width:900px;margin:12px auto;padding:12px 20px;text-align:center}
   input,select,textarea{width:100%;font:inherit;font-size:18px;padding:10px 12px;margin:6px 0;border:1px solid #c4cfd8;border-radius:10px;background:#fff;color:var(--ink);text-align:left}
   textarea{resize:vertical}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   @media(max-width:700px){.row{grid-template-columns:1fr}}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-  #boardCount{max-width:900px;margin:26px auto 0;text-align:right;font-size:16.5px;color:var(--sub);scroll-margin-top:70px}
+  #boardCount{max-width:900px;margin:16px auto 0;text-align:right;font-size:16.5px;color:var(--sub);scroll-margin-top:70px}
   #postList{max-width:900px;margin:0 auto;text-align:left}
-  .post{background:#fff;border:1px solid #d8dee4;border-radius:14px;padding:18px 22px;margin:14px 0;text-align:left}
+  .post{background:#fff;border:1px solid #d8dee4;border-radius:12px;padding:12px 18px;margin:8px 0;text-align:left;line-height:1.6}
   .phead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:16.5px;color:#5b6773}
   .phead .no{font-weight:700;color:var(--ink)}
   .pill{display:inline-block;border-radius:999px;padding:1px 13px;font-size:15.5px;background:#e8effa;color:#3f5f8e}
   .pill.wait{background:#efefef;color:#6b6b6b}
   .pill.cat{background:#fff;border:1px solid #c9d3de;color:#55646f}
-  .ptitle{font-size:20px;font-weight:700;margin:10px 0 2px}
+  .ptitle{font-size:20px;font-weight:700;margin:4px 0 0}
   .pbody,.rbody,.cbody{white-space:pre-wrap;word-break:break-word}
-  .pbody{margin:6px 0 4px}
-  .reply{margin:14px 0 6px;border-left:4px solid #2f5d8a;background:#f0f4f9;border-radius:0 12px 12px 0;padding:14px 18px}
-  .reply .rhead{font-weight:700;color:#2f5d8a;font-size:16.5px;margin-bottom:4px}
-  .actions{margin-top:8px}
-  .mini{font:inherit;font-size:16px;background:#fff;color:var(--sea);border:1px solid var(--sea);border-radius:999px;padding:3px 16px;margin:3px 6px 3px 0;cursor:pointer}
+  .pbody{margin:0}
+  .reply{margin:8px 0 2px;border-left:4px solid #2f5d8a;background:#f0f4f9;border-radius:0 10px 10px 0;padding:8px 14px}
+  .reply .rhead{font-weight:700;color:#2f5d8a;font-size:16px;margin-bottom:0}
+  .actions{margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 0}
+  .mini{font:inherit;font-size:15.5px;background:#fff;color:var(--sea);border:1px solid var(--sea);border-radius:999px;padding:1px 14px;margin:0 6px 0 0;cursor:pointer;line-height:1.5}
+  .mini.sm{font-size:14.5px;padding:0 10px;margin-left:8px}
   .mini.del{color:#b3261e;border-color:#b3261e}
-  .cmts{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
-  .cmts .ctitle{font-size:16px;color:var(--sub);margin:2px 0}
-  .cmt{padding:8px 0;border-bottom:1px solid #eef1f4;font-size:17px}
+  .cmts{margin-top:8px;border-top:1px dashed var(--line);padding-top:2px}
+  .cmt{padding:5px 0;border-bottom:1px solid #eef1f4;font-size:17px;line-height:1.55}
   .cmt .cmeta{font-size:15.5px;color:#6b7782}
-  .cform{margin-top:8px;text-align:left}
-  .cform summary{cursor:pointer;color:var(--sea);font-weight:700;font-size:17px;list-style:none}
-  .cform summary::-webkit-details-marker{display:none}
+  .cform{margin-top:6px;text-align:left}
+  .formcard>summary{cursor:pointer;font-weight:700;color:var(--sea-d);font-size:19px;list-style:none;text-align:center}
+  .formcard>summary::-webkit-details-marker{display:none}
+  .formcard[open]>summary{margin-bottom:8px}
   .adminbar{background:#fdecea;border:1px solid #e6a9a3;color:#7a1a14;border-radius:12px;padding:10px 16px;margin:14px auto;max-width:860px;font-size:17.5px}
-  .pager{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:26px 0 6px}
+  .pager{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:18px 0 6px}
   .pager button{font:inherit;font-size:17px;min-width:44px;padding:6px 14px;background:#fff;color:var(--sea-d);border:1px solid #c4cfd8;border-radius:10px;cursor:pointer}
   .pager button.cur{background:var(--sea);color:#fff;border-color:var(--sea);font-weight:700}
   .pager button:disabled{opacity:.4;cursor:default}
@@ -268,8 +269,8 @@
   <div id="adminBar" class="adminbar" hidden>管理者モードです。投稿・コメントを削除できます。
     <button id="adminOut" class="mini" type="button">終了</button></div>
 
-  <div class="card formcard">
-    <h3>新しい投稿</h3>
+  <details id="postBox" class="card formcard">
+    <summary>＋ 新しい投稿を書く</summary>
     <form id="postForm" autocomplete="off">
       <div class="row">
         <input id="pfName" maxlength="20" placeholder="ニックネーム（省略可）">
@@ -285,7 +286,7 @@
       <button class="btn main" type="submit" id="pfBtn">投稿する</button>
       <p id="pfMsg" class="err" role="status"></p>
     </form>
-  </div>
+  </details>
 
   <p id="boardStatus" class="quiet"></p>
   <p id="boardCount"></p>
@@ -436,34 +437,36 @@
       card.appendChild(r);
     }
 
+    if(p.comments.length){
+      var cm = el("div","cmts");
+      p.comments.forEach(function(c){
+        var n = el("div","cmt");
+        var m = el("div","cmeta", c.name + "　" + fmt(c.createdAt) + (c.updatedAt && c.updatedAt !== c.createdAt ? "（修正済み）" : ""));
+        m.appendChild(btn("修正","mini sm",function(){ startEdit("comment",c); }));
+        if(state.adminPw) m.appendChild(btn("削除","mini sm del",function(){ adminDelete("comment",c.id); }));
+        n.appendChild(m);
+        n.appendChild(el("div","cbody",c.body));
+        cm.appendChild(n);
+      });
+      card.appendChild(cm);
+    }
+
     var act = el("div","actions");
     act.appendChild(btn("修正","mini",function(){ startEdit("post",p); }));
+    var form = commentForm(p.id); form.hidden = true;
+    act.appendChild(btn("コメントを書く（" + p.comments.length + "）","mini",function(){ form.hidden = !form.hidden; }));
     if(state.adminPw){
       act.appendChild(btn(p.reply ? "回答を修正" : "回答を書く","mini",function(){ replyDialog(p); }));
       if(p.reply) act.appendChild(btn("回答を削除","mini del",function(){ replyDelete(p); }));
       act.appendChild(btn("削除","mini del",function(){ adminDelete("post",p.id); }));
     }
     card.appendChild(act);
-
-    var cm = el("div","cmts");
-    cm.appendChild(el("p","ctitle","コメント（" + p.comments.length + "）"));
-    p.comments.forEach(function(c){
-      var n = el("div","cmt");
-      n.appendChild(el("div","cmeta", c.name + "　" + fmt(c.createdAt) + (c.updatedAt && c.updatedAt !== c.createdAt ? "（修正済み）" : "")));
-      n.appendChild(el("div","cbody",c.body));
-      var a = el("div","actions");
-      a.appendChild(btn("修正","mini",function(){ startEdit("comment",c); }));
-      if(state.adminPw) a.appendChild(btn("削除","mini del",function(){ adminDelete("comment",c.id); }));
-      n.appendChild(a); cm.appendChild(n);
-    });
-    cm.appendChild(commentForm(p.id));
-    card.appendChild(cm);
+    card.appendChild(form);
     return card;
   }
 
   function commentForm(postId){
-    var d = el("details","cform"); d.appendChild(el("summary",null,"コメントを書く ▼"));
-    var f = el("div");
+    var f = el("div","cform");
     var name = field("input","ニックネーム（省略可）",20);
     var body = field("textarea","コメント",1000); body.rows = 3;
     var pw = field("input","修正用パスワード（4〜30文字）",30,"password"); pw.autocomplete = "new-password";
@@ -477,7 +480,7 @@
       });
     });
     [name,body,pw,hp,go,msg].forEach(function(x){ f.appendChild(x); });
-    d.appendChild(f); return d;
+    return f;
   }
 
   /* ---------- ダイアログ ---------- */
@@ -534,7 +537,7 @@
     call({action:"addPost",name:$("pfName").value,category:$("pfCat").value,title:$("pfTitle").value,
           body:$("pfBody").value,pw:$("pfPw").value,hp:$("pfHp").value}).then(function(r){
       b.disabled=false;
-      if(r.ok){ $("postForm").reset(); m.style.color="#1d5f86"; m.textContent="投稿しました。ありがとうございます。"; load(false); }
+      if(r.ok){ $("postForm").reset(); m.style.color="#1d5f86"; m.textContent="投稿しました。ありがとうございます。"; $("postBox").open=false; load(false); }
       else { m.style.color=""; m.textContent=errText(r); }
     });
   });
