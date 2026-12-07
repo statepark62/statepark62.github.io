@@ -50,10 +50,14 @@
     text-decoration:none;font-weight:700;font-size:18px;border:2px solid #fff;cursor:pointer}
   .btn.ghost{background:transparent;color:#fff}
   .btn.main{background:var(--sea);color:#fff;border-color:var(--sea)}
-  .btn.busy{opacity:.75;cursor:progress}
-  .btn.busy::before{content:"";display:inline-block;width:.9em;height:.9em;margin-right:.55em;vertical-align:-.12em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:bsSpin .8s linear infinite}
+  .btn.busy,.mini.busy{opacity:.75;cursor:progress}
+  .busy-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:900;background:#1d5f86;color:#fff;border-radius:999px;padding:11px 22px;font-size:.95rem;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;gap:.6em;max-width:92vw}
+  .busy-toast[hidden]{display:none}
+  .busy-toast::before{content:"";width:.95em;height:.95em;border:2px solid #fff;border-right-color:transparent;border-radius:50%;animation:bsSpin .8s linear infinite;flex:none}
+  @media (prefers-reduced-motion:reduce){.busy-toast::before{animation:none;border-right-color:#fff}}
+  .btn.busy::before,.mini.busy::before{content:"";display:inline-block;width:.9em;height:.9em;margin-right:.55em;vertical-align:-.12em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:bsSpin .8s linear infinite}
   @keyframes bsSpin{to{transform:rotate(360deg)}}
-  @media (prefers-reduced-motion:reduce){.btn.busy::before{animation:none;border-right-color:currentColor}}
+  @media (prefers-reduced-motion:reduce){.btn.busy::before,.mini.busy::before{animation:none;border-right-color:currentColor}}
   .btn.line{background:#06c755;border-color:#06c755;color:#fff}
   .btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
   /* sections */
@@ -445,7 +449,7 @@
       ph_nick:"ニックネーム（省略可）", ph_cmt:"コメント", ph_pw:"修正用パスワード（数字4桁まで・任意）", cmtBtn:"コメントする",
       pwTitle:"修正用パスワード", ph_pw2:"パスワード（数字）", ok:"確認", close:"閉じる", cancel:"キャンセル", save:"保存",
       editPost:"投稿を修正", editCmt:"コメントを修正", ph_nick2:"ニックネーム", ph_title:"タイトル", ph_body:"内容",
-      posted:"投稿しました。ありがとうございます。", posting:"投稿中…",
+      posted:"投稿しました。ありがとうございます。", posting:"投稿中…", working:"処理中です。しばらくお待ちください…", saving:"保存中…", deleting:"削除中…", checking:"確認中…", logging:"ログイン中…",
       admLogin:"管理者ログイン", ph_admpw:"管理者パスワード", login:"ログイン", ph_reply:"管理者としての回答",
       confDel:"削除しますか？（シートには記録が残ります）", confRDel:"回答を削除しますか？",
       e_required:"タイトルと内容を入力してください。", e_pw:"パスワードは数字4桁までで入力してください。",
@@ -472,7 +476,7 @@
       ph_nick:"닉네임（생략 가능）", ph_cmt:"댓글", ph_pw:"수정용 비밀번호（숫자 4자리까지·선택）", cmtBtn:"댓글 등록",
       pwTitle:"수정용 비밀번호", ph_pw2:"비밀번호（숫자）", ok:"확인", close:"닫기", cancel:"취소", save:"저장",
       editPost:"게시글 수정", editCmt:"댓글 수정", ph_nick2:"닉네임", ph_title:"제목", ph_body:"내용",
-      posted:"등록되었습니다. 감사합니다.", posting:"등록 중…",
+      posted:"등록되었습니다. 감사합니다.", posting:"등록 중…", working:"처리 중입니다. 잠시만 기다려 주세요…", saving:"저장 중…", deleting:"삭제 중…", checking:"확인 중…", logging:"로그인 중…",
       admLogin:"관리자 로그인", ph_admpw:"관리자 비밀번호", login:"로그인", ph_reply:"관리자 답변",
       confDel:"삭제하시겠습니까?（시트에는 기록이 남습니다）", confRDel:"답변을 삭제하시겠습니까?",
       e_required:"제목과 내용을 입력해 주세요.", e_pw:"비밀번호는 숫자 4자리까지 입력해 주세요.",
@@ -593,6 +597,42 @@ var COLUMNS = [
       ]
     },
     src: { ja:"参考：福岡県「国際旅客定期航路一覧」、各社の公式案内", ko:"참고: 후쿠오카현 「국제 여객 정기항로 일람」, 각 회사 공식 안내" }
+  },
+  {
+    tag:{"ja": "歴史", "ko": "역사"},
+    title:{"ja": "1876年、釜山の港が開かれた日", "ko": "1876년, 부산의 항구가 열리던 날"},
+    body:{
+      ja:["1876年2月、朝鮮と日本のあいだで「朝日修好条規（江華島条約）」が結ばれ、釜山が開港しました。釜山は朝鮮で最初の近代的な港になります。この条約は、日本の力を背景に結ばれた不平等な条約だったと評価されています。", "同じ年の7月の付録で、倭館をなくして日本人居留地を置くことが定められました。12月の「釜山口租界条約」により、草梁倭館のあった一帯が日本人の居留地になります。", "のちに格子状に区画された街並みが生まれ、その一部が現在の光復路周辺にあたるとする研究があります。倭館の時代の釜山と、開港後の釜山では、日本人の暮らし方も街の姿も大きく変わりました。"],
+      ko:["1876년 2월 조선과 일본 사이에 ‘조일수호조규(강화도조약)’가 체결되면서 부산이 개항했습니다. 부산은 조선 최초의 근대 항구가 됩니다. 이 조약은 일본의 힘을 배경으로 맺어진 불평등 조약이었다고 평가됩니다.", "같은 해 7월의 부록에서는 왜관을 없애고 일본인 거류지를 두기로 정했습니다. 12월의 ‘부산구조계조약’으로 초량왜관이 있던 일대가 일본인 거류지가 됩니다.", "이후 격자 모양으로 구획된 거리가 생겼고, 그 일부가 오늘날 광복로 일대에 해당한다는 연구가 있습니다. 왜관 시대의 부산과 개항 이후의 부산은 일본인의 생활 방식도, 도시의 모습도 크게 달라졌습니다."]
+    },
+    src:{"ja": "参考：釜山広域市「釜山開港」連載、釜山日報、韓国の学術論文（釜山の開港と日本人居留地）", "ko": "참고: 부산광역시 ‘부산 개항’ 연재, 부산일보, 부산 개항과 일본인 거류지 관련 학술 논문"}
+  },
+  {
+    tag:{"ja": "ことば", "ko": "말"},
+    title:{"ja": "「釜山」という名前のひみつ", "ko": "‘부산(釜山)’이라는 이름의 비밀"},
+    body:{
+      ja:["「釜」は、ご飯を炊く「かま」のことです。韓国の百科事典には、山の形が釜に似ていたことから「釜山」と呼ばれるようになったと説明されています。港の名前としては「富山浦」とも書かれ、二つの表記が混じって使われていたようです。", "朝鮮時代には、この一帯の中心は「東莱」でした。「釜山」は東莱府に属する港町の名前で、いまの釜山市全体を指す名前ではありませんでした。", "壬辰倭乱のとき、日本軍が築いた城のある山は「甑山（チュンサン）」と呼ばれ、甑（こしき、蒸し器）に似た形が由来とされます。この山が「釜山」の名のもとになったという説もありますが、定説ではありません。"],
+      ko:["‘부(釜)’는 가마솥을 뜻합니다. 한국의 백과사전은 산의 모양이 솥을 닮아 ‘부산(釜山)’이라 부르게 되었다고 설명합니다. 포구 이름으로는 ‘부산포(富山浦)’도 쓰여, 두 표기가 섞여 사용된 것으로 보입니다.", "조선시대 이 일대의 중심은 ‘동래’였습니다. ‘부산’은 동래부에 속한 포구 마을의 이름이었고, 지금의 부산시 전체를 가리키는 이름은 아니었습니다.", "임진왜란 때 일본군이 성을 쌓은 산은 ‘증산(甑山)’이라 불렸고, 시루를 닮은 모양에서 따온 이름이라고 합니다. 이 산이 ‘부산’이라는 이름의 뿌리라는 주장도 있으나 정설은 아닙니다."]
+    },
+    src:{"ja": "参考：韓国学中央研究院『韓国民族文化大百科事典』（釜山浦）、釜山日報コラム", "ko": "참고: 한국학중앙연구원 『한국민족문화대백과사전』(부산포), 부산일보 칼럼"}
+  },
+  {
+    tag:{"ja": "歴史", "ko": "역사"},
+    title:{"ja": "関釜連絡船、鉄道と海をつないだ道", "ko": "관부연락선, 철도와 바다를 이은 길"},
+    body:{
+      ja:["1905年、ソウルと釜山を結ぶ京釜線の列車が走り始め、同じ年の9月には釜山と下関を結ぶ定期航路が開かれました。鉄道の終点と船の出発点が同じ場所にある都市は、釜山だけだったといわれます。日本はこの連絡網を使って大陸へ向かいました。", "この航路は、日本の側から見れば大陸への玄関口であり、朝鮮の人びとにとっては、日本の支配のもとで海を渡る道でもありました。同じ海の道でも、立場によって意味が違っていました。", "いまも釜山と下関のあいだにはフェリーが運航されています。夜に出て翌朝に着く船旅で、10時間あまりかかります。運航日や時刻は変わるため、乗船前に最新の情報をご確認ください。"],
+      ko:["1905년 서울과 부산을 잇는 경부선 열차가 달리기 시작했고, 같은 해 9월에는 부산과 시모노세키를 잇는 정기 뱃길이 열렸습니다. 철도의 종착점과 뱃길의 출발점을 한자리에 가진 도시는 부산이 유일했다고 합니다. 일본은 이 연결망을 딛고 대륙으로 향했습니다.", "이 항로는 일본 쪽에서 보면 대륙으로 가는 관문이었고, 조선 사람들에게는 일본의 지배 아래에서 바다를 건너는 길이기도 했습니다. 같은 바닷길이라도 입장에 따라 의미가 달랐습니다.", "지금도 부산과 시모노세키 사이에는 페리가 운항됩니다. 밤에 출발해 다음 날 아침에 도착하는 배편으로, 10시간 남짓 걸립니다. 운항 요일과 시간은 바뀔 수 있으니 탑승 전에 최신 정보를 확인하세요."]
+    },
+    src:{"ja": "参考：釜山広域市「未来遺産」（釜関連絡船）、各社の公式運航案内", "ko": "참고: 부산광역시 ‘부산미래유산’(부관연락선), 각 선사 공식 운항 안내"}
+  },
+  {
+    tag:{"ja": "歴史", "ko": "역사"},
+    title:{"ja": "龍頭山、倭館から神社、そして市民公園へ", "ko": "용두산, 왜관에서 신사로, 그리고 시민공원으로"},
+    body:{
+      ja:["龍頭山公園のある場所には、朝鮮時代、草梁倭館がありました。山の形が龍の頭に似ているところから、倭寇をのみこむ気概を表す名前がついたと伝えられています。以前は松峴山とも呼ばれました。", "日本統治期には山に「龍頭山神社」が建てられ、1930年代には国幣小社に格上げされて参拝が求められました。解放後、神社は取り壊され、一帯は公園として整えられていきます。", "朝鮮戦争のころには避難民のバラックが山を埋め、大きな火事も起こりました。のちに公園が整備され、現在は釜山タワーのある市民の憩いの場になっています。一つの山に、倭館、神社、避難の暮らし、市民公園と、釜山の歴史が重なっています。"],
+      ko:["용두산공원이 있는 곳에는 조선시대 초량왜관이 있었습니다. 산세가 용의 머리를 닮아 왜구를 삼켜 버릴 기상이라는 뜻에서 이름이 붙었다고 전해지며, 예전에는 송현산이라고도 불렀습니다.", "일제강점기에는 산에 ‘용두산신사’가 세워졌고, 1930년대에는 국폐소사로 격상되어 참배가 강요되었습니다. 광복 뒤 신사는 철거되고, 일대는 공원으로 정비되어 갑니다.", "한국전쟁 무렵에는 피란민의 판자촌이 산을 메웠고 큰 화재도 있었습니다. 이후 공원이 정비되어 지금은 부산타워가 있는 시민의 쉼터가 되었습니다. 산 하나에 왜관, 신사, 피란 생활, 시민공원이 겹쳐 있는 것이 부산의 역사입니다."]
+    },
+    src:{"ja": "参考：韓国学中央研究院『韓国民族文化大百科事典』（龍頭山公園）、KNN 地域遺産アーカイブ番組（2026年7月）", "ko": "참고: 한국학중앙연구원 『한국민족문화대백과사전』(용두산공원), KNN ‘오래된 미래’(2026년 7월)"}
   }
 ];
 </script>
@@ -1101,10 +1141,21 @@ var COURSES = [
       .formatToParts(d).forEach(function(x){ p[x.type]=x.value; });
     return p.year+"-"+p.month+"-"+p.day+" "+parseInt(p.hour,10)+":"+p.minute;
   }
-  function call(payload){
+  /* 処理中の表示：ボタンの文字を変える（busyOn/busyOff）＋画面下に「処理中」を出す（call） */
+  var pend=0, toastEl=null, toastTimer=0;
+  function toast(on){
+    if(!toastEl){ toastEl=document.createElement("div"); toastEl.className="busy-toast"; toastEl.setAttribute("role","status"); toastEl.setAttribute("aria-live","polite"); toastEl.hidden=true; document.body.appendChild(toastEl); }
+    if(on){ pend++; if(pend===1){ toastTimer=setTimeout(function(){ toastEl.textContent=t("working"); toastEl.hidden=false; },150); } }
+    else { pend=Math.max(0,pend-1); if(!pend){ clearTimeout(toastTimer); toastEl.hidden=true; } }
+  }
+  function busyOn(b,key){ if(!b) return; b.dataset.lbl=b.textContent; b.disabled=true; b.classList.add("busy"); b.textContent=t(key); }
+  function busyOff(b){ if(!b) return; b.disabled=false; b.classList.remove("busy"); if(b.dataset.lbl!=null) b.textContent=b.dataset.lbl; }
+  function call(payload,quiet){
+    if(!quiet) toast(true);
     return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
       .then(function(r){ return r.json(); })
-      .catch(function(){ return {ok:false,error:"net"}; });
+      .catch(function(){ return {ok:false,error:"net"}; })
+      .then(function(r){ if(!quiet) toast(false); return r; });
   }
   function errText(r){ var c=r && r.error; return (["required","pw","nopw","wrong","locked","busy","notfound","net"].indexOf(c)>=0) ? t("e_"+c) : t("e_server"); }
   function btn(text,cls,fn){ var b=el("button",cls,text); b.type="button"; b.addEventListener("click",fn); return b; }
@@ -1196,7 +1247,7 @@ var COURSES = [
         var n = el("div","cmt");
         var m = el("div","cmeta", c.name + "　" + fmt(c.createdAt) + (c.updatedAt && c.updatedAt !== c.createdAt ? t("edited") : ""));
         if(c.hasPw) m.appendChild(btn(t("edit"),"mini sm",function(){ startEdit("comment",c); }));
-        if(state.adminPw) m.appendChild(btn(t("del"),"mini sm del",function(){ adminDelete("comment",c.id); }));
+        if(state.adminPw) m.appendChild(btn(t("del"),"mini sm del",function(ev){ adminDelete("comment",c.id,ev.currentTarget); }));
         n.appendChild(m);
         n.appendChild(el("div","cbody",c.body));
         cm.appendChild(n);
@@ -1209,8 +1260,8 @@ var COURSES = [
     act.appendChild(btn(t("cmtWrite",{n:p.comments.length}),"mini",function(){ cwrap.hidden = !cwrap.hidden; if(cwrap.hidden) delete state.open[p.id]; else state.open[p.id] = true; }));
     if(state.adminPw){
       act.appendChild(btn(p.reply ? t("rEdit") : t("rWrite"),"mini",function(){ replyDialog(p); }));
-      if(p.reply) act.appendChild(btn(t("rDel"),"mini del",function(){ replyDelete(p); }));
-      act.appendChild(btn(t("del"),"mini del",function(){ adminDelete("post",p.id); }));
+      if(p.reply) act.appendChild(btn(t("rDel"),"mini del",function(ev){ replyDelete(p,ev.currentTarget); }));
+      act.appendChild(btn(t("del"),"mini del",function(ev){ adminDelete("post",p.id,ev.currentTarget); }));
     }
     card.appendChild(act);
     cwrap.appendChild(form);
@@ -1226,9 +1277,9 @@ var COURSES = [
     var hp = field("input","",50); hp.className = "hp"; hp.tabIndex = -1;
     var msg = el("p","err");
     var go = btn(t("cmtBtn"),"btn main",function(){
-      msg.textContent = ""; go.disabled = true;
+      msg.textContent = ""; busyOn(go,"posting");
       call({action:"addComment",postId:postId,name:name.value,body:body.value,pw:pw.value,hp:hp.value}).then(function(r){
-        go.disabled = false;
+        busyOff(go);
         if(r.ok) load(true); else msg.textContent = errText(r);
       });
     });
@@ -1246,9 +1297,9 @@ var COURSES = [
       var pw = numeric(field("input",t("ph_pw2"),4,"password"));
       var msg = el("p","err");
       var ok = btn(t("ok"),"btn main",function(){
-        msg.textContent = ""; ok.disabled = true;
+        msg.textContent = ""; busyOn(ok,"checking");
         call({action:"verify",type:type,id:item.id,pw:pw.value}).then(function(r){
-          ok.disabled = false;
+          busyOff(ok);
           if(!r.ok){ msg.textContent = errText(r); return; }
           editForm(type,item.id,pw.value,r.data);
         });
@@ -1269,12 +1320,12 @@ var COURSES = [
       var body = field("textarea",t("ph_body"), type==="post" ? 2000 : 1000); body.rows = 6; body.value = data.body;
       var msg = el("p","err");
       var save = btn(t("save"),"btn main",function(){
-        msg.textContent = ""; save.disabled = true;
+        msg.textContent = ""; busyOn(save,"saving");
         var payload = type === "post"
           ? {action:"editPost",id:id,pw:pwVal,name:name.value,category:cat.value,title:title.value,body:body.value}
           : {action:"editComment",id:id,pw:pwVal,name:name.value,body:body.value};
         call(payload).then(function(r){
-          save.disabled = false;
+          busyOff(save);
           if(r.ok){ closeDlg(); load(true); } else msg.textContent = errText(r);
         });
       });
@@ -1287,10 +1338,10 @@ var COURSES = [
   $("postForm").addEventListener("submit",function(ev){
     ev.preventDefault();
     var m=$("pfMsg"), b=$("pfBtn"); m.style.color=""; m.textContent=t("posting"); m.setAttribute("role","status");
-    b.disabled=true; b.classList.add("busy"); b.textContent=t("posting");
+    busyOn(b,"posting");
     call({action:"addPost",name:$("pfName").value,category:$("pfCat").value,title:$("pfTitle").value,
           body:$("pfBody").value,pw:$("pfPw").value,hp:$("pfHp").value}).then(function(r){
-      b.disabled=false; b.classList.remove("busy"); b.textContent=(I18N.lang==="ko"?"등록하기":"投稿する"); m.textContent="";
+      busyOff(b); m.textContent="";
       if(r.ok){ $("postForm").reset(); m.style.color="#1d5f86"; m.textContent=t("posted"); m.setAttribute("data-posted","1"); $("postBox").open=false; load(false); }
       else { m.style.color=""; m.textContent=errText(r); }
     });
@@ -1310,9 +1361,9 @@ var COURSES = [
       var pw = field("input",t("ph_admpw"),100,"password");
       var msg = el("p","err");
       var ok = btn(t("login"),"btn main",function(){
-        msg.textContent = ""; ok.disabled = true;
+        msg.textContent = ""; busyOn(ok,"logging");
         call({action:"adminLogin",adminPw:pw.value}).then(function(r){
-          ok.disabled = false;
+          busyOff(ok);
           if(r.ok){ setAdmin(pw.value); closeDlg(); } else msg.textContent = errText(r);
         });
       });
@@ -1322,10 +1373,11 @@ var COURSES = [
   $("adminLink").addEventListener("click",openLogin);
   $("adminBtn").addEventListener("click",openLogin);
   $("adminOut").addEventListener("click",function(){ setAdmin(""); });
-  function adminDelete(type,id){
+  function adminDelete(type,id,b){
     if(!confirm(t("confDel"))) return;
+    busyOn(b,"deleting");
     call({action:"adminDelete",type:type,id:id,adminPw:state.adminPw}).then(function(r){
-      if(r.ok) load(true); else alert(errText(r));
+      if(r.ok) load(true); else { busyOff(b); alert(errText(r)); }
     });
   }
   function replyDialog(p){
@@ -1334,26 +1386,27 @@ var COURSES = [
       var ta = field("textarea",t("ph_reply"),2000); ta.rows = 6; ta.value = p.reply || "";
       var msg = el("p","err");
       var save = btn(t("save"),"btn main",function(){
-        msg.textContent = ""; save.disabled = true;
+        msg.textContent = ""; busyOn(save,"saving");
         call({action:"adminReply",id:p.id,text:ta.value,adminPw:state.adminPw}).then(function(r){
-          save.disabled = false;
+          busyOff(save);
           if(r.ok){ closeDlg(); load(true); } else msg.textContent = errText(r);
         });
       });
       d.appendChild(ta); d.appendChild(save); d.appendChild(btn(t("cancel"),"mini",closeDlg)); d.appendChild(msg);
     });
   }
-  function replyDelete(p){
+  function replyDelete(p,b){
     if(!confirm(t("confRDel"))) return;
+    busyOn(b,"deleting");
     call({action:"adminReply",id:p.id,del:true,adminPw:state.adminPw}).then(function(r){
-      if(r.ok) load(true); else alert(errText(r));
+      if(r.ok) load(true); else { busyOff(b); alert(errText(r)); }
     });
   }
 
   /* ---------- 起動 ---------- */
   try{
     var saved = sessionStorage.getItem("bsAdmin");
-    if(saved && API) call({action:"adminLogin",adminPw:saved}).then(function(r){ if(r.ok) setAdmin(saved); else setAdmin(""); });
+    if(saved && API) call({action:"adminLogin",adminPw:saved},true).then(function(r){ if(r.ok) setAdmin(saved); else setAdmin(""); });
   }catch(e){}
   document.addEventListener("langchange",function(){
     var d=$("dlg"); if(d.open) d.close();
