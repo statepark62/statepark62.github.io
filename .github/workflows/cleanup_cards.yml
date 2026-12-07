@@ -1,0 +1,71 @@
+name: Cleanup Old Cards (일회성 정리)
+
+# 예전 방식으로 쌓인 학습 카드 PNG(tenseijingo_naver/cards/)를 지우고,
+# 날짜별 페이지에 남은 "학습 카드(PNG)" 다운로드 링크도 함께 제거한다. (배포 크기를 줄이기 위함)
+# 한 번만 실행한 뒤 이 파일은 삭제해도 된다.
+#   1) 먼저 dry_run=true(기본)로 실행 → 무엇이 바뀔지 로그로만 확인
+#   2) 이상이 없으면 dry_run=false 로 다시 실행 → 실제로 지우고 커밋·배포
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '확인만 하기 (true) / 실제로 지우기 (false)'
+        required: true
+        default: 'true'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: tenseijingo-naver
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 현황 확인 + 페이지 링크 제거
+        env:
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          python3 - <<'PY'
+          import os, re, pathlib
+          root = pathlib.Path("tenseijingo_naver")
+          cards = root / "cards"
+          files = list(cards.glob("*")) if cards.exists() else []
+          size = sum(f.stat().st_size for f in files if f.is_file())
+          print(f"cards 폴더: {len(files)}개, {size/1048576:.1f} MB")
+
+          pat = re.compile(r'<a href="cards/[^"]*\.png"[^>]*>[^<]*</a>')
+          changed = 0
+          for html in sorted(root.glob("*.html")):
+              text = html.read_text(encoding="utf-8")
+              new, n = pat.subn("", text)
+              if n:
+                  changed += 1
+                  if os.environ["DRY_RUN"].lower() == "false":
+                      html.write_text(new, encoding="utf-8")
+          print(f"다운로드 링크가 있는 페이지: {changed}개")
+          PY
+
+      - name: 실제 삭제·커밋·배포 (dry_run=false 일 때만)
+        if: ${{ github.event.inputs.dry_run == 'false' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "tenseijingo-bot"
+          git config user.email "actions@github.com"
+          git rm -r -q --ignore-unmatch tenseijingo_naver/cards
+          git add tenseijingo_naver/
+          if git diff --cached --quiet; then
+            echo "바꿀 것이 없습니다."
+            exit 0
+          fi
+          git commit -m "예전 학습 카드 PNG 삭제 및 다운로드 링크 정리 (배포 크기 축소)"
+          git push
+          gh workflow run deploy-pages.yml --ref main
+          echo "✅ 정리 완료 — 잠시 뒤 Pages 배포가 실행됩니다."
