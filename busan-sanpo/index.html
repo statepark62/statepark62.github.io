@@ -33,6 +33,15 @@
   nav a{color:var(--ink);text-decoration:none;font-size:17px;padding:4px 2px}
   nav a:hover{color:var(--sea)}
   nav .brand{font-weight:700;color:var(--sea-d)}
+  .navlinks{display:contents}
+  .navtoggle{display:none;font:inherit;font-size:22px;line-height:1;width:42px;height:38px;border:1px solid #c4cfd8;border-radius:10px;background:#fff;color:var(--sea-d);cursor:pointer;margin-left:auto}
+  @media(max-width:720px){
+    nav .wrap{flex-wrap:wrap;gap:6px 10px}
+    .navtoggle{display:block}
+    .navlinks{display:none;order:9;width:100%;flex-wrap:wrap;gap:2px 18px;padding:4px 0 6px;border-top:1px solid var(--line)}
+    .navlinks.open{display:flex}
+    .navlinks a{padding:8px 2px}
+  }
   /* hero */
   .hero{background:linear-gradient(160deg,var(--sea-d),var(--sea) 70%);color:#fff;padding:84px max(20px,calc((100% - 1140px)/2)) 76px}
   .hero h1{font-size:clamp(34px,6vw,50px);line-height:1.3;margin:0 0 14px;letter-spacing:.04em}
@@ -68,6 +77,10 @@
   th{background:var(--soft);text-align:left;width:15em;vertical-align:top}
   @media(max-width:700px){th{width:auto}}
   .note{background:#fff7e3;border:1px solid #e8cf88;border-radius:12px;padding:14px 18px;font-size:17.5px;margin:22px 0}
+  .newsrow.more-hidden{display:none}
+  .textbtn{font:inherit;font-size:17px;font-weight:700;color:var(--sea);background:none;border:0;padding:6px 0;cursor:pointer}
+  .textbtn:hover{text-decoration:underline}
+  .pbody.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .quiet{font-size:17px;color:var(--sub)}
   .mailrow{margin:12px 0 0}
   .mailrow a{color:var(--sea)}
@@ -77,15 +90,18 @@
 
   /* ===== 回転カード ===== */
   .car-stage{display:grid}
-  .car-slide{grid-area:1/1;display:grid;grid-template-columns:240px 1fr;gap:12px 36px;align-items:start;align-content:start;
-    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 30px;box-shadow:0 2px 8px rgba(20,60,90,.05);
+  .car-slide{grid-area:1/1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 30px 20px;box-shadow:0 2px 8px rgba(20,60,90,.05);
     opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
   .car-slide.on{opacity:1;visibility:visible}
+  .car-slide .cs-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-bottom:10px}
   .car-slide .cs-head .tag{display:inline-block;background:var(--sea);color:#fff;border-radius:999px;padding:1px 16px;font-size:16px}
-  .car-slide h3{margin:10px 0 6px;font-size:23px;color:var(--sea-d);line-height:1.5}
-  .car-slide .cs-no{font-size:15px;color:var(--sub)}
+  .car-slide h3{margin:0;font-size:23px;color:var(--sea-d);line-height:1.5}
+  .car-slide .cs-no{font-size:15px;color:var(--sub);margin-left:auto}
   .car-slide .cs-body p{margin:0 0 12px}
+  .car-slide .cs-more[hidden]{display:none}
   .car-slide .cs-src{font-size:15px;color:var(--sub);margin:4px 0 0}
+  .car-slide .cs-toggle{font:inherit;font-size:17px;font-weight:700;color:var(--sea);background:none;border:0;padding:4px 0;cursor:pointer}
+  .car-slide .cs-toggle:hover{text-decoration:underline}
   .car-ctrl{display:flex;align-items:center;gap:10px;margin-top:14px}
   .car-btn{font:inherit;font-size:20px;line-height:1;width:44px;height:44px;border-radius:50%;border:1px solid #c4cfd8;background:#fff;color:var(--sea-d);cursor:pointer}
   .car-btn:hover{background:var(--soft)}
@@ -94,7 +110,7 @@
   .car-dots button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
   .car-dots button::before{content:"";width:11px;height:11px;border-radius:50%;background:#c4cfd8;transition:background .2s,transform .2s}
   .car-dots button[aria-current="true"]::before{background:var(--sea);transform:scale(1.25)}
-  @media(max-width:800px){.car-slide{grid-template-columns:1fr;padding:22px 20px}}
+  @media(max-width:800px){.car-slide{padding:20px 18px 16px}}
   @media(prefers-reduced-motion:reduce){.car-slide{transition:none}}
   /* ===== 言語切替 ===== */
   .lang{display:inline-flex;gap:4px;margin-left:6px}
@@ -164,14 +180,17 @@
 <nav>
   <div class="wrap">
     <a class="brand" href="#top" data-i="brand">釜山歴史さんぽ</a>
-    <a href="#courses" data-i="n_courses">コース</a>
-    <a href="#columns" data-i="n_columns">読みもの</a>
-    <a href="#news" data-i="n_news">最新情報</a>
-    <a href="#access" data-i="n_access">アクセス</a>
-    <a href="#profile" data-i="n_profile">プロフィール</a>
-    <a href="#board" data-i="n_board">掲示板</a>
-    <a href="#contact" data-i="n_contact">お問い合わせ</a>
+    <div class="navlinks" id="navLinks">
+      <a href="#courses" data-i="n_courses">コース</a>
+      <a href="#columns" data-i="n_columns">読みもの</a>
+      <a href="#news" data-i="n_news">最新情報</a>
+      <a href="#access" data-i="n_access">アクセス</a>
+      <a href="#profile" data-i="n_profile">プロフィール</a>
+      <a href="#board" data-i="n_board">掲示板</a>
+      <a href="#contact" data-i="n_contact">お問い合わせ</a>
+    </div>
     <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="ja">日本語</button><button type="button" data-lang="ko">한국어</button></span>
+    <button type="button" class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">☰</button>
   </div>
 </nav>
 
@@ -463,7 +482,7 @@
       loadfail:"読み込みに失敗しました。しばらくしてからお試しください。",
       count:"全{n}件　{p} / {t} ページ", prev:"‹ 前へ", next:"次へ ›",
       no:"{n}番", edited:"（修正済み）", answered:"回答済み", waiting:"回答待ち", rhead:"管理者の回答 ・ ",
-      edit:"修正", del:"削除", cmtWrite:"コメントを書く（{n}）", rEdit:"回答を修正", rWrite:"回答を書く", rDel:"回答を削除",
+      edit:"修正", del:"削除", cmtWrite:"コメント（{n}）", rEdit:"回答を修正", rWrite:"回答を書く", rDel:"回答を削除",
       ph_nick:"ニックネーム（省略可）", ph_cmt:"コメント", ph_pw:"修正用パスワード（数字4桁まで・任意）", cmtBtn:"コメントする",
       pwTitle:"修正用パスワード", ph_pw2:"パスワード（数字）", ok:"確認", close:"閉じる", cancel:"キャンセル", save:"保存",
       editPost:"投稿を修正", editCmt:"コメントを修正", ph_nick2:"ニックネーム", ph_title:"タイトル", ph_body:"内容",
@@ -475,6 +494,7 @@
       e_locked:"試行回数が多すぎます。しばらく時間をおいてからお試しください。", e_busy:"投稿が集中しています。しばらくしてからお試しください。",
       e_notfound:"対象が見つかりません。ページを更新してください。", e_server:"エラーが発生しました。しばらくしてからお試しください。",
       e_net:"通信に失敗しました。ネットワークをご確認ください。",
+      more:"続きを読む ▼", less:"閉じる ▲", newsMore:"すべての行事を見る（あと{n}件）▼", newsLess:"閉じる ▲", menu:"メニュー",
       cats:{"ご質問":"ご質問","ご要望":"ご要望","ご感想":"ご感想","その他":"その他"}
     },
     ko:{
@@ -486,7 +506,7 @@
       loadfail:"불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",
       count:"전체 {n}건　{p} / {t} 페이지", prev:"‹ 이전", next:"다음 ›",
       no:"{n}번", edited:"（수정됨）", answered:"답변 완료", waiting:"답변 대기", rhead:"관리자 답변 ・ ",
-      edit:"수정", del:"삭제", cmtWrite:"댓글 쓰기（{n}）", rEdit:"답변 수정", rWrite:"답변 쓰기", rDel:"답변 삭제",
+      edit:"수정", del:"삭제", cmtWrite:"댓글（{n}）", rEdit:"답변 수정", rWrite:"답변 쓰기", rDel:"답변 삭제",
       ph_nick:"닉네임（생략 가능）", ph_cmt:"댓글", ph_pw:"수정용 비밀번호（숫자 4자리까지·선택）", cmtBtn:"댓글 등록",
       pwTitle:"수정용 비밀번호", ph_pw2:"비밀번호（숫자）", ok:"확인", close:"닫기", cancel:"취소", save:"저장",
       editPost:"게시글 수정", editCmt:"댓글 수정", ph_nick2:"닉네임", ph_title:"제목", ph_body:"내용",
@@ -498,6 +518,7 @@
       e_locked:"시도 횟수가 너무 많습니다. 잠시 후 다시 시도해 주세요.", e_busy:"글이 몰리고 있습니다. 잠시 후 다시 시도해 주세요.",
       e_notfound:"대상을 찾을 수 없습니다. 페이지를 새로고침해 주세요.", e_server:"오류가 발생했습니다. 잠시 후 다시 시도해 주세요.",
       e_net:"통신에 실패했습니다. 네트워크를 확인해 주세요.",
+      more:"더 보기 ▼", less:"접기 ▲", newsMore:"모든 행사 보기（{n}건 더）▼", newsLess:"접기 ▲", menu:"메뉴",
       cats:{"ご質問":"질문","ご要望":"요청","ご感想":"감상","その他":"기타"}
     }
   };
@@ -617,8 +638,8 @@ var COLUMNS = [
   var prev=document.getElementById("carPrev"), next=document.getElementById("carNext"), pauseBtn=document.getElementById("carPause");
   var idx=0, timer=null, paused=false, hover=false, INTERVAL=9000, slides=[], dotEls=[];
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var LAB={ ja:{prev:"前へ",next:"次へ",pause:"自動切替を一時停止",play:"自動切替を再開",dot:"{n}件目を表示",reg:"読みもの",of:"{n} / {t}"},
-            ko:{prev:"이전",next:"다음",pause:"자동 전환 일시정지",play:"자동 전환 재개",dot:"{n}번째 보기",reg:"읽을거리",of:"{n} / {t}"} };
+  var LAB={ ja:{prev:"前へ",next:"次へ",pause:"自動切替を一時停止",play:"自動切替を再開",dot:"{n}件目を表示",reg:"読みもの",of:"{n} / {t}",more:"続きを読む ▼",less:"閉じる ▲"},
+            ko:{prev:"이전",next:"다음",pause:"자동 전환 일시정지",play:"자동 전환 재개",dot:"{n}번째 보기",reg:"읽을거리",of:"{n} / {t}",more:"자세히 보기 ▼",less:"접기 ▲"} };
   function L(k,v){ var s=(LAB[I18N.lang]||LAB.ja)[k]; if(v) for(var x in v) s=s.replace("{"+x+"}",v[x]); return s; }
   function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
   function pick(o){ return (o && (o[I18N.lang]!=null ? o[I18N.lang] : o.ja)) || ""; }
@@ -629,8 +650,17 @@ var COLUMNS = [
       s.setAttribute("aria-label",L("of",{n:i+1,t:COLUMNS.length}));
       var head=el("div","cs-head"); head.appendChild(el("span","tag",pick(c.tag))); head.appendChild(el("h3",null,pick(c.title)));
       head.appendChild(el("div","cs-no",L("of",{n:i+1,t:COLUMNS.length})));
-      var body=el("div","cs-body"); (c.body[I18N.lang]||c.body.ja).forEach(function(p){ body.appendChild(el("p",null,p)); });
-      if(c.src) body.appendChild(el("p","cs-src",pick(c.src)));
+      var body=el("div","cs-body"), ps=(c.body[I18N.lang]||c.body.ja);
+      if(ps.length) body.appendChild(el("p",null,ps[0]));
+      var rest=ps.slice(1), hasMore=rest.length>0 || !!c.src;
+      if(hasMore){
+        var more=el("div","cs-more"); more.hidden=true; more.id="csmore"+i;
+        rest.forEach(function(p){ more.appendChild(el("p",null,p)); });
+        if(c.src) more.appendChild(el("p","cs-src",pick(c.src)));
+        var tg=el("button","cs-toggle",L("more")); tg.type="button"; tg.setAttribute("aria-expanded","false"); tg.setAttribute("aria-controls",more.id);
+        tg.addEventListener("click",function(){ toggle(i); });
+        body.appendChild(more); body.appendChild(tg);
+      }
       s.appendChild(head); s.appendChild(body); stage.appendChild(s); slides.push(s);
       var d=el("button"); d.type="button"; d.setAttribute("aria-label",L("dot",{n:i+1})); d.addEventListener("click",function(){ go(i,true); });
       dots.appendChild(d); dotEls.push(d);
@@ -639,15 +669,28 @@ var COLUMNS = [
     prev.setAttribute("aria-label",L("prev")); next.setAttribute("aria-label",L("next")); box.setAttribute("aria-label",L("reg"));
     setPauseLabel(); show(idx);
   }
+  function isOpen(){ return !!stage.querySelector(".cs-toggle[aria-expanded='true']"); }
+  function collapseAll(){
+    Array.prototype.forEach.call(stage.querySelectorAll(".cs-toggle"),function(t){
+      t.setAttribute("aria-expanded","false"); t.textContent=L("more");
+      var m=document.getElementById(t.getAttribute("aria-controls")); if(m) m.hidden=true;
+    });
+  }
+  function toggle(i){
+    var s=slides[i], t=s.querySelector(".cs-toggle"), m=s.querySelector(".cs-more"); if(!t) return;
+    var open=t.getAttribute("aria-expanded")!=="true";
+    t.setAttribute("aria-expanded",open?"true":"false"); t.textContent=open?L("less"):L("more"); m.hidden=!open;
+  }
   function show(i){
     if(!slides.length) return;
+    collapseAll();
     idx=(i+slides.length)%slides.length;
     slides.forEach(function(s,k){ var on=k===idx; s.classList.toggle("on",on); s.setAttribute("aria-hidden",on?"false":"true"); });
     dotEls.forEach(function(d,k){ if(k===idx) d.setAttribute("aria-current","true"); else d.removeAttribute("aria-current"); });
   }
   function go(i,user){ show(i); if(user) restart(); }
   function setPauseLabel(){ pauseBtn.textContent = paused ? "▶" : "❚❚"; pauseBtn.setAttribute("aria-label", paused ? L("play") : L("pause")); }
-  function tick(){ if(!paused && !hover && !document.hidden) show(idx+1); }
+  function tick(){ if(!paused && !hover && !document.hidden && !isOpen()) show(idx+1); }
   function restart(){ clearInterval(timer); if(COLUMNS.length>1 && !paused) timer=setInterval(tick,INTERVAL); }
   prev.addEventListener("click",function(){ go(idx-1,true); });
   next.addEventListener("click",function(){ go(idx+1,true); });
@@ -673,9 +716,31 @@ var COLUMNS = [
 
 <script>
 (function(){
+  /* モバイル用メニュー */
+  var nt=document.getElementById("navToggle"), nl=document.getElementById("navLinks");
+  nt.addEventListener("click",function(){ var o=nl.classList.toggle("open"); nt.setAttribute("aria-expanded",o?"true":"false"); nt.textContent=o?"✕":"☰"; });
+  nl.addEventListener("click",function(e){ if(e.target.tagName==="A"){ nl.classList.remove("open"); nt.setAttribute("aria-expanded","false"); nt.textContent="☰"; } });
+  /* 最新情報：先頭の行事だけ表示し、残りは「すべて見る」で展開 */
+  var SHOW=4, tbl=document.querySelector("#news table"), rows=tbl?[].slice.call(tbl.rows):[], open=false;
+  if(rows.length>SHOW){
+    var b=document.createElement("button"); b.type="button"; b.className="textbtn"; b.setAttribute("aria-expanded","false");
+    tbl.parentNode.insertBefore(b,tbl.nextSibling);
+    function paint(){
+      rows.forEach(function(r,i){ if(i>=SHOW){ r.classList.add("newsrow"); r.classList.toggle("more-hidden",!open); } });
+      b.textContent = open ? I18N.t("newsLess") : I18N.t("newsMore",{n:rows.length-SHOW});
+      b.setAttribute("aria-expanded",open?"true":"false");
+    }
+    b.addEventListener("click",function(){ open=!open; paint(); });
+    document.addEventListener("langchange",paint); paint();
+  }
+})();
+</script>
+
+<script>
+(function(){
   var API = (typeof CONFIG !== "undefined" && CONFIG.boardApi) || "";
   var PAGE_SIZE = 10;
-  var state = { posts: [], page: 1, adminPw: "", status: "" };
+  var state = { posts: [], page: 1, adminPw: "", status: "", open: {} };
   var CATS = ["ご質問","ご要望","ご感想","その他"];
   var t = I18N.t;
   function setStatus(k){ state.status = k || ""; $("boardStatus").textContent = k ? t(k) : ""; }
@@ -761,7 +826,13 @@ var COLUMNS = [
     h.appendChild(el("span","pill cat", I18N.cat(p.category)));
     card.appendChild(h);
     card.appendChild(el("div","ptitle",p.title));
-    card.appendChild(el("div","pbody",p.body));
+    var pb = el("div","pbody",p.body);
+    card.appendChild(pb);
+    if(p.body.length > 150 || (p.body.match(/\n/g)||[]).length >= 3){
+      pb.classList.add("clamp");
+      var rm = btn(t("more"),"mini",function(){ var c=pb.classList.toggle("clamp"); rm.textContent = c ? t("more") : t("less"); });
+      card.appendChild(rm);
+    }
 
     if(p.reply){
       var r = el("div","reply");
@@ -770,6 +841,7 @@ var COLUMNS = [
       card.appendChild(r);
     }
 
+    var cwrap = el("div","cwrap"); cwrap.hidden = !state.open[p.id];
     if(p.comments.length){
       var cm = el("div","cmts");
       p.comments.forEach(function(c){
@@ -781,20 +853,20 @@ var COLUMNS = [
         n.appendChild(el("div","cbody",c.body));
         cm.appendChild(n);
       });
-      card.appendChild(cm);
+      cwrap.appendChild(cm);
     }
-
     var act = el("div","actions");
     if(p.hasPw) act.appendChild(btn(t("edit"),"mini",function(){ startEdit("post",p); }));
-    var form = commentForm(p.id); form.hidden = true;
-    act.appendChild(btn(t("cmtWrite",{n:p.comments.length}),"mini",function(){ form.hidden = !form.hidden; }));
+    var form = commentForm(p.id);
+    act.appendChild(btn(t("cmtWrite",{n:p.comments.length}),"mini",function(){ cwrap.hidden = !cwrap.hidden; if(cwrap.hidden) delete state.open[p.id]; else state.open[p.id] = true; }));
     if(state.adminPw){
       act.appendChild(btn(p.reply ? t("rEdit") : t("rWrite"),"mini",function(){ replyDialog(p); }));
       if(p.reply) act.appendChild(btn(t("rDel"),"mini del",function(){ replyDelete(p); }));
       act.appendChild(btn(t("del"),"mini del",function(){ adminDelete("post",p.id); }));
     }
     card.appendChild(act);
-    card.appendChild(form);
+    cwrap.appendChild(form);
+    card.appendChild(cwrap);
     return card;
   }
 
