@@ -872,7 +872,7 @@ var COURSES = [
   }
 
   /* 読みもの */
-  Carousel({ box:"colCar", stage:"colStage", dots:"carDots", prev:"carPrev", next:"carNext", pause:"carPause",
+  var colCar=Carousel({ box:"colCar", stage:"colStage", dots:"carDots", prev:"carPrev", next:"carNext", pause:"carPause",
     data:function(){ return COLUMNS; },
     fill:function(c){
       var ps=c.body[I18N.lang]||c.body.ja, more=ps.slice(1).map(function(p){ return el("p",null,p); });
@@ -908,6 +908,21 @@ var COURSES = [
     });
   }
   paintChips(); document.addEventListener("langchange",paintChips);
+
+  /* 内容はシート（コース／読みもの／カテゴリ）が元データ。取得できれば差し替え、できなければ上の内蔵データを表示 */
+  (function(){
+    var A=(typeof CONFIG!=="undefined"&&CONFIG.boardApi)||""; if(!A||!window.fetch) return;
+    fetch(A+"?action=content").then(function(r){ return r.json(); }).then(function(res){
+      var d=res&&res.ok&&res.data; if(!d||!d.courses||!d.courses.length||!d.columns||!d.columns.length||!d.cats||!d.cats.length) return;
+      function ok(x){ return x&&x.title&&x.title.ja; }
+      if(!d.courses.every(ok)||!d.columns.every(ok)) return;
+      COURSES.length=0; d.courses.forEach(function(c){ COURSES.push(c); });
+      COLUMNS.length=0; d.columns.forEach(function(c){ COLUMNS.push(c); });
+      COURSE_CATS.length=0; d.cats.forEach(function(c){ COURSE_CATS.push(c); });
+      if(!COURSE_CATS.some(function(g){ return g.k===courseCat; })) courseCat="all";
+      paintChips(); courseCar.rebuild(); colCar.rebuild();
+    }).catch(function(){});
+  })();
 })();
 </script>
 
