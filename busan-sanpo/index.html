@@ -135,6 +135,10 @@
   .car-slide .cs-list{margin:0 0 12px;padding-left:1.3em}
   .car-slide .cs-list li{margin:4px 0}
   .car-slide .cs-info{background:var(--soft);border-radius:12px;padding:12px 16px;font-size:17.5px;margin:0 0 8px}
+  .car-slide .cs-fig{margin:0 0 14px}
+  .car-slide .cs-fig img{display:block;width:100%;aspect-ratio:16/8;max-height:260px;object-fit:cover;border-radius:12px;background:var(--soft)}
+  .car-slide .cs-fig figcaption{font-size:14px;color:var(--sub);margin-top:4px;line-height:1.5}
+  .car-slide .cs-fig figcaption a{color:inherit}
   .car-slide .cs-src{font-size:15px;color:var(--sub);margin:4px 0 0}
   .car-slide .cs-toggle{font:inherit;font-size:17px;font-weight:700;color:var(--sea);background:none;border:0;padding:4px 0;cursor:pointer}
   .car-slide .cs-toggle:hover{text-decoration:underline}
@@ -854,6 +858,20 @@ var COURSES = [
   function pick(o){ return (o && (o[I18N.lang]!=null ? o[I18N.lang] : o.ja)) || ""; }
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  function figure(img){
+    if(!img||typeof img.url!=="string"||!/^(https:\/\/|images\/[\w.\-\/]+$)/i.test(img.url)||img.url.indexOf("..")>=0) return null;
+    var fg=el("figure","cs-fig"), im=document.createElement("img");
+    im.loading="lazy"; im.decoding="async"; im.referrerPolicy="no-referrer"; im.alt=pick(img.alt); im.src=img.url;
+    im.addEventListener("error",function(){ if(fg.parentNode) fg.parentNode.removeChild(fg); });
+    fg.appendChild(im);
+    var cap=pick(img.credit);
+    if(cap){
+      var fc=el("figcaption");
+      if(img.link&&/^https:\/\//i.test(img.link)){ var a=el("a",null,cap); a.href=img.link; a.target="_blank"; a.rel="noopener noreferrer"; fc.appendChild(a); } else fc.textContent=cap;
+      fg.appendChild(fc);
+    }
+    return fg;
+  }
   /* 回転カード共通部品：data=項目の配列, fill(item)→{tag,title,sub,main:[node],more:[node]} */
   function Carousel(cfg){
     var $=function(id){ return document.getElementById(id); };
@@ -868,6 +886,7 @@ var COURSES = [
         var head=el("div","cs-head"); head.appendChild(el("span","tag",f.tag)); head.appendChild(el("h3",null,f.title));
         head.appendChild(el("div","cs-no",L("of",{n:i+1,t:n}))); s.appendChild(head);
         if(f.sub) s.appendChild(el("p","cs-sub",f.sub));
+        var fgr=figure(f.img); if(fgr) s.appendChild(fgr);
         var body=el("div","cs-body"); f.main.forEach(function(x){ body.appendChild(x); });
         if(f.more && f.more.length){
           var more=el("div","cs-more"); more.hidden=true; more.id=cfg.box+"_m"+i;
@@ -932,7 +951,7 @@ var COURSES = [
     fill:function(c){
       var ps=c.body[I18N.lang]||c.body.ja, more=ps.slice(1).map(function(p){ return el("p",null,p); });
       if(c.src) more.push(el("p","cs-src",pick(c.src)));
-      return { tag:pick(c.tag), title:pick(c.title), main:ps.length?[el("p",null,ps[0])]:[], more:more };
+      return { tag:pick(c.tag), title:pick(c.title), img:c.img, main:ps.length?[el("p",null,ps[0])]:[], more:more };
     } });
 
   /* 散歩コース */
@@ -948,7 +967,7 @@ var COURSES = [
         if(inf.note) d.appendChild(el("div","quiet",inf.note)); more.push(d);
       }
       if(c.src) more.push(el("p","cs-src",pick(c.src)));
-      return { tag:pick(c.tag), title:pick(c.title), sub:pick(c.meta), main:[el("p",null,pick(c.intro))], more:more };
+      return { tag:pick(c.tag), title:pick(c.title), sub:pick(c.meta), img:c.img, main:[el("p",null,pick(c.intro))], more:more };
     } });
 
   /* 散歩コース：カテゴリーで絞り込み */
