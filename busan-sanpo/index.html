@@ -77,7 +77,24 @@
   th{background:var(--soft);text-align:left;width:15em;vertical-align:top}
   @media(max-width:700px){th{width:auto}}
   .note{background:#fff7e3;border:1px solid #e8cf88;border-radius:12px;padding:14px 18px;font-size:17.5px;margin:22px 0}
-  .newsrow.more-hidden{display:none}
+  .fcard.more-hidden{display:none}
+  .flist{display:grid;gap:12px;margin:16px 0 6px}
+  .fcard{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 8px rgba(20,60,90,.05)}
+  .fhead{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:16px 20px;cursor:pointer;border-radius:16px}
+  .fhead:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+  .fmain{flex:1;min-width:0}
+  .fname{display:block;font-weight:700;font-size:20px;color:var(--sea-d);line-height:1.5}
+  .fsub{display:block;font-size:17px;color:var(--sub);margin-top:2px}
+  .fbadge{display:inline-block;border-radius:999px;padding:0 12px;font-size:15px;font-weight:700;margin-right:8px;vertical-align:2px;background:var(--soft);color:var(--sea-d)}
+  .fbadge.on{background:#e3f2e8;color:#1f6b3b}
+  .fchev{font-size:15px;color:var(--sea);transition:transform .2s}
+  .fcard.open .fchev{transform:rotate(180deg)}
+  .fbody{padding:0 20px 18px;font-size:17.5px}
+  .fbody p{margin:0 0 10px}
+  .fbody ul{list-style:disc;padding:0 0 0 1.3em;margin:0 0 10px}
+  .fbody .frow{margin:5px 0}
+  .fbody .frow b{color:var(--sea-d);margin-right:.6em}
+  .fbody a{color:var(--sea)}
   .textbtn{font:inherit;font-size:17px;font-weight:700;color:var(--sea);background:none;border:0;padding:6px 0;cursor:pointer}
   .textbtn:hover{text-decoration:underline}
   .pbody.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -255,17 +272,10 @@
 <!-- 最新情報 -->
 <section id="news">
   <h2 data-i="h_news">最新情報</h2>
-  <p class="subtitle" data-i="s_news">釜山・慶南でこれから開かれる、歴史散歩とあわせて訪れたい行事のご案内です。</p>
-  <table>
-    <tr><th data-i="nw1h">海雲台光祭り（第13回）</th><td data-i="nw1d">2026年11月28日〜2027年1月10日（釜山・海雲台海水浴場、九南路一帯／18:00〜23:00点灯／無料）</td></tr>
-    <tr><th data-i="nw2h">光復路 冬の光ツリー祭り</th><td data-i="nw2d">2026年12月4日〜2027年1月31日（釜山・中区 光復路一帯／無料）</td></tr>
-    <tr><th data-i="nw3h">温泉川光祭り（第4回）</th><td data-i="nw3d">2026年12月18日〜2027年2月10日（釜山・東莱区 温泉川、地下鉄東莱駅4番出口付近）</td></tr>
-    <tr><th data-i="nw4h">日の出行事（宜寧・釜岩）</th><td data-i="nw4d">毎年1月1日に開催（慶南・宜寧 釜岩〈ソッパウィ〉。餅スープの振る舞いなど）</td></tr>
-    <tr><th data-i="nw5h">海雲台北極熊祭り（第40回）</th><td data-i="nw5d">2027年1月16日（前夜祭）・17日（本行事）（釜山・海雲台海水浴場）</td></tr>
-    <tr><th data-i="nw6h">鎮海軍港祭（昌原）</th><td data-i="nw6d">2027年3月下旬〜4月上旬ごろ（日程は未発表。2026年は3月27日〜4月5日）</td></tr>
-    <tr><th data-i="nw7h">朝鮮通信使祭り</th><td data-i="nw7d">2027年春に釜山で開催予定（日程は未発表。2026年は4月24日〜26日）</td></tr>
-  </table>
-  <p class="quiet" data-i="nw_note">日程・内容は変更されることがあります。「未発表」の行事は、決まりしだい更新します。最新情報は各主催者の公式案内をご確認ください。</p>
+  <p class="subtitle" data-i="s_news">釜山・蔚山・慶南でこれから開かれる行事です。カードを押すと、くわしい情報が開きます。</p>
+  <div class="flist" id="fest" aria-live="polite"></div>
+  <button type="button" class="textbtn" id="festMore" aria-expanded="false" hidden></button>
+  <p class="quiet" data-i="nw_note">日程・内容は変更されることがあります。行事情報は公開データをもとに自動で更新しています。お出かけの前に、各主催者の公式案内をご確認ください。</p>
 </section>
 
 <!-- アクセス -->
@@ -377,15 +387,8 @@
     h_columns:"읽을거리",
     s_columns:"걷기 전에 읽어 두면 좋은 짧은 칼럼입니다.",
     h_news:"최신 소식",
-    s_news:"부산·경남에서 앞으로 열리는, 역사 산책과 함께 찾아가 볼 만한 행사 안내입니다.",
-    nw1h:"해운대 빛축제（제13회）", nw1d:"2026년 11월 28일~2027년 1월 10일（부산 해운대해수욕장·구남로 일원／18:00~23:00 점등／무료）",
-    nw2h:"광복로 겨울빛 트리축제", nw2d:"2026년 12월 4일~2027년 1월 31일（부산 중구 광복로 일원／무료）",
-    nw3h:"온천천 빛축제（제4회）", nw3d:"2026년 12월 18일~2027년 2월 10일（부산 동래구 온천천, 도시철도 동래역 4번 출구 인근）",
-    nw4h:"의령 솥바위 해맞이", nw4d:"매년 1월 1일 개최（경남 의령 솥바위. 떡국 나눔 등）",
-    nw5h:"해운대 북극곰축제（제40회）", nw5d:"2027년 1월 16일（전야제）·17일（본행사）（부산 해운대해수욕장）",
-    nw6h:"진해군항제（창원）", nw6d:"2027년 3월 하순~4월 상순경（일정 미발표. 2026년은 3월 27일~4월 5일）",
-    nw7h:"조선통신사 축제", nw7d:"2027년 봄 부산 개최 예정（일정 미발표. 2026년은 4월 24일~26일）",
-    nw_note:"일정·내용은 변경될 수 있습니다. ‘미발표’ 행사는 확정되는 대로 갱신합니다. 최신 정보는 각 주최 측의 공식 안내를 확인해 주세요.",
+    s_news:"부산·울산·경남에서 앞으로 열리는 행사입니다. 카드를 누르면 자세한 정보가 열립니다.",
+    nw_note:"일정·내용은 변경될 수 있습니다. 행사 정보는 공개 데이터를 바탕으로 자동 갱신됩니다. 방문 전에 각 주최 측의 공식 안내를 확인해 주세요.",
     h_access:"찾아오는 길",
     s_access:"일본에서 부산으로",
     p_access:"후쿠오카에서 고속선으로 약 3시간~3시간 40분. 도쿄·오사카에서는 비행기로 1~2시간 정도입니다.",
@@ -437,6 +440,9 @@
       e_locked:"試行回数が多すぎます。しばらく時間をおいてからお試しください。", e_busy:"投稿が集中しています。しばらくしてからお試しください。",
       e_notfound:"対象が見つかりません。ページを更新してください。", e_server:"エラーが発生しました。しばらくしてからお試しください。",
       e_net:"通信に失敗しました。ネットワークをご確認ください。",
+      fest_on:"開催中", fest_soon:"開催予定", fest_none:"いま掲載できる行事はありません。", fest_act:"おすすめの楽しみ方",
+      fest_place:"会場", fest_addr:"住所", fest_tel:"電話", fest_site:"公式サイト", fest_map:"地図で見る", fest_open:"詳細を開く",
+      fest_B:"釜山", fest_G:"慶南", fest_U:"蔚山",
       more:"続きを読む ▼", less:"閉じる ▲", newsMore:"すべての行事を見る（あと{n}件）▼", newsLess:"閉じる ▲", menu:"メニュー",
       cats:{"ご質問":"ご質問","ご要望":"ご要望","ご感想":"ご感想","その他":"その他"}
     },
@@ -461,6 +467,9 @@
       e_locked:"시도 횟수가 너무 많습니다. 잠시 후 다시 시도해 주세요.", e_busy:"글이 몰리고 있습니다. 잠시 후 다시 시도해 주세요.",
       e_notfound:"대상을 찾을 수 없습니다. 페이지를 새로고침해 주세요.", e_server:"오류가 발생했습니다. 잠시 후 다시 시도해 주세요.",
       e_net:"통신에 실패했습니다. 네트워크를 확인해 주세요.",
+      fest_on:"진행 중", fest_soon:"개최 예정", fest_none:"지금 소개할 행사가 없습니다.", fest_act:"추천 즐길 거리",
+      fest_place:"장소", fest_addr:"주소", fest_tel:"전화", fest_site:"공식 사이트", fest_map:"지도 보기", fest_open:"자세히 열기",
+      fest_B:"부산", fest_G:"경남", fest_U:"울산",
       more:"더 보기 ▼", less:"접기 ▲", newsMore:"모든 행사 보기（{n}건 더）▼", newsLess:"접기 ▲", menu:"메뉴",
       cats:{"ご質問":"질문","ご要望":"요청","ご感想":"감상","その他":"기타"}
     }
@@ -741,19 +750,112 @@ var COURSES = [
   var nt=document.getElementById("navToggle"), nl=document.getElementById("navLinks");
   nt.addEventListener("click",function(){ var o=nl.classList.toggle("open"); nt.setAttribute("aria-expanded",o?"true":"false"); nt.textContent=o?"✕":"☰"; });
   nl.addEventListener("click",function(e){ if(e.target.tagName==="A"){ nl.classList.remove("open"); nt.setAttribute("aria-expanded","false"); nt.textContent="☰"; } });
-  /* 最新情報：先頭の行事だけ表示し、残りは「すべて見る」で展開 */
-  var SHOW=4, tbl=document.querySelector("#news table"), rows=tbl?[].slice.call(tbl.rows):[], open=false;
-  if(rows.length>SHOW){
-    var b=document.createElement("button"); b.type="button"; b.className="textbtn"; b.setAttribute("aria-expanded","false");
-    tbl.parentNode.insertBefore(b,tbl.nextSibling);
-    function paint(){
-      rows.forEach(function(r,i){ if(i>=SHOW){ r.classList.add("newsrow"); r.classList.toggle("more-hidden",!open); } });
-      b.textContent = open ? I18N.t("newsLess") : I18N.t("newsMore",{n:rows.length-SHOW});
-      b.setAttribute("aria-expanded",open?"true":"false");
+})();
+</script>
+
+<script>
+(function(){
+  var SHEET="1-LPtXfQA4JOj5zYRL3faYtjGatQ9gpwrl_Q1CO--Qgw", SHOW=4;
+  /* 通信できないときの予備データ（シートの内容の写し） */
+  var SNAP=[{"id":"F00020","s":"2026-01-01","e":"2026-12-31","d":"B","ad":"부산광역시 수영구 광안해변로 219 (광안동)","la":"35.15377279","lo":"129.1185199","u":"https://www.gwangallimdrone.co.kr/","t":"051-610-6518","k":{"n":"광안리 M(Marvelous) 드론 라이트쇼","gu":"수영구","pl":"","in":"2022년부터 개최된 광안리 M(Marvelous) 드론 라이트쇼는 \"M\"은 '놀라운, 경이로운'이라는 뜻의 'Marvelous'를 의미하는 것으로 드론이 뿜어내는 불빛이 부산의 랜드마크인 광안대교의 야경과 어우러져 광안리를 찾는 방문객들에게 경이로움과 신비로움을 선사함을 나타낸다. 매주 토요일 저녁 2회 (동절기 10월~2월, 19시·21시 / 하절기 3월~9월 20시·22시) 12분 내외로 상연되며 광안리 해변 어디서나 관람이 가능하다. 매주 1,100대의 드론으로 펼쳐지는 상설공연부터 카운트다운·설·추석 등에는 최대 3,000대 규모까지 다양한 규모의 드론쇼가 개최되고 있다.\n* 기상상황 등에 따라 공연 일정 변경 가능","ac":"광안대교 야경과 어우러진 드론 라이트쇼 관람\n매주 토요일 저녁 드론쇼 2회 공연 감상\n카운트다운과 설·추석 특별 드론쇼 관람"},"j":{"n":"クァンアンリ M(マーベラス) ドローンライトショー (광안리 M(Marvelous) 드론 라이트쇼)","gu":"スヨン区","pl":"","in":"2022年から開催されたクァンアンリ M(マーベラス) ドローンライトショーは、「M」は「素晴らしい、驚異的な」という意味の「Marvelous」を意味するもので、ドローンが放つ光がプサンのランドマークであるクァンアン大橋の夜景と調和し、クァンアンリを訪れる来訪者に驚異と神秘性をもたらすことを表している。毎週土曜日の夜2回（冬季10月～2月、19時・21時／夏季3月～9月20時・22時）12分程度で上演され、クァンアンリ海辺のどこからでも観覧が可能である。毎週1,100台のドローンで繰り広げられる常設公演から、カウントダウン・正月・秋夕などには最大3,000台規模まで様々な規模のドローンショーが開催されている。\n※気象状況などにより公演日程の変更が可能","ac":"クァンアン大橋の夜景と調和したドローンライトショーを観覧する\n毎週土曜日の夜のドローンショー2回公演を鑑賞する\nカウントダウンと正月・秋夕の特別ドローンショーを観覧する"}},{"id":"F00070","s":"2026-12-06","e":"2026-12-06","d":"B","ad":"부산광역시 해운대구 APEC로 55 (우동)","la":"35.16906372","lo":"129.1360183","u":"","t":"070-4111-5620","k":{"n":"부산브릿지마라톤","gu":"해운대구","pl":"","in":"부산브릿지마라톤은 아름다운 해양 도시 부산의 매력을 만끽할 수 있는 러닝 축제이다.  행사 집결지는 부산의 랜드마크인 벡스코 제1전시장이며, 전국의 러너들이 모여 활기찬 열기를 나누는 화합의 장이다. 대회 종목은 자신의 체력과 목표에 맞추어 선택할 수 있도록 구성되어 있다. 자신의 한계에 도전하는 풀코스와 누구나 건강하게 즐길 수 있는 10㎞로 운영된다. 특히 풀코스의 경우, 안전하고 내실 있는 대회를 위해 타 대회 공식 기록증 기준 4시간 30분 이내의 완주 기록을 소지해야하며  10㎞ 코스는 만 18세 이상의 건강한 남녀라면 누구나 참여할 수 있다.","ac":"풀코스 마라톤에 참여하기\n10㎞ 마라톤에 참여하기"},"j":{"n":"釜山ブリッジマラソン (부산브릿지마라톤)","gu":"海雲台区","pl":"","in":"釜山ブリッジマラソンは、美しい海洋都市釜山の魅力を満喫できるランニングフェスティバルです。イベントの集合地は釜山のランドマークであるBEXCO第1展示場であり、全国のランナーが集まり活気に満ちた交流の場となっています。大会種目は自分の体力と目標に合わせて選択できるように構成されています。自分の限界に挑戦するフルコースと誰もが健康的に楽しめる10㎞で運営されます。特にフルコースの場合、安全で実のある大会のため、他の大会の公式記録証基準4時間30分以内の完走記録を保有する必要があり、10㎞コースは満18歳以上の健康な男女であれば誰でも参加できます。","ac":"フルコースマラソンに参加する\n10㎞マラソンに参加する"}},{"id":"F00269","s":"2026-12-24","e":"2027-01-31","d":"G","ad":"경상남도 고성군 고성읍 동외리 312-34","la":"","lo":"","u":"","t":"","k":{"n":"빛으로 만나는 문화축제","gu":"고성군","pl":"동외광장","in":"전시","ac":""},"j":{"n":"빛으로 만나는 문화축제","gu":"","pl":"","in":"","ac":""}},{"id":"F00304","s":"2026-12-31","e":"2026-12-31","d":"B","ad":"부산광역시 중구 용두산길 37-55(광복동2가)","la":"35.100209","lo":"129.032278","u":"https://festivalbusan.com/","t":"051-888-5224","k":{"n":"부산시민의종 타종식","gu":"중구","pl":"용두산공원","in":"시민의종 타종+문화공연","ac":""},"j":{"n":"釜山市民の鐘打鐘式 (부산시민의종 타종식)","gu":"中区","pl":"龍頭山公園","in":"市民の鐘打鐘+文化公演","ac":""}},{"id":"F00326","s":"2027-02-21","e":"2027-02-21","d":"B","ad":"부산광역시 금정구 중앙대로 1777","la":"35.2420498","lo":"129.0924585","u":"","t":"051-519-4062","k":{"n":"2027 정월대보름 달집태우기 행사","gu":"금정구","pl":"금정구민 운동장","in":"지신밟기+ 문화공연+ 풍물판 굿+ 개회식+ 기원제+ 달집태우기 대동한마당+ 강강술래","ac":"지신밟기 참여하기\n문화공연 관람하기\n풍물판 굿 감상하기\n강강술래 참여하기"},"j":{"n":"2027年正月大満月 月小屋焚き行事 (2027 정월대보름 달집태우기 행사)","gu":"クムジョング","pl":"クムジョング市民運動場","in":"地神踏み+文化公演+風物板クッ+開会式+祈願祭+月小屋焚き大同ハマダン+カンガンスルレ","ac":"地神踏みに参加する\n文化公演を鑑賞する\n風物板クッを鑑賞する\nカンガンスルレに参加する"}},{"id":"F00348","s":"2026-12-04","e":"2027-01-31","d":"B","ad":"부산광역시 중구 광복중앙로 2","la":"35.0995432","lo":"129.0314651","u":"","t":"051-600-4085","k":{"n":"광복로겨울빛트리축제","gu":"중구","pl":"광복로 및 중구 관내 일원","in":"크리스마스트리장식+성탄음악행사+시민참여행사+점등식 등","ac":""},"j":{"n":"光復路ウィンターライトツリーフェスティバル (광복로겨울빛트리축제)","gu":"中区","pl":"光復路及び中区管内一帯","in":"クリスマスツリー装飾+クリスマス音楽イベント+市民参加イベント+点灯式など","ac":""}},{"id":"F00399","s":"2026-12-31","e":"2026-12-31","d":"G","ad":"경상남도 거제시 장승로 146-12","la":"34.866879","lo":"128.726047","u":"","t":"055-639-3534","k":{"n":"장승포항송년불꽃축제","gu":"거제시","pl":"장승포항 수변공원 일원","in":"식전공연+개막식+불꽃연출+식후공연+부대행사 등","ac":""},"j":{"n":"チャンスンポハン送年花火祭 (장승포항송년불꽃축제)","gu":"コジェ市","pl":"チャンスンポハン水辺公園一帯","in":"式前公演+開幕式+花火演出+式後公演+付帯行事など","ac":""}}];
+  var SD={"부산광역시":"B","경상남도":"G","울산광역시":"U"};
+  var REG={ko:["부산광역시","경상남도","울산광역시"], ja:["釜山広域市","キョンサンナムド","ウルサン広域市"]};
+  var root=document.getElementById("fest"), more=document.getElementById("festMore");
+  if(!root) return;
+  var t=I18N.t, state={data:SNAP, open:{}, all:false};
+  var HAN=/[\uac00-\ud7a3]/;
+  function today(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
+  function nd(s){ var m=/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/.exec(s||""); return m? m[1]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[3]).slice(-2) : ""; }
+  function cl(s){ return String(s==null?"":s).replace(/\\n/g,"\n").trim(); }
+  function parseCsv(x){
+    var rows=[], r=[], c="", q=false, i=0, ch;
+    for(;i<x.length;i++){ ch=x[i];
+      if(q){ if(ch==='"'){ if(x[i+1]==='"'){ c+='"'; i++; } else q=false; } else c+=ch; }
+      else if(ch==='"') q=true;
+      else if(ch===","){ r.push(c); c=""; }
+      else if(ch==="\n"){ r.push(c); rows.push(r); r=[]; c=""; }
+      else if(ch!=="\r") c+=ch;
     }
-    b.addEventListener("click",function(){ open=!open; paint(); });
-    document.addEventListener("langchange",paint); paint();
+    if(c!==""||r.length){ r.push(c); rows.push(r); }
+    return rows;
   }
+  function getSheet(name,regs){
+    var tq="select A,B,C,D,E,F,G,H,I,J,K,L,M,R where "+regs.map(function(r){ return "E='"+r+"'"; }).join(" or ");
+    var url="https://docs.google.com/spreadsheets/d/"+SHEET+"/gviz/tq?tqx=out:csv&sheet="+encodeURIComponent(name)+"&tq="+encodeURIComponent(tq);
+    return fetch(url).then(function(r){ if(!r.ok) throw new Error("http"); return r.text(); }).then(function(x){
+      var rows=parseCsv(x).slice(1).filter(function(r){ return /^F\d+/.test(r[0]||""); });
+      if(!rows.length) throw new Error("empty");
+      return rows;
+    });
+  }
+  function pack(r){ return {n:cl(r[1]),gu:cl(r[5]),pl:cl(r[6]),"in":cl(r[10]),ac:cl(r[13])}; }
+  function load(){
+    if(typeof fetch!=="function") return;
+    Promise.all([getSheet("축제",REG.ko), getSheet("ja",REG.ja).catch(function(){ return []; })]).then(function(res){
+      var jm={}; res[1].forEach(function(r){ jm[r[0]]=r; });
+      var out=res[0].map(function(r){
+        var j=jm[r[0]]||[];
+        return {id:r[0],s:nd(r[2]),e:nd(r[3]),d:SD[r[4]]||"B",ad:cl(r[7]),la:cl(r[8]),lo:cl(r[9]),u:cl(r[11]),t:cl(r[12]),k:pack(r),j:j.length?pack(j):{n:"",gu:"",pl:"",in:"",ac:""}};
+      }).filter(function(o){ return o.s&&o.e; });
+      if(out.length){ state.data=out; render(); }
+    }).catch(function(){ /* 予備データのまま表示 */ });
+  }
+  function noHan(s){ return s && !HAN.test(s) ? s : ""; }
+  function view(o,lang){
+    var K=o.k, J=o.j, ja=(lang!=="ko");
+    var name = ja ? (J.n.replace(/\s+\((?=[^)]*[\uac00-\ud7a3])[\s\S]*\)\s*$/,"")||K.n) : K.n;
+    return {
+      name:name,
+      gu: ja? noHan(J.gu) : K.gu,
+      pl: ja? noHan(J.pl) : K.pl,
+      intro: ja? noHan(J.in) : K.in,
+      act: (ja? noHan(J.ac) : K.ac).split("\n").map(function(x){ return x.trim(); }).filter(Boolean).slice(0,3)
+    };
+  }
+  function fmt(d,lang){
+    var p=d.split("-"), y=+p[0], m=+p[1], dd=+p[2];
+    return lang==="ko" ? y+"년 "+m+"월 "+dd+"일" : y+"年"+m+"月"+dd+"日";
+  }
+  function range(o,lang){ return o.s===o.e ? fmt(o.s,lang) : fmt(o.s,lang)+(lang==="ko"?"~":"〜")+fmt(o.e,lang); }
+  function el(tag,cls,txt){ var n=document.createElement(tag); if(cls) n.className=cls; if(txt!=null) n.textContent=txt; return n; }
+  function row(label,child){ var d=el("div","frow"); d.appendChild(el("b",null,label)); d.appendChild(typeof child==="string"?document.createTextNode(child):child); return d; }
+  function link(href,txt){ var a=el("a",null,txt); a.href=href; a.target="_blank"; a.rel="noopener"; return a; }
+  function card(o,lang,td){
+    var v=view(o,lang), c=el("div","fcard"+(state.open[o.id]?" open":""));
+    var h=el("button","fhead"); h.type="button"; h.setAttribute("aria-expanded",state.open[o.id]?"true":"false");
+    var m=el("span","fmain"), nm=el("span","fname");
+    var on=o.s<=td; var bd=el("span","fbadge"+(on?" on":""),t(on?"fest_on":"fest_soon")); nm.appendChild(bd); nm.appendChild(document.createTextNode(v.name));
+    var area=t("fest_"+o.d)+(v.gu?(lang==="ko"?" ":"・")+v.gu:"");
+    m.appendChild(nm); m.appendChild(el("span","fsub",range(o,lang)+"　"+area));
+    h.appendChild(m); h.appendChild(el("span","fchev","▼")); h.setAttribute("aria-label",v.name+" — "+t("fest_open"));
+    var b=el("div","fbody"); b.hidden=!state.open[o.id];
+    if(v.intro){ var it=v.intro.length>240? v.intro.slice(0,240).replace(/\s+\S*$/,"")+"…" : v.intro; b.appendChild(el("p",null,it)); }
+    if(v.act.length){ var ul=el("ul"); v.act.forEach(function(a){ ul.appendChild(el("li",null,a)); }); b.appendChild(el("p",null,t("fest_act"))).style.fontWeight="700"; b.appendChild(ul); }
+    if(v.pl) b.appendChild(row(t("fest_place"),v.pl));
+    if(o.ad) b.appendChild(row(t("fest_addr"),o.ad));
+    if(o.t) b.appendChild(row(t("fest_tel"),o.t));
+    if(/^https?:\/\//.test(o.u)) b.appendChild(row(t("fest_site"),link(o.u,o.u.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))));
+    var q=(o.la&&o.lo)? o.la+","+o.lo : o.ad;
+    if(q) b.appendChild(row(t("fest_map"),link("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q),"Google Maps")));
+    h.addEventListener("click",function(){ var op=!c.classList.contains("open"); c.classList.toggle("open",op); state.open[o.id]=op; b.hidden=!op; h.setAttribute("aria-expanded",op?"true":"false"); });
+    c.appendChild(h); c.appendChild(b); return c;
+  }
+  function render(){
+    var lang=I18N.lang, td=today();
+    var list=state.data.filter(function(o){ return o.e>=td && (lang==="ko" || !HAN.test(view(o,lang).name)); }).sort(function(a,b){
+      var ao=a.s<=td, bo=b.s<=td; if(ao!==bo) return ao?-1:1;
+      return ao ? (a.e<b.e?-1:a.e>b.e?1:0) : (a.s<b.s?-1:a.s>b.s?1:0);
+    });
+    root.textContent="";
+    if(!list.length){ root.appendChild(el("p","quiet",t("fest_none"))); more.hidden=true; return; }
+    list.forEach(function(o,i){ var c=card(o,lang,td); if(i>=SHOW&&!state.all) c.classList.add("more-hidden"); root.appendChild(c); });
+    if(list.length>SHOW){ more.hidden=false; more.textContent=state.all? t("newsLess") : t("newsMore",{n:list.length-SHOW}); more.setAttribute("aria-expanded",state.all?"true":"false"); }
+    else more.hidden=true;
+  }
+  more.addEventListener("click",function(){ state.all=!state.all; render(); });
+  document.addEventListener("langchange",render);
+  render(); load();
+  window.__festState=state;
 })();
 </script>
 
