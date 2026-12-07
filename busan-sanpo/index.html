@@ -75,6 +75,27 @@
   footer{margin-top:70px;background:var(--sea-d);color:#dbe8f0;padding:34px max(20px,calc((100% - 1140px)/2));font-size:16.5px}
   footer a{color:#fff}
 
+  /* ===== 回転カード ===== */
+  .car-stage{display:grid}
+  .car-slide{grid-area:1/1;display:grid;grid-template-columns:240px 1fr;gap:12px 36px;align-items:start;align-content:start;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 30px;box-shadow:0 2px 8px rgba(20,60,90,.05);
+    opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
+  .car-slide.on{opacity:1;visibility:visible}
+  .car-slide .cs-head .tag{display:inline-block;background:var(--sea);color:#fff;border-radius:999px;padding:1px 16px;font-size:16px}
+  .car-slide h3{margin:10px 0 6px;font-size:23px;color:var(--sea-d);line-height:1.5}
+  .car-slide .cs-no{font-size:15px;color:var(--sub)}
+  .car-slide .cs-body p{margin:0 0 12px}
+  .car-slide .cs-src{font-size:15px;color:var(--sub);margin:4px 0 0}
+  .car-ctrl{display:flex;align-items:center;gap:10px;margin-top:14px}
+  .car-btn{font:inherit;font-size:20px;line-height:1;width:44px;height:44px;border-radius:50%;border:1px solid #c4cfd8;background:#fff;color:var(--sea-d);cursor:pointer}
+  .car-btn:hover{background:var(--soft)}
+  .car-pause{font-size:13px;margin-left:auto}
+  .car-dots{display:flex;gap:2px;align-items:center}
+  .car-dots button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .car-dots button::before{content:"";width:11px;height:11px;border-radius:50%;background:#c4cfd8;transition:background .2s,transform .2s}
+  .car-dots button[aria-current="true"]::before{background:var(--sea);transform:scale(1.25)}
+  @media(max-width:800px){.car-slide{grid-template-columns:1fr;padding:22px 20px}}
+  @media(prefers-reduced-motion:reduce){.car-slide{transition:none}}
   /* ===== 言語切替 ===== */
   .lang{display:inline-flex;gap:4px;margin-left:6px}
   .lang button{font:inherit;font-size:15px;padding:2px 12px;border:1px solid var(--sea);border-radius:999px;background:#fff;color:var(--sea);cursor:pointer;line-height:1.5}
@@ -248,10 +269,14 @@
 <section id="columns">
   <h2 data-i="h_columns">読みもの</h2>
   <p class="subtitle" data-i="s_columns">歩く前に読んでおきたい、短いコラムです。</p>
-  <div class="grid">
-    <article class="card"><h3 data-i="c1t">釜山はなぜ「国境の街」なのか</h3><p class="meta" data-i="soon">近日公開</p><p data-i="c1p">倭館と通信使から見る、釜山の成り立ち。</p></article>
-    <article class="card"><h3 data-i="c2t">「通信使」の「通信」とは</h3><p class="meta" data-i="soon">近日公開</p><p data-i="c2p">「信を通わせる」という言葉に込められた意味。</p></article>
-    <article class="card"><h3 data-i="c3t">福岡から釜山へ、船で行く</h3><p class="meta" data-i="soon">近日公開</p><p data-i="c3p">高速船で約3時間。歴史散歩のはじめ方。</p></article>
+  <div class="car" id="colCar" role="region" aria-roledescription="carousel" aria-label="読みもの" tabindex="0">
+    <div class="car-stage" id="colStage"></div>
+    <div class="car-ctrl">
+      <button type="button" class="car-btn" id="carPrev" aria-label="前へ">‹</button>
+      <div class="car-dots" id="carDots"></div>
+      <button type="button" class="car-btn" id="carNext" aria-label="次へ">›</button>
+      <button type="button" class="car-btn car-pause" id="carPause" aria-label="自動切替の一時停止">❚❚</button>
+    </div>
   </div>
 </section>
 
@@ -275,7 +300,7 @@
 <section id="access">
   <h2 data-i="h_access">アクセス</h2>
   <p class="subtitle" data-i="s_access">日本から釜山へ</p>
-  <p data-i="p_access">福岡から高速船で約3時間。東京・大阪からは飛行機で1〜2時間ほどです。</p>
+  <p data-i="p_access">福岡から高速船で約3時間〜3時間40分。東京・大阪からは飛行機で1〜2時間ほどです。</p>
   <p class="quiet" data-i="q_access">便や時間は変わることがあります。ご利用の航空会社・船会社の最新情報をご確認ください。</p>
 </section>
 
@@ -389,10 +414,6 @@
     p_combo:"3개의 코스는 후쿠오카에서 출발하는 2박 3일 여행에도 조합할 수 있습니다.",
     h_columns:"읽을거리",
     s_columns:"걷기 전에 읽어 두면 좋은 짧은 칼럼입니다.",
-    c1t:"부산은 왜 ‘국경의 도시’인가", c1p:"왜관과 통신사로 보는 부산의 형성.",
-    c2t:"‘통신사’의 ‘통신’이란", c2p:"‘신(信)을 통하게 한다’는 말에 담긴 의미.",
-    c3t:"후쿠오카에서 부산으로, 배로 가다", c3p:"고속선으로 약 3시간. 역사 산책의 시작법.",
-    soon:"근간 공개",
     h_news:"최신 소식",
     s_news:"부산·경남에서 앞으로 열리는, 역사 산책과 함께 찾아가 볼 만한 행사 안내입니다.",
     nw1h:"해운대 빛축제（제13회）", nw1d:"2026년 11월 28일~2027년 1월 10일（부산 해운대해수욕장·구남로 일원／18:00~23:00 점등／무료）",
@@ -405,7 +426,7 @@
     nw_note:"일정·내용은 변경될 수 있습니다. ‘미발표’ 행사는 확정되는 대로 갱신합니다. 최신 정보는 각 주최 측의 공식 안내를 확인해 주세요.",
     h_access:"찾아오는 길",
     s_access:"일본에서 부산으로",
-    p_access:"후쿠오카에서 고속선으로 약 3시간. 도쿄·오사카에서는 비행기로 1~2시간 정도입니다.",
+    p_access:"후쿠오카에서 고속선으로 약 3시간~3시간 40분. 도쿄·오사카에서는 비행기로 1~2시간 정도입니다.",
     q_access:"운항편과 시간은 바뀔 수 있습니다. 이용하시는 항공사·선박 회사의 최신 정보를 확인해 주세요.",
     h_profile:"프로필",
     s_profile:"박상태（朴相泰）",
@@ -528,6 +549,125 @@
     init = q ? q[1] : (localStorage.getItem("bsLang") || "ja");
   }catch(e){}
   window.__i18nInit = init;
+})();
+</script>
+
+<script>
+/* ===== 読みもの：回転カード ===== */
+/* 新しいコラムは、下の COLUMNS に1件追加するだけで、カード・ドット表示が自動で増えます。
+   body は段落の配列です。ja / ko を両方書いてください。 */
+var COLUMNS = [
+  {
+    tag:   { ja:"歴史", ko:"역사" },
+    title: { ja:"釜山はなぜ「国境の街」なのか", ko:"부산은 왜 ‘국경의 도시’인가" },
+    body: {
+      ja:[
+        "朝鮮王朝が日本人の居住を認めた場所は、釜山の「倭館」だけでした。対馬藩の管理のもと、1607年に豆毛浦（現在の東区）に置かれ、1678年に草梁（現在の龍頭山公園一帯）へ移ります。",
+        "新しい草梁倭館は約33万㎡（約10万坪）。貿易と外交の実務が行われ、日本人の商人や役人が暮らす「日本人の町」でした。",
+        "一方、朝鮮通信使は釜山に集まり、海神祭を行ってから日本へ旅立ちました。人も物も行き交い、ときには戦いの最前線にもなった釜山。それが「国境の街」と呼ばれるゆえんです。"
+      ],
+      ko:[
+        "조선 왕조가 일본인의 거주를 허용한 곳은 부산의 ‘왜관’뿐이었습니다. 쓰시마번의 관리 아래 1607년 두모포(현재의 동구)에 설치되었고, 1678년 초량(현재의 용두산공원 일대)으로 옮겨 갑니다.",
+        "새 초량왜관은 약 33만㎡(약 10만 평). 무역과 외교 실무가 이루어졌고, 일본인 상인과 관리가 살던 ‘일본인 마을’이었습니다.",
+        "한편 조선통신사는 부산에 모여 해신제를 지낸 뒤 일본으로 떠났습니다. 사람과 물자가 오가고, 때로는 전쟁의 최전선이 되기도 한 부산. ‘국경의 도시’라 불리는 까닭입니다."
+      ]
+    },
+    src: { ja:"参考：釜山広域市の公式案内、倭館に関する研究文献", ko:"참고: 부산광역시 공식 안내, 왜관 관련 연구 문헌" }
+  },
+  {
+    tag:   { ja:"ことば", ko:"말" },
+    title: { ja:"「通信使」の「通信」とは", ko:"‘통신사’의 ‘통신’이란" },
+    body: {
+      ja:[
+        "朝鮮通信使は、1607年から1811年まで計12回、日本へ派遣された使節団です。「通信」は、ふつう「信（まこと）を通わせる」と説明され、国土交通省の観光資料でも、相互の善意を表す言葉と紹介されています。",
+        "使節団のメンバーは多彩で、日本の学者や文人、僧侶、医者、画家らと盛んに交流しました。外交の場であると同時に、文化交流の場でもあったのです。",
+        "2017年10月、日韓の民間団体が共同申請した「朝鮮通信使に関する記録」（111件333点）が、ユネスコ「世界の記憶」に登録されました。対馬の儒学者・雨森芳洲が釜山で朝鮮語を学んだように、釜山は交流を支えた現場でもありました。"
+      ],
+      ko:[
+        "조선통신사는 1607년부터 1811년까지 모두 12회 일본에 파견된 사절단입니다. ‘통신’은 흔히 ‘신(信)을 통하게 한다’는 뜻으로 설명되며, 일본 국토교통성의 관광 자료도 서로의 선의를 나타내는 말로 소개합니다.",
+        "사절단의 구성원은 다채로워서, 일본의 학자·문인·승려·의원·화가 등과 활발히 교류했습니다. 외교의 자리이자 문화 교류의 자리이기도 했던 것입니다.",
+        "2017년 10월, 한일 민간단체가 공동 신청한 「조선통신사에 관한 기록」(111건 333점)이 유네스코 ‘세계의 기억’에 등재되었습니다. 쓰시마의 유학자 아메노모리 호슈가 부산에서 조선어를 배웠듯, 부산은 교류를 뒷받침한 현장이기도 했습니다."
+      ]
+    },
+    src: { ja:"参考：文部科学省、国土交通省、静岡市などの公開資料", ko:"참고: 일본 문부과학성·국토교통성·시즈오카시 등의 공개 자료" }
+  },
+  {
+    tag:   { ja:"アクセス", ko:"가는 법" },
+    title: { ja:"福岡から釜山へ、船で行く", ko:"후쿠오카에서 부산으로, 배로 가다" },
+    body: {
+      ja:[
+        "博多港から釜山港へは、JR九州高速船の高速船で、およそ3時間〜3時間40分。ほかに、カメリアラインのフェリー（博多発で約6時間）もあります。",
+        "釜山港は繁華街の南浦洞に近く、倭館の跡がある龍頭山公園や光復路へも便利です。歴史散歩の出発点にぴったりです。",
+        "飛行機なら、福岡〜金海空港は約1時間。便や所要時間は変わることがあるので、ご利用前に各社の最新情報をご確認ください。"
+      ],
+      ko:[
+        "하카타항에서 부산항까지는 JR규슈 고속선의 고속선으로 약 3시간~3시간 40분. 그 밖에 카멜리아라인 페리(하카타 출발 약 6시간)도 있습니다.",
+        "부산항은 번화가인 남포동과 가까워, 왜관 터가 있는 용두산공원이나 광복로로 가기에도 편리합니다. 역사 산책의 출발점으로 안성맞춤입니다.",
+        "비행기라면 후쿠오카~김해공항이 약 1시간. 운항편과 소요 시간은 바뀔 수 있으니, 이용 전에 각 회사의 최신 정보를 확인해 주세요."
+      ]
+    },
+    src: { ja:"参考：福岡県「国際旅客定期航路一覧」、各社の公式案内", ko:"참고: 후쿠오카현 「국제 여객 정기항로 일람」, 각 회사 공식 안내" }
+  }
+];
+</script>
+
+<script>
+(function(){
+  var stage=document.getElementById("colStage"), dots=document.getElementById("carDots"), box=document.getElementById("colCar");
+  var prev=document.getElementById("carPrev"), next=document.getElementById("carNext"), pauseBtn=document.getElementById("carPause");
+  var idx=0, timer=null, paused=false, hover=false, INTERVAL=9000, slides=[], dotEls=[];
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var LAB={ ja:{prev:"前へ",next:"次へ",pause:"自動切替を一時停止",play:"自動切替を再開",dot:"{n}件目を表示",reg:"読みもの",of:"{n} / {t}"},
+            ko:{prev:"이전",next:"다음",pause:"자동 전환 일시정지",play:"자동 전환 재개",dot:"{n}번째 보기",reg:"읽을거리",of:"{n} / {t}"} };
+  function L(k,v){ var s=(LAB[I18N.lang]||LAB.ja)[k]; if(v) for(var x in v) s=s.replace("{"+x+"}",v[x]); return s; }
+  function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+  function pick(o){ return (o && (o[I18N.lang]!=null ? o[I18N.lang] : o.ja)) || ""; }
+  function build(){
+    stage.textContent=""; dots.textContent=""; slides=[]; dotEls=[];
+    COLUMNS.forEach(function(c,i){
+      var s=el("article","car-slide"); s.setAttribute("role","group"); s.setAttribute("aria-roledescription","slide");
+      s.setAttribute("aria-label",L("of",{n:i+1,t:COLUMNS.length}));
+      var head=el("div","cs-head"); head.appendChild(el("span","tag",pick(c.tag))); head.appendChild(el("h3",null,pick(c.title)));
+      head.appendChild(el("div","cs-no",L("of",{n:i+1,t:COLUMNS.length})));
+      var body=el("div","cs-body"); (c.body[I18N.lang]||c.body.ja).forEach(function(p){ body.appendChild(el("p",null,p)); });
+      if(c.src) body.appendChild(el("p","cs-src",pick(c.src)));
+      s.appendChild(head); s.appendChild(body); stage.appendChild(s); slides.push(s);
+      var d=el("button"); d.type="button"; d.setAttribute("aria-label",L("dot",{n:i+1})); d.addEventListener("click",function(){ go(i,true); });
+      dots.appendChild(d); dotEls.push(d);
+    });
+    var multi=COLUMNS.length>1; prev.hidden=next.hidden=pauseBtn.hidden=dots.hidden=!multi;
+    prev.setAttribute("aria-label",L("prev")); next.setAttribute("aria-label",L("next")); box.setAttribute("aria-label",L("reg"));
+    setPauseLabel(); show(idx);
+  }
+  function show(i){
+    if(!slides.length) return;
+    idx=(i+slides.length)%slides.length;
+    slides.forEach(function(s,k){ var on=k===idx; s.classList.toggle("on",on); s.setAttribute("aria-hidden",on?"false":"true"); });
+    dotEls.forEach(function(d,k){ if(k===idx) d.setAttribute("aria-current","true"); else d.removeAttribute("aria-current"); });
+  }
+  function go(i,user){ show(i); if(user) restart(); }
+  function setPauseLabel(){ pauseBtn.textContent = paused ? "▶" : "❚❚"; pauseBtn.setAttribute("aria-label", paused ? L("play") : L("pause")); }
+  function tick(){ if(!paused && !hover && !document.hidden) show(idx+1); }
+  function restart(){ clearInterval(timer); if(COLUMNS.length>1 && !paused) timer=setInterval(tick,INTERVAL); }
+  prev.addEventListener("click",function(){ go(idx-1,true); });
+  next.addEventListener("click",function(){ go(idx+1,true); });
+  pauseBtn.addEventListener("click",function(){ paused=!paused; setPauseLabel(); restart(); });
+  box.addEventListener("mouseenter",function(){ hover=true; });
+  box.addEventListener("mouseleave",function(){ hover=false; });
+  box.addEventListener("focusin",function(){ hover=true; });
+  box.addEventListener("focusout",function(){ hover=false; });
+  box.addEventListener("keydown",function(e){
+    if(e.key==="ArrowLeft"){ go(idx-1,true); e.preventDefault(); } else if(e.key==="ArrowRight"){ go(idx+1,true); e.preventDefault(); }
+  });
+  var sx=null;
+  stage.addEventListener("touchstart",function(e){ sx=e.touches[0].clientX; hover=true; },{passive:true});
+  stage.addEventListener("touchend",function(e){
+    hover=false;
+    if(sx==null) return; var dx=e.changedTouches[0].clientX-sx; sx=null;
+    if(Math.abs(dx)>50) go(dx<0?idx+1:idx-1,true);
+  },{passive:true});
+  document.addEventListener("langchange",build);
+  paused=reduce; build(); restart();
 })();
 </script>
 
