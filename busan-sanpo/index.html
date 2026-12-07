@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>釜山歴史さんぽ ― 日韓交流の足跡を、日本語で</title>
-<meta name="description" content="朝鮮通信使、倭館、壬辰倭乱。釜山に残る日韓交流の歴史を、日本語でていねいに紹介する歴史散歩サイトです。">
+<meta id="metaDesc" name="description" content="朝鮮通信使、倭館、壬辰倭乱。釜山に残る日韓交流の歴史を、日本語でていねいに紹介する歴史散歩サイトです。">
 <meta property="og:title" content="釜山歴史さんぽ">
 <meta property="og:description" content="日韓交流の足跡を、日本語で。釜山の歴史散歩コース案内。">
 <meta property="og:type" content="website">
@@ -72,6 +72,11 @@
   footer{margin-top:70px;background:var(--sea-d);color:#dbe8f0;padding:34px 20px;font-size:16.5px}
   footer a{color:#fff}
 
+  /* ===== 言語切替 ===== */
+  .lang{display:inline-flex;gap:4px;margin-left:6px}
+  .lang button{font:inherit;font-size:15px;padding:2px 12px;border:1px solid var(--sea);border-radius:999px;background:#fff;color:var(--sea);cursor:pointer;line-height:1.5}
+  .lang button.on{background:var(--sea);color:#fff;font-weight:700}
+  html[lang="ko"] body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans JP",system-ui,sans-serif}
   /* ===== 掲示板 ===== */
   .formcard{max-width:900px;margin:12px auto;padding:12px 20px;text-align:center}
   input,select,textarea{width:100%;font:inherit;font-size:18px;padding:10px 12px;margin:6px 0;border:1px solid #c4cfd8;border-radius:10px;background:#fff;color:var(--ink);text-align:left}
@@ -118,53 +123,54 @@
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#top">釜山歴史さんぽ</a>
-    <a href="#courses">コース</a>
-    <a href="#columns">読みもの</a>
-    <a href="#news">最新情報</a>
-    <a href="#access">アクセス</a>
-    <a href="#profile">プロフィール</a>
-    <a href="#board">掲示板</a>
-    <a href="#contact">お問い合わせ</a>
+    <a class="brand" href="#top" data-i="brand">釜山歴史さんぽ</a>
+    <a href="#courses" data-i="n_courses">コース</a>
+    <a href="#columns" data-i="n_columns">読みもの</a>
+    <a href="#news" data-i="n_news">最新情報</a>
+    <a href="#access" data-i="n_access">アクセス</a>
+    <a href="#profile" data-i="n_profile">プロフィール</a>
+    <a href="#board" data-i="n_board">掲示板</a>
+    <a href="#contact" data-i="n_contact">お問い合わせ</a>
+    <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="ja">日本語</button><button type="button" data-lang="ko">한국어</button></span>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <h1>釜山歴史さんぽ</h1>
-  <p class="lead">日韓交流の足跡を、日本語で。<br>
+  <h1 data-i="brand">釜山歴史さんぽ</h1>
+  <p class="lead" data-i="h_lead">日韓交流の足跡を、日本語で。<br>
   倭館、朝鮮通信使、そして壬辰倭乱。<br>
   釜山という「国境の街」に刻まれた歴史を、一つひとつていねいに歩きます。</p>
-  <a class="btn" href="#courses">散歩コースを見る</a>
-  <a class="btn ghost" href="#contact">お問い合わせ</a>
+  <a class="btn" href="#courses" data-i="b_courses">散歩コースを見る</a>
+  <a class="btn ghost" href="#contact" data-i="b_contact">お問い合わせ</a>
 </header>
 
 <main class="wrap">
 
 <!-- 紹介 -->
 <section id="about">
-  <h2>このサイトについて</h2>
-  <p class="subtitle">釜山は昔から、日本とつながる「関門」でした。</p>
-  <p>朝鮮時代、釜山には日本人が暮らし交易を行う「倭館」が置かれ、釜山から日本へは朝鮮通信使が旅立ちました。<br>
+  <h2 data-i="h_about">このサイトについて</h2>
+  <p class="subtitle" data-i="s_about">釜山は昔から、日本とつながる「関門」でした。</p>
+  <p data-i="p_about">朝鮮時代、釜山には日本人が暮らし交易を行う「倭館」が置かれ、釜山から日本へは朝鮮通信使が旅立ちました。<br>
   一方で、戦いの最前線となった歴史も残っています。<br>
   このサイトでは、釜山に残る日韓交流の歴史を、<b>日本語で、事実に基づいて</b>紹介します。</p>
-  <div class="note">当サイトは歴史・文化情報の提供を目的としています。ツアーの販売や有償ガイドは行っておりません。</div>
+  <div class="note" data-i="note_site">当サイトは歴史・文化情報の提供を目的としています。ツアーの販売や有償ガイドは行っておりません。</div>
 </section>
 
 <!-- コース -->
 <section id="courses">
-  <h2>散歩コース</h2>
-  <p class="subtitle">テーマ別に3つのコースをご用意しました。</p>
+  <h2 data-i="h_courses">散歩コース</h2>
+  <p class="subtitle" data-i="s_courses">テーマ別に3つのコースをご用意しました。</p>
 
   <div class="grid">
 
     <article class="card">
-      <span class="tag">コースA</span>
-      <h3>倭館をたどる</h3>
-      <p class="meta">約3〜4時間 ／ 開港前後の日韓交流</p>
-      <p>草梁倭館の跡から龍頭山公園、光復路へ。日本人居留地として街が姿を変えた過程を、地形と地名からたどります。</p>
+      <span class="tag" data-i="tagA">コースA</span>
+      <h3 data-i="tA">倭館をたどる</h3>
+      <p class="meta" data-i="mA">約3〜4時間 ／ 開港前後の日韓交流</p>
+      <p data-i="pA">草梁倭館の跡から龍頭山公園、光復路へ。日本人居留地として街が姿を変えた過程を、地形と地名からたどります。</p>
       <details>
-        <summary>くわしく見る ▼</summary>
-        <div class="detail">
+        <summary data-i="more">くわしく見る ▼</summary>
+        <div class="detail" data-i="dA">
           <b>ルート</b><br>釜山駅 → 草梁倭館跡 → 龍頭山公園 → 光復路 → 南浦洞
           <ul>
             <li>倭館の中を流れていた川は、開港後に日本人が住むと川沿いに桜が植えられ「桜川」と呼ばれました。</li>
@@ -176,13 +182,13 @@
     </article>
 
     <article class="card">
-      <span class="tag">コースB</span>
-      <h3>朝鮮通信使の足跡</h3>
-      <p class="meta">半日〜1日 ／ 平和をつないだ使節</p>
-      <p>国交回復のため日本へ送られた使節団。その旅の出発点・釜山で、「信(まこと)を通わせる」心を訪ねます。</p>
+      <span class="tag" data-i="tagB">コースB</span>
+      <h3 data-i="tB">朝鮮通信使の足跡</h3>
+      <p class="meta" data-i="mB">半日〜1日 ／ 平和をつないだ使節</p>
+      <p data-i="pB">国交回復のため日本へ送られた使節団。その旅の出発点・釜山で、「信(まこと)を通わせる」心を訪ねます。</p>
       <details>
-        <summary>くわしく見る ▼</summary>
-        <div class="detail">
+        <summary data-i="more">くわしく見る ▼</summary>
+        <div class="detail" data-i="dB">
           <b>ルート</b><br>朝鮮通信使歴史館（自城台公園） → 永嘉台跡 → 東莱
           <ul>
             <li>朝鮮通信使は、壬辰倭乱のあと1607年から1811年まで計12回、日本へ派遣された公式の外交使節です。</li>
@@ -198,13 +204,13 @@
     </article>
 
     <article class="card">
-      <span class="tag">コースC</span>
-      <h3>戦争から平和へ</h3>
-      <p class="meta">半日 ／ 壬辰倭乱と東莱</p>
-      <p>1592年、釜山と東莱は戦いの最前線となりました。現地に残る記憶をたどり、のちの国交回復までの歩みを考えます。</p>
+      <span class="tag" data-i="tagC">コースC</span>
+      <h3 data-i="tC">戦争から平和へ</h3>
+      <p class="meta" data-i="mC">半日 ／ 壬辰倭乱と東莱</p>
+      <p data-i="pC">1592年、釜山と東莱は戦いの最前線となりました。現地に残る記憶をたどり、のちの国交回復までの歩みを考えます。</p>
       <details>
-        <summary>くわしく見る ▼</summary>
-        <div class="detail">
+        <summary data-i="more">くわしく見る ▼</summary>
+        <div class="detail" data-i="dC">
           <b>ルート</b><br>釜山鎮（自城台） → 東莱邑城・東莱府東軒 → 忠烈祠
           <ul>
             <li>韓国では「壬辰倭乱」、日本では「文禄の役」と呼ばれる戦争です。呼び名や語り方の違いにも触れます。</li>
@@ -216,45 +222,45 @@
     </article>
 
   </div>
-  <p class="quiet" style="margin-top:22px">3つのコースは、福岡からの2泊3日の旅にも組み合わせられます。</p>
+  <p class="quiet" style="margin-top:22px" data-i="p_combo">3つのコースは、福岡からの2泊3日の旅にも組み合わせられます。</p>
 </section>
 
 <!-- 読みもの -->
 <section id="columns">
-  <h2>読みもの</h2>
-  <p class="subtitle">歩く前に読んでおきたい、短いコラムです。</p>
+  <h2 data-i="h_columns">読みもの</h2>
+  <p class="subtitle" data-i="s_columns">歩く前に読んでおきたい、短いコラムです。</p>
   <div class="grid">
-    <article class="card"><h3>釜山はなぜ「国境の街」なのか</h3><p class="meta">近日公開</p><p>倭館と通信使から見る、釜山の成り立ち。</p></article>
-    <article class="card"><h3>「通信使」の「通信」とは</h3><p class="meta">近日公開</p><p>「信を通わせる」という言葉に込められた意味。</p></article>
-    <article class="card"><h3>福岡から釜山へ、船で行く</h3><p class="meta">近日公開</p><p>高速船で約3時間。歴史散歩のはじめ方。</p></article>
+    <article class="card"><h3 data-i="c1t">釜山はなぜ「国境の街」なのか</h3><p class="meta" data-i="soon">近日公開</p><p data-i="c1p">倭館と通信使から見る、釜山の成り立ち。</p></article>
+    <article class="card"><h3 data-i="c2t">「通信使」の「通信」とは</h3><p class="meta" data-i="soon">近日公開</p><p data-i="c2p">「信を通わせる」という言葉に込められた意味。</p></article>
+    <article class="card"><h3 data-i="c3t">福岡から釜山へ、船で行く</h3><p class="meta" data-i="soon">近日公開</p><p data-i="c3p">高速船で約3時間。歴史散歩のはじめ方。</p></article>
   </div>
 </section>
 
 <!-- 最新情報 -->
 <section id="news">
-  <h2>最新情報</h2>
-  <p class="subtitle">歴史散歩に合わせて訪れたい行事のご案内です。</p>
+  <h2 data-i="h_news">最新情報</h2>
+  <p class="subtitle" data-i="s_news">歴史散歩に合わせて訪れたい行事のご案内です。</p>
   <table>
-    <tr><th>朝鮮通信使祭り</th><td>毎年春に釜山で開催。2026年は4月24日〜26日（北港親水公園・朝鮮通信使歴史館・光復路一帯）</td></tr>
-    <tr><th>行列再現</th><td>2026年は6月27日（土）17:30、光復路（歩行者専用）で開催</td></tr>
+    <tr><th data-i="nw1h">朝鮮通信使祭り</th><td data-i="nw1d">毎年春に釜山で開催。2026年は4月24日〜26日（北港親水公園・朝鮮通信使歴史館・光復路一帯）</td></tr>
+    <tr><th data-i="nw2h">行列再現</th><td data-i="nw2d">2026年は6月27日（土）17:30、光復路（歩行者専用）で開催</td></tr>
   </table>
-  <p class="quiet">開催日は毎年変わります。最新の日程は、釜山広域市の公式案内をご確認ください。</p>
+  <p class="quiet" data-i="nw_note">開催日は毎年変わります。最新の日程は、釜山広域市の公式案内をご確認ください。</p>
 </section>
 
 <!-- アクセス -->
 <section id="access">
-  <h2>アクセス</h2>
-  <p class="subtitle">日本から釜山へ</p>
-  <p>福岡から高速船で約3時間。東京・大阪からは飛行機で1〜2時間ほどです。</p>
-  <p class="quiet">便や時間は変わることがあります。ご利用の航空会社・船会社の最新情報をご確認ください。</p>
+  <h2 data-i="h_access">アクセス</h2>
+  <p class="subtitle" data-i="s_access">日本から釜山へ</p>
+  <p data-i="p_access">福岡から高速船で約3時間。東京・大阪からは飛行機で1〜2時間ほどです。</p>
+  <p class="quiet" data-i="q_access">便や時間は変わることがあります。ご利用の航空会社・船会社の最新情報をご確認ください。</p>
 </section>
 
 <!-- プロフィール -->
 <section id="profile">
-  <h2>プロフィール</h2>
-  <p class="subtitle">パク・サンテ（朴相泰）</p>
+  <h2 data-i="h_profile">プロフィール</h2>
+  <p class="subtitle" data-i="s_profile">パク・サンテ（朴相泰）</p>
   <div class="card" style="max-width:860px;margin:0 auto">
-    <p>国立公州大学校 師範大学 物理教育科 教授。<br>
+    <p data-i="p_profile">国立公州大学校 師範大学 物理教育科 教授。<br>
     かつて東京工業大学で研究に従事し、2024〜2025年には奈良女子大学で交換教授を務めました。<br>
     日本で暮らした経験から、日韓の「橋渡し」になれる歴史案内を目指しています。</p>
   </div>
@@ -262,28 +268,28 @@
 
 <!-- 掲示板 -->
 <section id="board">
-  <h2>掲示板</h2>
-  <p class="subtitle">ご意見・ご質問・ご要望をお寄せください。</p>
-  <div class="note">この掲示板の内容は、<b>どなたでも読めます</b>。<br>個人的なご相談や、個人情報（電話番号・住所・メールアドレスなど）を含むご連絡は、掲示板ではなく<a href="#contact">LINEまたはメール</a>でお送りください（管理者のみが確認します）。<br>投稿は管理者が確認し、不適切な内容は削除することがあります。</div>
+  <h2 data-i="h_board">掲示板</h2>
+  <p class="subtitle" data-i="s_board">ご意見・ご質問・ご要望をお寄せください。</p>
+  <div class="note" data-i="note_board">この掲示板の内容は、<b>どなたでも読めます</b>。<br>個人的なご相談や、個人情報（電話番号・住所・メールアドレスなど）を含むご連絡は、掲示板ではなく<a href="#contact">LINEまたはメール</a>でお送りください（管理者のみが確認します）。<br>投稿は管理者が確認し、不適切な内容は削除することがあります。</div>
 
-  <div id="adminBar" class="adminbar" hidden>管理者モードです。投稿・コメントを削除できます。
-    <button id="adminOut" class="mini" type="button">終了</button></div>
+  <div id="adminBar" class="adminbar" hidden><span data-i="adm_msg">管理者モードです。投稿・コメントを削除できます。</span>
+    <button id="adminOut" class="mini" type="button" data-i="adm_end">終了</button></div>
 
   <details id="postBox" class="card formcard">
-    <summary>＋ 新しい投稿を書く</summary>
+    <summary data-i="box_sum">＋ 新しい投稿を書く</summary>
     <form id="postForm" autocomplete="off">
       <div class="row">
-        <input id="pfName" maxlength="20" placeholder="ニックネーム（省略可）">
+        <input id="pfName" maxlength="20" placeholder="ニックネーム（省略可）" data-ip="ph_name">
         <select id="pfCat" aria-label="カテゴリ">
-          <option>ご質問</option><option>ご要望</option><option>ご感想</option><option>その他</option>
+          <option value="ご質問" data-i="cat1">ご質問</option><option value="ご要望" data-i="cat2">ご要望</option><option value="ご感想" data-i="cat3">ご感想</option><option value="その他" data-i="cat4">その他</option>
         </select>
       </div>
-      <input id="pfTitle" maxlength="60" placeholder="タイトル" required>
-      <textarea id="pfBody" maxlength="2000" rows="5" placeholder="内容" required></textarea>
-      <input id="pfPw" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="修正用パスワード（数字4桁まで・任意）" autocomplete="new-password">
+      <input id="pfTitle" maxlength="60" placeholder="タイトル" data-ip="ph_title" required>
+      <textarea id="pfBody" maxlength="2000" rows="5" placeholder="内容" data-ip="ph_body" required></textarea>
+      <input id="pfPw" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="修正用パスワード（数字4桁まで・任意）" data-ip="ph_pw" autocomplete="new-password">
       <input id="pfHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="quiet">修正用パスワード（数字4桁まで）は<b>任意</b>です。設定した場合のみ、あとで投稿を修正できます。忘れないようにしてください。</p>
-      <button class="btn main" type="submit" id="pfBtn">投稿する</button>
+      <p class="quiet" data-i="pf_note">修正用パスワード（数字4桁まで）は<b>任意</b>です。設定した場合のみ、あとで投稿を修正できます。忘れないようにしてください。</p>
+      <button class="btn main" type="submit" id="pfBtn" data-i="pf_btn">投稿する</button>
       <p id="pfMsg" class="err" role="status"></p>
     </form>
   </details>
@@ -297,13 +303,13 @@
 
 <!-- お問い合わせ -->
 <section id="contact">
-  <h2>お問い合わせ</h2>
-  <p class="subtitle">個人的なご相談・ご質問は、LINEまたはメールで直接お送りください。</p>
-  <p>こちらの内容は<b>公開されず</b>、管理者のみが確認します。<br>みなさまと共有できるご意見・ご要望は、<a href="#board">掲示板</a>をご利用ください。</p>
+  <h2 data-i="h_contact">お問い合わせ</h2>
+  <p class="subtitle" data-i="s_contact">個人的なご相談・ご質問は、LINEまたはメールで直接お送りください。</p>
+  <p data-i="p_contact">こちらの内容は<b>公開されず</b>、管理者のみが確認します。<br>みなさまと共有できるご意見・ご要望は、<a href="#board">掲示板</a>をご利用ください。</p>
   <div class="contact-box">
     <a id="lineBtn" class="btn line" href="#" aria-disabled="true">LINEで相談する</a>
     <a id="mailBtn" class="btn main" href="#" aria-disabled="true">メールで問い合わせる</a>
-    <p class="quiet" style="margin-top:14px">お返事までお時間をいただく場合があります。<br>
+    <p class="quiet" style="margin-top:14px" data-i="ct_note">お返事までお時間をいただく場合があります。<br>
     いただいた内容は、お問い合わせへの対応以外には使用しません。</p>
   </div>
 </section>
@@ -311,9 +317,9 @@
 </main>
 
 <footer>
-  <p>© <span id="yr"></span> 釜山歴史さんぽ　<a href="#" id="adminLink" style="font-size:14px;opacity:.7">管理者</a></p>
-  <p>当サイトは歴史・文化情報の提供を目的としており、ツアーの販売・有償ガイドは行っておりません。</p>
-  <p class="quiet" style="color:#b7cbd8">掲載情報は変更される場合があります。訪問前に各施設の公式情報をご確認ください。</p>
+  <p>© <span id="yr"></span> <span data-i="brand">釜山歴史さんぽ</span>　<a href="#" id="adminLink" style="font-size:14px;opacity:.7" data-i="f_adm">管理者</a></p>
+  <p data-i="f_p2">当サイトは歴史・文化情報の提供を目的としており、ツアーの販売・有償ガイドは行っておりません。</p>
+  <p class="quiet" style="color:#b7cbd8" data-i="f_p3">掲載情報は変更される場合があります。訪問前に各施設の公式情報をご確認ください。</p>
 </footer>
 
 <script>
@@ -324,36 +330,177 @@
     boardApi: "https://script.google.com/macros/s/AKfycby04ecFLZhpe_hf_7-gza8PUOr5cLoTDT32XQo3ffDlLS__nMiOGozm9bPE_TTF17RKFA/exec"   /* Apps Script ウェブアプリのURL（…/exec） */
   };
   /* ============================================== */
-  (function(){
-    var l = document.getElementById("lineBtn");
-    var m = document.getElementById("mailBtn");
-    if (CONFIG.lineUrl){ l.href = CONFIG.lineUrl; l.removeAttribute("aria-disabled"); l.target="_blank"; l.rel="noopener"; }
-    else { l.textContent = "LINE（準備中）"; }
-    if (CONFIG.email){
-      m.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("【釜山歴史さんぽ】お問い合わせ");
-      m.removeAttribute("aria-disabled");
-    } else { m.textContent = "メール（準備中）"; }
-    document.getElementById("yr").textContent = new Date().getFullYear();
-  })();
+  document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+
+<script>
+/* ===== 日本語／한국어 切替 ===== */
+  var KO = {
+    brand:"부산역사산책",
+    n_courses:"코스", n_columns:"읽을거리", n_news:"최신 소식", n_access:"찾아오는 길", n_profile:"프로필", n_board:"게시판", n_contact:"문의",
+    h_lead:"한일 교류의 발자취를, 일본어로.<br>왜관, 조선통신사, 그리고 임진왜란.<br>부산이라는 ‘국경의 도시’에 새겨진 역사를 하나하나 정성껏 걷습니다.",
+    b_courses:"산책 코스 보기", b_contact:"문의하기",
+    h_about:"이 사이트에 대하여",
+    s_about:"부산은 예로부터 일본으로 통하는 ‘관문’이었습니다.",
+    p_about:"조선시대 부산에는 일본인이 살며 교역하던 ‘왜관’이 있었고, 부산에서 일본으로 조선통신사가 출발했습니다.<br>한편으로는 전쟁의 최전선이 된 역사도 남아 있습니다.<br>이 사이트에서는 부산에 남은 한일 교류의 역사를 <b>일본어로, 사실에 근거하여</b> 소개합니다.",
+    note_site:"본 사이트는 역사·문화 정보 제공을 목적으로 합니다. 투어 판매나 유료 가이드는 하지 않습니다.",
+    h_courses:"산책 코스",
+    s_courses:"테마별로 3개의 코스를 준비했습니다.",
+    tagA:"코스 A", tagB:"코스 B", tagC:"코스 C",
+    tA:"왜관을 따라서", tB:"조선통신사의 발자취", tC:"전쟁에서 평화로",
+    mA:"약 3~4시간 ／ 개항 전후의 한일 교류", mB:"반나절~하루 ／ 평화를 이은 사절", mC:"반나절 ／ 임진왜란과 동래",
+    pA:"초량왜관 터에서 용두산공원, 광복로까지. 일본인 거류지로 도시가 모습을 바꾼 과정을 지형과 지명으로 따라갑니다.",
+    pB:"국교 회복을 위해 일본으로 파견된 사절단. 그 여정의 출발점 부산에서 ‘신(信)을 통하게 한’ 마음을 찾아갑니다.",
+    pC:"1592년, 부산과 동래는 전쟁의 최전선이 되었습니다. 현지에 남은 기억을 따라가며 이후 국교 회복에 이르는 걸음을 생각해 봅니다.",
+    more:"자세히 보기 ▼",
+    dA:'<b>루트</b><br>부산역 → 초량왜관 터 → 용두산공원 → 광복로 → 남포동<ul><li>왜관 안을 흐르던 하천은 개항 후 일본인이 살면서 강변에 벚나무가 심겨 ‘사쿠라가와(벚꽃내)’라고 불렸습니다.</li><li>거주자가 1만 명을 넘자 위생이 악화되어 하천을 덮는 공사가 논의되기 시작합니다.</li><li>용두산공원 일대에서는 일본인 거주로 달라진 지형을 확인할 수 있습니다.</li></ul>',
+    dB:'<b>루트</b><br>조선통신사역사관(자성대공원) → 영가대 터 → 동래<ul><li>조선통신사는 임진왜란 이후 1607년부터 1811년까지 모두 12회 일본에 파견된 공식 외교 사절입니다.</li><li>동래에서는 부사가 일본 사절을 맞아 의례를 행했습니다.</li><li>통신사 관련 기록은 유네스코 ‘세계의 기억’에 등재되어 있습니다.</li></ul><b>조선통신사역사관</b><br>부산광역시 동구 자성로 99（범일동）<br>9:00~18:00（입관은 17:30까지）／ 월요일·1월 1일 휴관 ／ 무료<br><span class="quiet">※2026년 9월 기준 정보입니다. 방문 전에 공식 정보를 확인해 주세요.</span>',
+    dC:'<b>루트</b><br>부산진(자성대) → 동래읍성·동래부 동헌 → 충렬사<ul><li>한국에서는 ‘임진왜란’, 일본에서는 ‘분로쿠의 역(文禄の役)’이라고 부르는 전쟁입니다. 호칭과 서술 방식의 차이도 함께 다룹니다.</li><li>어느 한쪽을 심판하기보다 현지에 남은 사실과 기억을 조용히 바라봅니다.</li><li>코스 B의 조선통신사와 함께 걸으면 ‘전쟁에서 평화로’의 흐름이 이어집니다.</li></ul>',
+    p_combo:"3개의 코스는 후쿠오카에서 출발하는 2박 3일 여행에도 조합할 수 있습니다.",
+    h_columns:"읽을거리",
+    s_columns:"걷기 전에 읽어 두면 좋은 짧은 칼럼입니다.",
+    c1t:"부산은 왜 ‘국경의 도시’인가", c1p:"왜관과 통신사로 보는 부산의 형성.",
+    c2t:"‘통신사’의 ‘통신’이란", c2p:"‘신(信)을 통하게 한다’는 말에 담긴 의미.",
+    c3t:"후쿠오카에서 부산으로, 배로 가다", c3p:"고속선으로 약 3시간. 역사 산책의 시작법.",
+    soon:"근간 공개",
+    h_news:"최신 소식",
+    s_news:"역사 산책과 함께 찾아가 볼 만한 행사 안내입니다.",
+    nw1h:"조선통신사 축제", nw1d:"매년 봄 부산에서 개최. 2026년은 4월 24일~26일（북항친수공원·조선통신사역사관·광복로 일대）",
+    nw2h:"행렬 재현", nw2d:"2026년은 6월 27일（토）17:30, 광복로（보행자 전용）에서 개최",
+    nw_note:"개최일은 매년 달라집니다. 최신 일정은 부산광역시 공식 안내를 확인해 주세요.",
+    h_access:"찾아오는 길",
+    s_access:"일본에서 부산으로",
+    p_access:"후쿠오카에서 고속선으로 약 3시간. 도쿄·오사카에서는 비행기로 1~2시간 정도입니다.",
+    q_access:"운항편과 시간은 바뀔 수 있습니다. 이용하시는 항공사·선박 회사의 최신 정보를 확인해 주세요.",
+    h_profile:"프로필",
+    s_profile:"박상태（朴相泰）",
+    p_profile:"국립공주대학교 사범대학 물리교육과 교수.<br>일찍이 도쿄공업대학에서 연구에 종사했고, 2024~2025년에는 나라여자대학에서 교환교수로 지냈습니다.<br>일본에서 생활한 경험을 바탕으로 한일의 ‘다리’가 될 수 있는 역사 안내를 목표로 합니다.",
+    h_board:"게시판",
+    s_board:"의견·질문·요청을 남겨 주세요.",
+    note_board:"이 게시판의 내용은 <b>누구나 읽을 수 있습니다</b>.<br>개인적인 상담이나 개인정보（전화번호·주소·이메일 주소 등）가 포함된 연락은 게시판이 아닌 <a href=\"#contact\">LINE 또는 이메일</a>로 보내 주세요（관리자만 확인합니다）.<br>게시글은 관리자가 확인하며, 부적절한 내용은 삭제될 수 있습니다.",
+    adm_msg:"관리자 모드입니다. 게시글·댓글을 삭제할 수 있습니다.", adm_end:"종료",
+    box_sum:"＋ 새 글 쓰기",
+    cat1:"질문", cat2:"요청", cat3:"감상", cat4:"기타",
+    pf_note:"수정용 비밀번호（숫자 4자리까지）는 <b>선택</b>입니다. 설정한 경우에만 나중에 글을 수정할 수 있습니다. 잊지 않도록 해 주세요.",
+    pf_btn:"등록하기",
+    h_contact:"문의",
+    s_contact:"개인적인 상담·질문은 LINE 또는 이메일로 직접 보내 주세요.",
+    p_contact:"이 내용은 <b>공개되지 않으며</b> 관리자만 확인합니다.<br>여러분과 공유할 수 있는 의견·요청은 <a href=\"#board\">게시판</a>을 이용해 주세요.",
+    ct_note:"답변까지 시간이 걸릴 수 있습니다.<br>보내 주신 내용은 문의 대응 외의 용도로는 사용하지 않습니다.",
+    f_adm:"관리자",
+    f_p2:"본 사이트는 역사·문화 정보 제공을 목적으로 하며, 투어 판매·유료 가이드는 하지 않습니다.",
+    f_p3:"게재 정보는 변경될 수 있습니다. 방문 전에 각 시설의 공식 정보를 확인해 주세요."
+  };
+  var KOP = {
+    ph_name:"닉네임（생략 가능）", ph_title:"제목", ph_body:"내용", ph_pw:"수정용 비밀번호（숫자 4자리까지·선택）"
+  };
+  var UI = {
+    ja:{
+      title:"釜山歴史さんぽ ― 日韓交流の足跡を、日本語で",
+      desc:"朝鮮通信使、倭館、壬辰倭乱。釜山に残る日韓交流の歴史を、日本語でていねいに紹介する歴史散歩サイトです。",
+      line:"LINEで相談する", lineWait:"LINE（準備中）", mail:"メールで問い合わせる", mailWait:"メール（準備中）",
+      subj:"【釜山歴史さんぽ】お問い合わせ",
+      bd_prep:"掲示板は現在準備中です。", loading:"読み込み中…", empty:"まだ投稿がありません。最初の投稿をお待ちしています。",
+      loadfail:"読み込みに失敗しました。しばらくしてからお試しください。",
+      count:"全{n}件　{p} / {t} ページ", prev:"‹ 前へ", next:"次へ ›",
+      no:"{n}番", edited:"（修正済み）", answered:"回答済み", waiting:"回答待ち", rhead:"管理者の回答 ・ ",
+      edit:"修正", del:"削除", cmtWrite:"コメントを書く（{n}）", rEdit:"回答を修正", rWrite:"回答を書く", rDel:"回答を削除",
+      ph_nick:"ニックネーム（省略可）", ph_cmt:"コメント", ph_pw:"修正用パスワード（数字4桁まで・任意）", cmtBtn:"コメントする",
+      pwTitle:"修正用パスワード", ph_pw2:"パスワード（数字）", ok:"確認", close:"閉じる", cancel:"キャンセル", save:"保存",
+      editPost:"投稿を修正", editCmt:"コメントを修正", ph_nick2:"ニックネーム", ph_title:"タイトル", ph_body:"内容",
+      posted:"投稿しました。ありがとうございます。",
+      admLogin:"管理者ログイン", ph_admpw:"管理者パスワード", login:"ログイン", ph_reply:"管理者としての回答",
+      confDel:"削除しますか？（シートには記録が残ります）", confRDel:"回答を削除しますか？",
+      e_required:"タイトルと内容を入力してください。", e_pw:"パスワードは数字4桁までで入力してください。",
+      e_nopw:"この投稿はパスワードが設定されていないため、修正できません。", e_wrong:"パスワードが違います。",
+      e_locked:"試行回数が多すぎます。しばらく時間をおいてからお試しください。", e_busy:"投稿が集中しています。しばらくしてからお試しください。",
+      e_notfound:"対象が見つかりません。ページを更新してください。", e_server:"エラーが発生しました。しばらくしてからお試しください。",
+      e_net:"通信に失敗しました。ネットワークをご確認ください。",
+      cats:{"ご質問":"ご質問","ご要望":"ご要望","ご感想":"ご感想","その他":"その他"}
+    },
+    ko:{
+      title:"부산역사산책 ― 한일 교류의 발자취를, 일본어로",
+      desc:"조선통신사, 왜관, 임진왜란. 부산에 남은 한일 교류의 역사를 일본어로 정성껏 소개하는 역사 산책 사이트입니다.",
+      line:"LINE으로 상담하기", lineWait:"LINE（준비 중）", mail:"이메일로 문의하기", mailWait:"이메일（준비 중）",
+      subj:"【부산역사산책】문의",
+      bd_prep:"게시판은 현재 준비 중입니다.", loading:"불러오는 중…", empty:"아직 게시글이 없습니다. 첫 글을 기다리고 있습니다.",
+      loadfail:"불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",
+      count:"전체 {n}건　{p} / {t} 페이지", prev:"‹ 이전", next:"다음 ›",
+      no:"{n}번", edited:"（수정됨）", answered:"답변 완료", waiting:"답변 대기", rhead:"관리자 답변 ・ ",
+      edit:"수정", del:"삭제", cmtWrite:"댓글 쓰기（{n}）", rEdit:"답변 수정", rWrite:"답변 쓰기", rDel:"답변 삭제",
+      ph_nick:"닉네임（생략 가능）", ph_cmt:"댓글", ph_pw:"수정용 비밀번호（숫자 4자리까지·선택）", cmtBtn:"댓글 등록",
+      pwTitle:"수정용 비밀번호", ph_pw2:"비밀번호（숫자）", ok:"확인", close:"닫기", cancel:"취소", save:"저장",
+      editPost:"게시글 수정", editCmt:"댓글 수정", ph_nick2:"닉네임", ph_title:"제목", ph_body:"내용",
+      posted:"등록되었습니다. 감사합니다.",
+      admLogin:"관리자 로그인", ph_admpw:"관리자 비밀번호", login:"로그인", ph_reply:"관리자 답변",
+      confDel:"삭제하시겠습니까?（시트에는 기록이 남습니다）", confRDel:"답변을 삭제하시겠습니까?",
+      e_required:"제목과 내용을 입력해 주세요.", e_pw:"비밀번호는 숫자 4자리까지 입력해 주세요.",
+      e_nopw:"이 글은 비밀번호가 설정되어 있지 않아 수정할 수 없습니다.", e_wrong:"비밀번호가 틀렸습니다.",
+      e_locked:"시도 횟수가 너무 많습니다. 잠시 후 다시 시도해 주세요.", e_busy:"글이 몰리고 있습니다. 잠시 후 다시 시도해 주세요.",
+      e_notfound:"대상을 찾을 수 없습니다. 페이지를 새로고침해 주세요.", e_server:"오류가 발생했습니다. 잠시 후 다시 시도해 주세요.",
+      e_net:"통신에 실패했습니다. 네트워크를 확인해 주세요.",
+      cats:{"ご質問":"질문","ご要望":"요청","ご感想":"감상","その他":"기타"}
+    }
+  };
+
+(function(){
+  var cur = "ja", JA = {}, JAP = {};
+  var nodes = document.querySelectorAll("[data-i]"), pnodes = document.querySelectorAll("[data-ip]");
+  Array.prototype.forEach.call(nodes,function(n){ var k=n.getAttribute("data-i"); if(!(k in JA)) JA[k]=n.innerHTML; });
+  Array.prototype.forEach.call(pnodes,function(n){ JAP[n.getAttribute("data-ip")]=n.getAttribute("placeholder"); });
+  var metaJa = {desc:document.getElementById("metaDesc").content};
+  function t(key, v){
+    var s = (UI[cur][key] != null ? UI[cur][key] : UI.ja[key]) || "";
+    if(v) for(var k in v) s = s.replace("{"+k+"}", v[k]);
+    return s;
+  }
+  function catLabel(c){ return UI[cur].cats[c] || c; }
+  function contactBtns(){
+    var l=document.getElementById("lineBtn"), m=document.getElementById("mailBtn");
+    if(CONFIG.lineUrl){ l.href=CONFIG.lineUrl; l.removeAttribute("aria-disabled"); l.target="_blank"; l.rel="noopener"; l.textContent=t("line"); }
+    else l.textContent=t("lineWait");
+    if(CONFIG.email){ m.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent(t("subj")); m.removeAttribute("aria-disabled"); m.textContent=t("mail"); }
+    else m.textContent=t("mailWait");
+  }
+  function apply(lang, fromUser){
+    cur = (lang==="ko") ? "ko" : "ja";
+    document.documentElement.lang = cur;
+    Array.prototype.forEach.call(nodes,function(n){
+      var k=n.getAttribute("data-i"); n.innerHTML = (cur==="ko" && KO[k]!=null) ? KO[k] : JA[k];
+    });
+    Array.prototype.forEach.call(pnodes,function(n){
+      var k=n.getAttribute("data-ip"); n.placeholder = (cur==="ko" && KOP[k]!=null) ? KOP[k] : JAP[k];
+    });
+    document.title = t("title");
+    document.getElementById("metaDesc").content = (cur==="ja") ? metaJa.desc : t("desc");
+    Array.prototype.forEach.call(document.querySelectorAll(".lang button"),function(b){
+      var on = b.getAttribute("data-lang")===cur; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on?"true":"false");
+    });
+    contactBtns();
+    if(fromUser){ try{ localStorage.setItem("bsLang",cur); }catch(e){} }
+    document.dispatchEvent(new CustomEvent("langchange"));
+  }
+  window.I18N = { t:t, cat:catLabel, get lang(){ return cur; }, set:function(l){ apply(l,true); } };
+  Array.prototype.forEach.call(document.querySelectorAll(".lang button"),function(b){
+    b.addEventListener("click",function(){ apply(b.getAttribute("data-lang"),true); });
+  });
+  var init = "ja";
+  try{
+    var q = /[?&]lang=(ja|ko)/.exec(location.search);
+    init = q ? q[1] : (localStorage.getItem("bsLang") || "ja");
+  }catch(e){}
+  window.__i18nInit = init;
+})();
 </script>
 
 <script>
 (function(){
   var API = (typeof CONFIG !== "undefined" && CONFIG.boardApi) || "";
   var PAGE_SIZE = 10;
-  var state = { posts: [], page: 1, adminPw: "" };
+  var state = { posts: [], page: 1, adminPw: "", status: "" };
   var CATS = ["ご質問","ご要望","ご感想","その他"];
-  var MSG = {
-    required: "タイトルと内容を入力してください。",
-    pw: "パスワードは数字4桁までで入力してください。",
-    nopw: "この投稿はパスワードが設定されていないため、修正できません。",
-    wrong: "パスワードが違います。",
-    locked: "試行回数が多すぎます。しばらく時間をおいてからお試しください。",
-    busy: "投稿が集中しています。しばらくしてからお試しください。",
-    notfound: "対象が見つかりません。ページを更新してください。",
-    server: "エラーが発生しました。しばらくしてからお試しください。",
-    net: "通信に失敗しました。ネットワークをご確認ください。"
-  };
+  var t = I18N.t;
+  function setStatus(k){ state.status = k || ""; $("boardStatus").textContent = k ? t(k) : ""; }
   function $(id){ return document.getElementById(id); }
   function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
   function fmt(iso){
@@ -368,7 +515,7 @@
       .then(function(r){ return r.json(); })
       .catch(function(){ return {ok:false,error:"net"}; });
   }
-  function errText(r){ return MSG[r && r.error] || MSG.server; }
+  function errText(r){ var c=r && r.error; return (["required","pw","nopw","wrong","locked","busy","notfound","net"].indexOf(c)>=0) ? t("e_"+c) : t("e_server"); }
   function btn(text,cls,fn){ var b=el("button",cls,text); b.type="button"; b.addEventListener("click",fn); return b; }
   function field(tag,ph,max,type){ var f=el(tag); f.placeholder=ph; if(max) f.maxLength=max; if(type) f.type=type; return f; }
   function numeric(inp){
@@ -380,15 +527,15 @@
 
   /* ---------- 読み込み ---------- */
   function load(keepPage){
-    if(!API){ $("boardStatus").textContent="掲示板は現在準備中です。"; setFormEnabled(false); return; }
-    $("boardStatus").textContent="読み込み中…";
+    if(!API){ setStatus("bd_prep"); setFormEnabled(false); return; }
+    setStatus("loading");
     fetch(API+"?action=list").then(function(r){ return r.json(); }).then(function(res){
       if(!res.ok) throw new Error("x");
       state.posts = res.data;
       if(!keepPage) state.page = 1;
-      $("boardStatus").textContent = state.posts.length ? "" : "まだ投稿がありません。最初の投稿をお待ちしています。";
+      setStatus(state.posts.length ? "" : "empty");
       render();
-    }).catch(function(){ $("boardStatus").textContent="読み込みに失敗しました。しばらくしてからお試しください。"; });
+    }).catch(function(){ setStatus("loadfail"); });
   }
   function setFormEnabled(on){ var f=$("postForm"); for(var i=0;i<f.elements.length;i++) f.elements[i].disabled=!on; }
 
@@ -401,7 +548,7 @@
     var box = $("postList"); box.textContent = "";
     var start = (state.page - 1) * PAGE_SIZE;
     state.posts.slice(start, start + PAGE_SIZE).forEach(function(p){ box.appendChild(postNode(p)); });
-    $("boardCount").textContent = state.posts.length ? "全" + state.posts.length + "件　" + state.page + " / " + pages + " ページ" : "";
+    $("boardCount").textContent = state.posts.length ? t("count",{n:state.posts.length,p:state.page,t:pages}) : "";
     renderPager(pages);
     $("adminBar").hidden = !state.adminPw;
   }
@@ -417,29 +564,29 @@
       if(dis) b.disabled = true; else b.addEventListener("click", function(){ gotoPage(n); });
       box.appendChild(b);
     }
-    pb("‹ 前へ", state.page - 1, "", state.page === 1);
+    pb(t("prev"), state.page - 1, "", state.page === 1);
     var s = Math.max(1, state.page - 2), e = Math.min(pages, state.page + 2);
     if(s > 1){ pb("1", 1); if(s > 2) box.appendChild(el("span","dots","…")); }
     for(var i = s; i <= e; i++) pb(String(i), i, i === state.page ? "cur" : "");
     if(e < pages){ if(e < pages - 1) box.appendChild(el("span","dots","…")); pb(String(pages), pages); }
-    pb("次へ ›", state.page + 1, "", state.page === pages);
+    pb(t("next"), state.page + 1, "", state.page === pages);
   }
 
   function postNode(p){
     var card = el("article","post");
     var h = el("div","phead");
-    h.appendChild(el("span","no", p.no + "番"));
+    h.appendChild(el("span","no", t("no",{n:p.no})));
     h.appendChild(el("span",null,p.name));
-    h.appendChild(el("span",null, fmt(p.createdAt) + (p.updatedAt && p.updatedAt !== p.createdAt ? "（修正済み）" : "")));
-    h.appendChild(el("span","pill" + (p.reply ? "" : " wait"), p.reply ? "回答済み" : "回答待ち"));
-    h.appendChild(el("span","pill cat", p.category));
+    h.appendChild(el("span",null, fmt(p.createdAt) + (p.updatedAt && p.updatedAt !== p.createdAt ? t("edited") : "")));
+    h.appendChild(el("span","pill" + (p.reply ? "" : " wait"), p.reply ? t("answered") : t("waiting")));
+    h.appendChild(el("span","pill cat", I18N.cat(p.category)));
     card.appendChild(h);
     card.appendChild(el("div","ptitle",p.title));
     card.appendChild(el("div","pbody",p.body));
 
     if(p.reply){
       var r = el("div","reply");
-      r.appendChild(el("div","rhead","管理者の回答 ・ " + fmt(p.replyAt)));
+      r.appendChild(el("div","rhead",t("rhead") + fmt(p.replyAt)));
       r.appendChild(el("div","rbody",p.reply));
       card.appendChild(r);
     }
@@ -448,9 +595,9 @@
       var cm = el("div","cmts");
       p.comments.forEach(function(c){
         var n = el("div","cmt");
-        var m = el("div","cmeta", c.name + "　" + fmt(c.createdAt) + (c.updatedAt && c.updatedAt !== c.createdAt ? "（修正済み）" : ""));
-        if(c.hasPw) m.appendChild(btn("修正","mini sm",function(){ startEdit("comment",c); }));
-        if(state.adminPw) m.appendChild(btn("削除","mini sm del",function(){ adminDelete("comment",c.id); }));
+        var m = el("div","cmeta", c.name + "　" + fmt(c.createdAt) + (c.updatedAt && c.updatedAt !== c.createdAt ? t("edited") : ""));
+        if(c.hasPw) m.appendChild(btn(t("edit"),"mini sm",function(){ startEdit("comment",c); }));
+        if(state.adminPw) m.appendChild(btn(t("del"),"mini sm del",function(){ adminDelete("comment",c.id); }));
         n.appendChild(m);
         n.appendChild(el("div","cbody",c.body));
         cm.appendChild(n);
@@ -459,13 +606,13 @@
     }
 
     var act = el("div","actions");
-    if(p.hasPw) act.appendChild(btn("修正","mini",function(){ startEdit("post",p); }));
+    if(p.hasPw) act.appendChild(btn(t("edit"),"mini",function(){ startEdit("post",p); }));
     var form = commentForm(p.id); form.hidden = true;
-    act.appendChild(btn("コメントを書く（" + p.comments.length + "）","mini",function(){ form.hidden = !form.hidden; }));
+    act.appendChild(btn(t("cmtWrite",{n:p.comments.length}),"mini",function(){ form.hidden = !form.hidden; }));
     if(state.adminPw){
-      act.appendChild(btn(p.reply ? "回答を修正" : "回答を書く","mini",function(){ replyDialog(p); }));
-      if(p.reply) act.appendChild(btn("回答を削除","mini del",function(){ replyDelete(p); }));
-      act.appendChild(btn("削除","mini del",function(){ adminDelete("post",p.id); }));
+      act.appendChild(btn(p.reply ? t("rEdit") : t("rWrite"),"mini",function(){ replyDialog(p); }));
+      if(p.reply) act.appendChild(btn(t("rDel"),"mini del",function(){ replyDelete(p); }));
+      act.appendChild(btn(t("del"),"mini del",function(){ adminDelete("post",p.id); }));
     }
     card.appendChild(act);
     card.appendChild(form);
@@ -474,12 +621,12 @@
 
   function commentForm(postId){
     var f = el("div","cform");
-    var name = field("input","ニックネーム（省略可）",20);
-    var body = field("textarea","コメント",1000); body.rows = 3;
-    var pw = numeric(field("input","修正用パスワード（数字4桁まで・任意）",4,"password")); pw.autocomplete = "new-password";
+    var name = field("input",t("ph_nick"),20);
+    var body = field("textarea",t("ph_cmt"),1000); body.rows = 3;
+    var pw = numeric(field("input",t("ph_pw"),4,"password")); pw.autocomplete = "new-password";
     var hp = field("input","",50); hp.className = "hp"; hp.tabIndex = -1;
     var msg = el("p","err");
-    var go = btn("コメントする","btn main",function(){
+    var go = btn(t("cmtBtn"),"btn main",function(){
       msg.textContent = ""; go.disabled = true;
       call({action:"addComment",postId:postId,name:name.value,body:body.value,pw:pw.value,hp:hp.value}).then(function(r){
         go.disabled = false;
@@ -496,10 +643,10 @@
 
   function startEdit(type,item){
     dialog(function(d){
-      d.appendChild(el("h3",null,"修正用パスワード"));
-      var pw = numeric(field("input","パスワード（数字）",4,"password"));
+      d.appendChild(el("h3",null,t("pwTitle")));
+      var pw = numeric(field("input",t("ph_pw2"),4,"password"));
       var msg = el("p","err");
-      var ok = btn("確認","btn main",function(){
+      var ok = btn(t("ok"),"btn main",function(){
         msg.textContent = ""; ok.disabled = true;
         call({action:"verify",type:type,id:item.id,pw:pw.value}).then(function(r){
           ok.disabled = false;
@@ -507,22 +654,22 @@
           editForm(type,item.id,pw.value,r.data);
         });
       });
-      d.appendChild(pw); d.appendChild(ok); d.appendChild(btn("閉じる","mini",closeDlg)); d.appendChild(msg);
+      d.appendChild(pw); d.appendChild(ok); d.appendChild(btn(t("close"),"mini",closeDlg)); d.appendChild(msg);
     });
   }
   function editForm(type,id,pwVal,data){
     dialog(function(d){
-      d.appendChild(el("h3",null,type==="post" ? "投稿を修正" : "コメントを修正"));
-      var name = field("input","ニックネーム",20); name.value = data.name;
+      d.appendChild(el("h3",null,type==="post" ? t("editPost") : t("editCmt")));
+      var name = field("input",t("ph_nick2"),20); name.value = data.name;
       var title, cat;
       if(type === "post"){
         cat = el("select");
-        CATS.forEach(function(c){ var o=el("option",null,c); if(c===data.category) o.selected=true; cat.appendChild(o); });
-        title = field("input","タイトル",60); title.value = data.title;
+        CATS.forEach(function(c){ var o=el("option",null,I18N.cat(c)); o.value=c; if(c===data.category) o.selected=true; cat.appendChild(o); });
+        title = field("input",t("ph_title"),60); title.value = data.title;
       }
-      var body = field("textarea","内容", type==="post" ? 2000 : 1000); body.rows = 6; body.value = data.body;
+      var body = field("textarea",t("ph_body"), type==="post" ? 2000 : 1000); body.rows = 6; body.value = data.body;
       var msg = el("p","err");
-      var save = btn("保存","btn main",function(){
+      var save = btn(t("save"),"btn main",function(){
         msg.textContent = ""; save.disabled = true;
         var payload = type === "post"
           ? {action:"editPost",id:id,pw:pwVal,name:name.value,category:cat.value,title:title.value,body:body.value}
@@ -533,7 +680,7 @@
         });
       });
       d.appendChild(name); if(type==="post"){ d.appendChild(cat); d.appendChild(title); }
-      d.appendChild(body); d.appendChild(save); d.appendChild(btn("キャンセル","mini",closeDlg)); d.appendChild(msg);
+      d.appendChild(body); d.appendChild(save); d.appendChild(btn(t("cancel"),"mini",closeDlg)); d.appendChild(msg);
     });
   }
 
@@ -544,7 +691,7 @@
     call({action:"addPost",name:$("pfName").value,category:$("pfCat").value,title:$("pfTitle").value,
           body:$("pfBody").value,pw:$("pfPw").value,hp:$("pfHp").value}).then(function(r){
       b.disabled=false;
-      if(r.ok){ $("postForm").reset(); m.style.color="#1d5f86"; m.textContent="投稿しました。ありがとうございます。"; $("postBox").open=false; load(false); }
+      if(r.ok){ $("postForm").reset(); m.style.color="#1d5f86"; m.textContent=t("posted"); m.setAttribute("data-posted","1"); $("postBox").open=false; load(false); }
       else { m.style.color=""; m.textContent=errText(r); }
     });
   });
@@ -559,43 +706,43 @@
     ev.preventDefault();
     if(!API) return;
     dialog(function(d){
-      d.appendChild(el("h3",null,"管理者ログイン"));
-      var pw = field("input","管理者パスワード",100,"password");
+      d.appendChild(el("h3",null,t("admLogin")));
+      var pw = field("input",t("ph_admpw"),100,"password");
       var msg = el("p","err");
-      var ok = btn("ログイン","btn main",function(){
+      var ok = btn(t("login"),"btn main",function(){
         msg.textContent = ""; ok.disabled = true;
         call({action:"adminLogin",adminPw:pw.value}).then(function(r){
           ok.disabled = false;
           if(r.ok){ setAdmin(pw.value); closeDlg(); } else msg.textContent = errText(r);
         });
       });
-      d.appendChild(pw); d.appendChild(ok); d.appendChild(btn("閉じる","mini",closeDlg)); d.appendChild(msg);
+      d.appendChild(pw); d.appendChild(ok); d.appendChild(btn(t("close"),"mini",closeDlg)); d.appendChild(msg);
     });
   });
   $("adminOut").addEventListener("click",function(){ setAdmin(""); });
   function adminDelete(type,id){
-    if(!confirm("削除しますか？（シートには記録が残ります）")) return;
+    if(!confirm(t("confDel"))) return;
     call({action:"adminDelete",type:type,id:id,adminPw:state.adminPw}).then(function(r){
       if(r.ok) load(true); else alert(errText(r));
     });
   }
   function replyDialog(p){
     dialog(function(d){
-      d.appendChild(el("h3",null,p.reply ? "回答を修正" : "回答を書く"));
-      var ta = field("textarea","管理者としての回答",2000); ta.rows = 6; ta.value = p.reply || "";
+      d.appendChild(el("h3",null,p.reply ? t("rEdit") : t("rWrite")));
+      var ta = field("textarea",t("ph_reply"),2000); ta.rows = 6; ta.value = p.reply || "";
       var msg = el("p","err");
-      var save = btn("保存","btn main",function(){
+      var save = btn(t("save"),"btn main",function(){
         msg.textContent = ""; save.disabled = true;
         call({action:"adminReply",id:p.id,text:ta.value,adminPw:state.adminPw}).then(function(r){
           save.disabled = false;
           if(r.ok){ closeDlg(); load(true); } else msg.textContent = errText(r);
         });
       });
-      d.appendChild(ta); d.appendChild(save); d.appendChild(btn("キャンセル","mini",closeDlg)); d.appendChild(msg);
+      d.appendChild(ta); d.appendChild(save); d.appendChild(btn(t("cancel"),"mini",closeDlg)); d.appendChild(msg);
     });
   }
   function replyDelete(p){
-    if(!confirm("回答を削除しますか？")) return;
+    if(!confirm(t("confRDel"))) return;
     call({action:"adminReply",id:p.id,del:true,adminPw:state.adminPw}).then(function(r){
       if(r.ok) load(true); else alert(errText(r));
     });
@@ -606,6 +753,13 @@
     var saved = sessionStorage.getItem("bsAdmin");
     if(saved && API) call({action:"adminLogin",adminPw:saved}).then(function(r){ if(r.ok) setAdmin(saved); else setAdmin(""); });
   }catch(e){}
+  document.addEventListener("langchange",function(){
+    var d=$("dlg"); if(d.open) d.close();
+    $("pfMsg").textContent="";
+    setStatus(state.status);
+    render();
+  });
+  I18N.set.call(null, window.__i18nInit); 
   load(false);
 })();
 </script>
