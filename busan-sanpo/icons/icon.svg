@@ -4,17 +4,22 @@
       <stop offset="0" stop-color="#2b7fae"/>
       <stop offset="1" stop-color="#123f5a"/>
     </linearGradient>
-    <clipPath id="sky"><rect x="0" y="0" width="512" height="336"/></clipPath>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#sea)"/>
-  <!-- 朝日 -->
-  <g clip-path="url(#sky)">
-    <circle cx="256" cy="258" r="92" fill="#d2603f"/>
-  </g>
-  <!-- 波 -->
-  <g fill="none" stroke="#ffffff" stroke-width="24" stroke-linecap="round">
-    <path d="M84 338 Q127 304 170 338 T256 338 T342 338 T428 338" opacity="1"/>
-    <path d="M84 396 Q127 362 170 396 T256 396 T342 396 T428 396" opacity=".72"/>
-    <path d="M84 454 Q127 420 170 454 T256 454 T342 454 T428 454" opacity=".45"/>
+  <g transform="translate(0.0,0.0) scale(1.0)">
+    <!-- 광안대교풍 현수교 -->
+    <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M70 300 H442" stroke-width="16"/>
+      <path d="M176 120 V300 M336 120 V300" stroke-width="20"/>
+      <path d="M70 296 Q123 190 176 124 Q256 262 336 124 Q389 190 442 296" stroke-width="10"/>
+      <path d="M208 190 V300 M240 236 V300 M272 236 V300 M304 190 V300" stroke-width="5" opacity=".7"/>
+    </g>
+    <!-- 파도 -->
+    <g fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round">
+      <path d="M84 366 Q127 332 170 366 T256 366 T342 366 T428 366"/>
+      <path d="M84 424 Q127 390 170 424 T256 424 T342 424 T428 424" opacity=".6"/>
+    </g>
+    <!-- 불빛 -->
+    <circle cx="176" cy="112" r="9" fill="#f4c25b"/><circle cx="336" cy="112" r="9" fill="#f4c25b"/>
   </g>
 </svg>
