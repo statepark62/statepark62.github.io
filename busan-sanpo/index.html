@@ -280,9 +280,9 @@
       </div>
       <input id="pfTitle" maxlength="60" placeholder="タイトル" required>
       <textarea id="pfBody" maxlength="2000" rows="5" placeholder="内容" required></textarea>
-      <input id="pfPw" type="password" minlength="4" maxlength="30" placeholder="修正用パスワード（4〜30文字）" required autocomplete="new-password">
+      <input id="pfPw" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="修正用パスワード（数字4桁まで・任意）" autocomplete="new-password">
       <input id="pfHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="quiet">修正用パスワードは、あとで投稿を修正するときに必要です。忘れないようにしてください。</p>
+      <p class="quiet">修正用パスワード（数字4桁まで）は<b>任意</b>です。設定した場合のみ、あとで投稿を修正できます。忘れないようにしてください。</p>
       <button class="btn main" type="submit" id="pfBtn">投稿する</button>
       <p id="pfMsg" class="err" role="status"></p>
     </form>
@@ -345,9 +345,10 @@
   var CATS = ["ご質問","ご要望","ご感想","その他"];
   var MSG = {
     required: "タイトルと内容を入力してください。",
-    pw: "パスワードは4〜30文字で入力してください。",
+    pw: "パスワードは数字4桁までで入力してください。",
+    nopw: "この投稿はパスワードが設定されていないため、修正できません。",
     wrong: "パスワードが違います。",
-    locked: "試行回数が多すぎます。しばらくしてからお試しください。",
+    locked: "試行回数が多すぎます。しばらく時間をおいてからお試しください。",
     busy: "投稿が集中しています。しばらくしてからお試しください。",
     notfound: "対象が見つかりません。ページを更新してください。",
     server: "エラーが発生しました。しばらくしてからお試しください。",
@@ -370,6 +371,12 @@
   function errText(r){ return MSG[r && r.error] || MSG.server; }
   function btn(text,cls,fn){ var b=el("button",cls,text); b.type="button"; b.addEventListener("click",fn); return b; }
   function field(tag,ph,max,type){ var f=el(tag); f.placeholder=ph; if(max) f.maxLength=max; if(type) f.type=type; return f; }
+  function numeric(inp){
+    inp.setAttribute("inputmode","numeric"); inp.setAttribute("pattern","[0-9]*");
+    inp.addEventListener("input",function(){ inp.value = inp.value.replace(/\D/g,"").slice(0,4); });
+    return inp;
+  }
+  numeric($("pfPw"));
 
   /* ---------- 読み込み ---------- */
   function load(keepPage){
@@ -442,7 +449,7 @@
       p.comments.forEach(function(c){
         var n = el("div","cmt");
         var m = el("div","cmeta", c.name + "　" + fmt(c.createdAt) + (c.updatedAt && c.updatedAt !== c.createdAt ? "（修正済み）" : ""));
-        m.appendChild(btn("修正","mini sm",function(){ startEdit("comment",c); }));
+        if(c.hasPw) m.appendChild(btn("修正","mini sm",function(){ startEdit("comment",c); }));
         if(state.adminPw) m.appendChild(btn("削除","mini sm del",function(){ adminDelete("comment",c.id); }));
         n.appendChild(m);
         n.appendChild(el("div","cbody",c.body));
@@ -452,7 +459,7 @@
     }
 
     var act = el("div","actions");
-    act.appendChild(btn("修正","mini",function(){ startEdit("post",p); }));
+    if(p.hasPw) act.appendChild(btn("修正","mini",function(){ startEdit("post",p); }));
     var form = commentForm(p.id); form.hidden = true;
     act.appendChild(btn("コメントを書く（" + p.comments.length + "）","mini",function(){ form.hidden = !form.hidden; }));
     if(state.adminPw){
@@ -469,7 +476,7 @@
     var f = el("div","cform");
     var name = field("input","ニックネーム（省略可）",20);
     var body = field("textarea","コメント",1000); body.rows = 3;
-    var pw = field("input","修正用パスワード（4〜30文字）",30,"password"); pw.autocomplete = "new-password";
+    var pw = numeric(field("input","修正用パスワード（数字4桁まで・任意）",4,"password")); pw.autocomplete = "new-password";
     var hp = field("input","",50); hp.className = "hp"; hp.tabIndex = -1;
     var msg = el("p","err");
     var go = btn("コメントする","btn main",function(){
@@ -490,7 +497,7 @@
   function startEdit(type,item){
     dialog(function(d){
       d.appendChild(el("h3",null,"修正用パスワード"));
-      var pw = field("input","パスワード",30,"password");
+      var pw = numeric(field("input","パスワード（数字）",4,"password"));
       var msg = el("p","err");
       var ok = btn("確認","btn main",function(){
         msg.textContent = ""; ok.disabled = true;
