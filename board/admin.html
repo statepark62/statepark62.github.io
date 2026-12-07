@@ -37,6 +37,14 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
 .stats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .stat{background:var(--chip);border-radius:12px;padding:10px 18px;text-align:center}
 .stat b{display:block;font-size:26px;color:var(--pri-d)}
+.stat.click{cursor:pointer;border:1px solid transparent;transition:background .15s,border-color .15s}
+.stat.click:hover{border-color:var(--pri)}
+.stat.on{background:#fff;border-color:var(--pri)}
+#stuBox{margin:14px 0 4px;padding:14px 18px;border:1px solid #d5dbea;border-radius:12px;background:#fff}
+#stuBox .sh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.stu{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 22px}
+.stu div{display:flex;justify-content:space-between;gap:10px;padding:5px 2px;border-bottom:1px dashed #e3e8f4}
+.stu a{color:var(--pri);text-decoration:none;white-space:nowrap}
 .check{display:flex;gap:10px;align-items:center;margin-top:16px;font-weight:600}
 .check input{width:22px;height:22px}
 .hint{color:var(--sub);font-size:16.5px;margin-top:6px}
@@ -137,7 +145,8 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
     <div class="card t t-stat">
       <h2 data-ic="📊">현황</h2>
       <div class="stats" id="stats"></div>
-      <p class="hint" style="text-align:center">오늘 남은 메일 한도는 (받는 사람 수 + 1통)씩 줄어듭니다. 개인 Gmail은 하루 약 100통입니다.</p>
+      <div id="stuBox" class="hidden"></div>
+      <p class="hint" style="text-align:center">오늘 남은 메일 한도는 (받는 사람 수 + 1통)씩 줄어듭니다. 개인 Gmail은 하루 약 100통입니다. 과목 카드를 누르면 수강생 이름과 전화번호가 펼쳐집니다.</p>
     </div>
 
     <div class="card t t-post">
@@ -167,6 +176,7 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
       <div class="hint" style="text-align:center">달력에서 <b>빈 칸을 눌러 시작 시각</b>, 같은 날 <b>다른 칸을 눌러 끝 시각</b>을 정하면 상담 시간으로 추가됩니다. <b>초록색 칸을 누르면</b> 그 상담 시간을 삭제합니다. 모두 구글 캘린더 '상담가능'에 바로 반영됩니다.</div>
       <div class="wk-nav"><button class="ghost" id="wkPrev" type="button">‹ 이전 주</button><b id="wkLabel"></b><button class="ghost" id="wkToday" type="button">이번 주</button><button class="ghost" id="wkNext" type="button">다음 주 ›</button></div>
       <div id="wkErr" class="msg err"></div>
+      <div id="wkEmpty" class="hidden" style="text-align:center;margin:16px 0"></div>
       <div class="wk-scroll"><div id="wk" class="wkg"></div></div>
       <div id="wkBar" class="wk-bar hidden"></div>
       <div id="wkMsg" class="msg"></div>
@@ -194,7 +204,7 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
   </section>
 </div>
 
-<div class="hint" id="ver" style="text-align:center;margin:18px 0 28px;font-size:14px">화면 버전 2026-12-04 · 응답 제한 45초 · 달력 시트 저장 1시간</div>
+<div class="hint" id="ver" style="text-align:center;margin:18px 0 28px;font-size:14px">화면 버전 2026-12-07 · 응답 제한 45초 · 달력 시트 저장 1시간</div>
 
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbxsFf5DMwNEWFWORE0T-Zgn8Fzx_paQ1a0dZXYGCuwDeta3UFNK7myRB83m_9WUJNiHlA/exec';
@@ -248,7 +258,7 @@ const BUSY_TEXT = {
   commentPost: '댓글을 등록하는 중입니다', adminComment: '댓글을 등록하는 중입니다', adminCommentDelete: '댓글을 삭제하는 중입니다',
   adminWindowAdd: '상담 시간을 캘린더에 기록하는 중입니다', adminWindowDelete: '상담 시간을 삭제하는 중입니다', questionPost: '질문을 등록하는 중입니다', questionDelete: '질문을 삭제하는 중입니다',
   adminAnswer: '답변을 등록하는 중입니다', adminQuestionDelete: '질문을 삭제하는 중입니다', adminPost: '공지를 게시하는 중입니다',
-  adminDelete: '공지를 삭제하는 중입니다', adminNoticeEdit: '공지를 수정하는 중입니다', requestCode: '인증번호를 보내는 중입니다', verifyCode: '확인하는 중입니다', logout: '로그아웃하는 중입니다'
+  adminDelete: '공지를 삭제하는 중입니다', adminNoticeEdit: '공지를 수정하는 중입니다', adminStudents: '수강생 명단을 불러오는 중입니다', requestCode: '인증번호를 보내는 중입니다', verifyCode: '확인하는 중입니다', logout: '로그아웃하는 중입니다'
 };
 const BUSY_WRITE = Object.keys(BUSY_TEXT);
 let busyN = 0, busyTimer = null, busyHide = null, busySlow = null;
@@ -297,14 +307,43 @@ function updateHint() {
     ? '게시판에 "전체 공지"로 표시됩니다. '
     : '게시판에 "' + t + '" 표시가 붙습니다. ') + '이메일 수신 대상: ' + recipientCount() + '명';
 }
+/* ───── 현황 카드 → 수강생 이름·전화번호 ───── */
+const stuState = { course: '' };
+function statCard(num, label, course) {
+  const d = el('div', { class: 'stat click', role: 'button', tabindex: '0', title: '누르면 수강생 이름과 전화번호를 보여 줍니다', 'data-course': course }, el('b', { text: num }), document.createTextNode(label));
+  d.onclick = () => toggleStudents(course, d);
+  d.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleStudents(course, d); } };
+  return d;
+}
+async function toggleStudents(course, card) {
+  const box = $('#stuBox');
+  document.querySelectorAll('#stats .stat.on').forEach(x => x.classList.remove('on'));
+  if (stuState.course === course && !box.classList.contains('hidden')) { box.classList.add('hidden'); stuState.course = ''; return; }
+  stuState.course = course; card.classList.add('on');
+  box.classList.remove('hidden'); box.textContent = '불러오는 중...';
+  try {
+    const r = await api('adminStudents', { course });
+    if (stuState.course !== course) return;               // 그 사이 다른 카드를 눌렀으면 무시
+    box.textContent = '';
+    const close = el('button', { type: 'button', class: 'ghost sm', text: '닫기' });
+    close.onclick = () => { box.classList.add('hidden'); stuState.course = ''; card.classList.remove('on'); };
+    box.append(el('div', { class: 'sh' }, el('b', { text: (course === '전체' ? '전체' : course) + ' 수강생 ' + r.students.length + '명' }), close));
+    if (!r.hasPhone) box.append(el('div', { class: 'hint', text: '명단 시트에 "전화번호" 열이 없어 이름만 보여 드립니다.' }));
+    const g = el('div', { class: 'stu' });
+    r.students.forEach(x => g.append(el('div', {}, el('span', { text: x.name }),
+      x.phone ? el('a', { href: 'tel:' + x.phone.replace(/[^0-9+]/g, ''), text: x.phone }) : el('span', { class: 'hint', text: r.hasPhone ? '—' : '' }))));
+    box.append(g);
+  } catch (e) { box.textContent = e.message; }
+}
 function render() {
   const st = $('#stats'); st.textContent = '';
   st.append(
     el('div', { class: 'stat' }, el('b', { text: String(info.quota) }), document.createTextNode('오늘 남은 메일')),
     el('div', { class: 'stat' }, el('b', { text: info.semester ? info.semester + '학기' : '전체' }), document.createTextNode('대상 학기')),
-    el('div', { class: 'stat' }, el('b', { text: String(info.total) }), document.createTextNode('전체 수강생'))
+    statCard(String(info.total), '전체 수강생', '전체')
   );
-  info.courses.forEach(c => st.append(el('div', { class: 'stat' }, el('b', { text: String(c.count) }), document.createTextNode(c.name))));
+  info.courses.forEach(c => st.append(statCard(String(c.count), c.name, c.name)));
+  $('#stuBox').classList.add('hidden'); stuState.course = '';
 
   const pr = !!info.pushReady, pc = $('#sendPush');
   pc.disabled = !pr; if (!pr) pc.checked = false;
@@ -440,11 +479,20 @@ function renderConsult() {
 
   const pv = $('#previewList'); pv.textContent = '';
   $('#previewHint').textContent = c.preview.length ? '오늘부터 ' + c.ahead + '일 이내 · 신청이 들어온 칸과 교수님 일정이 있는 시간은 빠져 있습니다.' : (c.note || '');
-  c.preview.forEach(p => {
-    pv.append(el('div', { class: 'srow' },
-      el('span', { class: 't', text: dayLabel(p.date) }),
-      el('span', { class: 'who', text: p.count ? p.ranges : (p.blocked ? '상담 없음 (공휴일·종일 일정)' : '상담 없음 (모두 다른 일정 또는 신청됨)') })));
+  const mondayOf = d => shiftDate(d, -((new Date(d + 'T12:00:00Z').getUTCDay() + 6) % 7));
+  const byWeek = {};
+  c.preview.forEach(p => (byWeek[mondayOf(p.date)] = byWeek[mondayOf(p.date)] || []).push(p));
+  let shown = 0;
+  Object.keys(byWeek).sort().forEach(k => {
+    if (!byWeek[k].some(p => p.count)) return;            // 상담 가능한 시간이 하나도 없는 주는 표시하지 않음
+    byWeek[k].forEach(p => {
+      shown++;
+      pv.append(el('div', { class: 'srow' },
+        el('span', { class: 't', text: dayLabel(p.date) }),
+        el('span', { class: 'who', text: p.count ? p.ranges : (p.blocked ? '상담 없음 (공휴일·종일 일정)' : '상담 없음 (모두 다른 일정 또는 신청됨)') })));
+    });
   });
+  if (c.preview.length && !shown) pv.append(el('div', { class: 'hint', style: 'text-align:center', text: '앞으로 상담 가능한 시간이 있는 주가 없습니다.' }));
 }
 
 /* ───── 질문 게시판 ───── */
@@ -465,6 +513,22 @@ function shiftDate(d, n) { const t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t.
 function renderWeek() {
   const d = wk.data, g = $('#wk'); g.textContent = '';
   $('#wkLabel').textContent = mdText(d.days[0].date) + ' ~ ' + mdText(d.days[6].date);
+  // 그 주에 상담 시간도 신청도 하나도 없으면 달력을 접어 둡니다. (시간을 추가하려면 "달력 펼치기")
+  const emptyWeek = !d.error && !d.days.some(x => x.windows.length || x.bookings.length);
+  const fold = emptyWeek && wk.openWeek !== wk.monday;
+  $('#wk').closest('.wk-scroll').classList.toggle('hidden', fold);
+  document.querySelector('.wk-legend').classList.toggle('hidden', fold);
+  const we = $('#wkEmpty'); we.textContent = '';
+  we.classList.toggle('hidden', !fold);
+  if (fold) {
+    we.append(el('div', { class: 'hint', text: '이 주에는 상담 일정이 없습니다.' }));
+    if (d.editable) {
+      const ob = el('button', { type: 'button', class: 'ghost sm', style: 'margin-top:8px', text: '달력 펼치기 (상담 시간 추가)' });
+      ob.onclick = () => { wk.openWeek = wk.monday; renderWeek(); };
+      we.append(ob);
+    }
+    return;
+  }
   let lo = 480, hi = 1140;
   d.days.forEach(x => [].concat(x.windows, x.bookings, x.busy).forEach(e => { lo = Math.min(lo, Math.floor(e.s / 60) * 60); hi = Math.max(hi, Math.ceil(e.e / 60) * 60); }));
   wk.lo = lo; const rows = (hi - lo) / wk.STEP;
