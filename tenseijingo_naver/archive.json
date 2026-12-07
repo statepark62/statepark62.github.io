@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-08",
+    "no": 154,
+    "topic_ja": "<ruby>教員<rt>きょういん</rt></ruby><ruby>倫理<rt>りんり</rt></ruby>の<ruby>崩壊<rt>ほうかい</rt></ruby>",
+    "topic_ko": "교원 윤리의 붕괴",
+    "url": "https://www.asahi.com/articles/DA3S16603589.html?iref=pc_rensai_long_61_article",
+    "memo": "주제어: ‘직업 윤리’, ‘집단 심리’, ‘법과 책임’ — 사건 보도의 틀을 넘어 공동체 윤리와 책임의 연쇄를 추적하므로 세 주제에 배치하기 좋다.",
+    "pattern": "Vます＋<ruby>合<rt>あ</rt></ruby>う"
+  },
+  {
     "date": "2026-12-07",
     "no": 153,
     "topic_ja": "<ruby>駅<rt>えき</rt></ruby>ホームの<ruby>不安<rt>ふあん</rt></ruby>",

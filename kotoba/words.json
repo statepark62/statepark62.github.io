@@ -15841,5 +15841,55 @@
   "example": "事故の後、不安が一気に押し寄せてきた。",
   "exampleReading": "じこのあとふあんがいっきにおしよせてきた",
   "exampleMeaning": "사고 후 불안이 한꺼번에 밀려왔다."
+ },
+ {
+  "id": "tj735",
+  "word": "断罪",
+  "reading": "だんざい",
+  "meaning": "단죄, 규탄",
+  "level": "N1",
+  "example": "裁判所は被告の行為を断罪した。",
+  "exampleReading": "さいばんしょはひこくのこういをだんざいした。",
+  "exampleMeaning": "법원은 피고의 행위를 단죄했다."
+ },
+ {
+  "id": "tj736",
+  "word": "倫理観",
+  "reading": "りんりかん",
+  "meaning": "윤리관",
+  "level": "N2",
+  "example": "公務員には高い倫理観が求められる。",
+  "exampleReading": "こうむいんにはたかいりんりかんがもとめられる。",
+  "exampleMeaning": "공무원에게는 높은 윤리관이 요구된다."
+ },
+ {
+  "id": "tj737",
+  "word": "促す",
+  "reading": "うながす",
+  "meaning": "촉구하다, 부추기다",
+  "level": "N2",
+  "example": "上司は部下に報告を促した。",
+  "exampleReading": "じょうしはぶかにほうこくをうながした.",
+  "exampleMeaning": "상사는 부하에게 보고를 촉구했다."
+ },
+ {
+  "id": "tj738",
+  "word": "称賛",
+  "reading": "しょうさん",
+  "meaning": "칭찬, 찬양",
+  "level": "N2",
+  "example": "選手の努力は観客から称賛を集めた。",
+  "exampleReading": "せんしゅのどりょくはかんきゃくからしょうさんをあつめた。",
+  "exampleMeaning": "선수의 노력은 관객의 칭찬을 모았다."
+ },
+ {
+  "id": "tj739",
+  "word": "正当化",
+  "reading": "せいとうか",
+  "meaning": "정당화",
+  "level": "N2",
+  "example": "彼は失敗を環境のせいにして正当化した。",
+  "exampleReading": "かれはしっぱいをかんきょうのせいにしてせいとうかした。",
+  "exampleMeaning": "그는 실패를 환경 탓으로 돌려 정당화했다."
  }
 ]
