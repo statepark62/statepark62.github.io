@@ -181,7 +181,6 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
       <div id="wkBar" class="wk-bar hidden"></div>
       <div id="wkMsg" class="msg"></div>
       <div class="wk-legend"><span><i style="background:rgba(11,122,59,.22);border-color:#0b7a3b"></i>열어 둔 상담 시간(누르면 삭제)</span><span><i style="background:#fdf0d5;border-color:#b45309"></i>신청됨(확인 대기)</span><span><i style="background:#e8eefc;border-color:#2a5bd7"></i>신청됨(확인함 ✔)</span><span><i style="background:rgba(90,101,120,.3);border-color:#8b95a8"></i>교수님 다른 일정</span></div>
-      <div class="hint" id="wHint" style="text-align:center"></div>
       <div id="bookList" style="margin-top:10px"></div>
       <h3 style="margin:26px 0 4px;text-align:center;font-size:21px">앞으로 상담 가능한 시간 (학생에게 보이는 시간)</h3>
       <div class="hint" id="previewHint" style="text-align:center"></div>
@@ -443,7 +442,6 @@ function renderConsult() {
   say('#consultWarn', c.warnings.concat(c.calendarError ? [c.calendarError] : []).join('\n'), 'err');
   $('#consultWarn').style.whiteSpace = 'pre-wrap';
 
-  $('#wHint').textContent = '달력 한 칸이 1시간입니다. 칸을 눌러 시작, 다른 칸을 눌러 끝을 정하면 1시간 단위로 상담 시간이 만들어집니다. 구글 캘린더 내용은 로그인 속도를 위해 시트의 \'달력저장\' 탭에 최대 1시간 저장해 둡니다. 구글 캘린더에서 직접 고쳤다면 오른쪽 위 🔄 새로고침을 눌러 주세요. 추가한 시간은 \'상담가능\' 캘린더에 기록됩니다.';
   const list = $('#bookList'); list.textContent = '';
   const today = todayStr();
   const items = c.bookings.filter(s => s.date >= today);   // 지난 상담은 시트에만 남김
