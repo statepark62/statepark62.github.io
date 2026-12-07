@@ -77,6 +77,12 @@
   .lang button{font:inherit;font-size:15px;padding:2px 12px;border:1px solid var(--sea);border-radius:999px;background:#fff;color:var(--sea);cursor:pointer;line-height:1.5}
   .lang button.on{background:var(--sea);color:#fff;font-weight:700}
   html[lang="ko"] body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans JP",system-ui,sans-serif}
+  .pcard{max-width:860px;margin:0 auto;display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .pcard .ptext{flex:1 1 380px;min-width:0}
+  .pcard .pqr{flex:0 0 210px;width:210px;max-width:100%;text-align:center}
+  .pcard .pqr svg{width:170px;height:170px;display:block;margin:0 auto 8px;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .pcard .pqr .qcap{font-size:15px;line-height:1.5;color:var(--sub);margin:0 0 10px;white-space:normal;overflow-wrap:anywhere}
+  .pcard .pqr a.btn{font-size:16px;padding:8px 16px;display:inline-block;white-space:normal}
   /* ===== 掲示板 ===== */
   .formcard{max-width:900px;margin:12px auto;padding:12px 20px;text-align:center}
   input,select,textarea{width:100%;font:inherit;font-size:18px;padding:10px 12px;margin:6px 0;border:1px solid #c4cfd8;border-radius:10px;background:#fff;color:var(--ink);text-align:left}
@@ -108,6 +114,8 @@
   .formcard>summary{cursor:pointer;font-weight:700;color:var(--sea-d);font-size:19px;list-style:none;text-align:center}
   .formcard>summary::-webkit-details-marker{display:none}
   .formcard[open]>summary{margin-bottom:8px}
+  .adminrow{text-align:right;max-width:860px;margin:6px auto 0}
+  .adminrow[hidden]{display:none}
   .adminbar{background:#fdecea;border:1px solid #e6a9a3;color:#7a1a14;border-radius:12px;padding:10px 16px;margin:14px auto;max-width:860px;font-size:17.5px}
   .pager{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:18px 0 6px}
   .pager button{font:inherit;font-size:17px;min-width:44px;padding:6px 14px;background:#fff;color:var(--sea-d);border:1px solid #c4cfd8;border-radius:10px;cursor:pointer}
@@ -259,10 +267,17 @@
 <section id="profile">
   <h2 data-i="h_profile">プロフィール</h2>
   <p class="subtitle" data-i="s_profile">パク・サンテ（朴相泰）</p>
-  <div class="card" style="max-width:860px;margin:0 auto">
+  <div class="card pcard">
+    <div class="ptext">
     <p data-i="p_profile">国立公州大学校 師範大学 物理教育科 教授。<br>
     かつて東京工業大学で研究に従事し、2024〜2025年には奈良女子大学で交換教授を務めました。<br>
     日本で暮らした経験から、日韓の「橋渡し」になれる歴史案内を目指しています。</p>
+    </div>
+    <div class="pqr">
+      <svg role="img" aria-label="QR" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" class="segno"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#000" d="M2 2.5h7m2 0h4m5 0h1m3 0h7m-29 1h1m5 0h1m2 0h4m5 0h3m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h3m1 0h4m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h2m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m4 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h3m1 0h4m2 0h3m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m1 0h1m1 0h1m2 0h3m1 0h1m-20 1h1m2 0h1m1 0h1m1 0h3m1 0h4m1 0h1m1 0h3m1 0h2m1 0h1m-27 1h2m1 0h1m3 0h4m2 0h3m2 0h1m1 0h5m1 0h3m-27 1h1m1 0h1m1 0h1m2 0h2m2 0h1m2 0h3m2 0h1m4 0h1m1 0h1m-28 1h3m1 0h1m2 0h3m3 0h1m2 0h1m1 0h1m1 0h1m1 0h2m2 0h2m-28 1h1m1 0h1m1 0h3m3 0h1m2 0h4m1 0h1m3 0h1m4 0h1m-27 1h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h1m1 0h3m-29 1h1m2 0h1m2 0h2m5 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m-26 1h3m1 0h1m5 0h1m1 0h5m1 0h3m1 0h1m-26 1h1m4 0h2m2 0h1m3 0h3m1 0h5m6 0h1m-29 1h2m2 0h2m2 0h2m2 0h2m2 0h1m1 0h1m3 0h5m1 0h1m-26 1h5m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m-27 1h1m1 0h2m2 0h2m2 0h1m4 0h2m1 0h1m6 0h1m-28 1h2m1 0h2m1 0h3m2 0h3m1 0h3m1 0h7m1 0h2m-21 1h1m1 0h2m2 0h4m2 0h1m3 0h1m1 0h1m1 0h1m-29 1h7m2 0h1m1 0h2m1 0h2m2 0h3m1 0h1m1 0h1m3 0h1m-29 1h1m5 0h1m2 0h2m1 0h9m3 0h2m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h1m4 0h2m3 0h7m-25 1h1m1 0h3m1 0h1m2 0h3m6 0h1m4 0h1m3 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h3m1 0h3m4 0h3m-29 1h1m5 0h1m1 0h2m4 0h4m1 0h3m1 0h1m1 0h1m1 0h2m-29 1h7m3 0h3m1 0h1m2 0h1m2 0h1m3 0h2m1 0h1"/></svg>
+      <p class="qcap" data-i="qr_cap">QRコードから、さらに詳しいプロフィールをご覧いただけます。</p>
+      <a class="btn main" href="https://statepark62.github.io/" target="_blank" rel="noopener" data-i="qr_btn">詳しいプロフィールを見る</a>
+    </div>
   </div>
 </section>
 
@@ -271,6 +286,8 @@
   <h2 data-i="h_board">掲示板</h2>
   <p class="subtitle" data-i="s_board">ご意見・ご質問・ご要望をお寄せください。</p>
   <div class="note" data-i="note_board">この掲示板の内容は、<b>どなたでも読めます</b>。<br>個人的なご相談や、個人情報（電話番号・住所・メールアドレスなど）を含むご連絡は、掲示板ではなく<a href="#contact">LINEまたはメール</a>でお送りください（管理者のみが確認します）。<br>投稿は管理者が確認し、不適切な内容は削除することがあります。</div>
+
+  <p class="adminrow"><button id="adminBtn" class="mini" type="button" data-i="adm_btn">🔒 管理者モード</button></p>
 
   <div id="adminBar" class="adminbar" hidden><span data-i="adm_msg">管理者モードです。投稿・コメントを削除できます。</span>
     <button id="adminOut" class="mini" type="button" data-i="adm_end">終了</button></div>
@@ -325,7 +342,7 @@
 <script>
   /* ===== 公開前に、ここだけ書き換えてください ===== */
   var CONFIG = {
-    lineUrl: "",   /* 例: "https://lin.ee/xxxxxxx"  (LINE公式アカウントの友だち追加URL) */
+    lineUrl: "https://line.me/ti/p/xsY3amCYjq",   /* 例: "https://lin.ee/xxxxxxx"  (LINE公式アカウントの友だち追加URL) */
     email:   "",   /* 例: "name@example.com" */
     boardApi: "https://script.google.com/macros/s/AKfycby04ecFLZhpe_hf_7-gza8PUOr5cLoTDT32XQo3ffDlLS__nMiOGozm9bPE_TTF17RKFA/exec"   /* Apps Script ウェブアプリのURL（…/exec） */
   };
@@ -378,6 +395,7 @@
     h_board:"게시판",
     s_board:"의견·질문·요청을 남겨 주세요.",
     note_board:"이 게시판의 내용은 <b>누구나 읽을 수 있습니다</b>.<br>개인적인 상담이나 개인정보（전화번호·주소·이메일 주소 등）가 포함된 연락은 게시판이 아닌 <a href=\"#contact\">LINE 또는 이메일</a>로 보내 주세요（관리자만 확인합니다）.<br>게시글은 관리자가 확인하며, 부적절한 내용은 삭제될 수 있습니다.",
+    adm_btn:"🔒 관리자 모드",
     adm_msg:"관리자 모드입니다. 게시글·댓글을 삭제할 수 있습니다.", adm_end:"종료",
     box_sum:"＋ 새 글 쓰기",
     cat1:"질문", cat2:"요청", cat3:"감상", cat4:"기타",
@@ -389,6 +407,7 @@
     ct_note:"답변까지 시간이 걸릴 수 있습니다.<br>보내 주신 내용은 문의 대응 외의 용도로는 사용하지 않습니다.",
     f_adm:"관리자",
     f_p2:"본 사이트는 역사·문화 정보 제공을 목적으로 하며, 투어 판매·유료 가이드는 하지 않습니다.",
+    qr_cap:"QR 코드로 더 자세한 프로필을 보실 수 있습니다.", qr_btn:"자세한 프로필 보기",
     f_p3:"게재 정보는 변경될 수 있습니다. 방문 전에 각 시설의 공식 정보를 확인해 주세요."
   };
   var KOP = {
@@ -551,6 +570,7 @@
     $("boardCount").textContent = state.posts.length ? t("count",{n:state.posts.length,p:state.page,t:pages}) : "";
     renderPager(pages);
     $("adminBar").hidden = !state.adminPw;
+    $("adminBtn").parentNode.hidden = !!state.adminPw;
   }
   function gotoPage(n){
     state.page = n; render();
@@ -702,8 +722,8 @@
     try{ if(pw) sessionStorage.setItem("bsAdmin",pw); else sessionStorage.removeItem("bsAdmin"); }catch(e){}
     render();
   }
-  $("adminLink").addEventListener("click",function(ev){
-    ev.preventDefault();
+  function openLogin(ev){
+    if(ev) ev.preventDefault();
     if(!API) return;
     dialog(function(d){
       d.appendChild(el("h3",null,t("admLogin")));
@@ -718,7 +738,9 @@
       });
       d.appendChild(pw); d.appendChild(ok); d.appendChild(btn(t("close"),"mini",closeDlg)); d.appendChild(msg);
     });
-  });
+  }
+  $("adminLink").addEventListener("click",openLogin);
+  $("adminBtn").addEventListener("click",openLogin);
   $("adminOut").addEventListener("click",function(){ setAdmin(""); });
   function adminDelete(type,id){
     if(!confirm(t("confDel"))) return;
