@@ -65,9 +65,12 @@
   .detail li{margin:6px 0}
   table{margin:16px 0;border-collapse:collapse;width:100%;font-size:18px}
   th,td{border:1px solid var(--line);padding:10px 14px;background:#fff}
-  th{background:var(--soft);white-space:nowrap;text-align:left}
+  th{background:var(--soft);text-align:left;width:15em;vertical-align:top}
+  @media(max-width:700px){th{width:auto}}
   .note{background:#fff7e3;border:1px solid #e8cf88;border-radius:12px;padding:14px 18px;font-size:17.5px;margin:22px 0}
   .quiet{font-size:17px;color:var(--sub)}
+  .mailrow{margin:12px 0 0}
+  .mailrow a{color:var(--sea)}
   .contact-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 20px;margin-top:18px}
   footer{margin-top:70px;background:var(--sea-d);color:#dbe8f0;padding:34px max(20px,calc((100% - 1140px)/2));font-size:16.5px}
   footer a{color:#fff}
@@ -82,15 +85,14 @@
   .pcard .ptext div{line-height:1.95;overflow-wrap:break-word}
   html[lang="ko"] .pcard .ptext div{word-break:keep-all}
   .nw{white-space:nowrap}
-  .pcard .pqr{flex:0 0 240px;width:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px 24px;border-left:1px solid var(--line)}
-  .pcard .pqr svg{width:170px;height:170px;display:block;margin:0 auto 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
-  .pcard .pqr .qcap{font-size:15px;line-height:1.5;color:var(--sub);margin:0 0 10px}
-  .pcard .pqr a.btn{font-size:16px;padding:8px 22px;display:inline-block;white-space:nowrap}
+  .pcard .pqr{flex:0 0 170px;width:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:4px 0 4px 24px;border-left:1px solid var(--line);text-decoration:none;color:var(--sea-d)}
+  .pcard .pqr svg{width:112px;height:112px;display:block;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .pcard .pqr .qlab{font-size:15px;color:var(--sea)}
+  .pcard .pqr:hover .qlab{text-decoration:underline}
   @media (max-width:720px){
     .pcard{flex-direction:column;align-items:center;padding:22px 14px}
     .pcard .ptext{padding:0 4px 18px;text-align:left}
-    .pcard .pqr{flex:0 0 auto;width:100%;border-left:0;border-top:1px solid var(--line);padding:20px 0 0;align-items:flex-start;text-align:left}
-    .pcard .pqr svg{margin-left:0}
+    .pcard .pqr{flex:0 0 auto;width:100%;border-left:0;border-top:1px solid var(--line);padding:18px 0 0;align-items:flex-start}
   }
   /* ===== 掲示板 ===== */
   .formcard{margin:12px 0;padding:12px 20px;text-align:left}
@@ -256,12 +258,17 @@
 <!-- 最新情報 -->
 <section id="news">
   <h2 data-i="h_news">最新情報</h2>
-  <p class="subtitle" data-i="s_news">歴史散歩に合わせて訪れたい行事のご案内です。</p>
+  <p class="subtitle" data-i="s_news">釜山・慶南でこれから開かれる、歴史散歩とあわせて訪れたい行事のご案内です。</p>
   <table>
-    <tr><th data-i="nw1h">朝鮮通信使祭り</th><td data-i="nw1d">毎年春に釜山で開催。2026年は4月24日〜26日（北港親水公園・朝鮮通信使歴史館・光復路一帯）</td></tr>
-    <tr><th data-i="nw2h">行列再現</th><td data-i="nw2d">2026年は6月27日（土）17:30、光復路（歩行者専用）で開催</td></tr>
+    <tr><th data-i="nw1h">海雲台光祭り（第13回）</th><td data-i="nw1d">2026年11月28日〜2027年1月10日（釜山・海雲台海水浴場、九南路一帯／18:00〜23:00点灯／無料）</td></tr>
+    <tr><th data-i="nw2h">光復路 冬の光ツリー祭り</th><td data-i="nw2d">2026年12月4日〜2027年1月31日（釜山・中区 光復路一帯／無料）</td></tr>
+    <tr><th data-i="nw3h">温泉川光祭り（第4回）</th><td data-i="nw3d">2026年12月18日〜2027年2月10日（釜山・東莱区 温泉川、地下鉄東莱駅4番出口付近）</td></tr>
+    <tr><th data-i="nw4h">日の出行事（宜寧・釜岩）</th><td data-i="nw4d">毎年1月1日に開催（慶南・宜寧 釜岩〈ソッパウィ〉。餅スープの振る舞いなど）</td></tr>
+    <tr><th data-i="nw5h">海雲台北極熊祭り（第40回）</th><td data-i="nw5d">2027年1月16日（前夜祭）・17日（本行事）（釜山・海雲台海水浴場）</td></tr>
+    <tr><th data-i="nw6h">鎮海軍港祭（昌原）</th><td data-i="nw6d">2027年3月下旬〜4月上旬ごろ（日程は未発表。2026年は3月27日〜4月5日）</td></tr>
+    <tr><th data-i="nw7h">朝鮮通信使祭り</th><td data-i="nw7d">2027年春に釜山で開催予定（日程は未発表。2026年は4月24日〜26日）</td></tr>
   </table>
-  <p class="quiet" data-i="nw_note">開催日は毎年変わります。最新の日程は、釜山広域市の公式案内をご確認ください。</p>
+  <p class="quiet" data-i="nw_note">日程・内容は変更されることがあります。「未発表」の行事は、決まりしだい更新します。最新情報は各主催者の公式案内をご確認ください。</p>
 </section>
 
 <!-- アクセス -->
@@ -280,11 +287,10 @@
     <div class="ptext">
     <div data-i="p_profile">国立公州大学校 師範大学 物理教育科 教授。<br>かつて東京工業大学で研究に従事し、<span class="nw">2024〜2025年</span>には奈良女子大学で交換教授を務めました。<br>日本で暮らした経験から、日韓の「橋渡し」になれる歴史案内を目指しています。</div>
     </div>
-    <div class="pqr">
-      <svg role="img" aria-label="QR" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" class="segno"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#000" d="M2 2.5h7m2 0h4m5 0h1m3 0h7m-29 1h1m5 0h1m2 0h4m5 0h3m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h3m1 0h4m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h2m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m4 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h3m1 0h4m2 0h3m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m1 0h1m1 0h1m2 0h3m1 0h1m-20 1h1m2 0h1m1 0h1m1 0h3m1 0h4m1 0h1m1 0h3m1 0h2m1 0h1m-27 1h2m1 0h1m3 0h4m2 0h3m2 0h1m1 0h5m1 0h3m-27 1h1m1 0h1m1 0h1m2 0h2m2 0h1m2 0h3m2 0h1m4 0h1m1 0h1m-28 1h3m1 0h1m2 0h3m3 0h1m2 0h1m1 0h1m1 0h1m1 0h2m2 0h2m-28 1h1m1 0h1m1 0h3m3 0h1m2 0h4m1 0h1m3 0h1m4 0h1m-27 1h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h1m1 0h3m-29 1h1m2 0h1m2 0h2m5 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m-26 1h3m1 0h1m5 0h1m1 0h5m1 0h3m1 0h1m-26 1h1m4 0h2m2 0h1m3 0h3m1 0h5m6 0h1m-29 1h2m2 0h2m2 0h2m2 0h2m2 0h1m1 0h1m3 0h5m1 0h1m-26 1h5m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m-27 1h1m1 0h2m2 0h2m2 0h1m4 0h2m1 0h1m6 0h1m-28 1h2m1 0h2m1 0h3m2 0h3m1 0h3m1 0h7m1 0h2m-21 1h1m1 0h2m2 0h4m2 0h1m3 0h1m1 0h1m1 0h1m-29 1h7m2 0h1m1 0h2m1 0h2m2 0h3m1 0h1m1 0h1m3 0h1m-29 1h1m5 0h1m2 0h2m1 0h9m3 0h2m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h1m4 0h2m3 0h7m-25 1h1m1 0h3m1 0h1m2 0h3m6 0h1m4 0h1m3 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h3m1 0h3m4 0h3m-29 1h1m5 0h1m1 0h2m4 0h4m1 0h3m1 0h1m1 0h1m1 0h2m-29 1h7m3 0h3m1 0h1m2 0h1m2 0h1m3 0h2m1 0h1"/></svg>
-      <p class="qcap" data-i="qr_cap">QRで詳しいプロフィールへ</p>
-      <a class="btn main" href="https://statepark62.github.io/" target="_blank" rel="noopener" data-i="qr_btn">詳しく見る</a>
-    </div>
+    <a class="pqr" href="https://statepark62.github.io/" target="_blank" rel="noopener" aria-label="詳しいプロフィール / 자세한 프로필">
+      <svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" class="segno"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#000" d="M2 2.5h7m2 0h4m5 0h1m3 0h7m-29 1h1m5 0h1m2 0h4m5 0h3m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h3m1 0h4m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h2m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m4 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h3m1 0h4m2 0h3m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m1 0h1m1 0h1m2 0h3m1 0h1m-20 1h1m2 0h1m1 0h1m1 0h3m1 0h4m1 0h1m1 0h3m1 0h2m1 0h1m-27 1h2m1 0h1m3 0h4m2 0h3m2 0h1m1 0h5m1 0h3m-27 1h1m1 0h1m1 0h1m2 0h2m2 0h1m2 0h3m2 0h1m4 0h1m1 0h1m-28 1h3m1 0h1m2 0h3m3 0h1m2 0h1m1 0h1m1 0h1m1 0h2m2 0h2m-28 1h1m1 0h1m1 0h3m3 0h1m2 0h4m1 0h1m3 0h1m4 0h1m-27 1h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h1m1 0h3m-29 1h1m2 0h1m2 0h2m5 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m-26 1h3m1 0h1m5 0h1m1 0h5m1 0h3m1 0h1m-26 1h1m4 0h2m2 0h1m3 0h3m1 0h5m6 0h1m-29 1h2m2 0h2m2 0h2m2 0h2m2 0h1m1 0h1m3 0h5m1 0h1m-26 1h5m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m-27 1h1m1 0h2m2 0h2m2 0h1m4 0h2m1 0h1m6 0h1m-28 1h2m1 0h2m1 0h3m2 0h3m1 0h3m1 0h7m1 0h2m-21 1h1m1 0h2m2 0h4m2 0h1m3 0h1m1 0h1m1 0h1m-29 1h7m2 0h1m1 0h2m1 0h2m2 0h3m1 0h1m1 0h1m3 0h1m-29 1h1m5 0h1m2 0h2m1 0h9m3 0h2m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h1m4 0h2m3 0h7m-25 1h1m1 0h3m1 0h1m2 0h3m6 0h1m4 0h1m3 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h3m1 0h3m4 0h3m-29 1h1m5 0h1m1 0h2m4 0h4m1 0h3m1 0h1m1 0h1m1 0h2m-29 1h7m3 0h3m1 0h1m2 0h1m2 0h1m3 0h2m1 0h1"/></svg>
+      <span class="qlab" data-i="qr_btn">詳細 ↗</span>
+    </a>
   </div>
 </section>
 
@@ -332,7 +338,7 @@
   <p data-i="p_contact">こちらの内容は<b>公開されず</b>、管理者のみが確認します。<br>みなさまと共有できるご意見・ご要望は、<a href="#board">掲示板</a>をご利用ください。</p>
   <div class="contact-box">
     <a id="lineBtn" class="btn line" href="#" aria-disabled="true">LINEで相談する</a>
-    <a id="mailBtn" class="btn main" href="#" aria-disabled="true">メールで問い合わせる</a>
+    <p class="mailrow"><span data-i="ml_lab">メール：</span><a id="mailLink" href="#"></a></p>
     <p class="quiet" style="margin-top:14px" data-i="ct_note">お返事までお時間をいただく場合があります。<br>
     いただいた内容は、お問い合わせへの対応以外には使用しません。</p>
   </div>
@@ -350,7 +356,7 @@
   /* ===== 公開前に、ここだけ書き換えてください ===== */
   var CONFIG = {
     lineUrl: "https://line.me/ti/p/xsY3amCYjq",   /* 例: "https://lin.ee/xxxxxxx"  (LINE公式アカウントの友だち追加URL) */
-    email:   "",   /* 例: "name@example.com" */
+    email:   "statepark62@gmail.com",   /* 例: "name@example.com" */
     boardApi: "https://script.google.com/macros/s/AKfycby04ecFLZhpe_hf_7-gza8PUOr5cLoTDT32XQo3ffDlLS__nMiOGozm9bPE_TTF17RKFA/exec"   /* Apps Script ウェブアプリのURL（…/exec） */
   };
   /* ============================================== */
@@ -388,10 +394,15 @@
     c3t:"후쿠오카에서 부산으로, 배로 가다", c3p:"고속선으로 약 3시간. 역사 산책의 시작법.",
     soon:"근간 공개",
     h_news:"최신 소식",
-    s_news:"역사 산책과 함께 찾아가 볼 만한 행사 안내입니다.",
-    nw1h:"조선통신사 축제", nw1d:"매년 봄 부산에서 개최. 2026년은 4월 24일~26일（북항친수공원·조선통신사역사관·광복로 일대）",
-    nw2h:"행렬 재현", nw2d:"2026년은 6월 27일（토）17:30, 광복로（보행자 전용）에서 개최",
-    nw_note:"개최일은 매년 달라집니다. 최신 일정은 부산광역시 공식 안내를 확인해 주세요.",
+    s_news:"부산·경남에서 앞으로 열리는, 역사 산책과 함께 찾아가 볼 만한 행사 안내입니다.",
+    nw1h:"해운대 빛축제（제13회）", nw1d:"2026년 11월 28일~2027년 1월 10일（부산 해운대해수욕장·구남로 일원／18:00~23:00 점등／무료）",
+    nw2h:"광복로 겨울빛 트리축제", nw2d:"2026년 12월 4일~2027년 1월 31일（부산 중구 광복로 일원／무료）",
+    nw3h:"온천천 빛축제（제4회）", nw3d:"2026년 12월 18일~2027년 2월 10일（부산 동래구 온천천, 도시철도 동래역 4번 출구 인근）",
+    nw4h:"의령 솥바위 해맞이", nw4d:"매년 1월 1일 개최（경남 의령 솥바위. 떡국 나눔 등）",
+    nw5h:"해운대 북극곰축제（제40회）", nw5d:"2027년 1월 16일（전야제）·17일（본행사）（부산 해운대해수욕장）",
+    nw6h:"진해군항제（창원）", nw6d:"2027년 3월 하순~4월 상순경（일정 미발표. 2026년은 3월 27일~4월 5일）",
+    nw7h:"조선통신사 축제", nw7d:"2027년 봄 부산 개최 예정（일정 미발표. 2026년은 4월 24일~26일）",
+    nw_note:"일정·내용은 변경될 수 있습니다. ‘미발표’ 행사는 확정되는 대로 갱신합니다. 최신 정보는 각 주최 측의 공식 안내를 확인해 주세요.",
     h_access:"찾아오는 길",
     s_access:"일본에서 부산으로",
     p_access:"후쿠오카에서 고속선으로 약 3시간. 도쿄·오사카에서는 비행기로 1~2시간 정도입니다.",
@@ -411,10 +422,11 @@
     h_contact:"문의",
     s_contact:"개인적인 상담·질문은 LINE 또는 이메일로 직접 보내 주세요.",
     p_contact:"이 내용은 <b>공개되지 않으며</b> 관리자만 확인합니다.<br>여러분과 공유할 수 있는 의견·요청은 <a href=\"#board\">게시판</a>을 이용해 주세요.",
+    ml_lab:"이메일：",
     ct_note:"답변까지 시간이 걸릴 수 있습니다.<br>보내 주신 내용은 문의 대응 외의 용도로는 사용하지 않습니다.",
     f_adm:"관리자",
     f_p2:"본 사이트는 역사·문화 정보 제공을 목적으로 하며, 투어 판매·유료 가이드는 하지 않습니다.",
-    qr_cap:"QR로 자세한 프로필 보기", qr_btn:"자세히 보기",
+    qr_btn:"자세히 ↗",
     f_p3:"게재 정보는 변경될 수 있습니다. 방문 전에 각 시설의 공식 정보를 확인해 주세요."
   };
   var KOP = {
@@ -482,11 +494,11 @@
   }
   function catLabel(c){ return UI[cur].cats[c] || c; }
   function contactBtns(){
-    var l=document.getElementById("lineBtn"), m=document.getElementById("mailBtn");
+    var l=document.getElementById("lineBtn"), m=document.getElementById("mailLink"), row=m.parentNode;
     if(CONFIG.lineUrl){ l.href=CONFIG.lineUrl; l.removeAttribute("aria-disabled"); l.target="_blank"; l.rel="noopener"; l.textContent=t("line"); }
-    else l.textContent=t("lineWait");
-    if(CONFIG.email){ m.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent(t("subj")); m.removeAttribute("aria-disabled"); m.textContent=t("mail"); }
-    else m.textContent=t("mailWait");
+    else { l.textContent=t("lineWait"); }
+    if(CONFIG.email){ m.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent(t("subj")); m.textContent=CONFIG.email; row.hidden=false; }
+    else row.hidden=true;
   }
   function apply(lang, fromUser){
     cur = (lang==="ko") ? "ko" : "ja";
