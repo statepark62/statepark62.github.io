@@ -50,6 +50,10 @@
     text-decoration:none;font-weight:700;font-size:18px;border:2px solid #fff;cursor:pointer}
   .btn.ghost{background:transparent;color:#fff}
   .btn.main{background:var(--sea);color:#fff;border-color:var(--sea)}
+  .btn.busy{opacity:.75;cursor:progress}
+  .btn.busy::before{content:"";display:inline-block;width:.9em;height:.9em;margin-right:.55em;vertical-align:-.12em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:bsSpin .8s linear infinite}
+  @keyframes bsSpin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.btn.busy::before{animation:none;border-right-color:currentColor}}
   .btn.line{background:#06c755;border-color:#06c755;color:#fff}
   .btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
   /* sections */
@@ -77,6 +81,12 @@
   th{background:var(--soft);text-align:left;width:15em;vertical-align:top}
   @media(max-width:700px){th{width:auto}}
   .note{background:#fff7e3;border:1px solid #e8cf88;border-radius:12px;padding:14px 18px;font-size:17.5px;margin:22px 0}
+  .car-dots[hidden],.car-btn[hidden]{display:none}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}
+  .chip{font:inherit;font-size:16.5px;border:1px solid var(--line);background:#fff;color:var(--sea-d);border-radius:999px;padding:5px 16px;cursor:pointer}
+  .chip:hover{border-color:var(--sea)}
+  .chip[aria-pressed="true"]{background:var(--sea);color:#fff;border-color:var(--sea)}
+  .chip:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
   .fcard.more-hidden{display:none}
   .flist{display:grid;gap:12px;margin:16px 0 6px}
   .fcard{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 8px rgba(20,60,90,.05)}
@@ -240,8 +250,9 @@
 <!-- コース -->
 <section id="courses">
   <h2 data-i="h_courses">散歩コース</h2>
-  <p class="subtitle" data-i="s_courses">テーマ別に3つのコースをご用意しました。</p>
+  <p class="subtitle" data-i="s_courses">テーマ別のコースをご用意しました。カテゴリーで絞り込めます。</p>
 
+  <div class="chips" id="courseCats" role="group"></div>
   <div class="car" id="courseCar" role="region" aria-roledescription="carousel" aria-label="散歩コース" tabindex="0">
     <div class="car-stage" id="courseStage"></div>
     <div class="car-ctrl">
@@ -251,7 +262,7 @@
       <button type="button" class="car-btn car-pause" id="coursePause" aria-label="自動切替の一時停止">❚❚</button>
     </div>
   </div>
-  <p class="quiet" style="margin-top:22px" data-i="p_combo">3つのコースは、福岡からの2泊3日の旅にも組み合わせられます。</p>
+  <p class="quiet" style="margin-top:22px" data-i="p_combo">コースは、福岡からの2泊3日の旅にも組み合わせられます。</p>
 </section>
 
 <!-- 読みもの -->
@@ -356,6 +367,7 @@
 <footer>
   <p>© <span id="yr"></span> <span data-i="brand">釜山歴史さんぽ</span>　<a href="#" id="adminLink" style="font-size:14px;opacity:.7" data-i="f_adm">管理者</a></p>
   <p data-i="f_p2">当サイトは歴史・文化情報の提供を目的としており、ツアーの販売・有償ガイドは行っておりません。</p>
+  <p class="quiet" style="color:#b7cbd8" data-i="f_p4">アクセス状況を把握するため、閲覧日時・端末・言語・国の目安を匿名で記録しています。IPアドレスや氏名など個人を特定できる情報は保存しません。</p>
   <p class="quiet" style="color:#b7cbd8" data-i="f_p3">掲載情報は変更される場合があります。訪問前に各施設の公式情報をご確認ください。</p>
 </footer>
 
@@ -382,8 +394,8 @@
     p_about:"조선시대 부산에는 일본인이 살며 교역하던 ‘왜관’이 있었고, 부산에서 일본으로 조선통신사가 출발했습니다.<br>한편으로는 전쟁의 최전선이 된 역사도 남아 있습니다.<br>이 사이트에서는 부산에 남은 한일 교류의 역사를 <b>일본어로, 사실에 근거하여</b> 소개합니다.",
     note_site:"본 사이트는 역사·문화 정보 제공을 목적으로 합니다. 투어 판매나 유료 가이드는 하지 않습니다.",
     h_courses:"산책 코스",
-    s_courses:"테마별로 3개의 코스를 준비했습니다.",
-    p_combo:"3개의 코스는 후쿠오카에서 출발하는 2박 3일 여행에도 조합할 수 있습니다.",
+    s_courses:"테마별 코스를 준비했습니다. 카테고리로 골라볼 수 있습니다.",
+    p_combo:"코스는 후쿠오카에서 출발하는 2박 3일 여행에도 조합할 수 있습니다.",
     h_columns:"읽을거리",
     s_columns:"걷기 전에 읽어 두면 좋은 짧은 칼럼입니다.",
     h_news:"최신 소식",
@@ -413,6 +425,7 @@
     f_adm:"관리자",
     f_p2:"본 사이트는 역사·문화 정보 제공을 목적으로 하며, 투어 판매·유료 가이드는 하지 않습니다.",
     qr_btn:"자세히 ↗",
+    f_p4:"접속 현황을 파악하기 위해 접속 일시·기기·언어·국가(추정)를 익명으로 기록합니다. IP 주소나 이름 등 개인을 식별할 수 있는 정보는 저장하지 않습니다.",
     f_p3:"게재 정보는 변경될 수 있습니다. 방문 전에 각 시설의 공식 정보를 확인해 주세요."
   };
   var KOP = {
@@ -432,7 +445,7 @@
       ph_nick:"ニックネーム（省略可）", ph_cmt:"コメント", ph_pw:"修正用パスワード（数字4桁まで・任意）", cmtBtn:"コメントする",
       pwTitle:"修正用パスワード", ph_pw2:"パスワード（数字）", ok:"確認", close:"閉じる", cancel:"キャンセル", save:"保存",
       editPost:"投稿を修正", editCmt:"コメントを修正", ph_nick2:"ニックネーム", ph_title:"タイトル", ph_body:"内容",
-      posted:"投稿しました。ありがとうございます。",
+      posted:"投稿しました。ありがとうございます。", posting:"投稿中…",
       admLogin:"管理者ログイン", ph_admpw:"管理者パスワード", login:"ログイン", ph_reply:"管理者としての回答",
       confDel:"削除しますか？（シートには記録が残ります）", confRDel:"回答を削除しますか？",
       e_required:"タイトルと内容を入力してください。", e_pw:"パスワードは数字4桁までで入力してください。",
@@ -459,7 +472,7 @@
       ph_nick:"닉네임（생략 가능）", ph_cmt:"댓글", ph_pw:"수정용 비밀번호（숫자 4자리까지·선택）", cmtBtn:"댓글 등록",
       pwTitle:"수정용 비밀번호", ph_pw2:"비밀번호（숫자）", ok:"확인", close:"닫기", cancel:"취소", save:"저장",
       editPost:"게시글 수정", editCmt:"댓글 수정", ph_nick2:"닉네임", ph_title:"제목", ph_body:"내용",
-      posted:"등록되었습니다. 감사합니다.",
+      posted:"등록되었습니다. 감사합니다.", posting:"등록 중…",
       admLogin:"관리자 로그인", ph_admpw:"관리자 비밀번호", login:"로그인", ph_reply:"관리자 답변",
       confDel:"삭제하시겠습니까?（시트에는 기록이 남습니다）", confRDel:"답변을 삭제하시겠습니까?",
       e_required:"제목과 내용을 입력해 주세요.", e_pw:"비밀번호는 숫자 4자리까지 입력해 주세요.",
@@ -587,8 +600,16 @@ var COLUMNS = [
 <script>
 /* ===== 散歩コース：回転カード ===== */
 /* 新しいコースは COURSES に1件追加するだけで増えます。ja / ko を両方書いてください。 */
+var COURSE_CATS = [
+  { k:"all",     ja:"すべて",           ko:"전체" },
+  { k:"history", ja:"歴史・日韓交流",   ko:"역사·한일 교류" },
+  { k:"sea",     ja:"海と景色",         ko:"바다와 풍경" },
+  { k:"temple",  ja:"寺と山",           ko:"절과 산" },
+  { k:"market",  ja:"市場・港まち",     ko:"시장·항구 마을" }
+];
 var COURSES = [
   {
+    cat:   "history",
     tag:   { ja:"コースA", ko:"코스 A" },
     title: { ja:"倭館をたどる", ko:"왜관을 따라서" },
     meta:  { ja:"約3〜4時間 ／ 開港前後の日韓交流", ko:"약 3~4시간 ／ 개항 전후의 한일 교류" },
@@ -603,6 +624,7 @@ var COURSES = [
                  "용두산공원 일대에서는 일본인 거주로 달라진 지형을 확인할 수 있습니다."] }
   },
   {
+    cat:   "history",
     tag:   { ja:"コースB", ko:"코스 B" },
     title: { ja:"朝鮮通信使の足跡", ko:"조선통신사의 발자취" },
     meta:  { ja:"半日〜1日 ／ 平和をつないだ使節", ko:"반나절~하루 ／ 평화를 이은 사절" },
@@ -623,6 +645,7 @@ var COURSES = [
                   note:"※2026년 9월 기준 정보입니다. 방문 전에 공식 정보를 확인해 주세요." } }
   },
   {
+    cat:   "history",
     tag:   { ja:"コースC", ko:"코스 C" },
     title: { ja:"戦争から平和へ", ko:"전쟁에서 평화로" },
     meta:  { ja:"半日 ／ 壬辰倭乱と東莱", ko:"반나절 ／ 임진왜란과 동래" },
@@ -635,6 +658,138 @@ var COURSES = [
              ko:["한국에서는 ‘임진왜란’, 일본에서는 ‘분로쿠의 역(文禄の役)’이라고 부르는 전쟁입니다. 호칭과 서술 방식의 차이도 함께 다룹니다.",
                  "어느 한쪽을 심판하기보다 현지에 남은 사실과 기억을 조용히 바라봅니다.",
                  "코스 B의 조선통신사와 함께 걸으면 ‘전쟁에서 평화로’의 흐름이 이어집니다."] }
+  },
+  {
+    cat:   "history",
+    tag:   { ja:"コースD", ko:"코스 D" },
+    title: { ja:"水営城と二十五義勇", ko:"수영성과 25의용" },
+    meta:  { ja:"約2〜3時間 ／ 水軍の城と市民の抵抗", ko:"약 2~3시간 ／ 수군의 성과 시민의 항전" },
+    intro: { ja:"釜山の東、水営区に残る「慶尚左水営」の城跡。壬辰倭乱のとき、水軍と住民が抵抗を続けたと伝わる場所をたどります。",
+             ko:"부산 동쪽 수영구에 남은 ‘경상좌수영’ 성터. 임진왜란 때 수군과 주민이 항전을 이어갔다고 전해지는 곳을 따라갑니다." },
+    route: { ja:"水営史跡公園 → 二十五義勇壇 → 安龍福の祠 → 広安里ビーチ", ko:"수영사적공원 → 25의용단 → 안용복 사당 → 광안리 해변" },
+    points:{ ja:["慶尚左水営は、朝鮮が東南の海を守るために置いた水軍の本営でした。公園一帯が、その城跡にあたります。",
+                 "壬辰倭乱のとき、水軍と城の住民あわせて25人が城門の外の「誓いの岩」に集まり、7年にわたりゲリラ戦で抵抗を続けたと伝わります。",
+                 "戦後17年ほどたった1609年、東莱府使が25人の事績を調べて顕彰しました。現在は釜山広域市の記念物（第12号）で、毎年、追悼の祭礼が行われています。",
+                 "公園には、17世紀に日本との交渉にかかわった漁民・安龍福（アン・ヨンボク）を祀る祠もあります。"],
+             ko:["경상좌수영은 조선이 동남쪽 바다를 지키기 위해 둔 수군의 본영이었습니다. 공원 일대가 그 성터에 해당합니다.",
+                 "임진왜란 때 수군과 성의 주민 25명이 성문 밖 ‘선서바위’에 모여 7년 동안 유격전으로 항전했다고 전해집니다.",
+                 "전쟁이 끝난 지 17년쯤 지난 1609년, 동래부사가 25인의 행적을 찾아 기렸습니다. 지금은 부산광역시 기념물 제12호이며, 해마다 추모 제례가 열립니다.",
+                 "공원에는 17세기에 일본과의 교섭에 관여한 어부 안용복을 모신 사당도 있습니다."] },
+    src:   { ja:"参考：韓国学中央研究院『韓国民族文化大百科事典』（25義勇壇）、韓国観光公社の公開情報",
+             ko:"참고：한국학중앙연구원 『한국민족문화대백과사전』（25의용단）, 한국관광공사 공개 정보" }
+  },
+  {
+    cat:   "sea",
+    tag:   { ja:"コースE", ko:"코스 E" },
+    title: { ja:"冬柏島から月迎えの丘へ", ko:"동백섬에서 달맞이고개로" },
+    meta:  { ja:"約3〜4時間 ／ 海辺の遊歩道", ko:"약 3~4시간 ／ 해안 산책로" },
+    intro: { ja:"海に突き出た冬柏島（トンベクソム）をひと回りし、海雲台のビーチをはさんで、月の名所・タルマジ峠（月迎えの丘）へ。ゆっくり景色を楽しむコースです。",
+             ko:"바다로 뻗은 동백섬을 한 바퀴 돌고, 해운대 해변을 지나 달맞이 명소 달맞이고개로. 천천히 풍경을 즐기는 코스입니다." },
+    route: { ja:"海雲台駅 → 冬柏島 → ヌリマルAPECハウス → 海雲台ビーチ → 尾浦 → ムンタンロード → 海月亭", ko:"해운대역 → 동백섬 → 누리마루 APEC하우스 → 해운대 해변 → 미포 → 문탠로드 → 해월정" },
+    points:{ ja:["冬柏島は、長い年月の堆積で陸続きになった島です。新羅の学者・崔致遠（チェ・チウォン）ゆかりの石刻（海雲台刻字）や銅像、詩碑があります。",
+                 "2005年11月、島の先端にあるヌリマルAPECハウスでAPEC首脳会議が開かれました。現在は無料で見学できます。",
+                 "尾浦からタルマジ峠へ。松林の遊歩道「ムンタンロード」（月光浴の道）は全体で約2.5km、1〜2時間ほどです。",
+                 "タルマジ峠は海雲台からソンジョンへ向かう約8kmの曲がり道で、満月の月の出の名所・海月亭（ヘウォルジョン）があります。かつて「大韓八景」にも数えられました。"],
+             ko:["동백섬은 오랜 세월의 퇴적으로 육지와 이어진 섬입니다. 신라의 학자 최치원과 인연이 깊은 석각(해운대 각자)과 동상, 시비가 있습니다.",
+                 "2005년 11월, 섬 끝의 누리마루 APEC하우스에서 APEC 정상회의가 열렸습니다. 지금은 무료로 관람할 수 있습니다.",
+                 "미포에서 달맞이고개로. 솔숲 산책로 ‘문탠로드’(달빛을 즐기는 길)는 전체 약 2.5km, 1~2시간 정도 걸립니다.",
+                 "달맞이고개는 해운대에서 송정으로 이어지는 약 8km의 굽잇길로, 보름달 달맞이 명소인 해월정이 있습니다. 한때 ‘대한팔경’에도 꼽혔습니다."] },
+    info:  { ja:{ title:"ヌリマルAPECハウス",
+                  lines:["9:00〜18:00（入館は17:00まで）／ 毎月第1月曜休館 ／ 無料"],
+                  note:"※2026年9月の報道に基づきます。訪問前に公式情報をご確認ください。" },
+             ko:{ title:"누리마루 APEC하우스",
+                  lines:["9:00~18:00（입장은 17:00까지）／ 매월 첫째 주 월요일 휴관 ／ 무료"],
+                  note:"※2026년 9월 보도 기준입니다. 방문 전에 공식 정보를 확인해 주세요." } },
+    src:   { ja:"参考：韓国観光公社、釜山広域市（ヌリマルAPECハウス）、海雲台区の公開情報",
+             ko:"참고：한국관광공사, 부산광역시(누리마루 APEC하우스), 해운대구 공개 정보" }
+  },
+  {
+    cat:   "sea",
+    tag:   { ja:"コースF", ko:"코스 F" },
+    title: { ja:"広安里と広安大橋の夜景", ko:"광안리와 광안대교 야경" },
+    meta:  { ja:"約1〜2時間（夕方〜夜） ／ 海辺の夜景", ko:"약 1~2시간（저녁~밤） ／ 해변 야경" },
+    intro: { ja:"広安里ビーチから、海に浮かぶ広安大橋を眺める夕べのコース。夜は、ドローンの光が橋の空を彩ります。",
+             ko:"광안리 해변에서 바다 위 광안대교를 바라보는 저녁 코스. 밤에는 드론의 빛이 다리 위 하늘을 수놓습니다." },
+    route: { ja:"広安里ビーチ → 浜辺の展望ポイント → 夜のドローンライトショー", ko:"광안리 해변 → 해변 전망 포인트 → 밤의 드론 라이트쇼" },
+    points:{ ja:["広安大橋は2003年1月に開通した、全長約7.42kmの二層式の海上橋で、愛称は「ダイヤモンドブリッジ」です。",
+                 "自動車専用道路のため、歩いて渡ることはできません。ビーチや海沿いの道から眺めます。",
+                 "夜は「広安里 M ドローンライトショー」が人気です。公開情報では毎週土曜の夜2回、約12分（冬季は19時・21時）。天候などで変更されることがあり、実施期間は年ごとに変わります。",
+                 "昼は、近くの水営史跡公園（コースD）とあわせて歩くのもおすすめです。"],
+             ko:["광안대교는 2003년 1월에 개통한 총길이 약 7.42km의 2층 해상교량으로, 애칭은 ‘다이아몬드 브리지’입니다.",
+                 "자동차 전용도로라서 걸어서 건널 수는 없습니다. 해변이나 해안길에서 바라봅니다.",
+                 "밤에는 ‘광안리 M 드론 라이트쇼’가 인기입니다. 공개 정보에 따르면 매주 토요일 밤 2회, 약 12분(겨울철은 19시·21시)입니다. 날씨 등으로 바뀔 수 있고, 운영 기간은 해마다 달라집니다.",
+                 "낮에는 가까운 수영사적공원(코스 D)과 함께 걸어도 좋습니다."] },
+    src:   { ja:"参考：釜山広域市「広安大橋10年」資料、韓国観光公社の公開情報（ドローンライトショー）",
+             ko:"참고：부산광역시 「광안대교 10년」 자료, 한국관광공사 공개 정보(드론 라이트쇼)" }
+  },
+  {
+    cat:   "temple",
+    tag:   { ja:"コースG", ko:"코스 G" },
+    title: { ja:"梵魚寺と金井山城", ko:"범어사와 금정산성" },
+    meta:  { ja:"半日〜1日 ／ 山寺と山城（山道あり）", ko:"반나절~하루 ／ 산사와 산성(산길 포함)" },
+    intro: { ja:"釜山の北、金井山の麓にある古刹・梵魚寺と、山の尾根をめぐる山城。かつての東莱を守った「山の備え」をたどります。",
+             ko:"부산 북쪽 금정산 자락의 고찰 범어사와 산 능선을 두른 산성. 옛 동래를 지킨 ‘산의 방비’를 따라갑니다." },
+    route: { ja:"梵魚寺 → 金井山の登山道 → 金井山城 → 山城マウル（山城村）", ko:"범어사 → 금정산 등산로 → 금정산성 → 산성마을" },
+    points:{ ja:["梵魚寺は678年、新羅の僧・義湘（ウィサン）が創建したと伝わる名刹で、「華厳十刹」の一つです。倭寇を鎮める「裨補寺刹」としても重んじられました。",
+                 "豊臣秀吉軍の侵攻（壬辰倭乱）でほぼ焼失し、1613年に再建されました。大雄殿は国の宝物に指定されています。",
+                 "金井山城は国の史跡（第215号）で、国内最大規模の山城です。1703年に築かれ、東莱府使が守備を担ったと伝わり、「東莱山城」とも呼ばれます。",
+                 "全長は約18.8km。尾根から洛東江の河口と東莱一帯を見渡せる要衝です。山道なので、体力や天候に合わせて、寺だけ・山城の一部だけでも楽しめます。"],
+             ko:["범어사는 678년 신라의 승려 의상이 창건했다고 전해지는 명찰로, ‘화엄십찰’의 하나입니다. 왜구를 누르는 ‘비보사찰’로도 중요하게 여겨졌습니다.",
+                 "임진왜란 때 거의 불타 없어졌다가 1613년에 중창되었습니다. 대웅전은 국가 보물로 지정되어 있습니다.",
+                 "금정산성은 국가 사적(제215호)이며 국내 최대 규모의 산성입니다. 1703년에 쌓았고 동래부사가 수비를 맡았다고 전하며, ‘동래산성’이라고도 부릅니다.",
+                 "전체 길이는 약 18.8km. 능선에서 낙동강 하구와 동래 일대가 내려다보이는 요충지입니다. 산길이므로 체력과 날씨에 맞게 절만, 또는 산성 일부만 다녀와도 좋습니다."] },
+    info:  { ja:{ title:"梵魚寺",
+                  lines:["釜山広域市金井区 梵魚寺路250","8:00〜17:00 ／ 年中無休"],
+                  note:"※公開情報（韓国観光公社）に基づきます。訪問前に公式情報をご確認ください。" },
+             ko:{ title:"범어사",
+                  lines:["부산광역시 금정구 범어사로 250","8:00~17:00 ／ 연중무휴"],
+                  note:"※공개 정보(한국관광공사) 기준입니다. 방문 전에 공식 정보를 확인해 주세요." } },
+    src:   { ja:"参考：『韓国民族文化大百科事典』（金井山城・梵魚寺）、韓国観光公社・釜山日報の公開情報",
+             ko:"참고：『한국민족문화대백과사전』（금정산성·범어사）, 한국관광공사·부산일보 공개 정보" }
+  },
+  {
+    cat:   "market",
+    tag:   { ja:"コースH", ko:"코스 H" },
+    title: { ja:"チャガルチ市場とくらしの歴史", ko:"자갈치시장과 삶의 역사" },
+    meta:  { ja:"約1〜2時間 ／ 港まちの魚市場", ko:"약 1~2시간 ／ 항구 마을의 수산시장" },
+    intro: { ja:"釜山を代表する魚市場。にぎわいの背景には、港の発展と、朝鮮戦争のときに身を寄せた人びとの暮らしがあります。",
+             ko:"부산을 대표하는 수산시장. 활기의 배경에는 항구의 발전과, 한국전쟁 때 피란 온 사람들의 삶이 있습니다." },
+    route: { ja:"南浦洞 → チャガルチ市場（海岸通り） → 新東亜水産市場", ko:"남포동 → 자갈치시장(해안로) → 신동아수산시장" },
+    points:{ ja:["地名の由来には、「砂利（チャガル）の浜」説と、魚の名「チャガルチ」説の二つがあります。",
+                 "韓国観光公社の説明によると、1889年に日本人が設立した釜山水産会社をきっかけに魚市場が発展し、のちに南港周辺の小さな商人たちが集まって、現在のチャガルチ市場になりました。",
+                 "朝鮮戦争（1950〜53年）のとき、避難してきた人びとが海辺で小さな商いを始め、市場の暮らしを支えました。",
+                 "名物は、コムジャンオ（ぬたうなぎ）の焼き物。海沿いの店や市場内の食堂で味わえます（値段は店で確認を）。"],
+             ko:["지명 유래로는 ‘자갈 해안’ 설과 어종 이름 ‘자갈치’ 설이 있습니다.",
+                 "한국관광공사 설명에 따르면, 1889년 일본인이 세운 부산수산주식회사를 계기로 어시장이 발전했고, 이후 남항 주변의 영세 상인들이 모여 지금의 자갈치시장을 이루었습니다.",
+                 "한국전쟁(1950~53년) 때 피란 온 사람들이 바닷가에서 작은 장사를 시작하며 시장의 삶을 이끌었습니다.",
+                 "명물은 곰장어구이. 해안가 가게와 시장 안 식당에서 맛볼 수 있습니다(가격은 가게에서 확인)."] },
+    info:  { ja:{ title:"チャガルチ市場",
+                  lines:["釜山広域市中区 チャガルチ海岸路52","5:00〜22:00（店ごとに異なります）／ 第1・第3火曜休みの案内あり"],
+                  note:"※公開情報（韓国観光公社）に基づきます。休業日は店によって違うため、ご確認ください。" },
+             ko:{ title:"자갈치시장",
+                  lines:["부산광역시 중구 자갈치해안로 52","5:00~22:00（가게마다 다릅니다）／ 첫째·셋째 화요일 휴무 안내가 있음"],
+                  note:"※공개 정보(한국관광공사) 기준입니다. 휴무일은 가게마다 다르니 확인해 주세요." } },
+    src:   { ja:"参考：韓国観光公社（チャガルチ市場）、KNN・中央日報の報道",
+             ko:"참고：한국관광공사(자갈치시장), KNN·중앙일보 보도" }
+  },
+  {
+    cat:   "market",
+    tag:   { ja:"コースI", ko:"코스 I" },
+    title: { ja:"影島、港と船のまち", ko:"영도, 항구와 배의 마을" },
+    meta:  { ja:"半日 ／ 橋・造船・海沿いの道", ko:"반나절 ／ 다리·조선·해안길" },
+    intro: { ja:"釜山港の南に浮かぶ影島（ヨンド）。古い橋を渡り、造船のまちと、崖沿いの海辺の道を歩きます。",
+             ko:"부산항 남쪽에 떠 있는 영도. 오래된 다리를 건너 조선소 마을과 절벽 옆 해안길을 걷습니다." },
+    route: { ja:"影島大橋 → 大平洞（カンカンイ芸術村） → フィンヨウルム文化村 → 絶影海岸散策路", ko:"영도대교 → 대평동(깡깡이예술마을) → 흰여울문화마을 → 절영해안산책로" },
+    points:{ ja:["影島大橋は1934年に完成した、釜山で最初の陸と島を結ぶ橋で、片側を跳ね上げる「跳開橋」として知られます。1966年に跳開が止まり、2013年に復元されました。跳開行事は設備点検で中断されることがあるため、実施の有無を事前にご確認ください。",
+                 "朝鮮戦争のとき、橋のたもとは避難民の待ち合わせ場所になり、橋の下には占いの店が並ぶ「占い横丁（チョムバチ横丁）」が生まれました。",
+                 "影島は昔「絶影島（チョリョンド）」と呼ばれました。1592年、釜山鎮の責任者・鄭撥（チョン・バル）がこの島で狩りをしていて、日本の船団への備えが遅れたという記録が伝えられています。",
+                 "1887年に日本人が田中造船所を開いたことが、影島の近代造船業の出発点とされ、大平洞などに造船所と鉄工所が集まりました。"],
+             ko:["영도대교는 1934년에 완공된 부산 최초의 연륙교로, 한쪽 상판을 들어 올리는 ‘도개교’로 유명합니다. 1966년에 도개가 멈췄다가 2013년에 복원되었습니다. 도개 행사는 설비 점검으로 중단될 수 있으니 시행 여부를 미리 확인하세요.",
+                 "한국전쟁 때 다리 어귀는 피란민의 만남의 장소였고, 다리 아래에는 점집이 늘어선 ‘점바치골목’이 생겼습니다.",
+                 "영도는 옛날 ‘절영도’라 불렸습니다. 1592년 부산진 첨사 정발이 이 섬에서 사냥하다가 일본 선단에 대한 대비가 늦었다는 기록이 전해집니다.",
+                 "1887년 일본인이 다나카 조선소를 연 것이 영도 근대 조선업의 출발점으로 알려져 있으며, 대평동 등에 조선소와 철공소가 모였습니다."] },
+    src:   { ja:"参考：釜山広域市「避難首都・釜山」公開資料、ニュース1・KNN・内日新聞の報道",
+             ko:"참고：부산광역시 「피란수도 부산」 공개 자료, 뉴스1·KNN·내일신문 보도" }
   }
 ];
 </script>
@@ -717,10 +872,11 @@ var COURSES = [
     },{passive:true});
     document.addEventListener("langchange",build);
     build(); restart();
+    return { rebuild:function(){ idx=0; build(); restart(); } };
   }
 
   /* 読みもの */
-  Carousel({ box:"colCar", stage:"colStage", dots:"carDots", prev:"carPrev", next:"carNext", pause:"carPause",
+  var colCar=Carousel({ box:"colCar", stage:"colStage", dots:"carDots", prev:"carPrev", next:"carNext", pause:"carPause",
     data:function(){ return COLUMNS; },
     fill:function(c){
       var ps=c.body[I18N.lang]||c.body.ja, more=ps.slice(1).map(function(p){ return el("p",null,p); });
@@ -729,8 +885,9 @@ var COURSES = [
     } });
 
   /* 散歩コース */
-  Carousel({ box:"courseCar", stage:"courseStage", dots:"courseDots", prev:"coursePrev", next:"courseNext", pause:"coursePause",
-    data:function(){ return COURSES; },
+  var courseCat="all";
+  var courseCar=Carousel({ box:"courseCar", stage:"courseStage", dots:"courseDots", prev:"coursePrev", next:"courseNext", pause:"coursePause",
+    data:function(){ return COURSES.filter(function(c){ return courseCat==="all" || c.cat===courseCat; }); },
     fill:function(c){
       var more=[], r=el("p","cs-route"); r.appendChild(el("b",null,L("route")+"：")); r.appendChild(document.createTextNode(pick(c.route))); more.push(r);
       var pts=(c.points[I18N.lang]||c.points.ja), ul=el("ul","cs-list"); pts.forEach(function(p){ ul.appendChild(el("li",null,p)); }); more.push(ul);
@@ -739,8 +896,37 @@ var COURSES = [
         inf.lines.forEach(function(x){ d.appendChild(el("div",null,x)); });
         if(inf.note) d.appendChild(el("div","quiet",inf.note)); more.push(d);
       }
+      if(c.src) more.push(el("p","cs-src",pick(c.src)));
       return { tag:pick(c.tag), title:pick(c.title), sub:pick(c.meta), main:[el("p",null,pick(c.intro))], more:more };
     } });
+
+  /* 散歩コース：カテゴリーで絞り込み */
+  var chipBox=document.getElementById("courseCats");
+  function paintChips(){
+    chipBox.textContent=""; chipBox.setAttribute("aria-label", I18N.lang==="ko"?"카테고리":"カテゴリー");
+    COURSE_CATS.forEach(function(g){
+      var n=COURSES.filter(function(c){ return g.k==="all"||c.cat===g.k; }).length; if(!n) return;
+      var b=el("button","chip",pick(g)+"（"+n+"）"); b.type="button"; b.setAttribute("aria-pressed",courseCat===g.k?"true":"false");
+      b.addEventListener("click",function(){ if(courseCat===g.k) return; courseCat=g.k; paintChips(); courseCar.rebuild(); });
+      chipBox.appendChild(b);
+    });
+  }
+  paintChips(); document.addEventListener("langchange",paintChips);
+
+  /* 内容はシート（コース／読みもの／カテゴリ）が元データ。取得できれば差し替え、できなければ上の内蔵データを表示 */
+  (function(){
+    var A=(typeof CONFIG!=="undefined"&&CONFIG.boardApi)||""; if(!A||!window.fetch) return;
+    fetch(A+"?action=content").then(function(r){ return r.json(); }).then(function(res){
+      var d=res&&res.ok&&res.data; if(!d||!d.courses||!d.courses.length||!d.columns||!d.columns.length||!d.cats||!d.cats.length) return;
+      function ok(x){ return x&&x.title&&x.title.ja; }
+      if(!d.courses.every(ok)||!d.columns.every(ok)) return;
+      COURSES.length=0; d.courses.forEach(function(c){ COURSES.push(c); });
+      COLUMNS.length=0; d.columns.forEach(function(c){ COLUMNS.push(c); });
+      COURSE_CATS.length=0; d.cats.forEach(function(c){ COURSE_CATS.push(c); });
+      if(!COURSE_CATS.some(function(g){ return g.k===courseCat; })) courseCat="all";
+      paintChips(); courseCar.rebuild(); colCar.rebuild();
+    }).catch(function(){});
+  })();
 })();
 </script>
 
@@ -856,6 +1042,45 @@ var COURSES = [
   document.addEventListener("langchange",render);
   render(); load();
   window.__festState=state;
+})();
+</script>
+
+<script>
+(function(){
+  /* アクセス記録：日時・端末・言語・国の目安だけを匿名で送信（IPや個人情報は送らない・保存しない） */
+  var API=(typeof CONFIG!=="undefined"&&CONFIG.boardApi)||"";
+  try{
+    if(/[?&]nolog=1/.test(location.search)) localStorage.setItem("bsNoLog","1");   /* 管理者の端末を除外: ?nolog=1 で一度開く */
+    if(/[?&]nolog=0/.test(location.search)) localStorage.removeItem("bsNoLog");
+  }catch(e){}
+  function skip(){
+    try{ if(localStorage.getItem("bsNoLog")==="1") return true; }catch(e){}
+    try{ if(sessionStorage.getItem("bsHit")==="1") return true; }catch(e){}
+    var ua=navigator.userAgent||"";
+    return !API || location.protocol==="file:" || /^(localhost|127\.)/.test(location.hostname) || navigator.webdriver || /bot|crawl|spider|slurp|headless/i.test(ua);
+  }
+  var TZC={"Asia/Tokyo":"JP","Asia/Seoul":"KR","Asia/Shanghai":"CN","Asia/Chongqing":"CN","Asia/Hong_Kong":"HK","Asia/Taipei":"TW","Asia/Singapore":"SG","Asia/Bangkok":"TH","Asia/Manila":"PH","Asia/Ho_Chi_Minh":"VN","Asia/Kuala_Lumpur":"MY","Asia/Jakarta":"ID","Asia/Kolkata":"IN","Europe/London":"GB","Europe/Paris":"FR","Europe/Berlin":"DE","Australia/Sydney":"AU","America/New_York":"US","America/Chicago":"US","America/Denver":"US","America/Los_Angeles":"US","America/Toronto":"CA","America/Vancouver":"CA","Pacific/Honolulu":"US"};
+  function country(tz){ return TZC[tz] || (tz? "他("+tz.split("/")[0]+")" : "不明"); }
+  function device(ua){ return /iPad|Tablet/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua)) ? "タブレット" : /Mobi|iPhone|Android/i.test(ua) ? "スマホ" : "PC"; }
+  function os(ua){ return /iPhone|iPad|iPod/i.test(ua)?"iOS": /Android/i.test(ua)?"Android": /Windows/i.test(ua)?"Windows": /Mac OS X|Macintosh/i.test(ua)?"macOS": /CrOS/i.test(ua)?"ChromeOS": /Linux/i.test(ua)?"Linux":"その他"; }
+  function browser(ua){
+    return /\bLine\//i.test(ua)?"LINEアプリ内": /KAKAOTALK/i.test(ua)?"カカオトークアプリ内": /Instagram|FBAN|FBAV/i.test(ua)?"SNSアプリ内":
+      /Edg\//.test(ua)?"Edge": /SamsungBrowser/i.test(ua)?"Samsung": /OPR\/|Opera/i.test(ua)?"Opera": /Firefox|FxiOS/i.test(ua)?"Firefox": /Chrome|CriOS/i.test(ua)?"Chrome": /Safari/i.test(ua)?"Safari":"その他";
+  }
+  function refHost(){ try{ var h=new URL(document.referrer).hostname; return (!h||h===location.hostname)?"直接": h.replace(/^www\./,""); }catch(e){ return "直接"; } }
+  function send(){
+    if(skip()) return;
+    var ua=navigator.userAgent||"", vid="", ret=false, tz="", q={}, local="";
+    try{ vid=localStorage.getItem("bsVid")||""; ret=!!vid; if(!vid){ vid=(Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).slice(0,14); localStorage.setItem("bsVid",vid); } }catch(e){ vid=Math.random().toString(36).slice(2,16); }
+    try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""; }catch(e){}
+    try{ var d=new Date(); local=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)+" "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2); }catch(e){}
+    try{ sessionStorage.setItem("bsHit","1"); }catch(e){}
+    var u=(location.search.match(/[?&]utm_source=([^&]+)/)||[])[1]||"";
+    var body={action:"hit",vid:vid,ret:ret,country:country(tz),tz:tz,lang:navigator.language||"",ui:(window.I18N&&I18N.lang)||"ja",
+      device:device(ua),os:os(ua),browser:browser(ua),screen:(screen.width||0)+"x"+(screen.height||0),ref:refHost(),landing:location.pathname+(u?" ?utm_source="+decodeURIComponent(u):""),local:local};
+    try{ fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),keepalive:true}).catch(function(){}); }catch(e){}
+  }
+  window.addEventListener("load",function(){ setTimeout(send,1200); });
 })();
 </script>
 
@@ -1061,10 +1286,11 @@ var COURSES = [
   /* ---------- 新規投稿 ---------- */
   $("postForm").addEventListener("submit",function(ev){
     ev.preventDefault();
-    var m=$("pfMsg"), b=$("pfBtn"); m.textContent=""; b.disabled=true;
+    var m=$("pfMsg"), b=$("pfBtn"); m.style.color=""; m.textContent=t("posting"); m.setAttribute("role","status");
+    b.disabled=true; b.classList.add("busy"); b.textContent=t("posting");
     call({action:"addPost",name:$("pfName").value,category:$("pfCat").value,title:$("pfTitle").value,
           body:$("pfBody").value,pw:$("pfPw").value,hp:$("pfHp").value}).then(function(r){
-      b.disabled=false;
+      b.disabled=false; b.classList.remove("busy"); b.textContent=(I18N.lang==="ko"?"등록하기":"投稿する"); m.textContent="";
       if(r.ok){ $("postForm").reset(); m.style.color="#1d5f86"; m.textContent=t("posted"); m.setAttribute("data-posted","1"); $("postBox").open=false; load(false); }
       else { m.style.color=""; m.textContent=errText(r); }
     });
