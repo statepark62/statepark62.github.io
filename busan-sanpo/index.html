@@ -99,6 +99,11 @@
   .car-slide .cs-no{font-size:15px;color:var(--sub);margin-left:auto}
   .car-slide .cs-body p{margin:0 0 12px}
   .car-slide .cs-more[hidden]{display:none}
+  .car-slide .cs-sub{margin:-2px 0 10px;font-size:17px;color:var(--sub)}
+  .car-slide .cs-route{margin:0 0 8px}
+  .car-slide .cs-list{margin:0 0 12px;padding-left:1.3em}
+  .car-slide .cs-list li{margin:4px 0}
+  .car-slide .cs-info{background:var(--soft);border-radius:12px;padding:12px 16px;font-size:17.5px;margin:0 0 8px}
   .car-slide .cs-src{font-size:15px;color:var(--sub);margin:4px 0 0}
   .car-slide .cs-toggle{font:inherit;font-size:17px;font-weight:700;color:var(--sea);background:none;border:0;padding:4px 0;cursor:pointer}
   .car-slide .cs-toggle:hover{text-decoration:underline}
@@ -220,66 +225,14 @@
   <h2 data-i="h_courses">散歩コース</h2>
   <p class="subtitle" data-i="s_courses">テーマ別に3つのコースをご用意しました。</p>
 
-  <div class="grid">
-
-    <article class="card">
-      <span class="tag" data-i="tagA">コースA</span>
-      <h3 data-i="tA">倭館をたどる</h3>
-      <p class="meta" data-i="mA">約3〜4時間 ／ 開港前後の日韓交流</p>
-      <p data-i="pA">草梁倭館の跡から龍頭山公園、光復路へ。日本人居留地として街が姿を変えた過程を、地形と地名からたどります。</p>
-      <details>
-        <summary data-i="more">くわしく見る ▼</summary>
-        <div class="detail" data-i="dA">
-          <b>ルート</b><br>釜山駅 → 草梁倭館跡 → 龍頭山公園 → 光復路 → 南浦洞
-          <ul>
-            <li>倭館の中を流れていた川は、開港後に日本人が住むと川沿いに桜が植えられ「桜川」と呼ばれました。</li>
-            <li>居住者が1万人を超えると衛生が悪化し、川を覆う工事が議論されるようになります。</li>
-            <li>龍頭山公園一帯では、日本人の居住によって変わった地形を確かめることができます。</li>
-          </ul>
-        </div>
-      </details>
-    </article>
-
-    <article class="card">
-      <span class="tag" data-i="tagB">コースB</span>
-      <h3 data-i="tB">朝鮮通信使の足跡</h3>
-      <p class="meta" data-i="mB">半日〜1日 ／ 平和をつないだ使節</p>
-      <p data-i="pB">国交回復のため日本へ送られた使節団。その旅の出発点・釜山で、「信(まこと)を通わせる」心を訪ねます。</p>
-      <details>
-        <summary data-i="more">くわしく見る ▼</summary>
-        <div class="detail" data-i="dB">
-          <b>ルート</b><br>朝鮮通信使歴史館（自城台公園） → 永嘉台跡 → 東莱
-          <ul>
-            <li>朝鮮通信使は、壬辰倭乱のあと1607年から1811年まで計12回、日本へ派遣された公式の外交使節です。</li>
-            <li>東莱では、府使が日本の使節を迎え、儀礼を行いました。</li>
-            <li>通信使に関する記録は、ユネスコ「世界の記憶」に登録されています。</li>
-          </ul>
-          <b>朝鮮通信使歴史館</b><br>
-          釜山広域市東区 自城路99（凡一洞）<br>
-          9:00〜18:00（入館は17:30まで）／ 月曜・1月1日休館 ／ 無料<br>
-          <span class="quiet">※2026年9月時点の情報です。訪問前に公式情報をご確認ください。</span>
-        </div>
-      </details>
-    </article>
-
-    <article class="card">
-      <span class="tag" data-i="tagC">コースC</span>
-      <h3 data-i="tC">戦争から平和へ</h3>
-      <p class="meta" data-i="mC">半日 ／ 壬辰倭乱と東莱</p>
-      <p data-i="pC">1592年、釜山と東莱は戦いの最前線となりました。現地に残る記憶をたどり、のちの国交回復までの歩みを考えます。</p>
-      <details>
-        <summary data-i="more">くわしく見る ▼</summary>
-        <div class="detail" data-i="dC">
-          <b>ルート</b><br>釜山鎮（自城台） → 東莱邑城・東莱府東軒 → 忠烈祠
-          <ul>
-            <li>韓国では「壬辰倭乱」、日本では「文禄の役」と呼ばれる戦争です。呼び名や語り方の違いにも触れます。</li>
-            <li>どちらかを裁くのではなく、現地に残された事実と記憶を静かに見つめます。</li>
-            <li>コースBの朝鮮通信使とあわせて歩くと、「戦争から平和へ」の流れがつながります。</li>
-          </ul>
-        </div>
-      </details>
-    </article>
-
+  <div class="car" id="courseCar" role="region" aria-roledescription="carousel" aria-label="散歩コース" tabindex="0">
+    <div class="car-stage" id="courseStage"></div>
+    <div class="car-ctrl">
+      <button type="button" class="car-btn" id="coursePrev" aria-label="前へ">‹</button>
+      <div class="car-dots" id="courseDots"></div>
+      <button type="button" class="car-btn" id="courseNext" aria-label="次へ">›</button>
+      <button type="button" class="car-btn car-pause" id="coursePause" aria-label="自動切替の一時停止">❚❚</button>
+    </div>
   </div>
   <p class="quiet" style="margin-top:22px" data-i="p_combo">3つのコースは、福岡からの2泊3日の旅にも組み合わせられます。</p>
 </section>
@@ -420,16 +373,6 @@
     note_site:"본 사이트는 역사·문화 정보 제공을 목적으로 합니다. 투어 판매나 유료 가이드는 하지 않습니다.",
     h_courses:"산책 코스",
     s_courses:"테마별로 3개의 코스를 준비했습니다.",
-    tagA:"코스 A", tagB:"코스 B", tagC:"코스 C",
-    tA:"왜관을 따라서", tB:"조선통신사의 발자취", tC:"전쟁에서 평화로",
-    mA:"약 3~4시간 ／ 개항 전후의 한일 교류", mB:"반나절~하루 ／ 평화를 이은 사절", mC:"반나절 ／ 임진왜란과 동래",
-    pA:"초량왜관 터에서 용두산공원, 광복로까지. 일본인 거류지로 도시가 모습을 바꾼 과정을 지형과 지명으로 따라갑니다.",
-    pB:"국교 회복을 위해 일본으로 파견된 사절단. 그 여정의 출발점 부산에서 ‘신(信)을 통하게 한’ 마음을 찾아갑니다.",
-    pC:"1592년, 부산과 동래는 전쟁의 최전선이 되었습니다. 현지에 남은 기억을 따라가며 이후 국교 회복에 이르는 걸음을 생각해 봅니다.",
-    more:"자세히 보기 ▼",
-    dA:'<b>루트</b><br>부산역 → 초량왜관 터 → 용두산공원 → 광복로 → 남포동<ul><li>왜관 안을 흐르던 하천은 개항 후 일본인이 살면서 강변에 벚나무가 심겨 ‘사쿠라가와(벚꽃내)’라고 불렸습니다.</li><li>거주자가 1만 명을 넘자 위생이 악화되어 하천을 덮는 공사가 논의되기 시작합니다.</li><li>용두산공원 일대에서는 일본인 거주로 달라진 지형을 확인할 수 있습니다.</li></ul>',
-    dB:'<b>루트</b><br>조선통신사역사관(자성대공원) → 영가대 터 → 동래<ul><li>조선통신사는 임진왜란 이후 1607년부터 1811년까지 모두 12회 일본에 파견된 공식 외교 사절입니다.</li><li>동래에서는 부사가 일본 사절을 맞아 의례를 행했습니다.</li><li>통신사 관련 기록은 유네스코 ‘세계의 기억’에 등재되어 있습니다.</li></ul><b>조선통신사역사관</b><br>부산광역시 동구 자성로 99（범일동）<br>9:00~18:00（입관은 17:30까지）／ 월요일·1월 1일 휴관 ／ 무료<br><span class="quiet">※2026년 9월 기준 정보입니다. 방문 전에 공식 정보를 확인해 주세요.</span>',
-    dC:'<b>루트</b><br>부산진(자성대) → 동래읍성·동래부 동헌 → 충렬사<ul><li>한국에서는 ‘임진왜란’, 일본에서는 ‘분로쿠의 역(文禄の役)’이라고 부르는 전쟁입니다. 호칭과 서술 방식의 차이도 함께 다룹니다.</li><li>어느 한쪽을 심판하기보다 현지에 남은 사실과 기억을 조용히 바라봅니다.</li><li>코스 B의 조선통신사와 함께 걸으면 ‘전쟁에서 평화로’의 흐름이 이어집니다.</li></ul>',
     p_combo:"3개의 코스는 후쿠오카에서 출발하는 2박 3일 여행에도 조합할 수 있습니다.",
     h_columns:"읽을거리",
     s_columns:"걷기 전에 읽어 두면 좋은 짧은 칼럼입니다.",
@@ -633,84 +576,162 @@ var COLUMNS = [
 </script>
 
 <script>
+/* ===== 散歩コース：回転カード ===== */
+/* 新しいコースは COURSES に1件追加するだけで増えます。ja / ko を両方書いてください。 */
+var COURSES = [
+  {
+    tag:   { ja:"コースA", ko:"코스 A" },
+    title: { ja:"倭館をたどる", ko:"왜관을 따라서" },
+    meta:  { ja:"約3〜4時間 ／ 開港前後の日韓交流", ko:"약 3~4시간 ／ 개항 전후의 한일 교류" },
+    intro: { ja:"草梁倭館の跡から龍頭山公園、光復路へ。日本人居留地として街が姿を変えた過程を、地形と地名からたどります。",
+             ko:"초량왜관 터에서 용두산공원, 광복로까지. 일본인 거류지로 도시가 모습을 바꾼 과정을 지형과 지명으로 따라갑니다." },
+    route: { ja:"釜山駅 → 草梁倭館跡 → 龍頭山公園 → 光復路 → 南浦洞", ko:"부산역 → 초량왜관 터 → 용두산공원 → 광복로 → 남포동" },
+    points:{ ja:["倭館の中を流れていた川は、開港後に日本人が住むと川沿いに桜が植えられ「桜川」と呼ばれました。",
+                 "居住者が1万人を超えると衛生が悪化し、川を覆う工事が議論されるようになります。",
+                 "龍頭山公園一帯では、日本人の居住によって変わった地形を確かめることができます。"],
+             ko:["왜관 안을 흐르던 하천은 개항 후 일본인이 살면서 강변에 벚나무가 심겨 ‘사쿠라가와(벚꽃내)’라고 불렸습니다.",
+                 "거주자가 1만 명을 넘자 위생이 악화되어 하천을 덮는 공사가 논의되기 시작합니다.",
+                 "용두산공원 일대에서는 일본인 거주로 달라진 지형을 확인할 수 있습니다."] }
+  },
+  {
+    tag:   { ja:"コースB", ko:"코스 B" },
+    title: { ja:"朝鮮通信使の足跡", ko:"조선통신사의 발자취" },
+    meta:  { ja:"半日〜1日 ／ 平和をつないだ使節", ko:"반나절~하루 ／ 평화를 이은 사절" },
+    intro: { ja:"国交回復のため日本へ送られた使節団。その旅の出発点・釜山で、「信(まこと)を通わせる」心を訪ねます。",
+             ko:"국교 회복을 위해 일본으로 파견된 사절단. 그 여정의 출발점 부산에서 ‘신(信)을 통하게 한’ 마음을 찾아갑니다." },
+    route: { ja:"朝鮮通信使歴史館（自城台公園） → 永嘉台跡 → 東莱", ko:"조선통신사역사관(자성대공원) → 영가대 터 → 동래" },
+    points:{ ja:["朝鮮通信使は、壬辰倭乱のあと1607年から1811年まで計12回、日本へ派遣された公式の外交使節です。",
+                 "東莱では、府使が日本の使節を迎え、儀礼を行いました。",
+                 "通信使に関する記録は、ユネスコ「世界の記憶」に登録されています。"],
+             ko:["조선통신사는 임진왜란 이후 1607년부터 1811년까지 모두 12회 일본에 파견된 공식 외교 사절입니다.",
+                 "동래에서는 부사가 일본 사절을 맞아 의례를 행했습니다.",
+                 "통신사 관련 기록은 유네스코 ‘세계의 기억’에 등재되어 있습니다."] },
+    info:  { ja:{ title:"朝鮮通信使歴史館",
+                  lines:["釜山広域市東区 自城路99（凡一洞）","9:00〜18:00（入館は17:30まで）／ 月曜・1月1日休館 ／ 無料"],
+                  note:"※2026年9月時点の情報です。訪問前に公式情報をご確認ください。" },
+             ko:{ title:"조선통신사역사관",
+                  lines:["부산광역시 동구 자성로 99（범일동）","9:00~18:00（입관은 17:30까지）／ 월요일·1월 1일 휴관 ／ 무료"],
+                  note:"※2026년 9월 기준 정보입니다. 방문 전에 공식 정보를 확인해 주세요." } }
+  },
+  {
+    tag:   { ja:"コースC", ko:"코스 C" },
+    title: { ja:"戦争から平和へ", ko:"전쟁에서 평화로" },
+    meta:  { ja:"半日 ／ 壬辰倭乱と東莱", ko:"반나절 ／ 임진왜란과 동래" },
+    intro: { ja:"1592年、釜山と東莱は戦いの最前線となりました。現地に残る記憶をたどり、のちの国交回復までの歩みを考えます。",
+             ko:"1592년, 부산과 동래는 전쟁의 최전선이 되었습니다. 현지에 남은 기억을 따라가며 이후 국교 회복에 이르는 걸음을 생각해 봅니다." },
+    route: { ja:"釜山鎮（自城台） → 東莱邑城・東莱府東軒 → 忠烈祠", ko:"부산진(자성대) → 동래읍성·동래부 동헌 → 충렬사" },
+    points:{ ja:["韓国では「壬辰倭乱」、日本では「文禄の役」と呼ばれる戦争です。呼び名や語り方の違いにも触れます。",
+                 "どちらかを裁くのではなく、現地に残された事実と記憶を静かに見つめます。",
+                 "コースBの朝鮮通信使とあわせて歩くと、「戦争から平和へ」の流れがつながります。"],
+             ko:["한국에서는 ‘임진왜란’, 일본에서는 ‘분로쿠의 역(文禄の役)’이라고 부르는 전쟁입니다. 호칭과 서술 방식의 차이도 함께 다룹니다.",
+                 "어느 한쪽을 심판하기보다 현지에 남은 사실과 기억을 조용히 바라봅니다.",
+                 "코스 B의 조선통신사와 함께 걸으면 ‘전쟁에서 평화로’의 흐름이 이어집니다."] }
+  }
+];
+</script>
+
+<script>
 (function(){
-  var stage=document.getElementById("colStage"), dots=document.getElementById("carDots"), box=document.getElementById("colCar");
-  var prev=document.getElementById("carPrev"), next=document.getElementById("carNext"), pauseBtn=document.getElementById("carPause");
-  var idx=0, timer=null, paused=false, hover=false, INTERVAL=9000, slides=[], dotEls=[];
-  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var LAB={ ja:{prev:"前へ",next:"次へ",pause:"自動切替を一時停止",play:"自動切替を再開",dot:"{n}件目を表示",reg:"読みもの",of:"{n} / {t}",more:"続きを読む ▼",less:"閉じる ▲"},
-            ko:{prev:"이전",next:"다음",pause:"자동 전환 일시정지",play:"자동 전환 재개",dot:"{n}번째 보기",reg:"읽을거리",of:"{n} / {t}",more:"자세히 보기 ▼",less:"접기 ▲"} };
+  var LAB={ ja:{prev:"前へ",next:"次へ",pause:"自動切替を一時停止",play:"自動切替を再開",dot:"{n}件目を表示",of:"{n} / {t}",more:"くわしく見る ▼",less:"閉じる ▲",route:"ルート"},
+            ko:{prev:"이전",next:"다음",pause:"자동 전환 일시정지",play:"자동 전환 재개",dot:"{n}번째 보기",of:"{n} / {t}",more:"자세히 보기 ▼",less:"접기 ▲",route:"루트"} };
   function L(k,v){ var s=(LAB[I18N.lang]||LAB.ja)[k]; if(v) for(var x in v) s=s.replace("{"+x+"}",v[x]); return s; }
   function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
   function pick(o){ return (o && (o[I18N.lang]!=null ? o[I18N.lang] : o.ja)) || ""; }
-  function build(){
-    stage.textContent=""; dots.textContent=""; slides=[]; dotEls=[];
-    COLUMNS.forEach(function(c,i){
-      var s=el("article","car-slide"); s.setAttribute("role","group"); s.setAttribute("aria-roledescription","slide");
-      s.setAttribute("aria-label",L("of",{n:i+1,t:COLUMNS.length}));
-      var head=el("div","cs-head"); head.appendChild(el("span","tag",pick(c.tag))); head.appendChild(el("h3",null,pick(c.title)));
-      head.appendChild(el("div","cs-no",L("of",{n:i+1,t:COLUMNS.length})));
-      var body=el("div","cs-body"), ps=(c.body[I18N.lang]||c.body.ja);
-      if(ps.length) body.appendChild(el("p",null,ps[0]));
-      var rest=ps.slice(1), hasMore=rest.length>0 || !!c.src;
-      if(hasMore){
-        var more=el("div","cs-more"); more.hidden=true; more.id="csmore"+i;
-        rest.forEach(function(p){ more.appendChild(el("p",null,p)); });
-        if(c.src) more.appendChild(el("p","cs-src",pick(c.src)));
-        var tg=el("button","cs-toggle",L("more")); tg.type="button"; tg.setAttribute("aria-expanded","false"); tg.setAttribute("aria-controls",more.id);
-        tg.addEventListener("click",function(){ toggle(i); });
-        body.appendChild(more); body.appendChild(tg);
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* 回転カード共通部品：data=項目の配列, fill(item)→{tag,title,sub,main:[node],more:[node]} */
+  function Carousel(cfg){
+    var $=function(id){ return document.getElementById(id); };
+    var box=$(cfg.box), stage=$(cfg.stage), dots=$(cfg.dots), prev=$(cfg.prev), next=$(cfg.next), pauseBtn=$(cfg.pause);
+    var idx=0, timer=null, paused=reduce, hover=false, INTERVAL=9000, slides=[], dotEls=[];
+    function build(){
+      stage.textContent=""; dots.textContent=""; slides=[]; dotEls=[];
+      var data=cfg.data(), n=data.length;
+      data.forEach(function(item,i){
+        var f=cfg.fill(item), s=el("article","car-slide");
+        s.setAttribute("role","group"); s.setAttribute("aria-roledescription","slide"); s.setAttribute("aria-label",L("of",{n:i+1,t:n}));
+        var head=el("div","cs-head"); head.appendChild(el("span","tag",f.tag)); head.appendChild(el("h3",null,f.title));
+        head.appendChild(el("div","cs-no",L("of",{n:i+1,t:n}))); s.appendChild(head);
+        if(f.sub) s.appendChild(el("p","cs-sub",f.sub));
+        var body=el("div","cs-body"); f.main.forEach(function(x){ body.appendChild(x); });
+        if(f.more && f.more.length){
+          var more=el("div","cs-more"); more.hidden=true; more.id=cfg.box+"_m"+i;
+          f.more.forEach(function(x){ more.appendChild(x); });
+          var tg=el("button","cs-toggle",L("more")); tg.type="button"; tg.setAttribute("aria-expanded","false"); tg.setAttribute("aria-controls",more.id);
+          tg.addEventListener("click",function(){ toggle(i); });
+          body.appendChild(more); body.appendChild(tg);
+        }
+        s.appendChild(body); stage.appendChild(s); slides.push(s);
+        var d=el("button"); d.type="button"; d.setAttribute("aria-label",L("dot",{n:i+1})); d.addEventListener("click",function(){ go(i,true); });
+        dots.appendChild(d); dotEls.push(d);
+      });
+      var multi=n>1; prev.hidden=next.hidden=pauseBtn.hidden=dots.hidden=!multi;
+      prev.setAttribute("aria-label",L("prev")); next.setAttribute("aria-label",L("next")); setPauseLabel(); show(idx);
+    }
+    function isOpen(){ return !!stage.querySelector(".cs-toggle[aria-expanded='true']"); }
+    function collapseAll(){
+      Array.prototype.forEach.call(stage.querySelectorAll(".cs-toggle"),function(t){
+        t.setAttribute("aria-expanded","false"); t.textContent=L("more");
+        var m=document.getElementById(t.getAttribute("aria-controls")); if(m) m.hidden=true;
+      });
+    }
+    function toggle(i){
+      var s=slides[i], t=s.querySelector(".cs-toggle"), m=s.querySelector(".cs-more"); if(!t) return;
+      var open=t.getAttribute("aria-expanded")!=="true";
+      t.setAttribute("aria-expanded",open?"true":"false"); t.textContent=open?L("less"):L("more"); m.hidden=!open;
+    }
+    function show(i){
+      if(!slides.length) return;
+      collapseAll(); idx=(i+slides.length)%slides.length;
+      slides.forEach(function(s,k){ var on=k===idx; s.classList.toggle("on",on); s.setAttribute("aria-hidden",on?"false":"true"); });
+      dotEls.forEach(function(d,k){ if(k===idx) d.setAttribute("aria-current","true"); else d.removeAttribute("aria-current"); });
+    }
+    function go(i,user){ show(i); if(user) restart(); }
+    function setPauseLabel(){ pauseBtn.textContent = paused ? "▶" : "❚❚"; pauseBtn.setAttribute("aria-label", paused ? L("play") : L("pause")); }
+    function tick(){ if(!paused && !hover && !document.hidden && !isOpen()) show(idx+1); }
+    function restart(){ clearInterval(timer); if(slides.length>1 && !paused) timer=setInterval(tick,INTERVAL); }
+    prev.addEventListener("click",function(){ go(idx-1,true); });
+    next.addEventListener("click",function(){ go(idx+1,true); });
+    pauseBtn.addEventListener("click",function(){ paused=!paused; setPauseLabel(); restart(); });
+    box.addEventListener("mouseenter",function(){ hover=true; });
+    box.addEventListener("mouseleave",function(){ hover=false; });
+    box.addEventListener("focusin",function(){ hover=true; });
+    box.addEventListener("focusout",function(){ hover=false; });
+    box.addEventListener("keydown",function(e){
+      if(e.key==="ArrowLeft"){ go(idx-1,true); e.preventDefault(); } else if(e.key==="ArrowRight"){ go(idx+1,true); e.preventDefault(); }
+    });
+    var sx=null;
+    stage.addEventListener("touchstart",function(e){ sx=e.touches[0].clientX; hover=true; },{passive:true});
+    stage.addEventListener("touchend",function(e){
+      hover=false; if(sx==null) return; var dx=e.changedTouches[0].clientX-sx; sx=null;
+      if(Math.abs(dx)>50) go(dx<0?idx+1:idx-1,true);
+    },{passive:true});
+    document.addEventListener("langchange",build);
+    build(); restart();
+  }
+
+  /* 読みもの */
+  Carousel({ box:"colCar", stage:"colStage", dots:"carDots", prev:"carPrev", next:"carNext", pause:"carPause",
+    data:function(){ return COLUMNS; },
+    fill:function(c){
+      var ps=c.body[I18N.lang]||c.body.ja, more=ps.slice(1).map(function(p){ return el("p",null,p); });
+      if(c.src) more.push(el("p","cs-src",pick(c.src)));
+      return { tag:pick(c.tag), title:pick(c.title), main:ps.length?[el("p",null,ps[0])]:[], more:more };
+    } });
+
+  /* 散歩コース */
+  Carousel({ box:"courseCar", stage:"courseStage", dots:"courseDots", prev:"coursePrev", next:"courseNext", pause:"coursePause",
+    data:function(){ return COURSES; },
+    fill:function(c){
+      var more=[], r=el("p","cs-route"); r.appendChild(el("b",null,L("route")+"：")); r.appendChild(document.createTextNode(pick(c.route))); more.push(r);
+      var pts=(c.points[I18N.lang]||c.points.ja), ul=el("ul","cs-list"); pts.forEach(function(p){ ul.appendChild(el("li",null,p)); }); more.push(ul);
+      if(c.info){
+        var inf=c.info[I18N.lang]||c.info.ja, d=el("div","cs-info"); d.appendChild(el("b",null,inf.title));
+        inf.lines.forEach(function(x){ d.appendChild(el("div",null,x)); });
+        if(inf.note) d.appendChild(el("div","quiet",inf.note)); more.push(d);
       }
-      s.appendChild(head); s.appendChild(body); stage.appendChild(s); slides.push(s);
-      var d=el("button"); d.type="button"; d.setAttribute("aria-label",L("dot",{n:i+1})); d.addEventListener("click",function(){ go(i,true); });
-      dots.appendChild(d); dotEls.push(d);
-    });
-    var multi=COLUMNS.length>1; prev.hidden=next.hidden=pauseBtn.hidden=dots.hidden=!multi;
-    prev.setAttribute("aria-label",L("prev")); next.setAttribute("aria-label",L("next")); box.setAttribute("aria-label",L("reg"));
-    setPauseLabel(); show(idx);
-  }
-  function isOpen(){ return !!stage.querySelector(".cs-toggle[aria-expanded='true']"); }
-  function collapseAll(){
-    Array.prototype.forEach.call(stage.querySelectorAll(".cs-toggle"),function(t){
-      t.setAttribute("aria-expanded","false"); t.textContent=L("more");
-      var m=document.getElementById(t.getAttribute("aria-controls")); if(m) m.hidden=true;
-    });
-  }
-  function toggle(i){
-    var s=slides[i], t=s.querySelector(".cs-toggle"), m=s.querySelector(".cs-more"); if(!t) return;
-    var open=t.getAttribute("aria-expanded")!=="true";
-    t.setAttribute("aria-expanded",open?"true":"false"); t.textContent=open?L("less"):L("more"); m.hidden=!open;
-  }
-  function show(i){
-    if(!slides.length) return;
-    collapseAll();
-    idx=(i+slides.length)%slides.length;
-    slides.forEach(function(s,k){ var on=k===idx; s.classList.toggle("on",on); s.setAttribute("aria-hidden",on?"false":"true"); });
-    dotEls.forEach(function(d,k){ if(k===idx) d.setAttribute("aria-current","true"); else d.removeAttribute("aria-current"); });
-  }
-  function go(i,user){ show(i); if(user) restart(); }
-  function setPauseLabel(){ pauseBtn.textContent = paused ? "▶" : "❚❚"; pauseBtn.setAttribute("aria-label", paused ? L("play") : L("pause")); }
-  function tick(){ if(!paused && !hover && !document.hidden && !isOpen()) show(idx+1); }
-  function restart(){ clearInterval(timer); if(COLUMNS.length>1 && !paused) timer=setInterval(tick,INTERVAL); }
-  prev.addEventListener("click",function(){ go(idx-1,true); });
-  next.addEventListener("click",function(){ go(idx+1,true); });
-  pauseBtn.addEventListener("click",function(){ paused=!paused; setPauseLabel(); restart(); });
-  box.addEventListener("mouseenter",function(){ hover=true; });
-  box.addEventListener("mouseleave",function(){ hover=false; });
-  box.addEventListener("focusin",function(){ hover=true; });
-  box.addEventListener("focusout",function(){ hover=false; });
-  box.addEventListener("keydown",function(e){
-    if(e.key==="ArrowLeft"){ go(idx-1,true); e.preventDefault(); } else if(e.key==="ArrowRight"){ go(idx+1,true); e.preventDefault(); }
-  });
-  var sx=null;
-  stage.addEventListener("touchstart",function(e){ sx=e.touches[0].clientX; hover=true; },{passive:true});
-  stage.addEventListener("touchend",function(e){
-    hover=false;
-    if(sx==null) return; var dx=e.changedTouches[0].clientX-sx; sx=null;
-    if(Math.abs(dx)>50) go(dx<0?idx+1:idx-1,true);
-  },{passive:true});
-  document.addEventListener("langchange",build);
-  paused=reduce; build(); restart();
+      return { tag:pick(c.tag), title:pick(c.title), sub:pick(c.meta), main:[el("p",null,pick(c.intro))], more:more };
+    } });
 })();
 </script>
 
