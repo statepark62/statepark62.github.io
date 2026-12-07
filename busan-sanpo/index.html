@@ -73,22 +73,41 @@
   footer a{color:#fff}
 
   /* ===== 掲示板 ===== */
-  .formcard{max-width:860px;margin:18px auto}
+  .formcard{max-width:860px;margin:18px auto;text-align:center}
   input,select,textarea{width:100%;font:inherit;font-size:18px;padding:10px 12px;margin:6px 0;border:1px solid #c4cfd8;border-radius:10px;background:#fff;color:var(--ink);text-align:left}
   textarea{resize:vertical}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   @media(max-width:700px){.row{grid-template-columns:1fr}}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-  .post{max-width:860px;margin:18px auto;text-align:center}
-  .post .pbody,.cmt .cbody{white-space:pre-wrap;word-break:break-word}
-  .post .pbody{margin:10px 0 6px}
-  .post h3{margin:6px 0 2px}
-  .actions{margin:6px 0}
-  .mini{font:inherit;font-size:16px;background:#fff;color:var(--sea);border:1px solid var(--sea);border-radius:999px;padding:3px 16px;margin:3px;cursor:pointer}
+  #boardCount{max-width:900px;margin:26px auto 0;text-align:right;font-size:16.5px;color:var(--sub);scroll-margin-top:70px}
+  #postList{max-width:900px;margin:0 auto;text-align:left}
+  .post{background:#fff;border:1px solid #d8dee4;border-radius:14px;padding:18px 22px;margin:14px 0;text-align:left}
+  .phead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:16.5px;color:#5b6773}
+  .phead .no{font-weight:700;color:var(--ink)}
+  .pill{display:inline-block;border-radius:999px;padding:1px 13px;font-size:15.5px;background:#e8effa;color:#3f5f8e}
+  .pill.wait{background:#efefef;color:#6b6b6b}
+  .pill.cat{background:#fff;border:1px solid #c9d3de;color:#55646f}
+  .ptitle{font-size:20px;font-weight:700;margin:10px 0 2px}
+  .pbody,.rbody,.cbody{white-space:pre-wrap;word-break:break-word}
+  .pbody{margin:6px 0 4px}
+  .reply{margin:14px 0 6px;border-left:4px solid #2f5d8a;background:#f0f4f9;border-radius:0 12px 12px 0;padding:14px 18px}
+  .reply .rhead{font-weight:700;color:#2f5d8a;font-size:16.5px;margin-bottom:4px}
+  .actions{margin-top:8px}
+  .mini{font:inherit;font-size:16px;background:#fff;color:var(--sea);border:1px solid var(--sea);border-radius:999px;padding:3px 16px;margin:3px 6px 3px 0;cursor:pointer}
   .mini.del{color:#b3261e;border-color:#b3261e}
-  .cmts{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
-  .cmt{background:var(--soft);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:17.5px}
+  .cmts{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+  .cmts .ctitle{font-size:16px;color:var(--sub);margin:2px 0}
+  .cmt{padding:8px 0;border-bottom:1px solid #eef1f4;font-size:17px}
+  .cmt .cmeta{font-size:15.5px;color:#6b7782}
+  .cform{margin-top:8px;text-align:left}
+  .cform summary{cursor:pointer;color:var(--sea);font-weight:700;font-size:17px;list-style:none}
+  .cform summary::-webkit-details-marker{display:none}
   .adminbar{background:#fdecea;border:1px solid #e6a9a3;color:#7a1a14;border-radius:12px;padding:10px 16px;margin:14px auto;max-width:860px;font-size:17.5px}
+  .pager{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:26px 0 6px}
+  .pager button{font:inherit;font-size:17px;min-width:44px;padding:6px 14px;background:#fff;color:var(--sea-d);border:1px solid #c4cfd8;border-radius:10px;cursor:pointer}
+  .pager button.cur{background:var(--sea);color:#fff;border-color:var(--sea);font-weight:700}
+  .pager button:disabled{opacity:.4;cursor:default}
+  .pager .dots{color:var(--sub);padding:0 2px}
   dialog{border:none;border-radius:16px;padding:24px 22px;max-width:560px;width:92%;box-shadow:0 10px 40px rgba(0,0,0,.3);text-align:center;font-size:18px}
   dialog::backdrop{background:rgba(0,0,0,.45)}
   .err{color:#b3261e;font-size:17px;min-height:1.2em}
@@ -269,8 +288,9 @@
   </div>
 
   <p id="boardStatus" class="quiet"></p>
+  <p id="boardCount"></p>
   <div id="postList"></div>
-  <button id="moreBtn" class="btn main" type="button" hidden>もっと見る</button>
+  <div id="pager" class="pager"></div>
 </section>
 <dialog id="dlg"></dialog>
 
@@ -319,7 +339,9 @@
 <script>
 (function(){
   var API = (typeof CONFIG !== "undefined" && CONFIG.boardApi) || "";
-  var state = { posts: [], shown: 10, adminPw: "" };
+  var PAGE_SIZE = 10;
+  var state = { posts: [], page: 1, adminPw: "" };
+  var CATS = ["ご質問","ご要望","ご感想","その他"];
   var MSG = {
     required: "タイトルと内容を入力してください。",
     pw: "パスワードは4〜30文字で入力してください。",
@@ -333,8 +355,11 @@
   function $(id){ return document.getElementById(id); }
   function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
   function fmt(iso){
-    try { return new Date(iso).toLocaleString("ja-JP",{timeZone:"Asia/Seoul",year:"numeric",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}); }
-    catch(e){ return iso; }
+    var d=new Date(iso); if(isNaN(d)) return iso||"";
+    var p={};
+    new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit",hour:"numeric",minute:"2-digit",hourCycle:"h23"})
+      .formatToParts(d).forEach(function(x){ p[x.type]=x.value; });
+    return p.year+"-"+p.month+"-"+p.day+" "+parseInt(p.hour,10)+":"+p.minute;
   }
   function call(payload){
     return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
@@ -342,52 +367,91 @@
       .catch(function(){ return {ok:false,error:"net"}; });
   }
   function errText(r){ return MSG[r && r.error] || MSG.server; }
+  function btn(text,cls,fn){ var b=el("button",cls,text); b.type="button"; b.addEventListener("click",fn); return b; }
+  function field(tag,ph,max,type){ var f=el(tag); f.placeholder=ph; if(max) f.maxLength=max; if(type) f.type=type; return f; }
 
   /* ---------- 読み込み ---------- */
-  function load(){
+  function load(keepPage){
     if(!API){ $("boardStatus").textContent="掲示板は現在準備中です。"; setFormEnabled(false); return; }
     $("boardStatus").textContent="読み込み中…";
-    fetch(API+"?action=list").then(function(r){return r.json();}).then(function(res){
+    fetch(API+"?action=list").then(function(r){ return r.json(); }).then(function(res){
       if(!res.ok) throw new Error("x");
       state.posts = res.data;
+      if(!keepPage) state.page = 1;
       $("boardStatus").textContent = state.posts.length ? "" : "まだ投稿がありません。最初の投稿をお待ちしています。";
       render();
     }).catch(function(){ $("boardStatus").textContent="読み込みに失敗しました。しばらくしてからお試しください。"; });
   }
-  function setFormEnabled(on){
-    var f=$("postForm"); for(var i=0;i<f.elements.length;i++) f.elements[i].disabled=!on;
-  }
+  function setFormEnabled(on){ var f=$("postForm"); for(var i=0;i<f.elements.length;i++) f.elements[i].disabled=!on; }
 
   /* ---------- 描画 ---------- */
+  function totalPages(){ return Math.max(1, Math.ceil(state.posts.length / PAGE_SIZE)); }
   function render(){
-    var box=$("postList"); box.textContent="";
-    state.posts.slice(0,state.shown).forEach(function(p){ box.appendChild(postNode(p)); });
-    $("moreBtn").hidden = state.posts.length <= state.shown;
+    var pages = totalPages();
+    if(state.page > pages) state.page = pages;
+    if(state.page < 1) state.page = 1;
+    var box = $("postList"); box.textContent = "";
+    var start = (state.page - 1) * PAGE_SIZE;
+    state.posts.slice(start, start + PAGE_SIZE).forEach(function(p){ box.appendChild(postNode(p)); });
+    $("boardCount").textContent = state.posts.length ? "全" + state.posts.length + "件　" + state.page + " / " + pages + " ページ" : "";
+    renderPager(pages);
     $("adminBar").hidden = !state.adminPw;
   }
-  function meta(name, c, u){
-    var t = name + "　" + fmt(c);
-    if(u && u !== c) t += "（修正済み）";
-    return el("p","meta",t);
+  function gotoPage(n){
+    state.page = n; render();
+    $("boardCount").scrollIntoView({behavior:"smooth",block:"start"});
   }
+  function renderPager(pages){
+    var box = $("pager"); box.textContent = "";
+    if(pages <= 1) return;
+    function pb(label, n, cls, dis){
+      var b = el("button", cls || "", label); b.type = "button";
+      if(dis) b.disabled = true; else b.addEventListener("click", function(){ gotoPage(n); });
+      box.appendChild(b);
+    }
+    pb("‹ 前へ", state.page - 1, "", state.page === 1);
+    var s = Math.max(1, state.page - 2), e = Math.min(pages, state.page + 2);
+    if(s > 1){ pb("1", 1); if(s > 2) box.appendChild(el("span","dots","…")); }
+    for(var i = s; i <= e; i++) pb(String(i), i, i === state.page ? "cur" : "");
+    if(e < pages){ if(e < pages - 1) box.appendChild(el("span","dots","…")); pb(String(pages), pages); }
+    pb("次へ ›", state.page + 1, "", state.page === pages);
+  }
+
   function postNode(p){
-    var card=el("article","card post");
-    card.appendChild(el("span","tag",p.category));
-    card.appendChild(el("h3",null,p.title));
-    card.appendChild(meta(p.name,p.createdAt,p.updatedAt));
+    var card = el("article","post");
+    var h = el("div","phead");
+    h.appendChild(el("span","no", p.no + "番"));
+    h.appendChild(el("span",null,p.name));
+    h.appendChild(el("span",null, fmt(p.createdAt) + (p.updatedAt && p.updatedAt !== p.createdAt ? "（修正済み）" : "")));
+    h.appendChild(el("span","pill" + (p.reply ? "" : " wait"), p.reply ? "回答済み" : "回答待ち"));
+    h.appendChild(el("span","pill cat", p.category));
+    card.appendChild(h);
+    card.appendChild(el("div","ptitle",p.title));
     card.appendChild(el("div","pbody",p.body));
-    var act=el("div","actions");
+
+    if(p.reply){
+      var r = el("div","reply");
+      r.appendChild(el("div","rhead","管理者の回答 ・ " + fmt(p.replyAt)));
+      r.appendChild(el("div","rbody",p.reply));
+      card.appendChild(r);
+    }
+
+    var act = el("div","actions");
     act.appendChild(btn("修正","mini",function(){ startEdit("post",p); }));
-    if(state.adminPw) act.appendChild(btn("削除","mini del",function(){ adminDelete("post",p.id); }));
+    if(state.adminPw){
+      act.appendChild(btn(p.reply ? "回答を修正" : "回答を書く","mini",function(){ replyDialog(p); }));
+      if(p.reply) act.appendChild(btn("回答を削除","mini del",function(){ replyDelete(p); }));
+      act.appendChild(btn("削除","mini del",function(){ adminDelete("post",p.id); }));
+    }
     card.appendChild(act);
 
-    var cm=el("div","cmts");
-    cm.appendChild(el("p","quiet","コメント（"+p.comments.length+"）"));
+    var cm = el("div","cmts");
+    cm.appendChild(el("p","ctitle","コメント（" + p.comments.length + "）"));
     p.comments.forEach(function(c){
-      var n=el("div","cmt");
-      n.appendChild(meta(c.name,c.createdAt,c.updatedAt));
+      var n = el("div","cmt");
+      n.appendChild(el("div","cmeta", c.name + "　" + fmt(c.createdAt) + (c.updatedAt && c.updatedAt !== c.createdAt ? "（修正済み）" : "")));
       n.appendChild(el("div","cbody",c.body));
-      var a=el("div","actions");
+      var a = el("div","actions");
       a.appendChild(btn("修正","mini",function(){ startEdit("comment",c); }));
       if(state.adminPw) a.appendChild(btn("削除","mini del",function(){ adminDelete("comment",c.id); }));
       n.appendChild(a); cm.appendChild(n);
@@ -396,23 +460,20 @@
     card.appendChild(cm);
     return card;
   }
-  function btn(text,cls,fn){ var b=el("button",cls,text); b.type="button"; b.addEventListener("click",fn); return b; }
-  function field(tag,ph,max,type){
-    var f=el(tag); f.placeholder=ph; if(max) f.maxLength=max; if(type) f.type=type; return f;
-  }
 
   function commentForm(postId){
-    var d=el("details"); d.appendChild(el("summary",null,"コメントを書く ▼"));
-    var f=el("div","detail");
-    var name=field("input","ニックネーム（省略可）",20);
-    var body=field("textarea","コメント",1000); body.rows=3;
-    var pw=field("input","修正用パスワード（4〜30文字）",30,"password"); pw.autocomplete="new-password";
-    var hp=field("input","",50); hp.className="hp"; hp.tabIndex=-1;
-    var msg=el("p","err"); var go=btn("コメントする","btn main",function(){
-      msg.textContent=""; go.disabled=true;
+    var d = el("details","cform"); d.appendChild(el("summary",null,"コメントを書く ▼"));
+    var f = el("div");
+    var name = field("input","ニックネーム（省略可）",20);
+    var body = field("textarea","コメント",1000); body.rows = 3;
+    var pw = field("input","修正用パスワード（4〜30文字）",30,"password"); pw.autocomplete = "new-password";
+    var hp = field("input","",50); hp.className = "hp"; hp.tabIndex = -1;
+    var msg = el("p","err");
+    var go = btn("コメントする","btn main",function(){
+      msg.textContent = ""; go.disabled = true;
       call({action:"addComment",postId:postId,name:name.value,body:body.value,pw:pw.value,hp:hp.value}).then(function(r){
-        go.disabled=false;
-        if(r.ok){ load(); } else msg.textContent=errText(r);
+        go.disabled = false;
+        if(r.ok) load(true); else msg.textContent = errText(r);
       });
     });
     [name,body,pw,hp,go,msg].forEach(function(x){ f.appendChild(x); });
@@ -420,22 +481,19 @@
   }
 
   /* ---------- ダイアログ ---------- */
-  function dialog(build){
-    var d=$("dlg"); d.textContent=""; build(d);
-    if(!d.open) d.showModal();
-  }
+  function dialog(build){ var d=$("dlg"); d.textContent=""; build(d); if(!d.open) d.showModal(); }
   function closeDlg(){ var d=$("dlg"); if(d.open) d.close(); }
 
   function startEdit(type,item){
     dialog(function(d){
       d.appendChild(el("h3",null,"修正用パスワード"));
-      var pw=field("input","パスワード",30,"password");
-      var msg=el("p","err");
-      var ok=btn("確認","btn main",function(){
-        msg.textContent=""; ok.disabled=true;
+      var pw = field("input","パスワード",30,"password");
+      var msg = el("p","err");
+      var ok = btn("確認","btn main",function(){
+        msg.textContent = ""; ok.disabled = true;
         call({action:"verify",type:type,id:item.id,pw:pw.value}).then(function(r){
-          ok.disabled=false;
-          if(!r.ok){ msg.textContent=errText(r); return; }
+          ok.disabled = false;
+          if(!r.ok){ msg.textContent = errText(r); return; }
           editForm(type,item.id,pw.value,r.data);
         });
       });
@@ -444,23 +502,24 @@
   }
   function editForm(type,id,pwVal,data){
     dialog(function(d){
-      d.appendChild(el("h3",null,type==="post"?"投稿を修正":"コメントを修正"));
-      var name=field("input","ニックネーム",20); name.value=data.name;
-      var title,cat;
-      if(type==="post"){
-        cat=el("select"); ["ご質問","ご要望","ご感想","その他"].forEach(function(c){ var o=el("option",null,c); if(c===data.category) o.selected=true; cat.appendChild(o); });
-        title=field("input","タイトル",60); title.value=data.title;
+      d.appendChild(el("h3",null,type==="post" ? "投稿を修正" : "コメントを修正"));
+      var name = field("input","ニックネーム",20); name.value = data.name;
+      var title, cat;
+      if(type === "post"){
+        cat = el("select");
+        CATS.forEach(function(c){ var o=el("option",null,c); if(c===data.category) o.selected=true; cat.appendChild(o); });
+        title = field("input","タイトル",60); title.value = data.title;
       }
-      var body=field("textarea","内容",type==="post"?2000:1000); body.rows=6; body.value=data.body;
-      var msg=el("p","err");
-      var save=btn("保存","btn main",function(){
-        msg.textContent=""; save.disabled=true;
-        var payload = type==="post"
+      var body = field("textarea","内容", type==="post" ? 2000 : 1000); body.rows = 6; body.value = data.body;
+      var msg = el("p","err");
+      var save = btn("保存","btn main",function(){
+        msg.textContent = ""; save.disabled = true;
+        var payload = type === "post"
           ? {action:"editPost",id:id,pw:pwVal,name:name.value,category:cat.value,title:title.value,body:body.value}
           : {action:"editComment",id:id,pw:pwVal,name:name.value,body:body.value};
         call(payload).then(function(r){
-          save.disabled=false;
-          if(r.ok){ closeDlg(); load(); } else msg.textContent=errText(r);
+          save.disabled = false;
+          if(r.ok){ closeDlg(); load(true); } else msg.textContent = errText(r);
         });
       });
       d.appendChild(name); if(type==="post"){ d.appendChild(cat); d.appendChild(title); }
@@ -475,15 +534,14 @@
     call({action:"addPost",name:$("pfName").value,category:$("pfCat").value,title:$("pfTitle").value,
           body:$("pfBody").value,pw:$("pfPw").value,hp:$("pfHp").value}).then(function(r){
       b.disabled=false;
-      if(r.ok){ $("postForm").reset(); m.style.color="#1d5f86"; m.textContent="投稿しました。ありがとうございます。"; load(); }
+      if(r.ok){ $("postForm").reset(); m.style.color="#1d5f86"; m.textContent="投稿しました。ありがとうございます。"; load(false); }
       else { m.style.color=""; m.textContent=errText(r); }
     });
   });
-  $("moreBtn").addEventListener("click",function(){ state.shown+=10; render(); });
 
   /* ---------- 管理者 ---------- */
   function setAdmin(pw){
-    state.adminPw=pw||"";
+    state.adminPw = pw || "";
     try{ if(pw) sessionStorage.setItem("bsAdmin",pw); else sessionStorage.removeItem("bsAdmin"); }catch(e){}
     render();
   }
@@ -492,13 +550,13 @@
     if(!API) return;
     dialog(function(d){
       d.appendChild(el("h3",null,"管理者ログイン"));
-      var pw=field("input","管理者パスワード",100,"password");
-      var msg=el("p","err");
-      var ok=btn("ログイン","btn main",function(){
-        msg.textContent=""; ok.disabled=true;
+      var pw = field("input","管理者パスワード",100,"password");
+      var msg = el("p","err");
+      var ok = btn("ログイン","btn main",function(){
+        msg.textContent = ""; ok.disabled = true;
         call({action:"adminLogin",adminPw:pw.value}).then(function(r){
-          ok.disabled=false;
-          if(r.ok){ setAdmin(pw.value); closeDlg(); } else msg.textContent=errText(r);
+          ok.disabled = false;
+          if(r.ok){ setAdmin(pw.value); closeDlg(); } else msg.textContent = errText(r);
         });
       });
       d.appendChild(pw); d.appendChild(ok); d.appendChild(btn("閉じる","mini",closeDlg)); d.appendChild(msg);
@@ -508,16 +566,37 @@
   function adminDelete(type,id){
     if(!confirm("削除しますか？（シートには記録が残ります）")) return;
     call({action:"adminDelete",type:type,id:id,adminPw:state.adminPw}).then(function(r){
-      if(r.ok) load(); else alert(errText(r));
+      if(r.ok) load(true); else alert(errText(r));
+    });
+  }
+  function replyDialog(p){
+    dialog(function(d){
+      d.appendChild(el("h3",null,p.reply ? "回答を修正" : "回答を書く"));
+      var ta = field("textarea","管理者としての回答",2000); ta.rows = 6; ta.value = p.reply || "";
+      var msg = el("p","err");
+      var save = btn("保存","btn main",function(){
+        msg.textContent = ""; save.disabled = true;
+        call({action:"adminReply",id:p.id,text:ta.value,adminPw:state.adminPw}).then(function(r){
+          save.disabled = false;
+          if(r.ok){ closeDlg(); load(true); } else msg.textContent = errText(r);
+        });
+      });
+      d.appendChild(ta); d.appendChild(save); d.appendChild(btn("キャンセル","mini",closeDlg)); d.appendChild(msg);
+    });
+  }
+  function replyDelete(p){
+    if(!confirm("回答を削除しますか？")) return;
+    call({action:"adminReply",id:p.id,del:true,adminPw:state.adminPw}).then(function(r){
+      if(r.ok) load(true); else alert(errText(r));
     });
   }
 
   /* ---------- 起動 ---------- */
   try{
-    var saved=sessionStorage.getItem("bsAdmin");
+    var saved = sessionStorage.getItem("bsAdmin");
     if(saved && API) call({action:"adminLogin",adminPw:saved}).then(function(r){ if(r.ok) setAdmin(saved); else setAdmin(""); });
   }catch(e){}
-  load();
+  load(false);
 })();
 </script>
 </body>
