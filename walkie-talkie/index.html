@@ -68,6 +68,19 @@
     transition:.2s;max-width:90vw}
   #toast.on{opacity:1;transform:translate(-50%,0)}
   #audios{display:none}
+  [hidden]{display:none !important}
+  .roomtitle{font-size:22px;font-weight:800}
+  details.card{padding:12px 16px;margin:8px 0}
+  details.card summary{cursor:pointer;color:var(--sub);font-size:15px;font-weight:600}
+  #qr{display:inline-block;background:#fff;padding:12px;border-radius:12px;margin-top:12px;line-height:0}
+  #qr svg{width:min(60vw,230px);height:auto}
+  #pending{width:100%}
+  .req{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:rgba(245,158,11,.15);
+    border:1px solid var(--req);border-radius:12px;padding:10px;margin:6px 0;font-size:16px}
+  .req button.ok{background:var(--ok);border-color:var(--ok);color:#052e16;font-weight:700}
+  #members .kick{font-size:12px;padding:4px 8px;margin-left:6px;color:var(--sub)}
+  .small.on{background:var(--req);border-color:var(--req);color:#111;font-weight:700}
+  #ptt:disabled{background:var(--busy);opacity:.6}
 </style>
 </head>
 <body>
@@ -82,16 +95,17 @@
     <input id="nameIn" maxlength="12" placeholder="이름(별명)" autocomplete="off">
   </div>
 
-  <div class="card">
-    <h2>새 방 만들기</h2>
+  <div class="card" id="createCard">
+    <h2>새 방 만들기 (방장)</h2>
     <button id="createBtn" class="btn">방 만들기</button>
-    <div class="note">4자리 방 코드가 만들어집니다. 코드를 상대에게 알려 주세요.</div>
+    <div class="note">초대 QR이 만들어집니다. 참가자는 방장이 승인해야 들어옵니다.</div>
   </div>
 
   <div class="card">
-    <h2>방 코드로 참가</h2>
-    <input id="codeIn" inputmode="numeric" maxlength="4" placeholder="4자리 코드" autocomplete="off">
-    <button id="joinBtn" class="btn alt">참가하기</button>
+    <h2>초대받은 방에 참가</h2>
+    <input id="linkIn" placeholder="초대 링크 붙여넣기" autocomplete="off">
+    <button id="joinBtn" class="btn alt">참가 요청</button>
+    <div class="note">QR을 찍어 들어왔다면 이름만 쓰고 누르세요.</div>
   </div>
 
   <div class="note">마이크 권한이 필요합니다. HTTPS(GitHub Pages 등) 또는 localhost에서만 동작합니다.</div>
@@ -100,12 +114,19 @@
 <!-- 무전 화면 -->
 <section id="room" class="screen" hidden>
   <div class="roomhead">
-    <div style="text-align:left"><div class="note" style="margin:0">방 코드</div><div class="code" id="codeView">----</div></div>
+    <div class="roomtitle">📻 우리 여행 방</div>
     <div style="display:flex;gap:8px">
-      <button class="small" id="shareBtn">공유</button>
+      <button class="small" id="lockBtn" hidden>방 잠금</button>
       <button class="small" id="leaveBtn">나가기</button>
     </div>
   </div>
+
+  <details class="card" id="invite" hidden>
+    <summary>초대 QR 보기 / 접기</summary>
+    <div id="qr"></div>
+    <div style="margin-top:10px"><button class="small" id="shareBtn">초대 링크 공유</button></div>
+  </details>
+  <div id="pending"></div>
 
   <div class="status" id="status">연결 중…</div>
   <ul id="members"></ul>
@@ -124,6 +145,7 @@
 <div id="audios"></div>
 
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 'use strict';
 
@@ -134,11 +156,11 @@ const ICE = { iceServers: [
   { urls: 'stun:stun.l.google.com:19302' },
   { urls: 'stun:stun1.l.google.com:19302' }
 ]};
-const PREFIX = 'ptt-walkie-';   // 방 코드 → 방장 Peer ID 접두어
+const PREFIX = 'ptt-walkie-';   // 방 ID → 방장 Peer ID 접두어
 
 /* ───────── 상태 ───────── */
 const $ = s => document.querySelector(s);
-let peer = null, myId = null, myName = '', code = '', isHost = false;
+let peer = null, myId = null, myName = '', roomId = '', isHost = false;
 let stream = null;                 // 내 마이크 스트림
 let hostConn = null;               // (참가자) 방장과의 제어 연결
 const conns = new Map();           // (방장) 참가자 id → DataConnection
@@ -148,12 +170,36 @@ let floor = null;                  // 현재 발언권 {id, name} 또는 null
 let talkWanted = false, iHaveFloor = false, joined = false;
 let mode = 'hold';                 // 'hold' | 'toggle'
 let wakeLock = null, actx = null;
+let approved = false;              // 방에 정식으로 들어왔는가
+let locked = false;                // (방장) 새 입장 차단
+const pending = new Map();         // (방장) 승인 대기 id → {conn, name, device}
+const okDevices = new Set();       // (방장) 승인한 기기
+const noDevices = new Set();       // (방장) 내보낸 기기
+const devices = new Map();         // (방장) 참가자 id → 기기 값
+const allowed = new Set();         // 음성 연결을 허용할 상대 id
+const heldCalls = new Map();       // 명단 확인 전에 걸려 온 음성 연결
 
 /* ───────── 유틸 ───────── */
 function toast(msg){
   const t = $('#toast'); t.textContent = msg; t.classList.add('on');
   clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2300);
 }
+function randomId(){
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  return Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+}
+function deviceId(){
+  try{
+    let d = localStorage.getItem('ptt-device');
+    if(!d){ d = randomId(); localStorage.setItem('ptt-device', d); }
+    return d;
+  }catch(e){ return deviceId.tmp || (deviceId.tmp = randomId()); }
+}
+function parseRoom(text){
+  const m = String(text || '').trim().match(/(?:^|room=)([0-9a-f]{32})(?![0-9a-f])/);
+  return m ? m[1] : '';
+}
+function inviteUrl(){ return location.origin + location.pathname + '#room=' + roomId; }
 function vib(ms){ try{ navigator.vibrate && navigator.vibrate(ms); }catch(e){} }
 function showScreen(id){ for(const s of document.querySelectorAll('.screen')) s.hidden = (s.id !== id); }
 function beep(freq, ms){
@@ -205,7 +251,14 @@ function openPeer(id){
   });
 }
 function bindPeerCommon(){
-  peer.on('call', call => { call.answer(stream); bindCall(call); });
+  peer.on('call', call => {
+    if(allowed.has(call.peer)){ acceptCall(call); return; }
+    // 명단이 아직 도착하지 않았을 수 있으므로 잠시 보류, 끝내 없으면 거절
+    heldCalls.set(call.peer, call);
+    setTimeout(() => {
+      if(heldCalls.get(call.peer) === call){ heldCalls.delete(call.peer); try{ call.close(); }catch(e){} }
+    }, 10000);
+  });
   peer.on('disconnected', () => { try{ peer.reconnect(); }catch(e){} });
   peer.on('error', e => { if(joined) console.warn('peer error', e.type); });
 }
@@ -220,22 +273,18 @@ async function createRoom(){
   readName(); setBusy(true);
   try{
     await getMic();
-    let ok = false;
-    for(let i = 0; i < 6 && !ok; i++){
-      code = String(Math.floor(1000 + Math.random()*9000));
-      try{ peer = await openPeer(PREFIX + code); ok = true; }
-      catch(e){ if(e.type !== 'unavailable-id') throw e; }
-    }
-    if(!ok) throw new Error('방 코드를 만들지 못했습니다. 다시 시도하세요');
-    myId = peer.id; isHost = true;
+    roomId = randomId();
+    peer = await openPeer(PREFIX + roomId);
+    myId = peer.id; isHost = true; approved = true;
     bindPeerCommon();
     peer.on('connection', conn => {
       conn.on('data', d => hostHandle(conn, d));
-      conn.on('close', () => hostRemove(conn.peer));
-      conn.on('error', () => hostRemove(conn.peer));
+      conn.on('close', () => hostRemove(conn));
+      conn.on('error', () => hostRemove(conn));
     });
     roster.set(myId, myName);
     enterRoom();
+    showInvite();
     broadcastRoster();
   }catch(e){
     fail(e);
@@ -243,27 +292,28 @@ async function createRoom(){
 }
 
 async function joinRoom(){
-  const c = ($('#codeIn').value || '').trim();
-  if(!/^\d{4}$/.test(c)){ toast('4자리 숫자 코드를 입력하세요'); return; }
+  const r = parseRoom($('#linkIn').value);
+  if(!r){ toast('초대 링크를 확인해 주세요'); return; }
   readName(); setBusy(true);
   try{
     await getMic();
-    code = c;
+    roomId = r;
     peer = await openPeer(undefined);
-    myId = peer.id; isHost = false;
+    myId = peer.id; isHost = false; approved = false;
     bindPeerCommon();
-    hostConn = peer.connect(PREFIX + code, { reliable:true });
+    hostConn = peer.connect(PREFIX + roomId, { reliable:true });
     await new Promise((resolve, reject) => {
       const to = setTimeout(() => reject(new Error('방에 연결하지 못했습니다')), 12000);
       hostConn.on('open', () => { clearTimeout(to); resolve(); });
       peer.on('error', e => {
         clearTimeout(to);
-        reject(new Error(e.type === 'peer-unavailable' ? '해당 코드의 방이 없습니다' : '연결 오류: ' + e.type));
+        reject(new Error(e.type === 'peer-unavailable' ? '열려 있는 방이 없습니다' : '연결 오류: ' + e.type));
       });
     });
-    hostConn.on('data', memberHandle);
-    hostConn.on('close', () => { if(joined){ toast('방이 종료되었습니다'); leaveRoom(); } });
-    hostConn.send({ t:'hello', name: myName });
+    const conn = hostConn;
+    conn.on('data', d => { if(hostConn === conn) memberHandle(d); });
+    conn.on('close', () => { if(joined && hostConn === conn){ toast('방과 연결이 끊어졌습니다'); leaveRoom(); } });
+    conn.send({ t:'hello', name: myName, device: deviceId() });
     enterRoom();
   }catch(e){
     fail(e);
@@ -275,20 +325,33 @@ function fail(e){ toast(e.message || String(e)); cleanup(); }
 
 function enterRoom(){
   joined = true;
-  $('#codeView').textContent = code;
+  $('#lockBtn').hidden = !isHost;
+  $('#invite').hidden = !isHost;
   showScreen('room');
   keepAwake();
   renderMembers(); renderPTT(); renderStatus();
 }
+function showInvite(){
+  const box = $('#qr'); box.textContent = '';
+  try{
+    const q = qrcode(0, 'M'); q.addData(inviteUrl()); q.make();
+    box.innerHTML = q.createSvgTag({ cellSize:4, margin:0, scalable:true });
+  }catch(e){ box.hidden = true; toast('QR을 만들지 못했습니다. 링크를 공유해 주세요'); }
+  $('#invite').open = true;
+}
 
 function cleanup(){
   joined = false; talkWanted = false; iHaveFloor = false; floor = null;
+  approved = false; locked = false; hostConn = null;
   for(const id of [...members.keys()]) closeMember(id);
-  conns.clear(); roster.clear(); hostConn = null;
+  for(const c of heldCalls.values()){ try{ c.close(); }catch(e){} }
+  heldCalls.clear(); allowed.clear();
+  conns.clear(); roster.clear(); pending.clear(); devices.clear(); okDevices.clear(); noDevices.clear();
   if(peer){ try{ peer.destroy(); }catch(e){} peer = null; }
   if(stream){ stream.getTracks().forEach(t => t.stop()); stream = null; }
   if(wakeLock){ try{ wakeLock.release(); }catch(e){} wakeLock = null; }
   isHost = false;
+  renderPending(); renderLock();
 }
 function leaveRoom(){ cleanup(); showScreen('home'); setBusy(false); }
 
@@ -296,9 +359,14 @@ function leaveRoom(){ cleanup(); showScreen('home'); setBusy(false); }
 function hostHandle(conn, d){
   if(!d || !d.t) return;
   if(d.t === 'hello'){
-    conns.set(conn.peer, conn);
-    roster.set(conn.peer, String(d.name || '손님').slice(0, 12));
-    broadcastRoster();
+    if(roster.has(conn.peer) || pending.has(conn.peer)) return;
+    const req = { conn, name:String(d.name || '손님').slice(0, 12), device:String(d.device || '').slice(0, 64) };
+    if(noDevices.has(req.device)){ refuse(conn, 'kicked'); return; }
+    if(req.device && okDevices.has(req.device)){ admit(req); return; }   // 승인했던 기기는 바로 입장
+    if(locked){ refuse(conn, 'locked'); return; }
+    if(pending.size >= 30){ refuse(conn, 'denied'); return; }
+    pending.set(conn.peer, req);
+    renderPending(); beep(700, 150); vib(60);
   }else if(d.t === 'req'){
     if(!roster.has(conn.peer)) return;
     if(!floor || floor.id === conn.peer) setFloor(conn.peer);
@@ -307,11 +375,69 @@ function hostHandle(conn, d){
     if(floor && floor.id === conn.peer) setFloor(null);
   }
 }
-function hostRemove(id){
-  if(!roster.has(id)) return;
-  conns.delete(id); roster.delete(id);
+function admit(req){
+  const id = req.conn.peer;
+  pending.delete(id); renderPending();
+  if(!req.conn.open) return;
+  // 같은 기기의 이전 연결이 남아 있으면 정리
+  for(const [old, dev] of [...devices]) if(req.device && dev === req.device) drop(old, 'replaced');
+  if(req.device){ okDevices.add(req.device); devices.set(id, req.device); }
+  conns.set(id, req.conn);
+  roster.set(id, req.name);
+  req.conn.send({ t:'welcome' });
+  broadcastRoster();
+}
+function refuse(conn, why){
+  if(conn.open) conn.send({ t:'refused', why });
+  setTimeout(() => { try{ conn.close(); }catch(e){} }, 600);
+}
+function drop(id, why){
+  const c = conns.get(id);
+  conns.delete(id); roster.delete(id); devices.delete(id);
+  if(floor && floor.id === id) floor = null;
+  if(c) refuse(c, why);
+  broadcastRoster();
+}
+function kick(id){
+  if(!roster.has(id) || !confirm(roster.get(id) + ' 님을 내보낼까요?')) return;
+  const dev = devices.get(id);
+  if(dev){ okDevices.delete(dev); noDevices.add(dev); }
+  drop(id, 'kicked');
+}
+function hostRemove(conn){
+  const id = conn.peer;
+  if(pending.delete(id)) renderPending();
+  if(conns.get(id) !== conn) return;
+  conns.delete(id); roster.delete(id); devices.delete(id);
   if(floor && floor.id === id){ floor = null; }
   broadcastRoster();
+}
+function renderPending(){
+  const box = $('#pending'); box.textContent = '';
+  for(const [id, req] of pending){
+    const row = document.createElement('div'); row.className = 'req';
+    const label = document.createElement('span'); label.textContent = req.name + ' 님 입장 요청';
+    const yes = document.createElement('button'); yes.className = 'small ok'; yes.textContent = '승인';
+    yes.onclick = () => admit(req);
+    const no = document.createElement('button'); no.className = 'small'; no.textContent = '거절';
+    no.onclick = () => { pending.delete(id); refuse(req.conn, 'denied'); renderPending(); };
+    row.append(label, yes, no); box.appendChild(row);
+  }
+}
+function renderLock(){
+  const b = $('#lockBtn');
+  b.textContent = locked ? '🔒 잠김' : '방 잠금';
+  b.classList.toggle('on', locked);
+}
+function toggleLock(){
+  locked = !locked;
+  if(locked){
+    for(const req of pending.values()) refuse(req.conn, 'locked');
+    pending.clear(); renderPending();
+    $('#invite').open = false;
+  }
+  renderLock();
+  toast(locked ? '새 참가자를 받지 않습니다' : '잠금을 풀었습니다');
 }
 function setFloor(id){
   const f = id ? { id, name: roster.get(id) || '' } : null;
@@ -331,18 +457,28 @@ function memberHandle(d){
   if(d.t === 'roster'){ applyRoster(d.list); applyFloor(d.floor || null); }
   else if(d.t === 'floor'){ applyFloor(d.floor || null); }
   else if(d.t === 'deny'){ denied(); }
+  else if(d.t === 'welcome'){ approved = true; beep(880, 90); vib(30); renderMembers(); renderPTT(); renderStatus(); }
+  else if(d.t === 'refused'){
+    const why = { denied:'방장이 입장을 거절했습니다', locked:'방이 잠겨 있습니다',
+      kicked:'방에서 내보내졌습니다', replaced:'같은 기기에서 다시 접속했습니다' };
+    leaveRoom(); toast(why[d.why] || '입장할 수 없습니다');
+  }
 }
 
 /* ───────── 공통: 명단·발언권 반영 ───────── */
 function applyRoster(list){
   const ids = new Set(list.map(m => m.id));
   for(const id of [...members.keys()]) if(!ids.has(id)) closeMember(id);
+  allowed.clear();
+  for(const id of ids) if(id !== myId) allowed.add(id);
   for(const m of list){
     if(m.id === myId) continue;
     let e = members.get(m.id);
     if(!e){ e = { name:m.name, call:null, audio:null }; members.set(m.id, e); }
     e.name = m.name;
-    if(!e.call && myId < m.id) startCall(m.id);   // 한 쌍당 한쪽(ID가 작은 쪽)만 발신
+    const held = heldCalls.get(m.id);
+    if(held){ heldCalls.delete(m.id); acceptCall(held); }
+    else if(!e.call && myId < m.id) startCall(m.id);   // 한 쌍당 한쪽(ID가 작은 쪽)만 발신
   }
   renderMembers(); renderStatus();
 }
@@ -373,9 +509,14 @@ function denied(){
 }
 
 /* ───────── WebRTC 음성 연결(메시) ───────── */
+function acceptCall(call){ call.answer(stream); bindCall(call); }
 function startCall(id){
   const call = peer.call(id, stream);
-  bindCall(call);
+  if(call) bindCall(call);
+  else setTimeout(() => {          // 서버 연결이 잠시 끊긴 경우 다시 시도
+    const e = members.get(id);
+    if(joined && e && !e.call) startCall(id);
+  }, 1500);
 }
 function bindCall(call){
   const id = call.peer;
@@ -421,7 +562,7 @@ function sendRel(){
   else if(hostConn && hostConn.open){ hostConn.send({ t:'rel' }); }
 }
 function startTalk(){
-  if(!joined || talkWanted) return;
+  if(!joined || !approved || talkWanted) return;
   if(floor && floor.id !== myId){ toast((floor.name || '상대') + ' 님이 말하는 중'); vib(80); return; }
   talkWanted = true; renderPTT();
   requestFloor();
@@ -435,6 +576,7 @@ function stopTalk(){
 /* ───────── 화면 갱신 ───────── */
 function renderMembers(){
   const ul = $('#members'); ul.textContent = '';
+  if(!approved) return;
   const all = [{ id:myId, name:myName + ' (나)' }];
   for(const [id, e] of members) all.push({ id, name:e.name });
   for(const m of all){
@@ -443,6 +585,11 @@ function renderMembers(){
     const dot = document.createElement('span'); dot.className = 'dot';
     const nm = document.createElement('span'); nm.textContent = m.name;
     li.append(dot, nm);
+    if(isHost && m.id !== myId){
+      const x = document.createElement('button'); x.className = 'small kick'; x.textContent = '내보내기';
+      x.onclick = () => kick(m.id);
+      li.appendChild(x);
+    }
     ul.appendChild(li);
   }
 }
@@ -450,6 +597,7 @@ function renderStatus(){
   const s = $('#status');
   const n = members.size + 1;
   s.textContent = '';
+  if(!approved){ s.textContent = '방장의 승인을 기다리는 중…'; return; }
   if(floor){
     const b = document.createElement('b');
     b.textContent = floor.id === myId ? '내가 말하는 중' : (floor.name + ' 님이 말하는 중');
@@ -461,6 +609,8 @@ function renderStatus(){
 function renderPTT(){
   const b = $('#ptt');
   b.className = '';
+  b.disabled = !approved;
+  if(!approved){ b.textContent = '승인 대기'; return; }
   const busy = floor && floor.id !== myId;
   if(iHaveFloor){ b.classList.add('talking'); b.textContent = '말하는 중…'; }
   else if(talkWanted){ b.classList.add('requesting'); b.textContent = '연결 중…'; }
@@ -505,13 +655,13 @@ $('#modeToggle').onclick = () => setMode('toggle');
 $('#createBtn').onclick = createRoom;
 $('#joinBtn').onclick = joinRoom;
 $('#leaveBtn').onclick = () => { if(confirm('방에서 나갈까요?')) leaveRoom(); };
+$('#lockBtn').onclick = toggleLock;
 $('#shareBtn').onclick = async () => {
-  const url = location.origin + location.pathname + '?room=' + code;
-  const text = '무전기 방 코드: ' + code;
+  const url = inviteUrl();
   try{
-    if(navigator.share){ await navigator.share({ title:'폰 무전기', text, url }); return; }
-    await navigator.clipboard.writeText(text + '\n' + url);
-    toast('방 코드와 링크를 복사했습니다');
+    if(navigator.share){ await navigator.share({ title:'폰 무전기', text:'여행 무전기 초대', url }); return; }
+    await navigator.clipboard.writeText(url);
+    toast('초대 링크를 복사했습니다');
   }catch(e){}
 };
 window.addEventListener('beforeunload', () => { try{ peer && peer.destroy(); }catch(e){} });
@@ -519,8 +669,13 @@ window.addEventListener('beforeunload', () => { try{ peer && peer.destroy(); }ca
 /* 시작 */
 (function init(){
   try{ $('#nameIn').value = localStorage.getItem('ptt-name') || ''; }catch(e){}
-  const room = new URLSearchParams(location.search).get('room');
-  if(room && /^\d{4}$/.test(room)) $('#codeIn').value = room;
+  const useInvite = () => {
+    if(!parseRoom(location.hash)) return;
+    $('#linkIn').value = location.href;
+    $('#createCard').hidden = true;
+  };
+  useInvite();
+  window.addEventListener('hashchange', () => { if(!joined) useInvite(); });
 })();
 </script>
 </body>
