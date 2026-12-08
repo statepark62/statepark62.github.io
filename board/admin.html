@@ -177,6 +177,7 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
       <div class="hint" style="text-align:center">달력에서 <b>빈 칸을 눌러 시작 시각</b>, 같은 날 <b>다른 칸을 눌러 끝 시각</b>을 정하면 상담 시간으로 추가됩니다. <b>초록색 칸을 누르면</b> 그 상담 시간을 삭제합니다. 모두 구글 캘린더 '상담가능'에 바로 반영됩니다.</div>
       <div class="wk-nav"><button class="ghost" id="wkPrev" type="button">‹ 이전 주</button><b id="wkLabel"></b><button class="ghost" id="wkToday" type="button">이번 주</button><button class="ghost" id="wkNext" type="button">다음 주 ›</button></div>
       <div id="wkErr" class="msg err"></div>
+      <div id="wkAt" class="hint" style="text-align:center;font-size:14px"></div>
       <div id="wkEmpty" class="hidden" style="text-align:center;margin:16px 0"></div>
       <div class="wk-scroll"><div id="wk" class="wkg"></div></div>
       <div id="wkBar" class="wk-bar hidden"></div>
@@ -450,6 +451,7 @@ async function loadConsult(fresh) {
   consult = await api('adminConsult', fresh ? { fresh: true } : {});
   renderConsult();
   try { applyWeek(await weekReq); } catch (e) { say('#wkErr', '주간 달력을 불러오지 못했습니다. ' + e.message, 'err'); }
+  if (!fresh) revalidate();
 }
 function renderConsult() {
   const c = consult;
@@ -516,11 +518,32 @@ const WKD = ['일', '월', '화', '수', '목', '금', '토'];
 const hmText = m => ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2);
 const mdText = d => { const p = d.split('-'); return Number(p[1]) + '/' + Number(p[2]) + '(' + WKD[new Date(Date.UTC(+p[0], p[1] - 1, +p[2], 12)).getUTCDay()] + ')'; };
 function fetchWeek(start, fresh) { return api('adminWeek', Object.assign((start || wk.monday) ? { start: start || wk.monday } : {}, fresh ? { fresh: true } : {})); }
-async function loadWeek(start) { applyWeek(await fetchWeek(start)); }
+async function loadWeek(start) { applyWeek(await fetchWeek(start)); revalidate(); }
 function applyWeek(d) {
   wk.data = d; wk.monday = d.monday; wk.sel = wk.hover = wk.pend = null;
   say('#wkErr', d.error, 'err'); $('#wkErr').style.whiteSpace = 'pre-wrap';
+  showReadAt(d);
   renderWeek();
+}
+/* 구글 캘린더 반영 시각 표시 */
+function hmKst(ms) { return new Date(ms).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Seoul' }); }
+function showReadAt(d, checking) {
+  $('#wkAt').textContent = d && d.readAt ? '구글 캘린더 반영 ' + hmKst(d.readAt) + ' 기준' + (checking ? ' · 최신 내용 확인 중…' : '') : '';
+}
+/* 저장해 둔 내용을 먼저 빨리 보여 준 뒤, 바로 뒤에서 구글 캘린더를 새로 읽어 달라진 것이 있으면 자동으로 바꿉니다. */
+let revalSeq = 0;
+async function revalidate() {
+  const seq = ++revalSeq, mon = wk.monday;
+  if (!wk.data || !wk.data.cached) return;
+  showReadAt(wk.data, true);
+  try {
+    const [c, w] = await Promise.all([rawApi('adminConsult', { fresh: true }), rawApi('adminWeek', { start: mon, fresh: true })]);
+    if (seq !== revalSeq || wk.monday !== mon) return;          // 그 사이 다른 주로 넘어갔으면 버림
+    const editing = !!(wk.sel || wk.pend);
+    if (JSON.stringify(c.preview) !== JSON.stringify(consult.preview) || JSON.stringify(c.bookings) !== JSON.stringify(consult.bookings)) { consult = c; renderConsult(); }
+    if (JSON.stringify(w.days) !== JSON.stringify(wk.data.days) && !editing) applyWeek(w);
+    else { wk.data.readAt = w.readAt; wk.data.cached = false; showReadAt(wk.data); }
+  } catch (_) { if (seq === revalSeq && wk.data) showReadAt(wk.data); }
 }
 function shiftDate(d, n) { const t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
 function renderWeek() {
