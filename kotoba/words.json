@@ -15891,5 +15891,55 @@
   "example": "彼は失敗を環境のせいにして正当化した。",
   "exampleReading": "かれはしっぱいをかんきょうのせいにしてせいとうかした。",
   "exampleMeaning": "그는 실패를 환경 탓으로 돌려 정당화했다."
+ },
+ {
+  "id": "tj740",
+  "word": "消防団",
+  "reading": "しょうぼうだん",
+  "meaning": "자원 소방대, 소방단",
+  "level": "N2",
+  "example": "彼は地元の消防団に入った。",
+  "exampleReading": "かれはじもとのしょうぼうだんにはいった。",
+  "exampleMeaning": "그는 지역 소방단에 들어갔다."
+ },
+ {
+  "id": "tj741",
+  "word": "引退",
+  "reading": "いんたい",
+  "meaning": "은퇴, 퇴임",
+  "level": "N2",
+  "example": "選手が引退する。",
+  "exampleReading": "せんしゅがいんたいする。",
+  "exampleMeaning": "선수가 은퇴한다."
+ },
+ {
+  "id": "tj742",
+  "word": "渡る",
+  "reading": "わたる",
+  "meaning": "건너가다, 건너다",
+  "level": "N3",
+  "example": "小さな車が海を渡った。",
+  "exampleReading": "ちいさなくるまがうみをわたった。",
+  "exampleMeaning": "작은 차가 바다를 건넜다."
+ },
+ {
+  "id": "tj743",
+  "word": "出迎える",
+  "reading": "でむかえる",
+  "meaning": "마중 나가다, 맞이하다",
+  "level": "N3",
+  "example": "友人を空港で出迎える。",
+  "exampleReading": "ゆうじんをくうこうででむかえる。",
+  "exampleMeaning": "공항에서 친구를 맞이하다."
+ },
+ {
+  "id": "tj744",
+  "word": "軽トラック",
+  "reading": "けいとらっく",
+  "meaning": "경형 트럭(경트럭)",
+  "level": "N2",
+  "example": "地方では軽トラックが活躍する。",
+  "exampleReading": "ちほうではけいとらっくがかつやくする。",
+  "exampleMeaning": "지방에서는 경트럭이 활약한다."
  }
 ]

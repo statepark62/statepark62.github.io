@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-09",
+    "no": 155,
+    "topic_ja": "<ruby>小<rt>ちい</rt></ruby>さな<ruby>消防車<rt>しょうぼうしゃ</rt></ruby>の<ruby>旅<rt>たび</rt></ruby>",
+    "topic_ko": "작은 소방차의 여행",
+    "url": "https://www.asahi.com/articles/DA3S16604339.html?iref=pc_rensai_long_61_article",
+    "memo": "‘사물의 기억’, ‘이동과 재사용’, ‘지역과 세계’ — 은퇴한 소방차가 국경을 넘어 새 주인을 만나는 과정에서 사물에 축적된 시간과 사람의 애정을 보여 주기 때문임.",
+    "pattern": "〜ことになる"
+  },
+  {
     "date": "2026-12-08",
     "no": 154,
     "topic_ja": "<ruby>教員<rt>きょういん</rt></ruby><ruby>倫理<rt>りんり</rt></ruby>の<ruby>崩壊<rt>ほうかい</rt></ruby>",
