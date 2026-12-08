@@ -69,7 +69,7 @@
   #toast.on{opacity:1;transform:translate(-50%,0)}
   #audios{display:none}
   [hidden]{display:none !important}
-  .roomtitle{font-size:22px;font-weight:800}
+  .roomtitle{font-size:22px;font-weight:800;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
   details.card{padding:12px 16px;margin:8px 0}
   details.card summary{cursor:pointer;color:var(--sub);font-size:15px;font-weight:600}
   #qr{display:inline-block;background:#fff;padding:12px;border-radius:12px;margin-top:12px;line-height:0}
@@ -95,8 +95,21 @@
     <input id="nameIn" maxlength="12" placeholder="이름(별명)" autocomplete="off">
   </div>
 
+  <div class="card" id="savedHost" hidden>
+    <h2>내가 만든 방</h2>
+    <button id="reopenBtn" class="btn">방 다시 열기</button>
+    <div style="margin-top:8px"><button id="deleteHomeBtn" class="btn ghost">방 삭제</button></div>
+  </div>
+
+  <div class="card" id="savedMember" hidden>
+    <h2>참가했던 방</h2>
+    <button id="rejoinBtn" class="btn alt">다시 들어가기</button>
+    <div style="margin-top:8px"><button id="forgetBtn" class="btn ghost">목록에서 지우기</button></div>
+  </div>
+
   <div class="card" id="createCard">
     <h2>새 방 만들기 (방장)</h2>
+    <input id="titleIn" maxlength="20" placeholder="방 이름 (예: 나라 답사)" autocomplete="off">
     <button id="createBtn" class="btn">방 만들기</button>
     <div class="note">초대 QR이 만들어집니다. 참가자는 방장이 승인해야 들어옵니다.</div>
   </div>
@@ -108,13 +121,20 @@
     <div class="note">QR을 찍어 들어왔다면 이름만 쓰고 누르세요.</div>
   </div>
 
+  <details class="card" id="sheetCard">
+    <summary>구글 시트 기록 설정 (방장, 선택)</summary>
+    <input id="sheetIn" placeholder="Apps Script 웹 앱 주소 (…/exec)" autocomplete="off" style="margin-top:12px;font-size:14px">
+    <div style="display:flex;gap:8px;justify-content:center"><button class="small" id="sheetSave">저장</button><button class="small" id="sheetTest">시험 기록</button></div>
+    <div class="note">주소를 비우고 저장하면 기록하지 않습니다.</div>
+  </details>
+
   <div class="note">마이크 권한이 필요합니다. HTTPS(GitHub Pages 등) 또는 localhost에서만 동작합니다.</div>
 </section>
 
 <!-- 무전 화면 -->
 <section id="room" class="screen" hidden>
   <div class="roomhead">
-    <div class="roomtitle">📻 우리 여행 방</div>
+    <div class="roomtitle" id="roomTitle">📻 우리 여행 방</div>
     <div style="display:flex;gap:8px">
       <button class="small" id="lockBtn" hidden>방 잠금</button>
       <button class="small" id="leaveBtn">나가기</button>
@@ -124,7 +144,7 @@
   <details class="card" id="invite" hidden>
     <summary>초대 QR 보기 / 접기</summary>
     <div id="qr"></div>
-    <div style="margin-top:10px"><button class="small" id="shareBtn">초대 링크 공유</button></div>
+    <div style="margin-top:10px;display:flex;gap:8px;justify-content:center"><button class="small" id="shareBtn">초대 링크 공유</button><button class="small" id="deleteBtn">방 삭제</button></div>
   </details>
   <div id="pending"></div>
 
@@ -178,6 +198,12 @@ const noDevices = new Set();       // (방장) 내보낸 기기
 const devices = new Map();         // (방장) 참가자 id → 기기 값
 const allowed = new Set();         // 음성 연결을 허용할 상대 id
 const heldCalls = new Map();       // 명단 확인 전에 걸려 온 음성 연결
+let netGen = 0;                    // 연결 세대 (지난 연결의 이벤트 무시)
+let retryTimer = null, retryCount = 0, hostSeen = 0, netMsg = '';
+const DEFAULT_TITLE = '우리 여행 방';
+let roomName = DEFAULT_TITLE;
+const infos = new Map();           // (방장) 참가자 id → 기록에 동의한 기기정보
+const lastLog = new Map();         // (방장) 기기 → 마지막 입장 기록 시각
 
 /* ───────── 유틸 ───────── */
 function toast(msg){
@@ -198,6 +224,64 @@ function deviceId(){
 function parseRoom(text){
   const m = String(text || '').trim().match(/(?:^|room=)([0-9a-f]{32})(?![0-9a-f])/);
   return m ? m[1] : '';
+}
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ toast('이 브라우저에는 방을 저장할 수 없습니다'); } },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+/* ───────── 구글 시트 기록 (방장 기기에서만 전송) ───────── */
+function sheetUrl(){ return store.get('ptt-sheet') || ''; }
+async function deviceInfo(){
+  const ua = navigator.userAgent;
+  const pick = list => (list.find(([re]) => re.test(ua)) || [null, '기타'])[1];
+  const info = {
+    device: deviceId().slice(0, 8),
+    os: pick([[/iPhone/, 'iPhone'], [/iPad/, 'iPad'], [/Android/, 'Android'], [/Windows/, 'Windows'], [/Mac OS/, 'Mac'], [/Linux/, 'Linux']]),
+    browser: pick([[/KAKAOTALK/i, '카카오톡'], [/NAVER/, '네이버'], [/SamsungBrowser/, '삼성 인터넷'], [/Edg/, 'Edge'],
+      [/Firefox|FxiOS/, 'Firefox'], [/Chrome|CriOS/, 'Chrome'], [/Safari/, 'Safari']]),
+    osVer: '', model: '',
+    screen: screen.width + 'x' + screen.height, lang: navigator.language || ''
+  };
+  try{
+    const h = await navigator.userAgentData.getHighEntropyValues(['model', 'platformVersion']);
+    info.model = h.model || ''; info.osVer = h.platformVersion || '';
+  }catch(e){}
+  return info;
+}
+function cleanInfo(i){
+  const o = {};
+  for(const k of ['device', 'os', 'osVer', 'model', 'browser', 'screen', 'lang']) o[k] = String((i && i[k]) || '').slice(0, 60);
+  return o;
+}
+function sendLog(event, name, role, info){
+  if(!sheetUrl()) return;
+  const row = Object.assign({ event, room:roomId.slice(0, 6), roomName, name, role }, info);
+  const queue = (store.get('ptt-queue') || []).concat(row).slice(-100);
+  store.set('ptt-queue', queue);
+  flushLog();
+}
+async function flushLog(){
+  if(flushLog.busy || !sheetUrl()) return;
+  flushLog.busy = true;
+  try{
+    let q;
+    while((q = store.get('ptt-queue') || []).length){
+      await fetch(sheetUrl(), { method:'POST', mode:'no-cors', keepalive:true,
+        headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body:JSON.stringify(q[0]) });
+      store.set('ptt-queue', (store.get('ptt-queue') || []).slice(1));
+    }
+  }catch(e){ /* 통신이 안 되면 남겨 두었다가 다음에 다시 보냄 */ }
+  flushLog.busy = false;
+}
+window.addEventListener('online', flushLog);
+setInterval(flushLog, 30000);
+function setTitle(t){
+  roomName = String(t || DEFAULT_TITLE).slice(0, 20);
+  $('#roomTitle').textContent = '📻 ' + roomName;
+}
+function saveHost(){
+  if(isHost && joined) store.set('ptt-host', { roomId, title:roomName, name:myName, locked, ok:[...okDevices], no:[...noDevices] });
 }
 function inviteUrl(){ return location.origin + location.pathname + '#room=' + roomId; }
 function vib(ms){ try{ navigator.vibrate && navigator.vibrate(ms); }catch(e){} }
@@ -229,7 +313,7 @@ document.addEventListener('pointerdown', () => {
 
 /* ───────── 마이크 / Peer ───────── */
 async function getMic(){
-  if(stream) return;
+  if(stream && stream.getAudioTracks().every(t => t.readyState === 'live')) return;
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
     throw new Error('이 브라우저/주소에서는 마이크를 쓸 수 없습니다 (HTTPS 필요)');
   try{
@@ -246,8 +330,11 @@ function setMic(on){ if(stream) stream.getAudioTracks().forEach(t => t.enabled =
 function openPeer(id){
   return new Promise((resolve, reject) => {
     const p = new Peer(id, { config: ICE, debug: 1 });
-    p.on('open', () => resolve(p));
-    p.on('error', e => reject(e));
+    let opened = false;
+    const fail = e => { if(!opened){ clearTimeout(to); p.destroy(); reject(e); } };
+    const to = setTimeout(() => fail(new Error('timeout')), 12000);
+    p.on('open', () => { opened = true; clearTimeout(to); resolve(p); });
+    p.on('error', fail);
   });
 }
 function bindPeerCommon(){
@@ -259,9 +346,107 @@ function bindPeerCommon(){
       if(heldCalls.get(call.peer) === call){ heldCalls.delete(call.peer); try{ call.close(); }catch(e){} }
     }, 10000);
   });
-  peer.on('disconnected', () => { try{ peer.reconnect(); }catch(e){} });
   peer.on('error', e => { if(joined) console.warn('peer error', e.type); });
 }
+
+/* ───────── 연결 / 자동 재연결 ───────── */
+function renderAll(){ renderMembers(); renderPTT(); renderStatus(); }
+function teardownNet(){
+  netGen++;
+  approved = false; talkWanted = false; iHaveFloor = false; floor = null; hostConn = null;
+  setMic(false);
+  for(const id of [...members.keys()]) closeMember(id);
+  for(const c of heldCalls.values()){ try{ c.close(); }catch(e){} }
+  heldCalls.clear(); allowed.clear(); conns.clear(); roster.clear(); pending.clear(); devices.clear(); infos.clear();
+  if(peer){ const p = peer; peer = null; try{ p.destroy(); }catch(e){} }
+  renderPending();
+}
+async function connect(){
+  clearTimeout(retryTimer); retryTimer = null;
+  if(!joined) return;
+  teardownNet();
+  const gen = netGen;
+  netMsg = isHost ? '방을 여는 중…' : '연결 중…'; renderAll();
+  let p;
+  try{
+    await getMic();
+    if(gen !== netGen) return;
+    p = await openPeer(isHost ? PREFIX + roomId : undefined);
+  }catch(e){ if(gen === netGen) retry(); return; }
+  if(gen !== netGen || !joined){ p.destroy(); return; }
+  peer = p; myId = p.id;
+  bindPeerCommon();
+  if(isHost) startHost(gen); else startMember(gen);
+}
+function retry(msg){
+  if(!joined || retryTimer) return;
+  teardownNet();
+  netMsg = msg || '다시 연결 중…'; renderAll();
+  retryTimer = setTimeout(connect, Math.min(1500 * 2 ** retryCount++, 10000));
+}
+function startHost(gen){
+  peer.on('connection', conn => {
+    conn.seen = Date.now();
+    conn.on('data', d => { if(gen === netGen){ conn.seen = Date.now(); hostHandle(conn, d); } });
+    conn.on('close', () => { if(gen === netGen) hostRemove(conn); });
+    conn.on('error', () => { if(gen === netGen) hostRemove(conn); });
+  });
+  approved = true; retryCount = 0; netMsg = '';
+  roster.set(myId, myName);
+  broadcastRoster();
+  renderPTT();
+}
+function startMember(gen){
+  const hostId = PREFIX + roomId;
+  const conn = hostConn = peer.connect(hostId, { reliable:true });
+  hostSeen = Date.now();
+  peer.on('error', e => {
+    if(gen === netGen && e.type === 'peer-unavailable' && String(e.message).includes(hostId)) retry('방장을 기다리는 중…');
+  });
+  conn.on('open', () => {
+    if(gen !== netGen) return;
+    hostSeen = Date.now();
+    conn.send({ t:'knock' });
+  });
+  conn.on('data', d => { if(gen === netGen){ hostSeen = Date.now(); memberHandle(d); } });
+  conn.on('close', () => { if(gen === netGen) retry(); });
+  conn.on('error', () => { if(gen === netGen) retry(); });
+}
+// 5초마다 연결 상태 점검
+function checkLinks(){
+  if(!joined || !peer) return;
+  const now = Date.now();
+  if(peer.destroyed){ retry(); return; }
+  if(peer.disconnected){ try{ peer.reconnect(); }catch(e){} }
+  if(stream && stream.getAudioTracks().some(t => t.readyState === 'ended')){ connect(); return; }
+  if(isHost){
+    for(const c of [...conns.values(), ...[...pending.values()].map(r => r.conn)]){
+      if(now - c.seen > 20000){ hostRemove(c); try{ c.close(); }catch(e){} }
+      else if(c.open) c.send({ t:'ping' });
+    }
+  }else{
+    if(now - hostSeen > 15000){ retry(); return; }
+    if(hostConn && hostConn.open) hostConn.send({ t:'ping' });
+  }
+  if(!approved) return;
+  for(const [id, e] of members){
+    if(!allowed.has(id) || !(myId < id)) continue;
+    const st = e.call && e.call.peerConnection && e.call.peerConnection.connectionState;
+    e.bad = st === 'disconnected' ? (e.bad || 0) + 1 : 0;
+    if(!e.call || st === 'failed' || st === 'closed' || e.bad >= 2 || (!e.audio && now - e.since > 12000)){
+      dropCall(e); startCall(id);
+    }
+  }
+}
+setInterval(checkLinks, 5000);
+window.addEventListener('online', () => {
+  if(!joined) return;
+  retryCount = 0;
+  if(!isHost || retryTimer) connect(); else checkLinks();
+});
+document.addEventListener('visibilitychange', () => {
+  if(joined && document.visibilityState === 'visible' && retryTimer){ retryCount = 0; connect(); }
+});
 
 /* ───────── 방 만들기 / 참가 ───────── */
 function readName(){
@@ -273,51 +458,68 @@ async function createRoom(){
   readName(); setBusy(true);
   try{
     await getMic();
-    roomId = randomId();
-    peer = await openPeer(PREFIX + roomId);
-    myId = peer.id; isHost = true; approved = true;
-    bindPeerCommon();
-    peer.on('connection', conn => {
-      conn.on('data', d => hostHandle(conn, d));
-      conn.on('close', () => hostRemove(conn));
-      conn.on('error', () => hostRemove(conn));
-    });
-    roster.set(myId, myName);
-    enterRoom();
-    showInvite();
-    broadcastRoster();
-  }catch(e){
-    fail(e);
-  }finally{ setBusy(false); }
+    store.set('ptt-host', { roomId:randomId(), title:$('#titleIn').value.trim() || DEFAULT_TITLE, name:myName, locked:false, ok:[], no:[] });
+    await openHost();
+  }catch(e){ fail(e); }finally{ setBusy(false); }
 }
-
+async function openHost(){
+  const h = store.get('ptt-host');
+  if(!h) return;
+  await startSession(true, h.roomId, h.name, () => {
+    locked = !!h.locked;
+    setTitle(h.title);
+    for(const d of h.ok || []) okDevices.add(d);
+    for(const d of h.no || []) noDevices.add(d);
+  });
+  if(joined && isHost && sheetUrl()) sendLog('방 열기', myName, '방장', await deviceInfo());
+}
 async function joinRoom(){
   const r = parseRoom($('#linkIn').value);
   if(!r){ toast('초대 링크를 확인해 주세요'); return; }
-  readName(); setBusy(true);
+  const h = store.get('ptt-host');
+  if(h && h.roomId === r){ await openHost(); return; }
+  readName();
+  await startSession(false, r, myName);
+}
+async function rejoin(){
+  const m = store.get('ptt-member');
+  if(m) await startSession(false, m.roomId, m.name);
+}
+async function startSession(host, id, name, restore){
+  setBusy(true);
   try{
     await getMic();
-    roomId = r;
-    peer = await openPeer(undefined);
-    myId = peer.id; isHost = false; approved = false;
-    bindPeerCommon();
-    hostConn = peer.connect(PREFIX + roomId, { reliable:true });
-    await new Promise((resolve, reject) => {
-      const to = setTimeout(() => reject(new Error('방에 연결하지 못했습니다')), 12000);
-      hostConn.on('open', () => { clearTimeout(to); resolve(); });
-      peer.on('error', e => {
-        clearTimeout(to);
-        reject(new Error(e.type === 'peer-unavailable' ? '열려 있는 방이 없습니다' : '연결 오류: ' + e.type));
-      });
-    });
-    const conn = hostConn;
-    conn.on('data', d => { if(hostConn === conn) memberHandle(d); });
-    conn.on('close', () => { if(joined && hostConn === conn){ toast('방과 연결이 끊어졌습니다'); leaveRoom(); } });
-    conn.send({ t:'hello', name: myName, device: deviceId() });
+    isHost = host; roomId = id; myName = name; retryCount = 0;
+    if(restore) restore();
+    if(!host){
+      const old = store.get('ptt-member');
+      const same = old && old.roomId === id ? old : {};
+      setTitle(same.title);
+      store.set('ptt-member', Object.assign(same, { roomId:id, name }));
+    }
+    store.set('ptt-active', host ? 'host' : 'member');
     enterRoom();
-  }catch(e){
-    fail(e);
-  }finally{ setBusy(false); }
+    if(host){ showInvite(); renderLock(); if(locked) $('#invite').open = false; }
+    connect();
+  }catch(e){ fail(e); }finally{ setBusy(false); }
+}
+function deleteRoom(){
+  if(!confirm('방을 삭제할까요? 초대 QR과 승인 목록이 모두 없어집니다.')) return;
+  for(const c of [...conns.values(), ...[...pending.values()].map(r => r.conn)]) refuse(c, 'deleted');
+  store.del('ptt-host'); store.del('ptt-active');
+  sendLog('방 삭제', myName, '방장', { device:deviceId().slice(0, 8) });
+  joined = false;                       // 삭제 후 다시 저장하거나 재연결하지 않음
+  setTimeout(() => { leaveRoom(); toast('방을 삭제했습니다'); }, 700);
+}
+function refreshHome(){
+  const h = store.get('ptt-host'), m = store.get('ptt-member');
+  const invite = parseRoom(location.hash);
+  $('#savedHost').hidden = !h;
+  $('#savedHost h2').textContent = '내가 만든 방: ' + ((h && h.title) || DEFAULT_TITLE);
+  $('#savedMember h2').textContent = '참가했던 방: ' + ((m && m.title) || DEFAULT_TITLE);
+  $('#sheetCard').hidden = !!invite;
+  $('#savedMember').hidden = !m;
+  $('#createCard').hidden = !!h || !!invite;
 }
 
 function setBusy(b){ $('#createBtn').disabled = b; $('#joinBtn').disabled = b; }
@@ -341,26 +543,40 @@ function showInvite(){
 }
 
 function cleanup(){
-  joined = false; talkWanted = false; iHaveFloor = false; floor = null;
-  approved = false; locked = false; hostConn = null;
-  for(const id of [...members.keys()]) closeMember(id);
-  for(const c of heldCalls.values()){ try{ c.close(); }catch(e){} }
-  heldCalls.clear(); allowed.clear();
-  conns.clear(); roster.clear(); pending.clear(); devices.clear(); okDevices.clear(); noDevices.clear();
-  if(peer){ try{ peer.destroy(); }catch(e){} peer = null; }
+  joined = false; locked = false;
+  clearTimeout(retryTimer); retryTimer = null;
+  teardownNet();
+  okDevices.clear(); noDevices.clear(); lastLog.clear();
   if(stream){ stream.getTracks().forEach(t => t.stop()); stream = null; }
   if(wakeLock){ try{ wakeLock.release(); }catch(e){} wakeLock = null; }
   isHost = false;
-  renderPending(); renderLock();
+  renderLock();
 }
-function leaveRoom(){ cleanup(); showScreen('home'); setBusy(false); }
+function leaveRoom(){ cleanup(); showScreen('home'); setBusy(false); refreshHome(); }
 
 /* ───────── 방장(발언권 중재) ───────── */
+async function sayHello(d){
+  const conn = hostConn;
+  setTitle(d.title);
+  const m = store.get('ptt-member') || { roomId, name:myName };
+  m.title = roomName;
+  if(d.logging && typeof m.consent !== 'boolean'){
+    m.consent = confirm('이 방은 접속 기록을 남깁니다.\n\n항목: 방 이름, 이름, 기기정보(운영체제·기종·브라우저·화면·언어)\n목적: 여행 참가자 확인\n보관: 방장의 구글 시트\n\n[확인] 동의하고 입장\n[취소] 기록 없이 입장');
+    hostSeen = Date.now();
+  }
+  store.set('ptt-member', m);
+  const info = d.logging && m.consent ? await deviceInfo() : null;
+  if(!conn || conn !== hostConn || !conn.open) return;
+  netMsg = '방장의 승인을 기다리는 중…'; renderAll();
+  conn.send({ t:'hello', name: myName, device: deviceId(), info });
+}
 function hostHandle(conn, d){
   if(!d || !d.t) return;
+  if(d.t === 'knock'){ conn.send({ t:'info', title:roomName, logging:!!sheetUrl() }); return; }
   if(d.t === 'hello'){
     if(roster.has(conn.peer) || pending.has(conn.peer)) return;
-    const req = { conn, name:String(d.name || '손님').slice(0, 12), device:String(d.device || '').slice(0, 64) };
+    const req = { conn, name:String(d.name || '손님').slice(0, 12), device:String(d.device || '').slice(0, 64),
+      info: d.info ? cleanInfo(d.info) : null };
     if(noDevices.has(req.device)){ refuse(conn, 'kicked'); return; }
     if(req.device && okDevices.has(req.device)){ admit(req); return; }   // 승인했던 기기는 바로 입장
     if(locked){ refuse(conn, 'locked'); return; }
@@ -385,6 +601,14 @@ function admit(req){
   conns.set(id, req.conn);
   roster.set(id, req.name);
   req.conn.send({ t:'welcome' });
+  if(req.info){
+    infos.set(id, req.info);
+    if(Date.now() - (lastLog.get(req.device) || 0) > 600000){       // 재연결은 10분에 한 번만 기록
+      lastLog.set(req.device, Date.now());
+      sendLog('입장', req.name, '참가자', req.info);
+    }
+  }
+  saveHost();
   broadcastRoster();
 }
 function refuse(conn, why){
@@ -402,7 +626,9 @@ function kick(id){
   if(!roster.has(id) || !confirm(roster.get(id) + ' 님을 내보낼까요?')) return;
   const dev = devices.get(id);
   if(dev){ okDevices.delete(dev); noDevices.add(dev); }
+  if(infos.has(id)) sendLog('내보내기', roster.get(id), '참가자', infos.get(id));
   drop(id, 'kicked');
+  saveHost();
 }
 function hostRemove(conn){
   const id = conn.peer;
@@ -436,7 +662,7 @@ function toggleLock(){
     pending.clear(); renderPending();
     $('#invite').open = false;
   }
-  renderLock();
+  renderLock(); saveHost();
   toast(locked ? '새 참가자를 받지 않습니다' : '잠금을 풀었습니다');
 }
 function setFloor(id){
@@ -457,10 +683,13 @@ function memberHandle(d){
   if(d.t === 'roster'){ applyRoster(d.list); applyFloor(d.floor || null); }
   else if(d.t === 'floor'){ applyFloor(d.floor || null); }
   else if(d.t === 'deny'){ denied(); }
-  else if(d.t === 'welcome'){ approved = true; beep(880, 90); vib(30); renderMembers(); renderPTT(); renderStatus(); }
+  else if(d.t === 'info'){ sayHello(d); }
+  else if(d.t === 'welcome'){ approved = true; retryCount = 0; netMsg = ''; beep(880, 90); vib(30); renderMembers(); renderPTT(); renderStatus(); }
   else if(d.t === 'refused'){
     const why = { denied:'방장이 입장을 거절했습니다', locked:'방이 잠겨 있습니다',
-      kicked:'방에서 내보내졌습니다', replaced:'같은 기기에서 다시 접속했습니다' };
+      kicked:'방에서 내보내졌습니다', replaced:'같은 기기에서 다시 접속했습니다', deleted:'방장이 방을 삭제했습니다' };
+    store.del('ptt-active');
+    if(d.why !== 'replaced' && d.why !== 'locked') store.del('ptt-member');
     leaveRoom(); toast(why[d.why] || '입장할 수 없습니다');
   }
 }
@@ -511,34 +740,30 @@ function denied(){
 /* ───────── WebRTC 음성 연결(메시) ───────── */
 function acceptCall(call){ call.answer(stream); bindCall(call); }
 function startCall(id){
+  if(!peer) return;
   const call = peer.call(id, stream);
-  if(call) bindCall(call);
-  else setTimeout(() => {          // 서버 연결이 잠시 끊긴 경우 다시 시도
-    const e = members.get(id);
-    if(joined && e && !e.call) startCall(id);
-  }, 1500);
+  if(call) bindCall(call);          // 실패하면 다음 점검 때 다시 시도
+}
+function dropCall(e){
+  const c = e.call; e.call = null;
+  if(e.audio){ e.audio.srcObject = null; e.audio.remove(); e.audio = null; }
+  if(c){ try{ c.close(); }catch(x){} }
 }
 function bindCall(call){
   const id = call.peer;
   let e = members.get(id);
   if(!e){ e = { name:'…', call:null, audio:null }; members.set(id, e); }
-  e.call = call;
+  if(e.call && e.call !== call) dropCall(e);
+  e.call = call; e.since = Date.now();
   call.on('stream', rs => {
-    if(e.audio) return;
+    if(e.call !== call || e.audio) return;
     const a = document.createElement('audio');
     a.autoplay = true; a.playsInline = true; a.srcObject = rs;
     $('#audios').appendChild(a);
-    a.play().catch(()=>{});
+    a.play().catch(() => toast('소리를 들으려면 화면을 한 번 터치하세요'));
     e.audio = a;
   });
-  const gone = () => {
-    if(e.call === call){ e.call = null; }
-    if(e.audio){ e.audio.srcObject = null; e.audio.remove(); e.audio = null; }
-    // 아직 명단에 남아 있고 내가 발신 담당이면 재연결
-    setTimeout(() => {
-      if(joined && members.get(id) === e && !e.call && myId < id) startCall(id);
-    }, 1500);
-  };
+  const gone = () => { if(e.call === call) dropCall(e); };
   call.on('close', gone);
   call.on('error', gone);
 }
@@ -597,7 +822,7 @@ function renderStatus(){
   const s = $('#status');
   const n = members.size + 1;
   s.textContent = '';
-  if(!approved){ s.textContent = '방장의 승인을 기다리는 중…'; return; }
+  if(!approved){ s.textContent = netMsg || '연결 중…'; return; }
   if(floor){
     const b = document.createElement('b');
     b.textContent = floor.id === myId ? '내가 말하는 중' : (floor.name + ' 님이 말하는 중');
@@ -610,7 +835,7 @@ function renderPTT(){
   const b = $('#ptt');
   b.className = '';
   b.disabled = !approved;
-  if(!approved){ b.textContent = '승인 대기'; return; }
+  if(!approved){ b.textContent = netMsg.includes('승인') ? '승인 대기' : '연결 대기'; return; }
   const busy = floor && floor.id !== myId;
   if(iHaveFloor){ b.classList.add('talking'); b.textContent = '말하는 중…'; }
   else if(talkWanted){ b.classList.add('requesting'); b.textContent = '연결 중…'; }
@@ -654,28 +879,58 @@ $('#modeToggle').onclick = () => setMode('toggle');
 
 $('#createBtn').onclick = createRoom;
 $('#joinBtn').onclick = joinRoom;
-$('#leaveBtn').onclick = () => { if(confirm('방에서 나갈까요?')) leaveRoom(); };
+$('#leaveBtn').onclick = () => {
+  if(!confirm(isHost ? '방에서 나갈까요? 방은 저장되며 다시 열 수 있습니다.' : '방에서 나갈까요?')) return;
+  store.del('ptt-active'); leaveRoom();
+};
+$('#reopenBtn').onclick = openHost;
+function saveSheetUrl(){
+  const v = $('#sheetIn').value.trim();
+  if(v && !/^https:\/\/script\.google\.com\/.+\/exec$/.test(v)){ toast('…/exec 로 끝나는 웹 앱 주소를 넣어 주세요'); return false; }
+  if(v) store.set('ptt-sheet', v); else { store.del('ptt-sheet'); store.del('ptt-queue'); }
+  return true;
+}
+$('#sheetSave').onclick = () => { if(saveSheetUrl()) toast('저장했습니다'); };
+$('#sheetTest').onclick = async () => {
+  if(!saveSheetUrl() || !sheetUrl()) return;
+  readName(); setTitle('시험');
+  sendLog('시험', myName, '방장', await deviceInfo());
+  toast('보냈습니다. 시트의 접속기록 탭을 확인하세요');
+};
+$('#rejoinBtn').onclick = rejoin;
+$('#deleteBtn').onclick = deleteRoom;
+$('#deleteHomeBtn').onclick = () => {
+  if(!confirm('저장된 방을 삭제할까요?')) return;
+  store.del('ptt-host'); refreshHome();
+};
+$('#forgetBtn').onclick = () => { store.del('ptt-member'); refreshHome(); };
 $('#lockBtn').onclick = toggleLock;
 $('#shareBtn').onclick = async () => {
   const url = inviteUrl();
   try{
-    if(navigator.share){ await navigator.share({ title:'폰 무전기', text:'여행 무전기 초대', url }); return; }
+    if(navigator.share){ await navigator.share({ title:'폰 무전기', text:roomName + ' 무전기 초대', url }); return; }
     await navigator.clipboard.writeText(url);
     toast('초대 링크를 복사했습니다');
   }catch(e){}
 };
-window.addEventListener('beforeunload', () => { try{ peer && peer.destroy(); }catch(e){} });
+window.addEventListener('beforeunload', () => { netGen++; try{ peer && peer.destroy(); }catch(e){} });
 
 /* 시작 */
 (function init(){
   try{ $('#nameIn').value = localStorage.getItem('ptt-name') || ''; }catch(e){}
+  $('#sheetIn').value = sheetUrl();
+  flushLog();
   const useInvite = () => {
-    if(!parseRoom(location.hash)) return;
-    $('#linkIn').value = location.href;
-    $('#createCard').hidden = true;
+    if(parseRoom(location.hash)) $('#linkIn').value = location.href;
+    refreshHome();
   };
   useInvite();
   window.addEventListener('hashchange', () => { if(!joined) useInvite(); });
+  // 나가기를 누르지 않고 닫혔던 방은 자동으로 다시 연결
+  const invite = parseRoom(location.hash);
+  const active = store.get('ptt-active');
+  const saved = active && store.get('ptt-' + active);
+  if(saved && (!invite || invite === saved.roomId)) active === 'host' ? openHost() : rejoin();
 })();
 </script>
 </body>
