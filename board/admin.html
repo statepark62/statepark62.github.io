@@ -203,7 +203,7 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
   </section>
 </div>
 
-<div class="hint" id="ver" style="text-align:center;margin:18px 0 28px;font-size:14px">화면 버전 2026-12-07 · 응답 제한 45초 · 달력 시트 저장 1시간</div>
+<div class="hint" id="ver" style="text-align:center;margin:18px 0 28px;font-size:14px">화면 버전 2026-12-08 · 응답 제한 45초 · 달력 시트 저장 1시간</div>
 
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbxsFf5DMwNEWFWORE0T-Zgn8Fzx_paQ1a0dZXYGCuwDeta3UFNK7myRB83m_9WUJNiHlA/exec';
@@ -257,7 +257,7 @@ const BUSY_TEXT = {
   commentPost: '댓글을 등록하는 중입니다', adminComment: '댓글을 등록하는 중입니다', adminCommentDelete: '댓글을 삭제하는 중입니다',
   adminWindowAdd: '상담 시간을 캘린더에 기록하는 중입니다', adminWindowDelete: '상담 시간을 삭제하는 중입니다', questionPost: '질문을 등록하는 중입니다', questionDelete: '질문을 삭제하는 중입니다',
   adminAnswer: '답변을 등록하는 중입니다', adminQuestionDelete: '질문을 삭제하는 중입니다', adminPost: '공지를 게시하는 중입니다',
-  adminDelete: '공지를 삭제하는 중입니다', adminNoticeEdit: '공지를 수정하는 중입니다', adminStudents: '수강생 명단을 불러오는 중입니다', requestCode: '인증번호를 보내는 중입니다', verifyCode: '확인하는 중입니다', logout: '로그아웃하는 중입니다'
+  adminDelete: '공지를 삭제하는 중입니다', adminNoticeEdit: '공지를 수정하는 중입니다', adminStudents: '수강생 명단을 불러오는 중입니다', adminSemesterSet: '학기를 바꾸는 중입니다', requestCode: '인증번호를 보내는 중입니다', verifyCode: '확인하는 중입니다', logout: '로그아웃하는 중입니다'
 };
 const BUSY_WRITE = Object.keys(BUSY_TEXT);
 let busyN = 0, busyTimer = null, busyHide = null, busySlow = null;
@@ -308,6 +308,20 @@ function updateHint() {
 }
 /* ───── 현황 카드 → 수강생 이름·전화번호 ───── */
 const stuState = { course: '' };
+function semCard(cur) {
+  const sel = el('select', { 'aria-label': '대상 학기', style: 'font-size:22px;font-weight:700;color:var(--pri-d);border:1px solid #d5dbea;border-radius:10px;padding:2px 6px;background:#fff;cursor:pointer' },
+    el('option', { value: '1', text: '1학기' }), el('option', { value: '2', text: '2학기' }));
+  if (cur === '1' || cur === '2') sel.value = cur; else sel.insertBefore(el('option', { value: '', text: '전체' }), sel.firstChild), sel.value = '';
+  const d = el('div', { class: 'stat' }, sel, el('div', { text: '대상 학기' }), el('div', { class: 'hint', id: 'semMsg', style: 'font-size:13px' }));
+  sel.onchange = async () => {
+    if (!sel.value) return;
+    const prev = cur; sel.disabled = true;
+    try { await api('adminSemesterSet', { semester: sel.value }); cur = sel.value; say('#semMsg', '바꿨습니다', 'ok'); await reloadInfo(); }
+    catch (e) { sel.value = prev; say('#semMsg', e.message, 'err'); }
+    sel.disabled = false;
+  };
+  return d;
+}
 function statCard(num, label, course) {
   const d = el('div', { class: 'stat click', role: 'button', tabindex: '0', title: '누르면 수강생 이름과 전화번호를 보여 줍니다', 'data-course': course }, el('b', { text: num }), document.createTextNode(label));
   d.onclick = () => toggleStudents(course, d);
@@ -338,7 +352,7 @@ function render() {
   const st = $('#stats'); st.textContent = '';
   st.append(
     el('div', { class: 'stat' }, el('b', { text: String(info.quota) }), document.createTextNode('오늘 남은 메일')),
-    el('div', { class: 'stat' }, el('b', { text: info.semester ? info.semester + '학기' : '전체' }), document.createTextNode('대상 학기')),
+    semCard(info.semester),
     statCard(String(info.total), '전체 수강생', '전체')
   );
   info.courses.forEach(c => st.append(statCard(String(c.count), c.name, c.name)));
