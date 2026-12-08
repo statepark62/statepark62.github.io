@@ -157,6 +157,9 @@
       <button id="modeHold" class="on">누르는 동안</button>
       <button id="modeToggle">한 번 눌러 시작/종료</button>
     </div>
+    <label class="note" id="voiceRow" style="display:flex;gap:8px;align-items:center;justify-content:center;font-size:15px">
+      <input type="checkbox" id="voiceEnd" style="width:20px;height:20px;margin:0"> "오바"·"끝"이라고 말하면 송신 끄기
+    </label>
     <div class="note">PC에서는 스페이스바로도 말할 수 있습니다.<br>화면을 켜 둔 상태로 사용하세요.</div>
   </div>
 </section>
@@ -354,6 +357,7 @@ function renderAll(){ renderMembers(); renderPTT(); renderStatus(); }
 function teardownNet(){
   netGen++;
   approved = false; talkWanted = false; iHaveFloor = false; floor = null; hostConn = null;
+  stopListen();
   setMic(false);
   for(const id of [...members.keys()]) closeMember(id);
   for(const c of heldCalls.values()){ try{ c.close(); }catch(e){} }
@@ -798,6 +802,63 @@ function stopTalk(){
   setMic(false); sendRel(); renderPTT();
 }
 
+/* ───────── "오바"·"끝" 자동 종료 (음성 인식) ───────── */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recog = null, endTimer = null, voiceFailed = false;
+// "오바/오버"는 말끝 어디든, "끝"은 따로 떼어 말한 경우만 ("손끝" 등은 제외)
+function isEndWord(text){
+  return /(오바|오버|(^|\s)끝)[\s.,!?~]*$/.test(String(text).trim());
+}
+function syncListen(){
+  const want = iHaveFloor && !!SR && !voiceFailed && $('#voiceEnd').checked;
+  if(want && !recog) startListen();
+  else if(!want && recog) stopListen();
+}
+function startListen(){
+  const r = new SR();
+  const born = Date.now();
+  r.lang = 'ko-KR'; r.continuous = true; r.interimResults = true;
+  r.onresult = ev => {
+    if(recog !== r) return;
+    clearTimeout(endTimer);
+    const text = Array.from(ev.results, x => x[0].transcript).join(' ');
+    if(!isEndWord(text)) return;
+    endTimer = setTimeout(() => {        // 뒤이어 말이 없을 때만 종료
+      if(recog !== r || !iHaveFloor) return;
+      stopTalk(); beep(520, 120); vib(40); toast('송신을 끝냈습니다');
+    }, 500);
+  };
+  r.onerror = ev => {
+    if(['not-allowed', 'service-not-allowed', 'audio-capture', 'language-not-supported'].includes(ev.error)) giveUpListen();
+  };
+  r.onend = () => {                      // 말하는 중에 인식이 멈추면 다시 시작
+    if(recog !== r) return;
+    recog = null;
+    if(Date.now() - born < 500) setTimeout(syncListen, 1000); else syncListen();
+  };
+  recog = r;
+  try{ r.start(); }catch(e){ giveUpListen(); }
+}
+function stopListen(){
+  clearTimeout(endTimer);
+  const r = recog; recog = null;
+  if(r){ try{ r.abort(); }catch(e){} }
+}
+function giveUpListen(){
+  voiceFailed = true; stopListen();
+  toast('이 기기에서는 음성 종료를 쓸 수 없습니다. 버튼으로 끝내 주세요');
+}
+$('#voiceEnd').checked = !!store.get('ptt-voice-end');
+$('#voiceEnd').onchange = e => {
+  store.set('ptt-voice-end', e.target.checked);
+  voiceFailed = false; syncListen();
+  if(e.target.checked) toast('말소리가 브라우저의 음성 인식 서버로 전송될 수 있습니다');
+};
+if(!SR){
+  $('#voiceEnd').disabled = true; $('#voiceEnd').checked = false;
+  $('#voiceRow').append(' (이 브라우저는 지원 안 함)');
+}
+
 /* ───────── 화면 갱신 ───────── */
 function renderMembers(){
   const ul = $('#members'); ul.textContent = '';
@@ -832,6 +893,7 @@ function renderStatus(){
   }
 }
 function renderPTT(){
+  syncListen();
   const b = $('#ptt');
   b.className = '';
   b.disabled = !approved;
