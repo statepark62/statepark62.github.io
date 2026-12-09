@@ -84,7 +84,8 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
 .wkc.ro{cursor:default}
 .wke{position:absolute;left:2px;right:2px;border-radius:6px;overflow:hidden;font-size:13px;line-height:1.3;padding:2px 5px}
 .wkw{background:rgba(11,122,59,.22);border:1px solid #0b7a3b;border-left-width:4px;color:#075a2b;cursor:pointer;z-index:2}
-.wkw:hover{background:rgba(180,35,24,.16);border-color:#b42318;color:#8a1a10}
+.wkw:hover{background:rgba(11,122,59,.34)}
+.wkw.editing{background:rgba(42,91,215,.22);border-color:#2a5bd7;color:#1d3f9c}
 .wkx{background:repeating-linear-gradient(45deg,rgba(90,101,120,.30) 0 6px,rgba(90,101,120,.18) 6px 12px);border:1px solid #8b95a8;color:#2a3246;pointer-events:none;z-index:3}
 .wkb{background:#fdf0d5;border:1px solid #b45309;color:#6b3a05;z-index:4;font-weight:600}
 .wkb.ok{background:#e8eefc;border-color:#2a5bd7;color:#1d44a8}
@@ -180,12 +181,9 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
 
     <div class="card t t-consult">
       <h2 data-ic="📅">상담 신청 현황</h2>
-      <div class="hint" style="text-align:center">상담 가능 시간 = <span id="srcText">-</span> 중 교수님 다른 일정이 없는 시간<br>
-        상담 기간: <b id="periodText">-</b><br>
-        아래에서 추가한 상담 가능 시간은 구글 캘린더의 <b>'상담가능'</b> 캘린더에 일정으로 기록됩니다. 캘린더에서 직접 만들거나 지워도 됩니다. 기간·시간 단위 등은 구글 시트의 <b>'설정'</b> 탭에서 바꿉니다.</div>
       <div id="consultWarn" class="msg err"></div>
       <h3 style="margin:18px 0 8px;text-align:center;font-size:21px">상담 시간 관리</h3>
-      <div class="hint" style="text-align:center">달력에서 <b>빈 칸을 눌러 시작 시각</b>, 같은 날 <b>다른 칸을 눌러 끝 시각</b>을 정하면 상담 시간으로 추가됩니다. <b>초록색 칸을 누르면</b> 그 상담 시간을 삭제합니다. 모두 구글 캘린더 '상담가능'에 바로 반영됩니다.</div>
+      <div class="hint" style="text-align:center">달력에서 <b>빈 칸을 눌러 시작 시각</b>, 같은 날 <b>다른 칸을 눌러 끝 시각</b>을 정하면 상담 시간으로 추가됩니다. <b>초록색 칸을 누르면</b> 그 상담 시간의 시작·종료 시각을 수정할 수 있습니다. 모두 구글 캘린더 '상담가능'에 바로 반영됩니다.</div>
       <div class="wk-nav"><button class="ghost" id="wkPrev" type="button">‹ 이전 주</button><b id="wkLabel"></b><button class="ghost" id="wkToday" type="button">이번 주</button><button class="ghost" id="wkNext" type="button">다음 주 ›</button></div>
       <div id="wkErr" class="msg err"></div>
       <div id="wkAt" class="hint" style="text-align:center;font-size:14px"></div>
@@ -193,7 +191,7 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
       <div class="wk-scroll"><div id="wk" class="wkg"></div></div>
       <div id="wkBar" class="wk-bar hidden"></div>
       <div id="wkMsg" class="msg"></div>
-      <div class="wk-legend"><span><i style="background:rgba(11,122,59,.22);border-color:#0b7a3b"></i>열어 둔 상담 시간(누르면 삭제)</span><span><i style="background:#fdf0d5;border-color:#b45309"></i>신청됨(확인 대기)</span><span><i style="background:#e8eefc;border-color:#2a5bd7"></i>신청됨(확인함 ✔)</span><span><i style="background:rgba(90,101,120,.3);border-color:#8b95a8"></i>교수님 다른 일정</span></div>
+      <div class="wk-legend"><span><i style="background:rgba(11,122,59,.22);border-color:#0b7a3b"></i>열어 둔 상담 시간(누르면 수정)</span><span><i style="background:#fdf0d5;border-color:#b45309"></i>신청됨(확인 대기)</span><span><i style="background:#e8eefc;border-color:#2a5bd7"></i>신청됨(확인함 ✔)</span><span><i style="background:rgba(90,101,120,.3);border-color:#8b95a8"></i>교수님 다른 일정</span></div>
       <div id="bookList" style="margin-top:10px"></div>
       <h3 style="margin:26px 0 4px;text-align:center;font-size:21px">앞으로 상담 가능한 시간 (학생에게 보이는 시간)</h3>
       <div class="hint" id="previewHint" style="text-align:center"></div>
@@ -268,7 +266,7 @@ async function rawApi(action, payload) {
 const BUSY_TEXT = {
   consultBook: '상담을 신청하는 중입니다', consultCancel: '상담 신청을 취소하는 중입니다', adminBookingCancel: '상담을 취소하는 중입니다', adminBookingConfirm: '상담을 확인하고 학생에게 알리는 중입니다',
   commentPost: '댓글을 등록하는 중입니다', adminComment: '댓글을 등록하는 중입니다', adminCommentDelete: '댓글을 삭제하는 중입니다',
-  adminWindowAdd: '상담 시간을 캘린더에 기록하는 중입니다', adminWindowDelete: '상담 시간을 삭제하는 중입니다', questionPost: '질문을 등록하는 중입니다', questionDelete: '질문을 삭제하는 중입니다',
+  adminWindowAdd: '상담 시간을 캘린더에 기록하는 중입니다', adminWindowEdit: '상담 시간을 수정하는 중입니다', questionPost: '질문을 등록하는 중입니다', questionDelete: '질문을 삭제하는 중입니다',
   adminAnswer: '답변을 등록하는 중입니다', adminQuestionDelete: '질문을 삭제하는 중입니다', adminPost: '공지를 게시하는 중입니다',
   adminDelete: '공지를 삭제하는 중입니다', adminNoticeEdit: '공지를 수정하는 중입니다', adminStudents: '수강생 명단을 불러오는 중입니다', adminSemesterSet: '학기를 바꾸는 중입니다', requestCode: '인증번호를 보내는 중입니다', verifyCode: '확인하는 중입니다', logout: '로그아웃하는 중입니다'
 };
@@ -517,7 +515,6 @@ async function loadConsult(fresh) {
 }
 function renderConsult() {
   const c = consult;
-  $('#srcText').textContent = c.source; $('#periodText').textContent = c.period;
   say('#consultWarn', c.warnings.concat(c.calendarError ? [c.calendarError] : []).join('\n'), 'err');
   $('#consultWarn').style.whiteSpace = 'pre-wrap';
 
@@ -575,7 +572,7 @@ function renderConsult() {
 /* ───── 질문 게시판 ───── */
 let questions = null;
 /* ───── 주간 달력 (상담 시간 추가·삭제) ───── */
-const wk = { monday: '', data: null, sel: null, hover: null, pend: null, STEP: 60, ROW: 44, lo: 480 };
+const wk = { monday: '', data: null, sel: null, hover: null, pend: null, edit: null, STEP: 60, ROW: 44, lo: 480 };
 const WKD = ['일', '월', '화', '수', '목', '금', '토'];
 const hmText = m => ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2);
 const mdText = d => { const p = d.split('-'); return Number(p[1]) + '/' + Number(p[2]) + '(' + WKD[new Date(Date.UTC(+p[0], p[1] - 1, +p[2], 12)).getUTCDay()] + ')'; };
@@ -647,8 +644,9 @@ function renderWeek() {
     const col = el('div', { class: 'wkc' + (can ? '' : (d.editable ? ' dis' : ' ro')), 'data-date': x.date, style: 'height:' + rows * wk.ROW + 'px' });
     const box = (e, cls, text, title) => { const b = el('div', { class: 'wke ' + cls, style: 'top:' + ((e.s - lo) / wk.STEP) * wk.ROW + 'px;height:' + Math.max(((e.e - e.s) / wk.STEP) * wk.ROW - 2, 14) + 'px', title: title || '' }); b.textContent = text; return b; };
     x.windows.forEach(w => {
-      const b = box(w, 'wkw', hmText(w.s) + '~' + hmText(w.e) + ' 열림', d.editable ? '누르면 이 상담 시간을 삭제합니다' : '');
-      if (d.editable) b.onclick = ev => { ev.stopPropagation(); delWindow(x.date, w); };
+      const b = box(w, 'wkw', hmText(w.s) + '~' + hmText(w.e) + ' 열림', d.editable ? '누르면 이 상담 시간을 수정합니다' : '');
+      if (wk.edit && wk.edit.id === w.id) b.classList.add('editing');
+      if (d.editable) b.onclick = ev => { ev.stopPropagation(); startEdit(x.date, w); };
       col.append(b);
     });
     x.busy.forEach(e => col.append(box(e, 'wkx', e.t, hmText(e.s) + '~' + hmText(e.e) + ' ' + e.t)));
@@ -675,6 +673,7 @@ function drawSel() {
 }
 function pickCell(date, m) {
   say('#wkMsg', '');
+  if (wk.edit) { wk.edit = null; renderWeek(); }
   if (wk.pend || !wk.sel || wk.sel.date !== date) { wk.pend = null; wk.hover = null; wk.sel = { date, a: m }; }
   else { wk.pend = { date, s: Math.min(wk.sel.a, m), e: Math.max(wk.sel.a, m) + wk.STEP }; wk.sel = null; wk.hover = null; }
   drawSel(); drawBar();
@@ -682,6 +681,7 @@ function pickCell(date, m) {
 function drawBar() {
   const bar = $('#wkBar'); bar.textContent = '';
   const r = wk.pend, d = wk.data;
+  if (wk.edit) return drawEditBar(bar);
   if (!r && !wk.sel) return bar.classList.add('hidden');
   bar.classList.remove('hidden');
   if (!r) { bar.append(el('span', { text: mdText(wk.sel.date) + ' ' + hmText(wk.sel.a) + ' 부터 — 끝나는 시간의 칸을 눌러 주세요. (그 칸까지 포함됩니다)' }), el('button', { class: 'ghost', type: 'button', text: '취소' })); bar.lastChild.onclick = clearSel; return; }
@@ -699,16 +699,46 @@ function drawBar() {
   b1.disabled = b2.disabled = short; b1.onclick = add('once'); b2.onclick = add('weekly'); b3.onclick = clearSel;
   bar.append(b1, b2, b3);
 }
-function clearSel() { wk.sel = wk.hover = wk.pend = null; drawSel(); drawBar(); }
-async function delWindow(date, w) {
-  if (!confirm(mdText(date) + ' ' + hmText(w.s) + '~' + hmText(w.e) + ' 상담 가능 시간을 삭제할까요?\n구글 캘린더 \'상담가능\'의 이 일정이 지워집니다. (이미 신청된 상담은 그대로 남습니다.)')) return;
-  try { await api('adminWindowDelete', { id: w.id }); say('#wkMsg', '삭제했습니다.', 'ok'); await loadConsult(); }
-  catch (e) { say('#wkMsg', e.message, 'err'); }
+function clearSel() { const was = wk.edit; wk.sel = wk.hover = wk.pend = wk.edit = null; if (was) renderWeek(); else { drawSel(); drawBar(); } }
+function startEdit(date, w) {
+  say('#wkMsg', '');
+  wk.sel = wk.hover = wk.pend = null; drawSel();
+  wk.edit = { date, id: w.id, s: w.s, e: w.e, s0: w.s, e0: w.e };
+  renderWeek();
+}
+function drawEditBar(bar) {
+  const ed = wk.edit, d = wk.data;
+  bar.classList.remove('hidden');
+  const mk = (from, to, val, label) => {
+    const sel = el('select', { 'aria-label': label });
+    for (let h = from; h <= to; h++) sel.append(el('option', { value: String(h * 60), text: hmText(h * 60) }));
+    sel.value = String(val); return sel;
+  };
+  const sSel = mk(0, 23, ed.s, '시작 시각'), eSel = mk(1, 24, ed.e, '종료 시각');
+  const warn = el('span', { style: 'color:#b42318' });
+  const save = el('button', { type: 'button', text: '수정 저장' }), cancel = el('button', { class: 'ghost', type: 'button', text: '취소' });
+  const check = () => {
+    ed.s = +sSel.value; ed.e = +eSel.value;
+    const short = ed.e - ed.s < d.slotMin;
+    warn.textContent = short ? ' 한 번에 ' + (d.slotMin % 60 === 0 ? d.slotMin / 60 + '시간' : d.slotMin + '분') + ' 이상이어야 합니다.' : '';
+    save.disabled = short || (ed.s === ed.s0 && ed.e === ed.e0);
+  };
+  sSel.onchange = eSel.onchange = check;
+  save.onclick = async () => {
+    try {
+      const x = await api('adminWindowEdit', { id: ed.id, start: hmText(ed.s), end: hmText(ed.e) });
+      say('#wkMsg', mdText(x.date) + ' 상담 시간을 ' + x.start + '~' + x.end + ' 로 수정했습니다.', 'ok');
+      wk.edit = null; await loadConsult();
+    } catch (e) { say('#wkMsg', e.message, 'err'); }
+  };
+  cancel.onclick = clearSel;
+  bar.append(el('b', { text: mdText(ed.date) + ' 상담 시간 수정: ' }), sSel, el('span', { text: ' ~ ' }), eSel, document.createElement('br'), warn, document.createElement('br'), save, cancel);
+  check();
 }
 $('#wkPrev').onclick = () => loadWeek(shiftDate(wk.monday, -7)).catch(e => say('#wkErr', e.message, 'err'));
 $('#wkNext').onclick = () => loadWeek(shiftDate(wk.monday, 7)).catch(e => say('#wkErr', e.message, 'err'));
 $('#wkToday').onclick = () => { wk.monday = ''; loadWeek().catch(e => say('#wkErr', e.message, 'err')); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && (wk.sel || wk.pend)) clearSel(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && (wk.sel || wk.pend || wk.edit)) clearSel(); });
 
 /* ───── 등록된 공지 수정 ───── */
 function noticeEditForm(n, close) {
