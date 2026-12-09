@@ -525,6 +525,13 @@ function renderConsult() {
   let last = '';
   items.forEach(s => {
     if (s.date !== last) { list.append(el('div', { class: 'sday', text: dayLabel(s.date) + (s.date < today ? ' (지난 날짜)' : '') })); last = s.date; }
+    if (s.ext) {      // 구글 캘린더에 직접 적어 둔 상담·면담 일정 (신청과 같은 목록에 표시, 취소·확인은 캘린더에서)
+      list.append(el('div', { class: 'srow' },
+        el('span', { class: 't', text: s.start + '~' + s.end }),
+        el('span', { class: 'st', text: '✔ 캘린더 등록' }),
+        el('span', { class: 'who', text: s.name + (s.course ? ' · ' + s.course : '') + '\n' + s.memo })));
+      return;
+    }
     const del = el('button', { class: 'danger', type: 'button', text: '취소' });
     del.onclick = async () => {
       if (!confirm(s.name + ' 학생의 ' + dayLabel(s.date) + ' ' + s.start + ' 상담을 취소할까요?\n학생에게 취소 안내 메일이 가고, 캘린더 일정도 지워집니다.')) return;
