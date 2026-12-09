@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-10 天声人語로 배우는 일본어 — 면허 회수와 감시</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Noto+Serif+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F2E9;
+    --ink:#26221C;
+    --ink-soft:#6E6558;
+    --shu:#BE3A34;      /* 朱色 — 낙관 도장의 붉은색 */
+    --ai:#33547A;       /* 藍色 — 보조 색 */
+    --line:#DCD3C2;
+    --card:#FCFAF4;
+    --ja:'Shippori Mincho','Noto Serif KR',serif;
+    --ko:'Noto Serif KR',serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  /* 후리가나(ruby) 공통 스타일 — AI가 삽입한 <ruby><rt> 태그 전체에 적용 */
+  ruby{ruby-position:over}
+  rt{font-family:var(--ko);font-size:0.5em;font-weight:500;color:var(--ink-soft);
+     letter-spacing:0;user-select:none}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--ko);
+    line-height:1.75;
+    background-image:radial-gradient(rgba(38,34,28,0.035) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  a{color:var(--ai)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
+
+  .frame{
+    max-width:1180px;margin:0 auto;padding:48px 24px 64px;
+    display:grid;grid-template-columns:96px 1fr;gap:36px;
+  }
+
+  /* ── 세로쓰기 제호 ── */
+  .mast{
+    display:flex;flex-direction:column;align-items:center;gap:20px;
+    border-right:1px solid var(--line);padding-right:28px;
+  }
+  .seal{
+    width:64px;height:64px;border:2.5px solid var(--shu);color:var(--shu);
+    display:grid;place-items:center;
+    font-family:var(--ja);font-weight:800;font-size:20px;line-height:1.15;
+    writing-mode:vertical-rl;letter-spacing:2px;
+    border-radius:4px;
+  }
+  .mast-title{
+    writing-mode:vertical-rl;
+    font-family:var(--ja);font-weight:600;font-size:26px;letter-spacing:10px;
+    color:var(--ink);
+  }
+  .mast-sub{
+    writing-mode:vertical-rl;
+    font-family:var(--mono);font-size:11px;letter-spacing:4px;color:var(--ink-soft);
+  }
+
+  /* ── 본문 열 ── */
+  .meta{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:13px;color:var(--ink-soft);
+    border-bottom:2px solid var(--ink);padding-bottom:12px;
+  }
+  .meta .no{color:var(--shu);font-weight:600}
+  h1{
+    font-family:var(--ja);font-weight:800;font-size:clamp(28px,4.2vw,40px);
+    line-height:1.6;margin:34px 0 6px;letter-spacing:1px;
+  }
+  .topic-ko{font-size:17px;color:var(--ink-soft);margin-bottom:22px}
+
+  /* 핵심 구절 인용 */
+  .keyquote{
+    margin-bottom:40px;padding:22px 20px 14px;
+    border-left:3px solid var(--shu);background:var(--card);
+  }
+  .keyquote .ja{font-family:var(--ja);font-weight:600;font-size:19px;line-height:2}
+  .keyquote .ko{font-size:13.5px;color:var(--ink-soft);margin-top:2px}
+  .keyquote .src{font-size:12px;color:var(--ink-soft)}
+
+  section{margin-bottom:44px}
+  .sec-label{
+    display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .sec-label .tag{
+    font-family:var(--ja);font-weight:600;font-size:15px;color:var(--paper);
+    background:var(--ink);padding:3px 12px;letter-spacing:3px;
+  }
+  .sec-label .tag-ko{font-size:13px;color:var(--ink-soft)}
+
+  /* 요약 (일한 병기) */
+  .summary .s-item{
+    padding:10px 0 10px 18px;border-left:3px solid var(--line);
+  }
+  .summary .s-item+.s-item{margin-top:8px}
+  .summary .s-item:first-child{border-left-color:var(--shu)}
+  .summary .ja{font-family:var(--ja);font-size:17px;line-height:1.85}
+  .summary .ko{font-size:14.5px;color:var(--ink-soft);margin-top:2px}
+
+  /* 단어장 */
+  .vocab{display:flex;flex-direction:column}
+  .vocab-item{
+    display:grid;grid-template-columns:180px 1fr;gap:20px;
+    padding:20px 4px;border-bottom:1px dashed var(--line);align-items:start;
+  }
+  .vocab-item:last-child{border-bottom:none}
+  .vocab-word{font-family:var(--ja);font-weight:600;font-size:27px;line-height:1.25}
+  .vocab-word rt{font-size:12px;font-weight:500;color:var(--shu);letter-spacing:1px}
+  .vocab-body .mean{font-size:16.5px;font-weight:600}
+  .vocab-body .level{
+    display:inline-block;font-family:var(--mono);font-size:11px;
+    color:var(--ai);border:1px solid var(--ai);border-radius:3px;
+    padding:0 6px;margin-left:8px;vertical-align:2px;
+  }
+  .vocab-body .ex{margin-top:6px;font-size:14.5px;color:var(--ink-soft)}
+  .vocab-body .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 문법 */
+  .grammar{
+    background:var(--card);border:1px solid var(--line);padding:26px 28px;
+  }
+  .grammar .pattern{
+    font-family:var(--ja);font-weight:800;font-size:24px;color:var(--shu);
+    line-height:1.9;padding-top:6px;
+  }
+  .grammar .pattern-ko{font-size:15px;color:var(--ink-soft);margin-bottom:12px}
+  .grammar .explain{font-size:15.5px;margin-bottom:12px}
+  .grammar .ex{font-size:14.5px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:12px}
+  .grammar .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 해설·배경 산문 */
+  .prose p{font-size:16px;margin-bottom:14px}
+  .prose p:last-child{margin-bottom:0}
+  .oneline{
+    margin-top:18px;padding:14px 18px;background:var(--card);
+    border:1px solid var(--line);font-size:15.5px;
+  }
+  .oneline b{color:var(--shu);font-weight:700}
+
+  /* 글쓰기 포인트 */
+  .wp p{
+    font-size:15.5px;padding:8px 0 8px 34px;position:relative;
+  }
+  .wp p .n{
+    position:absolute;left:0;top:8px;
+    font-family:var(--ja);color:var(--shu);font-weight:800;font-size:17px;
+  }
+
+  /* 오늘의 한 문장 */
+  .today{
+    text-align:center;padding:34px 20px;
+    border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  }
+  .today .ja{
+    font-family:var(--ja);font-weight:600;font-size:clamp(19px,3vw,24px);
+    line-height:1.7;display:block;margin-bottom:10px;
+  }
+  .today .ko{font-size:14.5px;color:var(--ink-soft)}
+
+  /* 푸터 */
+  footer{
+    font-size:13px;color:var(--ink-soft);line-height:1.9;
+    border-top:1px solid var(--line);padding-top:18px;
+  }
+  footer .src{font-family:var(--mono);font-size:12.5px}
+  .nav{margin-top:10px;font-family:var(--mono);font-size:12.5px}
+  .nav a{margin-right:16px}
+
+  /* ── 모바일 ── */
+  @media (max-width:680px){
+    .frame{grid-template-columns:1fr;padding:28px 18px 48px;gap:22px}
+    .mast{
+      flex-direction:row;justify-content:flex-start;
+      border-right:none;border-bottom:1px solid var(--line);
+      padding:0 0 18px;
+    }
+    .mast-title,.mast-sub{writing-mode:horizontal-tb;letter-spacing:6px}
+    .mast-title{font-size:22px}
+    .seal{width:52px;height:52px;font-size:16px}
+    .vocab-item{grid-template-columns:1fr;gap:8px}
+  }
+</style>
+  <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="tj-apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="tj-icon-192.png">
+</head>
+<body>
+<div class="frame">
+
+  <aside class="masthead" aria-label="제호">
+    <div class="seal" aria-hidden="true">天声<br>人語</div>
+    <div class="masthead-title">天声人語</div>
+    <div class="masthead-sub">で学ぶ日本語</div>
+  </aside>
+
+  <main>
+    <div class="meta">
+      <span>2026-12-10</span>
+      <span>2026년 12월 10일 (목)</span>
+    </div>
+
+    <h1><ruby>免許<rt>めんきょ</rt></ruby><ruby>回収<rt>かいしゅう</rt></ruby>と<ruby>監視<rt>かんし</rt></ruby></h1>
+    <p class="topic-ko">면허 회수와 감시</p>
+
+    <div class="keyquote">
+      <div class="ja">「<ruby>公安<rt>こうあん</rt></ruby>などの<ruby>活動<rt>かつどう</rt></ruby>」</div>
+      <div class="ko">공안 등의 활동 <span class="src">— 오늘의 핵심 구절</span></div>
+    </div>
+
+    <section class="summary" aria-labelledby="lb-summary">
+      <div class="sec-label" id="lb-summary">
+        <span class="tag">要約</span><span class="tag-ko">오늘의 칼럼, 세 문장으로</span>
+      </div>
+      <div class="s-item"><p class="ja"><ruby>運転<rt>うんてん</rt></ruby><ruby>免許証<rt>めんきょしょう</rt></ruby>の<ruby>更新<rt>こうしん</rt></ruby>で<ruby>古<rt>ふる</rt></ruby>い<ruby>免許<rt>めんきょ</rt></ruby>をどうするか<ruby>尋<rt>たず</rt></ruby>ねられ、<ruby>処分<rt>しょぶん</rt></ruby>を<ruby>頼<rt>たの</rt></ruby>んだが、いまは<ruby>悔<rt>く</rt></ruby>いている。</p><p class="ko">운전면허 갱신 창구에서 폐기 여부를 묻자 불필요하다며 처분을 맡겼지만, 뒤늦게 후회하게 되었다.</p></div>
+      <div class="s-item"><p class="ja"><ruby>更新<rt>こうしん</rt></ruby>の<ruby>際<rt>さい</rt></ruby>に<ruby>回収<rt>かいしゅう</rt></ruby>された<ruby>失効<rt>しっこう</rt></ruby><ruby>免許証<rt>めんきょしょう</rt></ruby>が、<ruby>警察<rt>けいさつ</rt></ruby>の<ruby>公安<rt>こうあん</rt></ruby>などの<ruby>活動<rt>かつどう</rt></ruby>に<ruby>使<rt>つか</rt></ruby>われ、<ruby>一部<rt>いちぶ</rt></ruby>は<ruby>データベース化<rt>でーたべーすか</rt></ruby>されていたと<ruby>判明<rt>はんめい</rt></ruby>した。</p><p class="ko">갱신 때 회수된 실효 면허증이 경찰의 공안 등 활동에 사용되고, 일부는 데이터베이스화됐다는 사실이 드러났다.</p></div>
+      <div class="s-item"><p class="ja">その<ruby>経緯<rt>けいい</rt></ruby>は<ruby>個人<rt>こじん</rt></ruby><ruby>情報<rt>じょうほう</rt></ruby>と<ruby>同意<rt>どうい</rt></ruby>をめぐる<ruby>疑問<rt>ぎもん</rt></ruby>を<ruby>投<rt>な</rt></ruby>げかけ、<ruby>読者<rt>どくしゃ</rt></ruby>に<ruby>何<rt>なに</rt></ruby>を<ruby>信<rt>しん</rt></ruby>じて<ruby>託<rt>たく</rt></ruby>すか<ruby>考<rt>かんが</rt></ruby>えさせる。</p><p class="ko">동의와 설명의 빈틈이 드러난 이 일은 개인정보와 시민 신뢰를 어떻게 다뤄야 하는지 질문을 던진다.</p></div>
+    </section>
+
+    <section aria-labelledby="lb-vocab">
+      <div class="sec-label" id="lb-vocab">
+        <span class="tag">語彙</span><span class="tag-ko">중요 표현 5</span>
+      </div>
+      <div class="vocab">
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>免許証<rt>めんきょしょう</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">운전면허증</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>免許証<rt>めんきょしょう</rt></ruby>の<ruby>更新<rt>こうしん</rt></ruby>には<ruby>必<rt>かなら</rt></ruby>ず<ruby>写真<rt>しゃしん</rt></ruby>が<ruby>要<rt>い</rt></ruby>る。</span><br>면허증 갱신에는 반드시 사진이 필요하다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>回収<rt>かいしゅう</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">회수</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>回収<rt>かいしゅう</rt></ruby>した<ruby>書類<rt>しょるい</rt></ruby>は<ruby>厳重<rt>げんじゅう</rt></ruby>に<ruby>保管<rt>ほかん</rt></ruby>する。</span><br>회수한 서류는 엄중하게 보관한다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>失効<rt>しっこう</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">실효(자격 등이 효력을 잃음)</span><span class="level">N1</span>
+            <p class="ex"><span class="ja"><ruby>期<rt>き</rt></ruby><ruby>限<rt>げん</rt></ruby>を<ruby>過<rt>す</rt></ruby>ぎると<ruby>免許<rt>めんきょ</rt></ruby>は<ruby>失効<rt>しっこう</rt></ruby>する。</span><br>기한을 넘기면 면허는 실효된다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>個人情報<rt>こじんじょうほう</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">개인정보</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>個人<rt>こじん</rt></ruby><ruby>情報<rt>じょうほう</rt></ruby>の<ruby>取扱<rt>とりあつか</rt></ruby>いには<ruby>細心<rt>さいしん</rt></ruby>の<ruby>注意<rt>ちゅうい</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>だ。</span><br>개인정보를 다룰 때에는 세심한 주의가 필요하다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>処分<rt>しょぶん</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">처분, 폐기</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>不要<rt>ふよう</rt></ruby>な<ruby>書類<rt>しょるい</rt></ruby>は<ruby>窓口<rt>まどぐち</rt></ruby>で<ruby>処分<rt>しょぶん</rt></ruby>してもらえる。</span><br>불요한 서류는 창구에서 처분받을 수 있다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-grammar">
+      <div class="sec-label" id="lb-grammar">
+        <span class="tag">文型</span><span class="tag-ko">오늘의 문형</span>
+      </div>
+      <div class="grammar">
+        <div class="pattern">Nの<ruby>際<rt>さい</rt></ruby></div>
+        <div class="pattern-ko">N할 때, N의 경우(격식체)</div>
+        <p class="explain">격식을 갖춘 &#x27;때&#x27;를 나타내는 표현이다. 공문서, 공지, 비즈니스 장면에서 자주 쓰이며 &#x27;とき&#x27;보다 더 딱딱하고 절차적인 뉘앙스를 만든다.</p>
+        <p class="ex"><span class="ja"><ruby>申<rt>もう</rt></ruby>し<ruby>込<rt>こ</rt></ruby>みの<ruby>際<rt>さい</rt></ruby>は、<ruby>身分<rt>みぶん</rt></ruby><ruby>証明書<rt>しょうめいしょ</rt></ruby>を<ruby>提示<rt>ていじ</rt></ruby>してください。</span><br>신청할 때는 신분증을 제시해 주세요.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-comment">
+      <div class="sec-label" id="lb-comment">
+        <span class="tag">解説</span><span class="tag-ko">한국어 해설</span>
+      </div>
+      <div class="prose">
+        <p>칼럼은 ‘창구에서의 짧은 질문’이라는 사소한 장면으로 문을 열어 독자의 공감을 당긴다. 이후 회수된 면허증의 활용이 드러났다는 사실을 제시하며, 개인적 후회에서 공적 사안으로 시야를 넓힌다. ‘~하지 않나’ 식의 완곡한 의문을 통해 독자 스스로 판단을 유도하는 것도 천성인어 특유의 수사다. 일상의 디테일에서 사회적 쟁점을 끌어올리는 압축과 전환의 리듬이 효과적이다.</p>
+        <p>이 글이 남기는 물음은 ‘동의’와 ‘목적 외 이용’의 경계이다. 행정 편의와 안전 논리를 내세우더라도, 설명과 투명성이 부족하면 시민 신뢰는 쉽게 흔들린다. 한국 독자에게도 개인정보 2차 이용과 절차적 정당성은 낯설지 않은 주제이다. 결국 공공의 이익과 개인의 권리를 어떻게 균형 잡을 것인가가 핵심 과제로 부각된다.</p>
+      </div>
+      <div class="oneline"><b>한 문장으로 —</b> 이번 천성인어는 면허증 회수의 활용이 드러나며 동의와 설명의 빈틈을 되짚는 글이다.</div>
+    </section>
+
+    <section aria-labelledby="lb-bg">
+      <div class="sec-label" id="lb-bg">
+        <span class="tag">背景</span><span class="tag-ko">시대·문화적 배경</span>
+      </div>
+      <div class="prose">
+        <p>일본의 운전면허는 정기적으로 갱신해야 하며, 갱신 시 이전 카드의 회수·폐기가 함께 이뤄지는 경우가 많다.</p>
+        <p>‘공안(公安)’은 일본에서 경찰 조직 내 공공안전 분야를 가리키는 말로, 치안 유지와 관련된 부문을 뜻한다.</p>
+        <p>개인정보의 2차적 활용은 투명한 설명과 목적 명시가 핵심이며, 동의 절차의 적정성에 대한 사회적 논의가 지속되어 왔다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-wp">
+      <div class="sec-label" id="lb-wp">
+        <span class="tag">作法</span><span class="tag-ko">글쓰기 포인트</span>
+      </div>
+      <div class="wp">
+        <p><span class="n">一</span>사소한 개인 경험에서 출발해 공적 쟁점으로 확장하는 ‘미시-거시’ 전환을 배운다.</p>
+        <p><span class="n">二</span>문장을 단정하지 않고 의문형으로 마무리해 독자의 사유 공간을 확보한다.</p>
+        <p><span class="n">三</span>사실 제시→맥락화→의미 질문의 3단 구조로 속도감 있게 논점을 선명히 한다.</p>
+      </div>
+    </section>
+
+    <section class="today" aria-labelledby="lb-today">
+      <span class="ja" id="lb-today"><ruby>古<rt>ふる</rt></ruby>い<ruby>免許証<rt>めんきょしょう</rt></ruby>の<ruby>扱<rt>あつか</rt></ruby>いには、<ruby>目的<rt>もくてき</rt></ruby>と<ruby>同意<rt>どうい</rt></ruby>の<ruby>説明<rt>せつめい</rt></ruby>が<ruby>欠<rt>か</rt></ruby>かせない。</span>
+      <span class="ko">오래된 면허증을 다룰 때는 목적과 동의에 대한 설명이 빠질 수 없다.</span>
+    </section>
+
+    <footer>
+      <p class="src">원문: 아사히신문 天声人語 (2026-12-10) — <a href="https://www.asahi.com/articles/DA3S16605090.html?iref=pc_rensai_long_61_article" target="_blank" rel="noopener">기사 보기</a></p>
+      <p>본 페이지의 요약·해설·예문은 학습 목적으로 새로 작성한 것이며, 원문 저작권은 아사히신문사에 있습니다.</p>
+      <p class="nav"><a href="index.html">← 전체 목록</a><a href="https://cafe.naver.com/statepark62" target="_blank" rel="noopener">네이버 카페</a></p>
+    </footer>
+  </main>
+
+</div>
+<script>
+(function(){
+  try {
+    var GAS_URL = "https://script.google.com/macros/s/AKfycbzcXdFIOuEEMrvp34WC31ba2kWz9plgNJKqr4nVINKhva4xPjHkL2rmIxV6JLLWijXI/exec";
+    var uid = localStorage.getItem("tj_uid") || "", isNew = false;
+    if (!uid) {
+      uid = (self.crypto && crypto.randomUUID) ? crypto.randomUUID()
+            : Date.now() + "-" + Math.random().toString(36).slice(2);
+      localStorage.setItem("tj_uid", uid); isNew = true;
+    }
+    var m = location.pathname.match(/(\d{4}-\d{2}-\d{2})\.html/);
+    var page = m ? m[1] : "상세";
+    var key = "tj_logged_" + page;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+    var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "모바일" : "PC";
+    var qs = "action=log&uid=" + encodeURIComponent(uid) + "&page=" + encodeURIComponent(page) + "&dev=" + encodeURIComponent(dev) +
+             "&ref=" + encodeURIComponent((document.referrer||"").slice(0,120));
+    fetch(GAS_URL + "?" + qs, {mode:"no-cors"}).catch(function(){});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

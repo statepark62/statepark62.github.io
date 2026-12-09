@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-10",
+    "no": 156,
+    "topic_ja": "<ruby>免許<rt>めんきょ</rt></ruby><ruby>回収<rt>かいしゅう</rt></ruby>と<ruby>監視<rt>かんし</rt></ruby>",
+    "topic_ko": "면허 회수와 감시",
+    "url": "https://www.asahi.com/articles/DA3S16605090.html?iref=pc_rensai_long_61_article",
+    "memo": "주제어: ‘개인정보’, ‘행정과 신뢰’, ‘동의의 절차’ — 사소한 행정 경험을 통해 정보 거버넌스와 시민 신뢰의 균형이라는 보편적 문제를 드러내기 때문.",
+    "pattern": "Nの<ruby>際<rt>さい</rt></ruby>"
+  },
+  {
     "date": "2026-12-09",
     "no": 155,
     "topic_ja": "<ruby>小<rt>ちい</rt></ruby>さな<ruby>消防車<rt>しょうぼうしゃ</rt></ruby>の<ruby>旅<rt>たび</rt></ruby>",

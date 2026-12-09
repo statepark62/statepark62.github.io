@@ -15941,5 +15941,55 @@
   "example": "地方では軽トラックが活躍する。",
   "exampleReading": "ちほうではけいとらっくがかつやくする。",
   "exampleMeaning": "지방에서는 경트럭이 활약한다."
+ },
+ {
+  "id": "tj745",
+  "word": "免許証",
+  "reading": "めんきょしょう",
+  "meaning": "운전면허증",
+  "level": "N2",
+  "example": "免許証の更新には必ず写真が要る。",
+  "exampleReading": "めんきょしょうのこうしんにはかならずしゃしんがいる。",
+  "exampleMeaning": "면허증 갱신에는 반드시 사진이 필요하다."
+ },
+ {
+  "id": "tj746",
+  "word": "回収",
+  "reading": "かいしゅう",
+  "meaning": "회수",
+  "level": "N2",
+  "example": "回収した書類は厳重に保管する。",
+  "exampleReading": "かいしゅうしたしょるいはげんじゅうにほかんする。",
+  "exampleMeaning": "회수한 서류는 엄중하게 보관한다."
+ },
+ {
+  "id": "tj747",
+  "word": "失効",
+  "reading": "しっこう",
+  "meaning": "실효(자격 등이 효력을 잃음)",
+  "level": "N1",
+  "example": "期限を過ぎると免許は失効する。",
+  "exampleReading": "きげんをすぎるとめんきょはしっこうする。",
+  "exampleMeaning": "기한을 넘기면 면허는 실효된다."
+ },
+ {
+  "id": "tj748",
+  "word": "個人情報",
+  "reading": "こじんじょうほう",
+  "meaning": "개인정보",
+  "level": "N2",
+  "example": "個人情報の取扱いには細心の注意が必要だ。",
+  "exampleReading": "こじんじょうほうのとりあつかいにはさいしんのちゅういがひつようだ.",
+  "exampleMeaning": "개인정보를 다룰 때에는 세심한 주의가 필요하다."
+ },
+ {
+  "id": "tj749",
+  "word": "処分",
+  "reading": "しょぶん",
+  "meaning": "처분, 폐기",
+  "level": "N2",
+  "example": "不要な書類は窓口で処分してもらえる。",
+  "exampleReading": "ふようなしょるいはまどぐちでしょぶんしてもらえる。",
+  "exampleMeaning": "불요한 서류는 창구에서 처분받을 수 있다."
  }
 ]
