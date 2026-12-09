@@ -135,10 +135,21 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
   <p class="sub">공지 작성 · 이메일 발송 · 상담 신청 현황</p>
   <p class="toplink"><a class="btn ghost" href="index.html?nr=1" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>게시판 보기 (새 창)</a></p>
 
+  <section id="lock" class="card login hidden" style="text-align:center">
+    <p style="margin:0 0 10px;font-size:19px">🔒 이 기기는 로그인이 유지되어 있습니다.</p>
+    <div class="row"><button id="btnUnlock">Face ID · 지문으로 열기</button></div>
+    <div class="row"><button class="ghost sm" id="btnUsePw" type="button">비밀번호로 로그인</button></div>
+    <div id="lockMsg" class="msg"></div>
+  </section>
+
   <section id="login" class="card login">
-    <label for="pw">관리자 비밀번호</label>
-    <input id="pw" type="password" autocomplete="current-password">
-    <div class="row"><button id="btnLogin">로그인</button></div>
+    <form id="loginForm" autocomplete="on">
+      <input type="text" name="username" autocomplete="username" value="관리자" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0">
+      <label for="pw">관리자 비밀번호</label>
+      <input id="pw" name="password" type="password" autocomplete="current-password">
+      <label class="keep" style="display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 2px;font-weight:400;font-size:16px;cursor:pointer"><input type="checkbox" id="keep" checked style="width:auto;margin:0"> 이 기기에서 로그인 유지 (30일 · 열 때 Face ID/지문 확인)</label>
+      <div class="row"><button id="btnLogin">로그인</button></div>
+    </form>
     <div id="loginMsg" class="msg"></div>
   </section>
 
@@ -201,11 +212,11 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
       <h2 data-ic="📋">등록된 공지</h2>
       <div id="list"></div>
     </div>
-    <div class="row"><button class="ghost" id="btnLogout">로그아웃</button></div>
+    <div class="row"><button class="ghost" id="btnLogout">로그아웃</button> <button class="ghost sm" id="btnLogoutAll" title="로그인을 유지해 둔 모든 기기를 로그아웃합니다">모든 기기 로그아웃</button></div>
   </section>
 </div>
 
-<div class="hint" id="ver" style="text-align:center;margin:18px 0 28px;font-size:14px">화면 버전 2026-12-08 · 응답 제한 45초 · 달력 시트 저장 1시간</div>
+<div class="hint" id="ver" style="text-align:center;margin:18px 0 28px;font-size:14px">화면 버전 2026-12-09 · 응답 제한 45초 · 달력 시트 저장 1시간</div>
 
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbxsFf5DMwNEWFWORE0T-Zgn8Fzx_paQ1a0dZXYGCuwDeta3UFNK7myRB83m_9WUJNiHlA/exec';
@@ -395,7 +406,7 @@ function render() {
 }
 async function load() {
   info = await api('adminInfo');
-  $('#login').classList.add('hidden');
+  $('#login').classList.add('hidden'); $('#lock').classList.add('hidden');
   $('#panel').classList.remove('hidden');
   render();
   // 나머지(상담·주간 달력·질문)는 동시에 요청하고, 오는 대로 화면에 채웁니다.
@@ -405,16 +416,67 @@ async function load() {
   ]);
 }
 
+/* ───── 로그인 유지 + 생체 인증(Face ID·지문) 잠금 ───── */
+const DEV_KEY = 'sb_admin_dev', CRED_KEY = 'sb_admin_cred';      // 이 기기에만 저장 (서버에는 열쇠의 해시만 있음)
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const rnd = n => crypto.getRandomValues(new Uint8Array(n));
+async function bioAvailable() { try { return !!(window.PublicKeyCredential && navigator.credentials && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch (_) { return false; } }
+async function bioRegister() {
+  const c = await navigator.credentials.create({ publicKey: { challenge: rnd(32), rp: { name: '수강생 소통 게시판 관리자' }, user: { id: rnd(16), name: 'admin', displayName: '관리자' },
+    pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+    authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' }, timeout: 60000 } });
+  return b64(c.rawId);
+}
+async function bioCheck() {
+  const id = localStorage.getItem(CRED_KEY); if (!id) return;                       // 생체 인증을 쓸 수 없는 기기는 잠금 없이 유지
+  await navigator.credentials.get({ publicKey: { challenge: rnd(32), allowCredentials: [{ type: 'public-key', id: unb64(id) }], userVerification: 'required', timeout: 60000 } });
+}
+function forgetDevice() { localStorage.removeItem(DEV_KEY); localStorage.removeItem(CRED_KEY); }
+function showLoginOnly(msg, kind) { $('#lock').classList.add('hidden'); $('#login').classList.remove('hidden'); if (msg) say('#loginMsg', msg, kind || 'err'); }
+
+$('#loginForm').onsubmit = e => e.preventDefault();
 $('#btnLogin').onclick = async function () {
-  sessionStorage.setItem(PW_KEY, $('#pw').value);
+  const typed = $('#pw').value, keep = $('#keep').checked;
+  // Face ID/지문 등록은 버튼을 누른 직후에만 허용되는 브라우저(아이폰 Safari)가 있어, 로그인 응답을 기다리기 전에 먼저 합니다.
+  let credId = '', bioCancelled = false;
+  if (keep && typed) { try { if (await bioAvailable()) credId = await bioRegister(); } catch (_) { bioCancelled = true; } }
+  sessionStorage.setItem(PW_KEY, typed);
   this.disabled = true; say('#loginMsg', '확인 중...');
   try { await load(); say('#loginMsg', ''); }
-  catch (e) { sessionStorage.removeItem(PW_KEY); say('#loginMsg', e.message, 'err'); }
+  catch (e) { sessionStorage.removeItem(PW_KEY); say('#loginMsg', e.message, 'err'); this.disabled = false; return; }
   this.disabled = false;
+  if (!keep) return;
+  if (bioCancelled) { say('#qMsg', 'Face ID/지문 등록이 취소되어 로그인 유지는 적용하지 않았습니다.', 'err'); return; }
+  try {                                                                              // 이 기기에 30일짜리 열쇠를 받아 둠
+    const r = await api('adminDeviceIssue', { label: (navigator.userAgent.match(/\(([^)]+)\)/) || [, ''])[1] });
+    localStorage.setItem(DEV_KEY, r.token);
+    if (credId) localStorage.setItem(CRED_KEY, credId); else localStorage.removeItem(CRED_KEY);
+  } catch (e) { forgetDevice(); }
 };
-$('#pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btnLogin').click(); });
+async function unlock() {
+  say('#lockMsg', '확인 중...');
+  try { await bioCheck(); } catch (e) { say('#lockMsg', 'Face ID/지문 확인이 취소되었거나 실패했습니다. 다시 눌러 주세요.', 'err'); return; }
+  sessionStorage.setItem(PW_KEY, 'dev:' + localStorage.getItem(DEV_KEY));
+  try { await load(); say('#lockMsg', ''); }
+  catch (e) {
+    sessionStorage.removeItem(PW_KEY);
+    if (/만료|너무 많습니다/.test(e.message)) { forgetDevice(); showLoginOnly(e.message); } else say('#lockMsg', e.message, 'err');
+  }
+}
+$('#btnUnlock').onclick = unlock;
+$('#btnUsePw').onclick = () => showLoginOnly('');
+if (localStorage.getItem(DEV_KEY)) { $('#login').classList.add('hidden'); $('#lock').classList.remove('hidden'); setTimeout(unlock, 300); }   // 열자마자 한 번 시도
 $('#target').onchange = updateHint;
-$('#btnLogout').onclick = () => { sessionStorage.removeItem(PW_KEY); location.reload(); };
+async function leaveDevice(all) {
+  try {
+    if (all) await api('adminDeviceRevoke', { all: true });
+    else if (localStorage.getItem(DEV_KEY)) { sessionStorage.setItem(PW_KEY, 'dev:' + localStorage.getItem(DEV_KEY)); await api('adminDeviceRevoke', {}); }
+  } catch (_) {}
+  forgetDevice(); sessionStorage.removeItem(PW_KEY); location.reload();
+}
+$('#btnLogout').onclick = () => leaveDevice(false);
+$('#btnLogoutAll').onclick = () => { if (confirm('로그인을 유지해 둔 모든 기기(이 폰 포함)를 로그아웃할까요?')) leaveDevice(true); };
 
 $('#btnPost').onclick = async function () {
   const target = $('#target').value, title = $('#title').value.trim(), content = $('#content').value.trim();
