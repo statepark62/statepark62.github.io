@@ -15991,5 +15991,55 @@
   "example": "不要な書類は窓口で処分してもらえる。",
   "exampleReading": "ふようなしょるいはまどぐちでしょぶんしてもらえる。",
   "exampleMeaning": "불요한 서류는 창구에서 처분받을 수 있다."
+ },
+ {
+  "id": "tj750",
+  "word": "紛失",
+  "reading": "ふんしつ",
+  "meaning": "분실",
+  "level": "N2",
+  "example": "重要書類を紛失した。",
+  "exampleReading": "じゅうようしょるいをふんしつした。",
+  "exampleMeaning": "중요 서류를 분실했다."
+ },
+ {
+  "id": "tj751",
+  "word": "預ける",
+  "reading": "あずける",
+  "meaning": "맡기다",
+  "level": "N3",
+  "example": "空港で荷物を預ける。",
+  "exampleReading": "くうこうでにもつをあずける。",
+  "exampleMeaning": "공항에서 짐을 맡기다."
+ },
+ {
+  "id": "tj752",
+  "word": "開港",
+  "reading": "かいこう",
+  "meaning": "개항",
+  "level": "N2",
+  "example": "新空港が開港した。",
+  "exampleReading": "しんくうこうがかいこうした。",
+  "exampleMeaning": "신공항이 개항했다."
+ },
+ {
+  "id": "tj753",
+  "word": "手荷物",
+  "reading": "てにもつ",
+  "meaning": "수하물",
+  "level": "N3",
+  "example": "手荷物受取所で待つ。",
+  "exampleReading": "てにもつうけとりじょでまつ。",
+  "exampleMeaning": "수하물 찾는 곳에서 기다리다."
+ },
+ {
+  "id": "tj754",
+  "word": "徹底",
+  "reading": "てってい",
+  "meaning": "철저",
+  "level": "N2",
+  "example": "安全管理を徹底する。",
+  "exampleReading": "あんぜんかんりをてっていする。",
+  "exampleMeaning": "안전 관리를 철저히 하다."
  }
 ]

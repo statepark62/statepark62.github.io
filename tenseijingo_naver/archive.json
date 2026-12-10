@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-11",
+    "no": 157,
+    "topic_ja": "<ruby>関西空港<rt>かんさいくうこう</rt></ruby>の<ruby>奇跡<rt>きせき</rt></ruby>",
+    "topic_ko": "간사이공항의 기적",
+    "url": "https://www.asahi.com/articles/DA3S16605779.html?iref=pc_rensai_long_61_article",
+    "memo": "주제어: ‘공항 운영’, ‘신뢰의 기술’, ‘보이지 않는 노동’ — 여행자의 불안을 출발점으로 삼아, 시스템 신뢰를 만들어내는 현장의 기술과 노력을 보여주기 때문임.",
+    "pattern": "N＋<ruby>以来<rt>いらい</rt></ruby>"
+  },
+  {
     "date": "2026-12-10",
     "no": 156,
     "topic_ja": "<ruby>免許<rt>めんきょ</rt></ruby><ruby>回収<rt>かいしゅう</rt></ruby>と<ruby>監視<rt>かんし</rt></ruby>",
