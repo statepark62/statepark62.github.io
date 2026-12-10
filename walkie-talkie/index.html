@@ -1,167 +1,305 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-role="user">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#EEF2F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D151C" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="무전기">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <title>폰 무전기</title>
 <style>
   :root{
-    --bg:#0f172a; --panel:#1e293b; --line:#334155; --text:#f1f5f9; --sub:#94a3b8;
-    --idle:#2563eb; --req:#f59e0b; --talk:#dc2626; --busy:#475569; --ok:#22c55e;
+    color-scheme:light dark;
+    --bg:#EEF2F4; --panel:#FFFFFF; --ink:#12202B; --mute:#566673; --line:#D5DEE4; --soft:#E2E9ED;
+    --walkie:#F2A100; --on-walkie:#2A1A00;
+    --conf:#087F76;   --on-conf:#FFFFFF;
+    --live:#DC3326;   --on-live:#FFFFFF;
+    --recv:#38577A;   --on-recv:#FFFFFF;
+    --ok:#16824A; --warn:#9A5200; --warn-bg:#FFF3DC;
+    --shadow:0 1px 2px rgba(18,32,43,.06),0 12px 28px -16px rgba(18,32,43,.3);
+    --btn:clamp(168px,46vw,212px);
   }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0D151C; --panel:#15212B; --ink:#EAF0F4; --mute:#97A9B7; --line:#26363F; --soft:#1B2A35;
+      --walkie:#F6B21B; --on-walkie:#2A1A00;
+      --conf:#2EB7AB;   --on-conf:#042220;
+      --live:#EE4A3A;   --recv:#6F93BD; --on-recv:#07131D;
+      --ok:#3CCB86; --warn:#F6B21B; --warn-bg:#2B2310;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 28px -16px rgba(0,0,0,.8);
+    }
+  }
+  @media (max-height:720px){ :root{ --btn:148px } }
+
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
-    text-align:center;overscroll-behavior:none}
-  .screen{min-height:100%;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));
-    display:flex;flex-direction:column;align-items:center;max-width:560px;margin:0 auto}
-  .screen[hidden]{display:none}
-  h1{font-size:30px;margin:28px 0 4px}
-  .sub{color:var(--sub);font-size:15px;margin:0 0 24px}
-  .card{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
-  .card h2{font-size:16px;margin:0 0 12px;color:var(--sub);font-weight:600}
-  input{width:100%;font-size:18px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);
-    background:#0b1220;color:var(--text);text-align:center;margin-bottom:10px;outline:none}
-  input:focus{border-color:var(--idle)}
-  button{font-family:inherit;cursor:pointer}
-  .btn{width:100%;font-size:18px;font-weight:700;padding:14px;border:0;border-radius:12px;color:#fff;background:var(--idle)}
-  .btn.alt{background:#0f766e}
-  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--sub);font-weight:500;font-size:15px;padding:10px}
+  html{height:100%}
+  html,body{margin:0;background:var(--bg);color:var(--ink);text-align:center;overscroll-behavior:none;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:break-word;
+    font:18px/1.5 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer}
+  [hidden]{display:none !important}
+  :focus-visible{outline:3px solid var(--conf);outline-offset:2px}
+  .ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  .screen{width:100%;max-width:520px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom))}
+  #room.screen{padding:0;height:100vh;height:100dvh;display:flex;flex-direction:column}
+
+  h1{margin:0;font-size:32px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+  h2{margin:0;font-size:22px;line-height:1.3;font-weight:750;letter-spacing:-.015em}
+  .desc{margin:6px 0 14px;color:var(--mute);font-size:16px;line-height:1.45}
+  .foot{margin:22px 0 0;color:var(--mute);font-size:14.5px;line-height:1.5}
+
+  /* 입장 화면 */
+  .brand{margin:8px 0 24px}
+  .mark{width:68px;height:68px;margin:0 auto 14px;border-radius:22px;background:var(--walkie);color:var(--on-walkie);display:grid;place-items:center;box-shadow:var(--shadow)}
+  .mark .ic{width:36px;height:36px}
+  .lead{margin:8px 0 0;color:var(--mute);font-size:17px}
+  .field{display:block;width:100%;height:56px;padding:0 16px;margin:0 0 12px;border:1.5px solid var(--line);border-radius:16px;
+    background:var(--panel);font-size:19px;text-align:center;outline:none}
+  .field::placeholder{color:var(--mute);opacity:.85}
+  .field:focus{border-color:var(--conf);box-shadow:0 0 0 4px color-mix(in srgb,var(--conf) 22%,transparent)}
+  #nameIn{margin-bottom:0}
+  .btn{display:block;width:100%;min-height:56px;padding:0 18px;border:0;border-radius:16px;font-size:19px;font-weight:750;letter-spacing:-.01em;transition:transform .08s}
+  .btn:active{transform:scale(.98)}
   .btn:disabled{opacity:.5}
-  .note{font-size:13px;color:var(--sub);line-height:1.5;margin-top:6px}
+  .btn.walkie{background:var(--walkie);color:var(--on-walkie)}
+  .btn.conf{background:var(--conf);color:var(--on-conf)}
+  .link{display:block;margin:8px auto 0;padding:10px 14px;border:0;background:none;color:var(--mute);font-size:16px;text-decoration:underline;text-underline-offset:3px}
+  .link.danger{color:var(--live)}
+  .block{margin:26px 0 0;padding-top:24px;border-top:1px solid var(--line)}
+  .ticket{position:relative;margin:24px 0 0;padding:20px 18px 10px;border-radius:20px;background:var(--panel);box-shadow:var(--shadow)}
+  .ticket::before{content:"";position:absolute;left:14px;top:26px;bottom:26px;width:5px;border-radius:3px;background:var(--walkie)}
+  .ticket.member::before{background:var(--conf)}
+  .ticket .tk{margin:0 0 2px;color:var(--mute);font-size:15px}
+  .ticket h2{margin-bottom:16px;overflow-wrap:anywhere}
 
-  .roomhead{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
-  .code{font-size:34px;font-weight:800;letter-spacing:6px;color:#fff}
-  .small{font-size:13px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
-  .status{font-size:16px;min-height:24px;margin:10px 0 4px;color:var(--sub)}
-  .status b{color:var(--text)}
-  ul#members{list-style:none;margin:0;padding:0;width:100%}
-  #members li{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px;border-radius:10px;
-    font-size:17px;border:1px solid transparent}
-  #members li.speaking{background:rgba(220,38,38,.18);border-color:var(--talk);font-weight:700}
-  #members .dot{width:10px;height:10px;border-radius:50%;background:var(--ok)}
-  #members li.speaking .dot{background:var(--talk);animation:blink .7s infinite}
-  @keyframes blink{50%{opacity:.25}}
+  .fold{margin:16px 0 0;border-radius:16px;background:var(--panel);box-shadow:var(--shadow)}
+  .fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 18px;color:var(--mute);font-size:17px;font-weight:650}
+  .fold>summary::-webkit-details-marker{display:none}
+  .fold>summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+  .fold[open]>summary::after{transform:rotate(-135deg) translateY(-1px)}
+  .fold>.in{padding:2px 18px 20px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .pill{min-height:46px;padding:0 18px;border:1.5px solid var(--line);border-radius:999px;background:var(--panel);font-size:16.5px;font-weight:650}
+  .pill.danger{color:var(--live)}
+  .check{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px 0 6px;font-size:17px;text-align:left}
+  .check input{width:24px;height:24px;margin:0;accent-color:var(--conf);flex:none}
 
-  .pttwrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding:12px 0}
-  #ptt{width:min(62vw,250px);height:min(62vw,250px);border-radius:50%;border:0;color:#fff;font-size:24px;font-weight:800;
-    background:var(--idle);box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 -8px 20px rgba(0,0,0,.25);
-    touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:background .1s,transform .08s}
-  #ptt.requesting{background:var(--req)}
-  #ptt.talking{background:var(--talk);transform:scale(1.04);animation:pulse 1s infinite}
-  #ptt.busy{background:var(--busy)}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(220,38,38,.6)}100%{box-shadow:0 0 0 38px rgba(220,38,38,0)}}
-  .modes{display:flex;gap:8px;margin:14px 0 6px}
-  .modes button{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--sub);font-size:14px}
-  .modes button.on{background:var(--idle);border-color:var(--idle);color:#fff}
-  #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);
-    background:#000c;color:#fff;padding:11px 18px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;
-    transition:.2s;max-width:90vw}
+  /* 방 화면 */
+  .bar{flex:none;display:grid;grid-template-columns:92px minmax(0,1fr) 92px;align-items:center;gap:4px;padding:max(10px,env(safe-area-inset-top)) 10px 6px}
+  #leaveBtn{grid-column:1;justify-self:start}
+  .bar-mid{grid-column:2;min-width:0}
+  #lockBtn{grid-column:3;justify-self:end}
+  .bar-mid h1{font-size:21px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat{margin:1px 0 0;display:flex;align-items:center;justify-content:center;gap:7px;color:var(--mute);font-size:15px}
+  .led{flex:none;width:9px;height:9px;border-radius:50%;background:var(--walkie)}
+  .led.ok{background:var(--ok)}
+  .iconbtn{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 12px;border:0;border-radius:14px;background:transparent;color:var(--mute);font-size:15.5px;font-weight:650}
+  .iconbtn:active{background:var(--soft)}
+  .iconbtn.on{background:var(--warn-bg);color:var(--warn)}
+
+  .body{flex:1;min-height:0;overflow-y:auto;padding:6px 20px 24px;-webkit-overflow-scrolling:touch}
+  #pending{display:grid;gap:10px;margin-bottom:14px}
+  #pending:empty{display:none}
+  .req{padding:14px 14px 16px;border-radius:18px;border:2px solid var(--walkie);background:var(--warn-bg)}
+  .req b{display:block;margin-bottom:12px;font-size:19px}
+  .req .pill{min-width:104px}
+  .req .ok{border-color:var(--ok);background:var(--ok);color:#fff}
+
+  .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:18px;background:var(--soft)}
+  .seg button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:0;border-radius:14px;background:transparent;color:var(--mute);font-size:18px;font-weight:700}
+  .seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(18,32,43,.18)}
+  #modeWalkie.on{background:var(--walkie);color:var(--on-walkie)}
+  #modeConf.on{background:var(--conf);color:var(--on-conf)}
+  .seg.ro button{pointer-events:none}
+  .seg.small button{min-height:46px;font-size:16px}
+  #modeDesc{margin:10px 0 0}
+
+  #members{list-style:none;margin:18px 0 0;padding:0;border-radius:20px;background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+  #members:empty{display:none}
+  #members li{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;padding:12px 14px;border-top:1px solid var(--line)}
+  #members li:first-child{border-top:0}
+  #members li.speaking{background:color-mix(in srgb,var(--live) 12%,var(--panel))}
+  #members li.open{background:color-mix(in srgb,var(--conf) 12%,var(--panel))}
+  .av{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:hsl(var(--h) 42% 82%);color:#1D2A33;font-size:18px;font-weight:750;transition:box-shadow .15s}
+  @media (prefers-color-scheme:dark){ .av{background:hsl(var(--h) 30% 30%);color:#EAF0F4} }
+  li.speaking .av{box-shadow:0 0 0 3px var(--live)}
+  li.open .av{box-shadow:0 0 0 3px var(--conf)}
+  .nm{font-size:18px;font-weight:650}
+  .tag{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;background:var(--soft);color:var(--mute);font-size:14px;font-weight:650;vertical-align:1px}
+  .mi{width:22px;height:22px;color:var(--mute)}
+  li.open .mi{color:var(--conf)}
+  li.speaking .mi{color:var(--live)}
+  .acts{display:flex;gap:6px}
+  .mini{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--mute);font-size:14.5px;font-weight:650}
+  .mini .ic{width:16px;height:16px}
+  .mini.on{border-color:var(--warn);color:var(--warn)}
+  .mini.on .ic{fill:currentColor}
+  #qr{display:inline-block;margin:8px 0 16px;padding:14px;border-radius:18px;background:#fff;line-height:0;box-shadow:var(--shadow)}
+  #qr svg{width:min(62vw,240px);height:auto}
+
+  .dock{flex:none;display:flex;flex-direction:column;align-items:center;padding:14px 20px max(18px,env(safe-area-inset-bottom));background:var(--bg);box-shadow:0 -14px 24px -18px rgba(18,32,43,.4)}
+  .now{margin:0 0 20px;min-height:28px;font-size:19px;font-weight:700;letter-spacing:-.01em}
+  .hint{margin:20px 0 0;min-height:24px;color:var(--mute);font-size:16px}
+
+  #ptt{--c:var(--walkie);--on:var(--on-walkie);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    width:var(--btn);height:var(--btn);padding:0;border:0;border-radius:50%;background:var(--c);color:var(--on);
+    font-size:clamp(17px,calc(var(--btn) * .108),23px);font-weight:800;line-height:1.2;letter-spacing:-.01em;
+    touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+    box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 22%,transparent),0 16px 26px -12px color-mix(in srgb,var(--c) 75%,#000),inset 0 -10px 18px rgba(0,0,0,.14),inset 0 6px 10px rgba(255,255,255,.22);
+    transition:background .12s,transform .08s}
+  #ptt>*{position:relative}
+  #ptt .ic{width:calc(var(--btn) * .24);height:calc(var(--btn) * .24)}
+  #ptt::before{content:"";position:absolute;inset:4%;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,rgba(0,0,0,.2) 1.6px,transparent 2.3px) 0 0/13px 13px;
+    -webkit-mask:radial-gradient(circle closest-side,transparent 0 79%,#000 80%);mask:radial-gradient(circle closest-side,transparent 0 79%,#000 80%)}
+  #ptt.requesting{--c:#F7C24F}
+  #ptt.talking{--c:var(--live);--on:var(--on-live);transform:scale(1.04)}
+  #ptt.busy{--c:var(--recv);--on:var(--on-recv)}
+  #ptt.mute{--c:#5E7281;--on:#fff}
+  #ptt.live{--c:var(--conf);--on:var(--on-conf)}
+  #ptt:disabled{--c:#9FAEB8;--on:#fff;opacity:.75}
+  #ptt.talking::after,#ptt.live::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--c);pointer-events:none;animation:ripple 1.4s ease-out infinite}
+  @keyframes ripple{from{transform:scale(1);opacity:.75}to{transform:scale(1.4);opacity:0}}
+  @media (prefers-reduced-motion:reduce){ #ptt::after,#ptt{animation:none !important;transition:none} }
+
+  #toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translate(-50%,-16px);z-index:10;width:max-content;max-width:min(90vw,420px);
+    padding:12px 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:16px;font-weight:600;box-shadow:var(--shadow);
+    opacity:0;pointer-events:none;transition:.22s}
   #toast.on{opacity:1;transform:translate(-50%,0)}
   #audios{display:none}
-  [hidden]{display:none !important}
-  .roomtitle{font-size:22px;font-weight:800;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-  details.card{padding:12px 16px;margin:8px 0}
-  details.card summary{cursor:pointer;color:var(--sub);font-size:15px;font-weight:600}
-  #qr{display:inline-block;background:#fff;padding:12px;border-radius:12px;margin-top:12px;line-height:0}
-  #qr svg{width:min(60vw,230px);height:auto}
-  #pending{width:100%}
-  .req{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:rgba(245,158,11,.15);
-    border:1px solid var(--req);border-radius:12px;padding:10px;margin:6px 0;font-size:16px}
-  .req button.ok{background:var(--ok);border-color:var(--ok);color:#052e16;font-weight:700}
-  #members .kick{font-size:12px;padding:4px 8px;margin-left:6px;color:var(--sub)}
-  .small.on{background:var(--req);border-color:var(--req);color:#111;font-weight:700}
-  #ptt:disabled{background:var(--busy);opacity:.6}
-</style>
+</style></style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-radio" viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></symbol>
+  <symbol id="i-micoff" viewBox="0 0 24 24"><line x1="2" x2="22" y1="2" y2="22"/><path d="M18.89 13.23A7.12 7.12 0 0 0 19 12v-2"/><path d="M5 10v2a7 7 0 0 0 12 5"/><path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12"/><line x1="12" x2="12" y1="19" y2="22"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
+  <symbol id="i-exit" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+</svg>
+
 <!-- 입장 화면 -->
 <section id="home" class="screen">
-  <h1>📻 폰 무전기</h1>
-  <p class="sub">버튼을 누르고 말하면 방의 모든 사람이 듣습니다</p>
+  <header class="brand">
+    <div class="mark"><svg class="ic"><use href="#i-radio"/></svg></div>
+    <h1>폰 무전기</h1>
+    <p class="lead" id="lead">일행끼리 휴대폰으로 말하고 듣습니다</p>
+  </header>
 
-  <div class="card">
-    <h2>내 이름</h2>
-    <input id="nameIn" maxlength="12" placeholder="이름(별명)" autocomplete="off">
-  </div>
+  <input id="nameIn" class="field" maxlength="12" placeholder="내 이름 (별명)" aria-label="내 이름" autocomplete="off">
 
-  <div class="card" id="savedHost" hidden>
-    <h2>내가 만든 방</h2>
-    <button id="reopenBtn" class="btn">방 다시 열기</button>
-    <div style="margin-top:8px"><button id="deleteHomeBtn" class="btn ghost">방 삭제</button></div>
-  </div>
+  <section class="ticket" id="savedHost" hidden>
+    <p class="tk">내가 만든 방</p>
+    <h2 id="savedHostTitle"></h2>
+    <button id="reopenBtn" class="btn walkie">방 다시 열기</button>
+    <button id="deleteHomeBtn" class="link danger">방 삭제</button>
+  </section>
 
-  <div class="card" id="savedMember" hidden>
-    <h2>참가했던 방</h2>
-    <button id="rejoinBtn" class="btn alt">다시 들어가기</button>
-    <div style="margin-top:8px"><button id="forgetBtn" class="btn ghost">목록에서 지우기</button></div>
-  </div>
+  <section class="ticket member" id="savedMember" hidden>
+    <p class="tk">참가했던 방</p>
+    <h2 id="savedMemberTitle"></h2>
+    <button id="rejoinBtn" class="btn conf">다시 들어가기</button>
+    <button id="forgetBtn" class="link">목록에서 지우기</button>
+  </section>
 
-  <div class="card" id="createCard">
-    <h2>새 방 만들기 (방장)</h2>
-    <input id="titleIn" maxlength="20" placeholder="방 이름 (예: 나라 답사)" autocomplete="off">
-    <button id="createBtn" class="btn">방 만들기</button>
-    <div class="note">초대 QR이 만들어집니다. 참가자는 방장이 승인해야 들어옵니다.</div>
-  </div>
+  <section class="block" id="createCard">
+    <h2>새 방 만들기</h2>
+    <p class="desc">내가 방장이 되어 일행을 초대합니다.</p>
+    <input id="titleIn" class="field" maxlength="20" placeholder="방 이름 (예: 나라 답사)" autocomplete="off">
+    <button id="createBtn" class="btn walkie">방 만들기</button>
+  </section>
 
-  <div class="card">
-    <h2>초대받은 방에 참가</h2>
-    <input id="linkIn" placeholder="초대 링크 붙여넣기" autocomplete="off">
-    <button id="joinBtn" class="btn alt">참가 요청</button>
-    <div class="note">QR을 찍어 들어왔다면 이름만 쓰고 누르세요.</div>
-  </div>
+  <section class="block" id="joinCard">
+    <h2>초대받았나요?</h2>
+    <p class="desc">QR을 찍어 열었다면 이름만 쓰고 누르세요.</p>
+    <input id="linkIn" class="field" placeholder="초대 링크 붙여넣기" autocomplete="off">
+    <button id="joinBtn" class="btn conf">참가 요청</button>
+  </section>
 
-  <details class="card" id="sheetCard">
+  <details class="fold" id="sheetCard">
     <summary>구글 시트 기록 설정 (방장, 선택)</summary>
-    <input id="sheetIn" placeholder="Apps Script 웹 앱 주소 (…/exec)" autocomplete="off" style="margin-top:12px;font-size:14px">
-    <div style="display:flex;gap:8px;justify-content:center"><button class="small" id="sheetSave">저장</button><button class="small" id="sheetTest">시험 기록</button></div>
-    <div class="note">주소를 비우고 저장하면 기록하지 않습니다.</div>
+    <div class="in">
+      <input id="sheetIn" class="field" placeholder="Apps Script 웹 앱 주소 (…/exec)" autocomplete="off" style="font-size:15px">
+      <div class="row"><button class="pill" id="sheetSave">저장</button><button class="pill" id="sheetTest">시험 기록</button></div>
+      <p class="desc" style="margin:12px 0 0">주소를 비우고 저장하면 기록하지 않습니다.</p>
+    </div>
   </details>
 
-  <div class="note">마이크 권한이 필요합니다. HTTPS(GitHub Pages 등) 또는 localhost에서만 동작합니다.</div>
+  <p class="foot">마이크 권한이 필요합니다. HTTPS(GitHub Pages 등) 또는 localhost에서만 동작합니다.</p>
 </section>
 
-<!-- 무전 화면 -->
+<!-- 방 화면 -->
 <section id="room" class="screen" hidden>
-  <div class="roomhead">
-    <div class="roomtitle" id="roomTitle">📻 우리 여행 방</div>
-    <div style="display:flex;gap:8px">
-      <button class="small" id="lockBtn" hidden>방 잠금</button>
-      <button class="small" id="leaveBtn">나가기</button>
+  <header class="bar">
+    <button id="leaveBtn" class="iconbtn" aria-label="방에서 나가기"><svg class="ic"><use href="#i-exit"/></svg><span>나가기</span></button>
+    <div class="bar-mid">
+      <h1 id="roomTitle">우리 여행 방</h1>
+      <p class="stat"><i class="led" id="led"></i><span id="status">연결 중…</span></p>
     </div>
+    <button id="lockBtn" class="iconbtn" hidden><svg class="ic"><use id="lockIc" href="#i-unlock"/></svg><span id="lockTxt">열림</span></button>
+  </header>
+
+  <div class="body">
+    <div id="pending"></div>
+
+    <div class="seg" id="modeSwitch" role="group" aria-label="방 방식">
+      <button id="modeWalkie" class="on"><svg class="ic"><use href="#i-radio"/></svg>무전기</button>
+      <button id="modeConf"><svg class="ic"><use href="#i-headset"/></svg>회의</button>
+    </div>
+    <p id="modeDesc" class="desc"></p>
+
+    <p id="emptyNote" class="desc" hidden>아직 혼자입니다. 아래 ‘초대 QR·방 관리’를 펼쳐 일행에게 QR을 보여 주세요.</p>
+    <ul id="members"></ul>
+
+    <details class="fold" id="opts">
+      <summary>말하기 설정</summary>
+      <div class="in">
+        <div id="styleRow">
+          <p class="desc">말하는 방법</p>
+          <div class="seg small">
+            <button id="modeHold" class="on">누르는 동안</button>
+            <button id="modeToggle">눌러서 시작·종료</button>
+          </div>
+        </div>
+        <label id="voiceRow" class="check"><input type="checkbox" id="voiceEnd"><span>"오바"·"끝"이라고 말하면 송신 끄기</span></label>
+        <p class="desc" style="margin:10px 0 0">PC에서는 스페이스바로도 말할 수 있습니다. 화면은 켜 두세요.</p>
+      </div>
+    </details>
+
+    <details class="fold" id="invite" hidden>
+      <summary>초대 QR·방 관리</summary>
+      <div class="in">
+        <div id="qr"></div>
+        <div class="row">
+          <button class="pill" id="shareBtn">초대 링크 공유</button>
+          <button class="pill danger" id="deleteBtn">방 삭제</button>
+        </div>
+        <p class="desc" style="margin:14px 0 0">모두 들어오면 위쪽의 ‘열림’을 눌러 입장을 잠그세요.</p>
+      </div>
+    </details>
   </div>
 
-  <details class="card" id="invite" hidden>
-    <summary>초대 QR 보기 / 접기</summary>
-    <div id="qr"></div>
-    <div style="margin-top:10px;display:flex;gap:8px;justify-content:center"><button class="small" id="shareBtn">초대 링크 공유</button><button class="small" id="deleteBtn">방 삭제</button></div>
-  </details>
-  <div id="pending"></div>
-
-  <div class="status" id="status">연결 중…</div>
-  <ul id="members"></ul>
-
-  <div class="pttwrap">
-    <button id="ptt" aria-label="누르고 말하기">누르고 말하기</button>
-    <div class="modes">
-      <button id="modeHold" class="on">누르는 동안</button>
-      <button id="modeToggle">한 번 눌러 시작/종료</button>
-    </div>
-    <label class="note" id="voiceRow" style="display:flex;gap:8px;align-items:center;justify-content:center;font-size:15px">
-      <input type="checkbox" id="voiceEnd" style="width:20px;height:20px;margin:0"> "오바"·"끝"이라고 말하면 송신 끄기
-    </label>
-    <div class="note">PC에서는 스페이스바로도 말할 수 있습니다.<br>화면을 켜 둔 상태로 사용하세요.</div>
-  </div>
+  <footer class="dock">
+    <p id="now" class="now"></p>
+    <button id="ptt" aria-label="말하기"><svg class="ic"><use id="pttIc" href="#i-mic"/></svg><span id="pttLbl">연결 중</span></button>
+    <p id="pttHint" class="hint"></p>
+  </footer>
 </section>
 
 <div id="toast"></div>
@@ -191,7 +329,10 @@ const roster = new Map();          // (방장) id → 이름
 const members = new Map();         // id → {name, call, audio}
 let floor = null;                  // 현재 발언권 {id, name} 또는 null
 let talkWanted = false, iHaveFloor = false, joined = false;
-let mode = 'hold';                 // 'hold' | 'toggle'
+let pttStyle = 'hold';             // 말하는 방법: 'hold'(누르는 동안) | 'toggle'(눌러서 시작·종료)
+let roomMode = 'walkie';           // 방 방식: 'walkie'(무전기) | 'conf'(회의) — 방장이 정함
+let micOpen = false;               // (회의) 내 마이크가 켜져 있는가
+let opens = new Set();             // (회의) 마이크가 켜진 사람 id
 let wakeLock = null, actx = null;
 let approved = false;              // 방에 정식으로 들어왔는가
 let locked = false;                // (방장) 새 입장 차단
@@ -207,6 +348,10 @@ const DEFAULT_TITLE = '우리 여행 방';
 let roomName = DEFAULT_TITLE;
 const infos = new Map();           // (방장) 참가자 id → 기록에 동의한 기기정보
 const lastLog = new Map();         // (방장) 기기 → 마지막 입장 기록 시각
+/* 예비 방장: isOwner = 방을 만든 사람, isHost = 지금 방장 역할을 하는 사람 */
+let isOwner = false, downSince = 0;
+let backups = [], ownerHash = '';  // 예비 방장 기기(변환값), 원래 방장 기기(변환값)
+const TAKEOVER_MS = 20000;         // 방장이 안 보이면 1순위 20초, 2순위 40초 뒤 이어받기
 
 /* ───────── 유틸 ───────── */
 function toast(msg){
@@ -234,7 +379,18 @@ const store = {
   del(k){ try{ localStorage.removeItem(k); }catch(e){} }
 };
 /* ───────── 구글 시트 기록 (방장 기기에서만 전송) ───────── */
-function sheetUrl(){ return store.get('ptt-sheet') || ''; }
+async function sha(text){
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, '0')).join('');
+}
+function backupPack(){
+  const m = store.get('ptt-member');
+  return m && m.roomId === roomId ? m.backup || null : null;
+}
+function sheetUrl(){
+  if(joined && !isOwner){ const p = backupPack(); return (isHost && p && p.sheet) || ''; }
+  return store.get('ptt-sheet') || '';
+}
 async function deviceInfo(){
   const ua = navigator.userAgent;
   const pick = list => (list.find(([re]) => re.test(ua)) || [null, '기타'])[1];
@@ -260,18 +416,18 @@ function cleanInfo(i){
 function sendLog(event, name, role, info){
   if(!sheetUrl()) return;
   const row = Object.assign({ event, room:roomId.slice(0, 6), roomName, name, role }, info);
-  const queue = (store.get('ptt-queue') || []).concat(row).slice(-100);
+  const queue = (store.get('ptt-queue') || []).concat({ url:sheetUrl(), row }).slice(-100);
   store.set('ptt-queue', queue);
   flushLog();
 }
 async function flushLog(){
-  if(flushLog.busy || !sheetUrl()) return;
+  if(flushLog.busy) return;
   flushLog.busy = true;
   try{
     let q;
     while((q = store.get('ptt-queue') || []).length){
-      await fetch(sheetUrl(), { method:'POST', mode:'no-cors', keepalive:true,
-        headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body:JSON.stringify(q[0]) });
+      if(q[0].url) await fetch(q[0].url, { method:'POST', mode:'no-cors', keepalive:true,
+        headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body:JSON.stringify(q[0].row) });
       store.set('ptt-queue', (store.get('ptt-queue') || []).slice(1));
     }
   }catch(e){ /* 통신이 안 되면 남겨 두었다가 다음에 다시 보냄 */ }
@@ -281,12 +437,44 @@ window.addEventListener('online', flushLog);
 setInterval(flushLog, 30000);
 function setTitle(t){
   roomName = String(t || DEFAULT_TITLE).slice(0, 20);
-  $('#roomTitle').textContent = '📻 ' + roomName;
+  $('#roomTitle').textContent = roomName;
 }
+function roomData(){ return { locked, mode:roomMode, ok:[...okDevices], no:[...noDevices], backups:[...backups] }; }
+function makePack(){ return Object.assign(roomData(), { title:roomName, ownerHash, sheet:sheetUrl() }); }
 function saveHost(){
-  if(isHost && joined) store.set('ptt-host', { roomId, title:roomName, name:myName, locked, ok:[...okDevices], no:[...noDevices] });
+  if(!isHost || !joined) return;
+  const pack = makePack();
+  if(isOwner) store.set('ptt-host', Object.assign(roomData(), { roomId, title:roomName, name:myName }));
+  else{
+    const m = store.get('ptt-member');
+    if(m){ m.backup = pack; store.set('ptt-member', m); }
+  }
+  for(const [id, c] of conns) if(c.open) c.send({ t:'backup', pack: backups.includes(devices.get(id)) ? pack : null });
 }
-function inviteUrl(){ return location.origin + location.pathname + '#room=' + roomId; }
+function loadRoomData(d){
+  locked = !!d.locked;
+  okDevices.clear(); noDevices.clear();
+  for(const x of d.ok || []) okDevices.add(x);
+  for(const x of d.no || []) noDevices.add(x);
+  backups = [...(d.backups || [])];
+  roomMode = d.mode === 'conf' ? 'conf' : 'walkie';
+  micOpen = false; opens = new Set();
+  renderLock();
+}
+function toggleBackup(id){
+  const h = devices.get(id);
+  if(!h) return;
+  if(backups.includes(h)) backups = backups.filter(x => x !== h);
+  else if(backups.length >= 2){ toast('예비 방장은 2명까지입니다'); return; }
+  else backups.push(h);
+  saveHost(); renderMembers();
+}
+const ROLE = document.documentElement.dataset.role;   // 'admin'(방장용) | 'user'(참가자용)
+// 초대 링크는 항상 참가자용 주소로 만든다 (관리자용 주소는 폴더 주소로 바꿈)
+function userBase(){
+  return location.origin + (ROLE === 'admin' ? location.pathname.replace(/[^\/]*$/, '') : location.pathname);
+}
+function inviteUrl(){ return userBase() + '#room=' + roomId; }
 function vib(ms){ try{ navigator.vibrate && navigator.vibrate(ms); }catch(e){} }
 function showScreen(id){ for(const s of document.querySelectorAll('.screen')) s.hidden = (s.id !== id); }
 function beep(freq, ms){
@@ -353,7 +541,12 @@ function bindPeerCommon(){
 }
 
 /* ───────── 연결 / 자동 재연결 ───────── */
-function renderAll(){ renderMembers(); renderPTT(); renderStatus(); }
+function renderRole(){
+  $('#lockBtn').hidden = !isHost;
+  $('#invite').hidden = !isHost;
+  $('#deleteBtn').hidden = !(isOwner && approved);
+}
+function renderAll(){ renderRole(); renderMode(); renderMembers(); renderPTT(); renderStatus(); }
 function teardownNet(){
   netGen++;
   approved = false; talkWanted = false; iHaveFloor = false; floor = null; hostConn = null;
@@ -362,6 +555,7 @@ function teardownNet(){
   for(const id of [...members.keys()]) closeMember(id);
   for(const c of heldCalls.values()){ try{ c.close(); }catch(e){} }
   heldCalls.clear(); allowed.clear(); conns.clear(); roster.clear(); pending.clear(); devices.clear(); infos.clear();
+  micOpen = false; opens = new Set();
   if(peer){ const p = peer; peer = null; try{ p.destroy(); }catch(e){} }
   renderPending();
 }
@@ -370,20 +564,78 @@ async function connect(){
   if(!joined) return;
   teardownNet();
   const gen = netGen;
-  netMsg = isHost ? '방을 여는 중…' : '연결 중…'; renderAll();
-  let p;
+  isHost = isOwner;
+  netMsg = isOwner ? '방을 여는 중…' : '연결 중…'; renderAll();
+  let p = null, reclaim = false, takeover = false;
   try{
     await getMic();
+    const mine = await sha(deviceId());
     if(gen !== netGen) return;
-    p = await openPeer(isHost ? PREFIX + roomId : undefined);
+    const hostId = PREFIX + roomId;
+    if(isOwner){
+      ownerHash = mine;
+      try{ p = await openPeer(hostId); }
+      catch(e){ if(e.type !== 'unavailable-id') throw e; reclaim = true; }   // 예비 방장이 맡고 있을 수 있음
+    }else{
+      const pack = backupPack();
+      const order = pack ? pack.backups.indexOf(mine) + 1 : 0;
+      if(order && downSince && Date.now() - downSince > TAKEOVER_MS * order){
+        try{ p = await openPeer(hostId); takeover = true; }
+        catch(e){ if(e.type !== 'unavailable-id') throw e; }                 // 방장이 살아 있음
+      }
+    }
+    if(!p) p = await openPeer(undefined);
   }catch(e){ if(gen === netGen) retry(); return; }
   if(gen !== netGen || !joined){ p.destroy(); return; }
   peer = p; myId = p.id;
   bindPeerCommon();
-  if(isHost) startHost(gen); else startMember(gen);
+  if(takeover){
+    const pack = backupPack();
+    isHost = true; ownerHash = pack.ownerHash; loadRoomData(pack); setTitle(pack.title);
+  }
+  if(reclaim) startReclaim(gen);
+  else if(isHost) startHost(gen);
+  else startMember(gen);
+}
+// 원래 방장이 돌아와 예비 방장에게서 방을 넘겨받음
+function startReclaim(gen){
+  netMsg = '방장 역할을 되찾는 중…'; renderAll();
+  const conn = peer.connect(PREFIX + roomId, { reliable:true });
+  const again = () => { if(gen === netGen) retry('방을 여는 중…'); };
+  conn.on('open', () => conn.send({ t:'reclaim', device:deviceId() }));
+  conn.on('data', d => {
+    if(gen !== netGen || !d || d.t !== 'handover') return;
+    loadRoomData(d.data);
+    store.set('ptt-host', Object.assign(roomData(), { roomId, title:roomName, name:myName }));
+    retryCount = 0; again();
+  });
+  peer.on('error', again);
+  setTimeout(again, 10000);
+}
+async function handOver(conn, d){
+  if(isOwner || await sha(String(d.device || '')) !== ownerHash || !conn.open) return;
+  conn.send({ t:'handover', data:roomData() });
+  logRole('방장 복귀');
+  toast('방장이 돌아왔습니다');
+  const gen = netGen;
+  setTimeout(() => {
+    if(gen !== netGen) return;
+    isHost = false; downSince = 0; retryCount = 1;     // 원래 방장이 먼저 방을 열도록 잠시 기다림
+    retry('방장이 돌아왔습니다. 다시 연결 중…');
+  }, 600);
+}
+async function logRole(event){
+  const m = store.get('ptt-member') || {};
+  const url = sheetUrl();
+  if(!url) return;
+  const info = m.consent ? await deviceInfo() : {};
+  const row = Object.assign({ event, room:roomId.slice(0, 6), roomName, name: m.consent ? myName : '(비동의)', role:'예비 방장' }, info);
+  store.set('ptt-queue', (store.get('ptt-queue') || []).concat({ url, row }).slice(-100));
+  flushLog();
 }
 function retry(msg){
   if(!joined || retryTimer) return;
+  if(!downSince) downSince = Date.now();
   teardownNet();
   netMsg = msg || '다시 연결 중…'; renderAll();
   retryTimer = setTimeout(connect, Math.min(1500 * 2 ** retryCount++, 10000));
@@ -395,10 +647,16 @@ function startHost(gen){
     conn.on('close', () => { if(gen === netGen) hostRemove(conn); });
     conn.on('error', () => { if(gen === netGen) hostRemove(conn); });
   });
-  approved = true; retryCount = 0; netMsg = '';
+  peer.on('error', e => { if(gen === netGen && e.type === 'unavailable-id') retry(); });
+  approved = true; retryCount = 0; downSince = 0; netMsg = '';
   roster.set(myId, myName);
   broadcastRoster();
-  renderPTT();
+  renderAll();
+  if(!isOwner){
+    showInvite(); $('#invite').open = false;
+    toast('방장 역할을 이어받았습니다. 앱을 켜 두세요'); beep(660, 200); vib(200);
+    logRole('방장 이어받음');
+  }
 }
 function startMember(gen){
   const hostId = PREFIX + roomId;
@@ -469,12 +727,9 @@ async function createRoom(){
 async function openHost(){
   const h = store.get('ptt-host');
   if(!h) return;
-  await startSession(true, h.roomId, h.name, () => {
-    locked = !!h.locked;
-    setTitle(h.title);
-    for(const d of h.ok || []) okDevices.add(d);
-    for(const d of h.no || []) noDevices.add(d);
-  });
+  const hide = list => Promise.all((list || []).map(x => x.length === 64 ? x : sha(x)));
+  const data = { locked:h.locked, mode:h.mode, ok:await hide(h.ok), no:await hide(h.no), backups:h.backups };
+  await startSession(true, h.roomId, h.name, () => { loadRoomData(data); setTitle(h.title); });
   if(joined && isHost && sheetUrl()) sendLog('방 열기', myName, '방장', await deviceInfo());
 }
 async function joinRoom(){
@@ -493,7 +748,8 @@ async function startSession(host, id, name, restore){
   setBusy(true);
   try{
     await getMic();
-    isHost = host; roomId = id; myName = name; retryCount = 0;
+    isHost = isOwner = host; roomId = id; myName = name; retryCount = 0; downSince = 0;
+    roomMode = 'walkie'; micOpen = false; opens = new Set();
     if(restore) restore();
     if(!host){
       const old = store.get('ptt-member');
@@ -518,12 +774,14 @@ function deleteRoom(){
 function refreshHome(){
   const h = store.get('ptt-host'), m = store.get('ptt-member');
   const invite = parseRoom(location.hash);
-  $('#savedHost').hidden = !h;
-  $('#savedHost h2').textContent = '내가 만든 방: ' + ((h && h.title) || DEFAULT_TITLE);
-  $('#savedMember h2').textContent = '참가했던 방: ' + ((m && m.title) || DEFAULT_TITLE);
-  $('#sheetCard').hidden = !!invite;
-  $('#savedMember').hidden = !m;
-  $('#createCard').hidden = !!h || !!invite;
+  $('#savedHostTitle').textContent = (h && h.title) || DEFAULT_TITLE;
+  $('#savedMemberTitle').textContent = (m && m.title) || DEFAULT_TITLE;
+  const admin = ROLE === 'admin';
+  $('#sheetCard').hidden = !admin || !!invite;
+  $('#savedHost').hidden = !admin || !h;
+  $('#createCard').hidden = !admin || !!h;
+  $('#joinCard').hidden = admin;
+  $('#savedMember').hidden = admin || !m;
 }
 
 function setBusy(b){ $('#createBtn').disabled = b; $('#joinBtn').disabled = b; }
@@ -531,11 +789,9 @@ function fail(e){ toast(e.message || String(e)); cleanup(); }
 
 function enterRoom(){
   joined = true;
-  $('#lockBtn').hidden = !isHost;
-  $('#invite').hidden = !isHost;
   showScreen('room');
   keepAwake();
-  renderMembers(); renderPTT(); renderStatus();
+  renderAll();
 }
 function showInvite(){
   const box = $('#qr'); box.textContent = '';
@@ -553,7 +809,8 @@ function cleanup(){
   okDevices.clear(); noDevices.clear(); lastLog.clear();
   if(stream){ stream.getTracks().forEach(t => t.stop()); stream = null; }
   if(wakeLock){ try{ wakeLock.release(); }catch(e){} wakeLock = null; }
-  isHost = false;
+  isHost = isOwner = false; backups = []; ownerHash = ''; downSince = 0;
+  roomMode = 'walkie'; micOpen = false; opens = new Set();
   renderLock();
 }
 function leaveRoom(){ cleanup(); showScreen('home'); setBusy(false); refreshHome(); }
@@ -574,12 +831,16 @@ async function sayHello(d){
   netMsg = '방장의 승인을 기다리는 중…'; renderAll();
   conn.send({ t:'hello', name: myName, device: deviceId(), info });
 }
-function hostHandle(conn, d){
+async function hostHandle(conn, d){
   if(!d || !d.t) return;
+  if(d.t === 'reclaim'){ handOver(conn, d); return; }
   if(d.t === 'knock'){ conn.send({ t:'info', title:roomName, logging:!!sheetUrl() }); return; }
   if(d.t === 'hello'){
     if(roster.has(conn.peer) || pending.has(conn.peer)) return;
-    const req = { conn, name:String(d.name || '손님').slice(0, 12), device:String(d.device || '').slice(0, 64),
+    const gen = netGen;
+    const device = d.device ? await sha(String(d.device).slice(0, 64)) : '';
+    if(gen !== netGen || !conn.open || roster.has(conn.peer) || pending.has(conn.peer)) return;
+    const req = { conn, name:String(d.name || '손님').slice(0, 12), device,
       info: d.info ? cleanInfo(d.info) : null };
     if(noDevices.has(req.device)){ refuse(conn, 'kicked'); return; }
     if(req.device && okDevices.has(req.device)){ admit(req); return; }   // 승인했던 기기는 바로 입장
@@ -588,11 +849,15 @@ function hostHandle(conn, d){
     pending.set(conn.peer, req);
     renderPending(); beep(700, 150); vib(60);
   }else if(d.t === 'req'){
-    if(!roster.has(conn.peer)) return;
+    if(!roster.has(conn.peer) || roomMode === 'conf') return;
     if(!floor || floor.id === conn.peer) setFloor(conn.peer);
     else conn.send({ t:'deny' });
   }else if(d.t === 'rel'){
     if(floor && floor.id === conn.peer) setFloor(null);
+  }else if(d.t === 'mic'){
+    if(!roster.has(conn.peer) || roomMode !== 'conf') return;
+    if(d.on) opens.add(conn.peer); else opens.delete(conn.peer);
+    broadcastRoster();
   }
 }
 function admit(req){
@@ -621,7 +886,7 @@ function refuse(conn, why){
 }
 function drop(id, why){
   const c = conns.get(id);
-  conns.delete(id); roster.delete(id); devices.delete(id);
+  conns.delete(id); roster.delete(id); devices.delete(id); opens.delete(id);
   if(floor && floor.id === id) floor = null;
   if(c) refuse(c, why);
   broadcastRoster();
@@ -629,7 +894,7 @@ function drop(id, why){
 function kick(id){
   if(!roster.has(id) || !confirm(roster.get(id) + ' 님을 내보낼까요?')) return;
   const dev = devices.get(id);
-  if(dev){ okDevices.delete(dev); noDevices.add(dev); }
+  if(dev){ okDevices.delete(dev); noDevices.add(dev); backups = backups.filter(x => x !== dev); }
   if(infos.has(id)) sendLog('내보내기', roster.get(id), '참가자', infos.get(id));
   drop(id, 'kicked');
   saveHost();
@@ -638,7 +903,7 @@ function hostRemove(conn){
   const id = conn.peer;
   if(pending.delete(id)) renderPending();
   if(conns.get(id) !== conn) return;
-  conns.delete(id); roster.delete(id); devices.delete(id);
+  conns.delete(id); roster.delete(id); devices.delete(id); opens.delete(id);
   if(floor && floor.id === id){ floor = null; }
   broadcastRoster();
 }
@@ -646,18 +911,21 @@ function renderPending(){
   const box = $('#pending'); box.textContent = '';
   for(const [id, req] of pending){
     const row = document.createElement('div'); row.className = 'req';
-    const label = document.createElement('span'); label.textContent = req.name + ' 님 입장 요청';
-    const yes = document.createElement('button'); yes.className = 'small ok'; yes.textContent = '승인';
+    const label = document.createElement('b'); label.textContent = req.name + ' 님이 들어오려고 합니다';
+    const btns = document.createElement('div'); btns.className = 'row';
+    const yes = document.createElement('button'); yes.className = 'pill ok'; yes.textContent = '승인';
     yes.onclick = () => admit(req);
-    const no = document.createElement('button'); no.className = 'small'; no.textContent = '거절';
+    const no = document.createElement('button'); no.className = 'pill'; no.textContent = '거절';
     no.onclick = () => { pending.delete(id); refuse(req.conn, 'denied'); renderPending(); };
-    row.append(label, yes, no); box.appendChild(row);
+    btns.append(yes, no); row.append(label, btns); box.appendChild(row);
   }
 }
 function renderLock(){
   const b = $('#lockBtn');
-  b.textContent = locked ? '🔒 잠김' : '방 잠금';
+  $('#lockTxt').textContent = locked ? '잠김' : '열림';
+  $('#lockIc').setAttribute('href', locked ? '#i-lock' : '#i-unlock');
   b.classList.toggle('on', locked);
+  b.setAttribute('aria-label', locked ? '입장 잠김. 눌러서 열기' : '입장 열림. 눌러서 잠그기');
 }
 function toggleLock(){
   locked = !locked;
@@ -676,19 +944,27 @@ function setFloor(id){
 }
 function broadcastRoster(){
   const list = [...roster].map(([id, name]) => ({ id, name }));
-  for(const c of conns.values()) if(c.open) c.send({ t:'roster', list, floor });
-  applyRoster(list);
+  const open = [...opens];
+  for(const c of conns.values()) if(c.open) c.send({ t:'roster', list, floor, mode:roomMode, open });
+  applyRoster(list, roomMode, open);
   applyFloor(floor);
 }
 
 /* ───────── 참가자 메시지 ───────── */
 function memberHandle(d){
   if(!d || !d.t) return;
-  if(d.t === 'roster'){ applyRoster(d.list); applyFloor(d.floor || null); }
+  if(d.t === 'roster'){ applyRoster(d.list, d.mode, d.open); applyFloor(d.floor || null); }
   else if(d.t === 'floor'){ applyFloor(d.floor || null); }
   else if(d.t === 'deny'){ denied(); }
   else if(d.t === 'info'){ sayHello(d); }
-  else if(d.t === 'welcome'){ approved = true; retryCount = 0; netMsg = ''; beep(880, 90); vib(30); renderMembers(); renderPTT(); renderStatus(); }
+  else if(d.t === 'backup'){
+    const m = store.get('ptt-member');
+    if(!m) return;
+    if(d.pack && !m.backup) toast('예비 방장으로 지정되었습니다. 앱을 켜 두세요');
+    if(d.pack) m.backup = d.pack; else delete m.backup;
+    store.set('ptt-member', m); renderStatus();
+  }
+  else if(d.t === 'welcome'){ approved = true; downSince = 0; retryCount = 0; netMsg = ''; beep(880, 90); vib(30); renderMembers(); renderPTT(); renderStatus(); }
   else if(d.t === 'refused'){
     const why = { denied:'방장이 입장을 거절했습니다', locked:'방이 잠겨 있습니다',
       kicked:'방에서 내보내졌습니다', replaced:'같은 기기에서 다시 접속했습니다', deleted:'방장이 방을 삭제했습니다' };
@@ -699,24 +975,29 @@ function memberHandle(d){
 }
 
 /* ───────── 공통: 명단·발언권 반영 ───────── */
-function applyRoster(list){
-  const ids = new Set(list.map(m => m.id));
+function applyRoster(list, m, open){
+  if(!isHost){
+    if(m === 'conf' || m === 'walkie') applyMode(m);
+    opens = new Set(open || []);
+  }
+  const ids = new Set(list.map(x => x.id));
   for(const id of [...members.keys()]) if(!ids.has(id)) closeMember(id);
   allowed.clear();
   for(const id of ids) if(id !== myId) allowed.add(id);
-  for(const m of list){
-    if(m.id === myId) continue;
-    let e = members.get(m.id);
-    if(!e){ e = { name:m.name, call:null, audio:null }; members.set(m.id, e); }
-    e.name = m.name;
-    const held = heldCalls.get(m.id);
-    if(held){ heldCalls.delete(m.id); acceptCall(held); }
-    else if(!e.call && myId < m.id) startCall(m.id);   // 한 쌍당 한쪽(ID가 작은 쪽)만 발신
+  for(const x of list){
+    if(x.id === myId) continue;
+    let e = members.get(x.id);
+    if(!e){ e = { name:x.name, call:null, audio:null }; members.set(x.id, e); }
+    e.name = x.name;
+    const held = heldCalls.get(x.id);
+    if(held){ heldCalls.delete(x.id); acceptCall(held); }
+    else if(!e.call && myId < x.id) startCall(x.id);   // 한 쌍당 한쪽(ID가 작은 쪽)만 발신
   }
   renderMembers(); renderStatus();
 }
 
 function applyFloor(f){
+  if(roomMode === 'conf'){ floor = null; renderMembers(); renderPTT(); renderStatus(); return; }   // 회의 방식에는 발언권이 없음
   const prev = floor; floor = f;
   const mine = !!f && f.id === myId;
   if(mine){
@@ -791,7 +1072,7 @@ function sendRel(){
   else if(hostConn && hostConn.open){ hostConn.send({ t:'rel' }); }
 }
 function startTalk(){
-  if(!joined || !approved || talkWanted) return;
+  if(!joined || !approved || talkWanted || roomMode === 'conf') return;
   if(floor && floor.id !== myId){ toast((floor.name || '상대') + ' 님이 말하는 중'); vib(80); return; }
   talkWanted = true; renderPTT();
   requestFloor();
@@ -859,51 +1140,125 @@ if(!SR){
   $('#voiceRow').append(' (이 브라우저는 지원 안 함)');
 }
 
+/* ───────── 방 방식: 무전기 ↔ 회의 ───────── */
+function applyMode(m){
+  if(m === roomMode) return;
+  roomMode = m;
+  talkWanted = false; iHaveFloor = false; micOpen = false; floor = null; opens = new Set();   // 전환하면 모두 음소거에서 시작
+  setMic(false); stopListen();
+  if(joined && approved){
+    toast(m === 'conf' ? '회의 방식입니다. 여러 명이 동시에 말할 수 있어요' : '무전기 방식입니다. 한 번에 한 사람씩 말해요');
+    beep(660, 120); vib(40);
+  }
+  renderAll();
+}
+function setRoomMode(m){
+  if(!isHost || !approved || m === roomMode) return;
+  applyMode(m);
+  saveHost();
+  broadcastRoster();
+}
+function toggleMic(){
+  if(!joined || !approved || roomMode !== 'conf') return;
+  micOpen = !micOpen; setMic(micOpen);
+  beep(micOpen ? 880 : 520, 80); vib(micOpen ? 30 : 15);
+  if(isHost){ if(micOpen) opens.add(myId); else opens.delete(myId); broadcastRoster(); }
+  else if(hostConn && hostConn.open) hostConn.send({ t:'mic', on:micOpen });
+  renderAll();
+}
+
 /* ───────── 화면 갱신 ───────── */
+const SVGNS = 'http://www.w3.org/2000/svg';
+function icon(id, cls){
+  const s = document.createElementNS(SVGNS, 'svg'); s.setAttribute('class', 'ic' + (cls ? ' ' + cls : ''));
+  const u = document.createElementNS(SVGNS, 'use'); u.setAttribute('href', '#' + id);
+  s.appendChild(u); return s;
+}
+function hueOf(text){ let h = 0; for(const ch of String(text)) h = (h * 31 + ch.codePointAt(0)) % 360; return h; }
+
+function renderMode(){
+  const conf = roomMode === 'conf';
+  $('#modeWalkie').classList.toggle('on', !conf);
+  $('#modeConf').classList.toggle('on', conf);
+  $('#modeSwitch').classList.toggle('ro', !isHost);
+  $('#modeDesc').textContent = (conf
+    ? '여러 명이 동시에 말하고 듣습니다. 이어폰을 쓰면 울림이 줄어요.'
+    : '한 번에 한 사람씩 말합니다. 걸으면서 쓰기 좋아요.') + (isHost ? '' : ' 방장이 바꿀 수 있어요.');
+  $('#opts').hidden = conf;
+}
 function renderMembers(){
   const ul = $('#members'); ul.textContent = '';
+  $('#emptyNote').hidden = !(approved && isHost && members.size === 0);
   if(!approved) return;
-  const all = [{ id:myId, name:myName + ' (나)' }];
+  const conf = roomMode === 'conf', hostPid = PREFIX + roomId;
+  const all = [{ id:myId, name:myName, me:true }];
   for(const [id, e] of members) all.push({ id, name:e.name });
   for(const m of all){
+    const talking = !conf && !!floor && floor.id === m.id;
+    const open = conf && (m.me ? micOpen : opens.has(m.id));
     const li = document.createElement('li');
-    if(floor && floor.id === m.id) li.className = 'speaking';
-    const dot = document.createElement('span'); dot.className = 'dot';
-    const nm = document.createElement('span'); nm.textContent = m.name;
-    li.append(dot, nm);
-    if(isHost && m.id !== myId){
-      const x = document.createElement('button'); x.className = 'small kick'; x.textContent = '내보내기';
+    if(talking) li.className = 'speaking'; else if(open) li.className = 'open';
+    const av = document.createElement('span'); av.className = 'av';
+    av.textContent = Array.from(m.name)[0] || '?'; av.style.setProperty('--h', hueOf(m.name));
+    const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = m.name;
+    const tag = t => { const x = document.createElement('span'); x.className = 'tag'; x.textContent = t; nm.appendChild(x); };
+    if(m.me) tag('나');
+    if(m.id === hostPid) tag('방장');
+    const isBackup = m.me ? (!isHost && !!backupPack()) : (isHost && backups.includes(devices.get(m.id)));
+    if(isBackup) tag('예비');
+    li.append(av, nm);
+    if(conf) li.appendChild(icon(open ? 'i-mic' : 'i-micoff', 'mi'));
+    else if(talking) li.appendChild(icon('i-volume', 'mi'));
+    if(isHost && !m.me){
+      const acts = document.createElement('span'); acts.className = 'acts';
+      if(isOwner){
+        const y = document.createElement('button'); y.className = 'mini kick backup' + (isBackup ? ' on' : '');
+        y.append(icon('i-star'), isBackup ? '예비 해제' : '예비 지정');
+        y.onclick = () => toggleBackup(m.id);
+        acts.appendChild(y);
+      }
+      const x = document.createElement('button'); x.className = 'mini kick';
+      x.append(icon('i-x'), '내보내기');
       x.onclick = () => kick(m.id);
-      li.appendChild(x);
+      acts.appendChild(x);
+      li.appendChild(acts);
     }
     ul.appendChild(li);
   }
 }
 function renderStatus(){
-  const s = $('#status');
-  const n = members.size + 1;
-  s.textContent = '';
-  if(!approved){ s.textContent = netMsg || '연결 중…'; return; }
-  if(floor){
-    const b = document.createElement('b');
-    b.textContent = floor.id === myId ? '내가 말하는 중' : (floor.name + ' 님이 말하는 중');
-    s.appendChild(b);
+  $('#led').className = 'led' + (approved ? ' ok' : '');
+  const s = $('#status'), now = $('#now');
+  if(!approved){ s.textContent = netMsg || '연결 중…'; now.textContent = ''; return; }
+  s.textContent = (members.size + 1) + '명 참가 중' +
+    (isHost && !isOwner ? ' (방장 대행)' : !isHost && backupPack() ? ' (예비 방장)' : '');
+  if(roomMode === 'conf'){
+    const names = [];
+    if(micOpen) names.push('나');
+    for(const [id, e] of members) if(opens.has(id)) names.push(e.name);
+    now.textContent = names.length ? '마이크 켜짐: ' + names.join(', ') : '모두 음소거 중';
+  }else if(floor){
+    now.textContent = floor.id === myId ? '내가 말하는 중' : floor.name + ' 님이 말하는 중';
   }else{
-    s.textContent = '대기 중 · 참가자 ' + n + '명';
+    now.textContent = '대기 중';
   }
 }
 function renderPTT(){
   syncListen();
-  const b = $('#ptt');
-  b.className = '';
+  const b = $('#ptt'), ic = $('#pttIc'), lbl = $('#pttLbl'), hint = $('#pttHint');
   b.disabled = !approved;
-  if(!approved){ b.textContent = netMsg.includes('승인') ? '승인 대기' : '연결 대기'; return; }
-  const busy = floor && floor.id !== myId;
-  if(iHaveFloor){ b.classList.add('talking'); b.textContent = '말하는 중…'; }
-  else if(talkWanted){ b.classList.add('requesting'); b.textContent = '연결 중…'; }
-  else if(busy){ b.classList.add('busy'); b.textContent = '수신 중'; }
-  else{ b.textContent = mode === 'hold' ? '누르고 말하기' : '눌러서 시작'; }
-  if(iHaveFloor && mode === 'toggle') b.textContent = '눌러서 종료';
+  const set = (cls, id, label, h) => { b.className = cls; ic.setAttribute('href', '#' + id); lbl.textContent = label; hint.textContent = h || ''; };
+  if(!approved){ set('', 'i-radio', netMsg.includes('승인') ? '승인 대기' : '연결 중', ''); return; }
+  if(roomMode === 'conf'){
+    if(micOpen) set('live', 'i-mic', '마이크 켜짐', '눌러서 음소거');
+    else set('mute', 'i-micoff', '음소거 중', '눌러서 말하기');
+    return;
+  }
+  const busy = !!floor && floor.id !== myId;
+  if(iHaveFloor) set('talking', 'i-mic', pttStyle === 'toggle' ? '눌러서 종료' : '말하는 중', pttStyle === 'hold' ? '손을 떼면 끝납니다' : '끝나면 다시 누르세요');
+  else if(talkWanted) set('requesting', 'i-radio', '연결 중', '');
+  else if(busy) set('busy', 'i-volume', '수신 중', '끝나면 말할 수 있어요');
+  else set('', 'i-mic', pttStyle === 'hold' ? '누르고 말하기' : '눌러서 시작', pttStyle === 'hold' ? '누르는 동안 말합니다' : '한 번 눌러 시작, 다시 눌러 종료');
 }
 
 /* ───────── 이벤트 ───────── */
@@ -912,37 +1267,41 @@ ptt.addEventListener('contextmenu', e => e.preventDefault());
 ptt.addEventListener('pointerdown', e => {
   e.preventDefault();
   try{ ptt.setPointerCapture(e.pointerId); }catch(x){}
-  if(mode === 'hold') startTalk();
+  if(roomMode === 'conf'){ toggleMic(); return; }
+  if(pttStyle === 'hold') startTalk();
   else talkWanted ? stopTalk() : startTalk();
 });
-const release = e => { if(mode === 'hold') stopTalk(); };
+const release = e => { if(roomMode === 'walkie' && pttStyle === 'hold') stopTalk(); };
 ptt.addEventListener('pointerup', release);
 ptt.addEventListener('pointercancel', release);
 
 document.addEventListener('keydown', e => {
   if(e.code !== 'Space' || e.repeat || !joined) return;
-  if(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if(e.target && /INPUT|TEXTAREA|BUTTON|SUMMARY/.test(e.target.tagName)) return;
   e.preventDefault();
-  if(mode === 'hold') startTalk(); else (talkWanted ? stopTalk() : startTalk());
+  if(roomMode === 'conf'){ toggleMic(); return; }
+  if(pttStyle === 'hold') startTalk(); else (talkWanted ? stopTalk() : startTalk());
 });
 document.addEventListener('keyup', e => {
-  if(e.code === 'Space' && joined && mode === 'hold') stopTalk();
+  if(e.code === 'Space' && joined && roomMode === 'walkie' && pttStyle === 'hold') stopTalk();
 });
 
-function setMode(m){
+function setPttStyle(m){
   if(talkWanted) stopTalk();
-  mode = m;
+  pttStyle = m;
   $('#modeHold').classList.toggle('on', m === 'hold');
   $('#modeToggle').classList.toggle('on', m === 'toggle');
   renderPTT();
 }
-$('#modeHold').onclick = () => setMode('hold');
-$('#modeToggle').onclick = () => setMode('toggle');
+$('#modeHold').onclick = () => setPttStyle('hold');
+$('#modeToggle').onclick = () => setPttStyle('toggle');
+$('#modeWalkie').onclick = () => setRoomMode('walkie');
+$('#modeConf').onclick = () => setRoomMode('conf');
 
 $('#createBtn').onclick = createRoom;
 $('#joinBtn').onclick = joinRoom;
 $('#leaveBtn').onclick = () => {
-  if(!confirm(isHost ? '방에서 나갈까요? 방은 저장되며 다시 열 수 있습니다.' : '방에서 나갈까요?')) return;
+  if(!confirm(isOwner ? '방에서 나갈까요? 방은 저장되며 다시 열 수 있습니다.' : '방에서 나갈까요?')) return;
   store.del('ptt-active'); leaveRoom();
 };
 $('#reopenBtn').onclick = openHost;
@@ -980,6 +1339,13 @@ window.addEventListener('beforeunload', () => { netGen++; try{ peer && peer.dest
 /* 시작 */
 (function init(){
   try{ $('#nameIn').value = localStorage.getItem('ptt-name') || ''; }catch(e){}
+  if(ROLE === 'admin'){
+    // 참가자가 관리자용 주소로 초대 링크를 열었으면 참가자용 주소로 보낸다
+    if(parseRoom(location.hash)){ location.replace(userBase() + location.hash); return; }
+    document.title = '폰 무전기 · 방장용';
+    $('#lead').textContent = '방장용 · 방을 만들고 관리합니다';
+    $('#nameIn').placeholder = '내 이름 (방장)';
+  }
   $('#sheetIn').value = sheetUrl();
   flushLog();
   const useInvite = () => {
@@ -987,11 +1353,15 @@ window.addEventListener('beforeunload', () => { netGen++; try{ peer && peer.dest
     refreshHome();
   };
   useInvite();
-  window.addEventListener('hashchange', () => { if(!joined) useInvite(); });
+  window.addEventListener('hashchange', () => {
+    if(ROLE === 'admin' && parseRoom(location.hash)){ location.replace(userBase() + location.hash); return; }
+    if(!joined) useInvite();
+  });
   // 나가기를 누르지 않고 닫혔던 방은 자동으로 다시 연결
   const invite = parseRoom(location.hash);
   const active = store.get('ptt-active');
   const saved = active && store.get('ptt-' + active);
+  if(ROLE === 'admin' && active === 'member') return;   // 방장용 주소에서는 참가자 방을 자동으로 열지 않음
   if(saved && (!invite || invite === saved.roomId)) active === 'host' ? openHost() : rejoin();
 })();
 </script>
