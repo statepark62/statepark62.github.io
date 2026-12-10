@@ -232,6 +232,17 @@
   dialog{border:none;border-radius:16px;padding:24px 22px;max-width:560px;width:92%;box-shadow:0 10px 40px rgba(0,0,0,.3);text-align:left;font-size:18px}
   dialog::backdrop{background:rgba(0,0,0,.45)}
   .err{color:#b3261e;font-size:17px;min-height:1.2em}
+  .info-box{margin-top:26px}
+  .info-h{margin:0 0 12px;font-size:19px;color:var(--sea-d)}
+  .info-list{display:grid;gap:12px}
+  .info-link{display:block;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);box-shadow:0 2px 8px rgba(20,60,90,.05)}
+  .info-link:hover,.info-link:focus-visible{border-color:var(--sea)}
+  .info-link .il-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .info-link .il-tag{font-size:14px;font-weight:700;color:#fff;background:var(--sea);border-radius:999px;padding:2px 12px}
+  .info-link .il-title{font-weight:700;flex:1;min-width:0}
+  .info-link .il-go{color:var(--sea);font-weight:700}
+  .info-link .il-intro{margin:8px 0 0;color:var(--sub);font-size:16px;line-height:1.7}
+  .info-more{margin-top:12px;font:inherit;font-weight:700;color:var(--sea);background:none;border:0;padding:6px 2px;cursor:pointer}
   /* 스마트폰: 글자·여백을 화면 폭에 맞춰 줄임 */
   @media(max-width:600px){
     body{font-size:16px;line-height:1.8}
@@ -345,6 +356,11 @@
       <button type="button" class="car-btn" id="carNext" aria-label="次へ">›</button>
       <button type="button" class="car-btn car-pause" id="carPause" aria-label="自動切替の一時停止">❚❚</button>
     </div>
+  </div>
+  <div class="info-box">
+    <h3 class="info-h" data-i="h_info">インフォグラフィック</h3>
+    <div class="info-list" id="infoList"></div>
+    <button type="button" class="info-more" id="infoMore" hidden></button>
   </div>
 </section>
 
@@ -485,6 +501,7 @@
     s_columns:"걷기 전에 읽어 두면 좋은 짧은 칼럼입니다.",
     h_foods:"부산의 맛",
     s_foods:"부산에서 자주 볼 수 있는 음식을 유래와 일본 음식과의 차이로 소개합니다. 식당 소개는 하지 않습니다.",
+    h_info:"인포그래픽",
     p_foods:"알레르기가 있다면 주문 전에 꼭 직원에게 재료를 확인하세요. 가격과 영업시간은 바뀌므로 싣지 않았습니다.",
     h_news:"최신 소식",
     s_news:"부산·울산·경남에서 앞으로 열리는 행사입니다. 카드를 누르면 자세한 정보가 열립니다.",
@@ -1671,6 +1688,34 @@ var COURSES = [
   }
   paintChips(); document.addEventListener("langchange",paintChips);
 
+
+  /* インフォグラフィック：一覧はシート（インフォグラフィック）が元データ。内蔵データは取得できない場合の予備 */
+  var INFOS=[{ tag:{ja:"国のシンボル",ko:"국가 상징"}, title:{ja:"太極旗（テグッキ）に込められた意味",ko:"태극기(太極旗)에 담긴 의미"},
+    intro:{ja:"韓国の国旗・太極旗の四つの卦と太極紋様の意味を、図と表でやさしく解説します。日本へ向かう船の上で生まれた旗のお話も紹介します。",
+           ko:"한국 국기인 태극기의 네 괘와 태극 문양이 무엇을 뜻하는지, 그림과 표로 쉽게 알려 드립니다. 일본으로 가는 배 위에서 태어난 깃발 이야기도 담았습니다."},
+    file:{ja:"infographics/taegeukgi.html",ko:"infographics/taegeukgi.html"} }];
+  var infoOpen=false, INFO_SHOW=3, infoList=document.getElementById("infoList"), infoMore=document.getElementById("infoMore");
+  function infoFile(f){ return typeof f==="string"&&/^infographics\/[\w.\-\/]+\.html$/i.test(f)&&f.indexOf("..")<0; }
+  function renderInfos(){
+    if(!infoList) return;
+    var lang=I18N.lang, items=INFOS.filter(function(x){ return infoFile((x.file&&x.file[lang])||(x.file&&x.file.ja)); });
+    infoList.textContent="";
+    items.forEach(function(x,i){
+      if(!infoOpen&&i>=INFO_SHOW) return;
+      var f=(x.file[lang]||x.file.ja), a=el("a","info-link"); a.href=f+"?lang="+lang;
+      var top=el("div","il-top"); top.appendChild(el("span","il-tag",pick(x.tag))); top.appendChild(el("span","il-title",pick(x.title))); top.appendChild(el("span","il-go","→")).setAttribute("aria-hidden","true");
+      a.appendChild(top); var t=pick(x.intro); if(t) a.appendChild(el("p","il-intro",t));
+      infoList.appendChild(a);
+    });
+    var rest=items.length-INFO_SHOW;
+    infoMore.hidden=rest<=0;
+    infoMore.textContent=infoOpen?(lang==="ko"?"접기 ▲":"閉じる ▲"):(lang==="ko"?"더 보기（"+rest+"건） ▼":"もっと見る（"+rest+"件） ▼");
+    infoMore.setAttribute("aria-expanded",infoOpen?"true":"false");
+    var box=infoList.parentNode; if(box) box.hidden=!items.length;
+  }
+  if(infoMore) infoMore.addEventListener("click",function(){ infoOpen=!infoOpen; renderInfos(); });
+  renderInfos(); document.addEventListener("langchange",renderInfos);
+
   /* 内容はシート（コース／読みもの／カテゴリ）が元データ。取得できれば差し替え、できなければ上の内蔵データを表示 */
   (function(){
     var A=(typeof CONFIG!=="undefined"&&CONFIG.boardApi)||""; if(!A||!window.fetch) return;
@@ -1683,6 +1728,7 @@ var COURSES = [
       COURSE_CATS.length=0; d.cats.forEach(function(c){ COURSE_CATS.push(c); });
       if(!COURSE_CATS.some(function(g){ return g.k===courseCat; })) courseCat="all";
       if(d.foods&&d.foods.length&&d.foods.every(ok)){ FOODS.length=0; d.foods.forEach(function(c){ FOODS.push(c); }); foodCar.rebuild(); }
+      if(d.infos&&d.infos.length&&d.infos.every(function(x){ return x&&x.title&&x.title.ja&&x.file&&x.file.ja; })){ INFOS.length=0; d.infos.forEach(function(x){ INFOS.push(x); }); renderInfos(); }
       paintChips(); courseCar.rebuild(); colCar.rebuild();
     }).catch(function(){});
   })();
