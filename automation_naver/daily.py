@@ -292,6 +292,52 @@ def _call_ai_one(provider, prompt_text):
     return r.json()["candidates"][0]["content"]["parts"][0]["text"]
 
 
+def build_cafe_content(data, today, issue_no, page_url):
+    """네이버 카페 본문(순수 텍스트): 요약·핵심 구절·단어·문형까지 담고, 해설·배경은 학습 페이지로 안내한다."""
+    sr = strip_ruby
+    L = []
+    L.append(f"■ 천성인어 제{issue_no}호 · {today.year}.{today.month}.{today.day}")
+    L.append(f"{sr(data['topic_ja'])}")
+    L.append(f"{data['topic_ko']}")
+    kq = data.get("key_quote") or {}
+    if kq.get("ja"):
+        L.append("")
+        L.append(f"「{sr(kq['ja'])}」")
+        if kq.get("ko"):
+            L.append(f"→ {kq['ko']}")
+    L.append("")
+    L.append("▶ 한 줄 정리")
+    L.append(data["one_line_ko"])
+    L.append("")
+    L.append("▶ 3문장 요약")
+    for i, t in enumerate(data.get("summary_ko", []), 1):
+        L.append(f"{i}. {t}")
+    L.append("")
+    L.append("▶ 오늘의 단어")
+    for v in data.get("vocab", []):
+        lv = f" [{v['level']}]" if v.get("level") else ""
+        L.append(f"· {sr(v['word'])} ({sr(v.get('reading',''))}) — {v['meaning_ko']}{lv}")
+        if v.get("example_ja"):
+            L.append(f"   {sr(v['example_ja'])}")
+            L.append(f"   {v.get('example_ko','')}")
+    g = data.get("grammar") or {}
+    if g.get("pattern"):
+        L.append("")
+        L.append("▶ 오늘의 문형")
+        L.append(f"{sr(g['pattern'])} — {g.get('pattern_ko','')}")
+        if g.get("explanation_ko"):
+            L.append(g["explanation_ko"])
+        if g.get("example_ja"):
+            L.append(f"예) {sr(g['example_ja'])}")
+            L.append(f"    {g.get('example_ko','')}")
+    L.append("")
+    L.append("▶ 전체 해설·배경 지식은 학습 페이지에서")
+    L.append(page_url)
+    L.append("")
+    L.append("전체 목록: https://statepark62.github.io/tenseijingo_naver/")
+    return "\n".join(L)
+
+
 def korean_fields_ok(data):
     """한국어여야 하는 필드에 일본어(가나)가 과도하게 섞였는지 검사"""
     import re as _re
@@ -647,12 +693,7 @@ def main():
             else:
                 page_url = f"https://statepark62.github.io/tenseijingo_naver/{today.isoformat()}.html"
                 subject = f"천성인어 {today.year}년 {today.month}월 {today.day}일자"
-                content = (
-                    f"{strip_ruby(data['topic_ja'])}\n{data['topic_ko']}\n\n"
-                    f"{data['one_line_ko']}\n\n"
-                    f"오늘의 학습 페이지 (요약·단어·문형·해설):\n{page_url}\n\n"
-                    f"전체 목록: https://statepark62.github.io/tenseijingo_naver/"
-                )
+                content = build_cafe_content(data, today, issue_no, page_url)
                 # 학습 카드 이미지는 카페가 아니라 Threads에 게시한다 (워크플로 참고)
                 naver.post_article(subject, content, image_path=None)
                 print("      카페 게시 완료")
