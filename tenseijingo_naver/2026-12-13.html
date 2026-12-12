@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-13 天声人語로 배우는 일본어 — 기자와 국경의 기억</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Noto+Serif+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F2E9;
+    --ink:#26221C;
+    --ink-soft:#6E6558;
+    --shu:#BE3A34;      /* 朱色 — 낙관 도장의 붉은색 */
+    --ai:#33547A;       /* 藍色 — 보조 색 */
+    --line:#DCD3C2;
+    --card:#FCFAF4;
+    --ja:'Shippori Mincho','Noto Serif KR',serif;
+    --ko:'Noto Serif KR',serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  /* 후리가나(ruby) 공통 스타일 — AI가 삽입한 <ruby><rt> 태그 전체에 적용 */
+  ruby{ruby-position:over}
+  rt{font-family:var(--ko);font-size:0.5em;font-weight:500;color:var(--ink-soft);
+     letter-spacing:0;user-select:none}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--ko);
+    line-height:1.75;
+    background-image:radial-gradient(rgba(38,34,28,0.035) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  a{color:var(--ai)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
+
+  .frame{
+    max-width:1180px;margin:0 auto;padding:48px 24px 64px;
+    display:grid;grid-template-columns:96px 1fr;gap:36px;
+  }
+
+  /* ── 세로쓰기 제호 ── */
+  .mast{
+    display:flex;flex-direction:column;align-items:center;gap:20px;
+    border-right:1px solid var(--line);padding-right:28px;
+  }
+  .seal{
+    width:64px;height:64px;border:2.5px solid var(--shu);color:var(--shu);
+    display:grid;place-items:center;
+    font-family:var(--ja);font-weight:800;font-size:20px;line-height:1.15;
+    writing-mode:vertical-rl;letter-spacing:2px;
+    border-radius:4px;
+  }
+  .mast-title{
+    writing-mode:vertical-rl;
+    font-family:var(--ja);font-weight:600;font-size:26px;letter-spacing:10px;
+    color:var(--ink);
+  }
+  .mast-sub{
+    writing-mode:vertical-rl;
+    font-family:var(--mono);font-size:11px;letter-spacing:4px;color:var(--ink-soft);
+  }
+
+  /* ── 본문 열 ── */
+  .meta{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:13px;color:var(--ink-soft);
+    border-bottom:2px solid var(--ink);padding-bottom:12px;
+  }
+  .meta .no{color:var(--shu);font-weight:600}
+  h1{
+    font-family:var(--ja);font-weight:800;font-size:clamp(28px,4.2vw,40px);
+    line-height:1.6;margin:34px 0 6px;letter-spacing:1px;
+  }
+  .topic-ko{font-size:17px;color:var(--ink-soft);margin-bottom:22px}
+
+  /* 핵심 구절 인용 */
+  .keyquote{
+    margin-bottom:40px;padding:22px 20px 14px;
+    border-left:3px solid var(--shu);background:var(--card);
+  }
+  .keyquote .ja{font-family:var(--ja);font-weight:600;font-size:19px;line-height:2}
+  .keyquote .ko{font-size:13.5px;color:var(--ink-soft);margin-top:2px}
+  .keyquote .src{font-size:12px;color:var(--ink-soft)}
+
+  section{margin-bottom:44px}
+  .sec-label{
+    display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .sec-label .tag{
+    font-family:var(--ja);font-weight:600;font-size:15px;color:var(--paper);
+    background:var(--ink);padding:3px 12px;letter-spacing:3px;
+  }
+  .sec-label .tag-ko{font-size:13px;color:var(--ink-soft)}
+
+  /* 요약 (일한 병기) */
+  .summary .s-item{
+    padding:10px 0 10px 18px;border-left:3px solid var(--line);
+  }
+  .summary .s-item+.s-item{margin-top:8px}
+  .summary .s-item:first-child{border-left-color:var(--shu)}
+  .summary .ja{font-family:var(--ja);font-size:17px;line-height:1.85}
+  .summary .ko{font-size:14.5px;color:var(--ink-soft);margin-top:2px}
+
+  /* 단어장 */
+  .vocab{display:flex;flex-direction:column}
+  .vocab-item{
+    display:grid;grid-template-columns:180px 1fr;gap:20px;
+    padding:20px 4px;border-bottom:1px dashed var(--line);align-items:start;
+  }
+  .vocab-item:last-child{border-bottom:none}
+  .vocab-word{font-family:var(--ja);font-weight:600;font-size:27px;line-height:1.25}
+  .vocab-word rt{font-size:12px;font-weight:500;color:var(--shu);letter-spacing:1px}
+  .vocab-body .mean{font-size:16.5px;font-weight:600}
+  .vocab-body .level{
+    display:inline-block;font-family:var(--mono);font-size:11px;
+    color:var(--ai);border:1px solid var(--ai);border-radius:3px;
+    padding:0 6px;margin-left:8px;vertical-align:2px;
+  }
+  .vocab-body .ex{margin-top:6px;font-size:14.5px;color:var(--ink-soft)}
+  .vocab-body .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 문법 */
+  .grammar{
+    background:var(--card);border:1px solid var(--line);padding:26px 28px;
+  }
+  .grammar .pattern{
+    font-family:var(--ja);font-weight:800;font-size:24px;color:var(--shu);
+    line-height:1.9;padding-top:6px;
+  }
+  .grammar .pattern-ko{font-size:15px;color:var(--ink-soft);margin-bottom:12px}
+  .grammar .explain{font-size:15.5px;margin-bottom:12px}
+  .grammar .ex{font-size:14.5px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:12px}
+  .grammar .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 해설·배경 산문 */
+  .prose p{font-size:16px;margin-bottom:14px}
+  .prose p:last-child{margin-bottom:0}
+  .oneline{
+    margin-top:18px;padding:14px 18px;background:var(--card);
+    border:1px solid var(--line);font-size:15.5px;
+  }
+  .oneline b{color:var(--shu);font-weight:700}
+
+  /* 글쓰기 포인트 */
+  .wp p{
+    font-size:15.5px;padding:8px 0 8px 34px;position:relative;
+  }
+  .wp p .n{
+    position:absolute;left:0;top:8px;
+    font-family:var(--ja);color:var(--shu);font-weight:800;font-size:17px;
+  }
+
+  /* 오늘의 한 문장 */
+  .today{
+    text-align:center;padding:34px 20px;
+    border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  }
+  .today .ja{
+    font-family:var(--ja);font-weight:600;font-size:clamp(19px,3vw,24px);
+    line-height:1.7;display:block;margin-bottom:10px;
+  }
+  .today .ko{font-size:14.5px;color:var(--ink-soft)}
+
+  /* 푸터 */
+  footer{
+    font-size:13px;color:var(--ink-soft);line-height:1.9;
+    border-top:1px solid var(--line);padding-top:18px;
+  }
+  footer .src{font-family:var(--mono);font-size:12.5px}
+  .nav{margin-top:10px;font-family:var(--mono);font-size:12.5px}
+  .nav a{margin-right:16px}
+
+  /* ── 모바일 ── */
+  @media (max-width:680px){
+    .frame{grid-template-columns:1fr;padding:28px 18px 48px;gap:22px}
+    .mast{
+      flex-direction:row;justify-content:flex-start;
+      border-right:none;border-bottom:1px solid var(--line);
+      padding:0 0 18px;
+    }
+    .mast-title,.mast-sub{writing-mode:horizontal-tb;letter-spacing:6px}
+    .mast-title{font-size:22px}
+    .seal{width:52px;height:52px;font-size:16px}
+    .vocab-item{grid-template-columns:1fr;gap:8px}
+  }
+</style>
+  <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="tj-apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="tj-icon-192.png">
+</head>
+<body>
+<div class="frame">
+
+  <aside class="masthead" aria-label="제호">
+    <div class="seal" aria-hidden="true">天声<br>人語</div>
+    <div class="masthead-title">天声人語</div>
+    <div class="masthead-sub">で学ぶ日本語</div>
+  </aside>
+
+  <main>
+    <div class="meta">
+      <span>2026-12-13</span>
+      <span>2026년 12월 13일 (일)</span>
+    </div>
+
+    <h1><ruby>記者<rt>きしゃ</rt></ruby>と<ruby>国境<rt>こっきょう</rt></ruby>の<ruby>記憶<rt>きおく</rt></ruby></h1>
+    <p class="topic-ko">기자와 국경의 기억</p>
+
+    <div class="keyquote">
+      <div class="ja">「<ruby>サカイツツジ<rt>さかいつつじ</rt></ruby>」</div>
+      <div class="ko">사카이츠츠지(경계 철쭉) <span class="src">— 오늘의 핵심 구절</span></div>
+    </div>
+
+    <section class="summary" aria-labelledby="lb-summary">
+      <div class="sec-label" id="lb-summary">
+        <span class="tag">要約</span><span class="tag-ko">오늘의 칼럼, 세 문장으로</span>
+      </div>
+      <div class="s-item"><p class="ja">このコラムはロシアで<ruby>拘束<rt>こうそく</rt></ruby>された<ruby>北海道新聞<rt>ほっかいどうしんぶん</rt></ruby>の<ruby>今井<rt>いまい</rt></ruby><ruby>記者<rt>きしゃ</rt></ruby>がかつて<ruby>根室<rt>ねむろ</rt></ruby>で<ruby>見<rt>み</rt></ruby>たサカイツツジの<ruby>光景<rt>こうけい</rt></ruby>を<ruby>手<rt>て</rt></ruby>がかりに<ruby>物語<rt>ものがたり</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めている。</p><p class="ko">이 칼럼은 러시아에서 구금된 홋카이도신문 이마이 기자가 과거에 쓴 글을 떠올리며, 네무로에서 본 사카이츠츠지 꽃을 단서로 이야기를 시작한다.</p></div>
+      <div class="s-item"><p class="ja">サカイツツジという<ruby>名<rt>な</rt></ruby>の<ruby>由来<rt>ゆらい</rt></ruby>が、<ruby>戦前<rt>せんぜん</rt></ruby>にサハリン<ruby>南部<rt>なんぶ</rt></ruby>が<ruby>日本<rt>にほん</rt></ruby><ruby>領<rt>りょう</rt></ruby>で、<ruby>日ソ<rt>にっそ</rt></ruby><ruby>国境<rt>こっきょう</rt></ruby><ruby>付近<rt>ふきん</rt></ruby>に<ruby>多<rt>おお</rt></ruby>く<ruby>咲<rt>さ</rt></ruby>いていたことに<ruby>関<rt>かん</rt></ruby>わると<ruby>説<rt>と</rt></ruby>き、<ruby>日本<rt>にほん</rt></ruby>とロシアの<ruby>国境<rt>こっきょう</rt></ruby>の<ruby>歴史<rt>れきし</rt></ruby>を<ruby>思<rt>おも</rt></ruby>いおこさせる。</p><p class="ko">사카이츠츠지라는 이름이 일제 시기 사할린 남부가 일본 영토이던 때, 일소 국경 부근에 많이 피던 꽃에서 유래했음을 짚으며 일본과 러시아의 국경사를 환기한다.</p></div>
+      <div class="s-item"><p class="ja">その<ruby>描写<rt>びょうしゃ</rt></ruby>をとおして、<ruby>国境<rt>こっきょう</rt></ruby>や<ruby>領土<rt>りょうど</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>のうらで、<ruby>一人<rt>ひとり</rt></ruby>の<ruby>記者<rt>きしゃ</rt></ruby>の<ruby>記憶<rt>きおく</rt></ruby>と<ruby>現場<rt>げんば</rt></ruby>の<ruby>風景<rt>ふうけい</rt></ruby>が<ruby>重<rt>かさ</rt></ruby>なっていることを<ruby>示<rt>しめ</rt></ruby>し、ニュースの<ruby>裏<rt>うら</rt></ruby>にある<ruby>人間<rt>にんげん</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>の<ruby>層<rt>そう</rt></ruby>を<ruby>考<rt>かんが</rt></ruby>えさせる。</p><p class="ko">필자는 국경과 영토 문제 이면에 개인 기자의 기억과 현장의 풍경이 겹쳐져 있음을 보여 주며, 뉴스 뒤에 있는 인간적인 시간의 층위를 생각하게 만든다.</p></div>
+    </section>
+
+    <section aria-labelledby="lb-vocab">
+      <div class="sec-label" id="lb-vocab">
+        <span class="tag">語彙</span><span class="tag-ko">중요 표현 5</span>
+      </div>
+      <div class="vocab">
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>拘束<rt>こうそく</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">구속, 붙잡아 가둠</span><span class="level">N2</span>
+            <p class="ex"><span class="ja">その<ruby>活動家<rt>かつどうか</rt></ruby>はデモのあと<ruby>警察<rt>けいさつ</rt></ruby>に<ruby>拘束<rt>こうそく</rt></ruby>された。</span><br>그 활동가는 시위 후 경찰에 구속되었다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>由来<rt>ゆらい</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">유래, 어떤 것이 생겨난 근원</span><span class="level">N2</span>
+            <p class="ex"><span class="ja">この<ruby>地名<rt>ちめい</rt></ruby>の<ruby>由来<rt>ゆらい</rt></ruby>を<ruby>調<rt>しら</rt></ruby>べると、<ruby>古<rt>ふる</rt></ruby>い<ruby>伝説<rt>でんせつ</rt></ruby>が<ruby>見<rt>み</rt></ruby>えてくる。</span><br>이 지명의 유래를 조사해 보면 오래된 전설이 드러난다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>国境<rt>こっきょう</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">국경, 나라와 나라의 경계</span><span class="level">N3</span>
+            <p class="ex"><span class="ja"><ruby>国境<rt>こっきょう</rt></ruby>を<ruby>越<rt>こ</rt></ruby>える<ruby>列車<rt>れっしゃ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>は、<ruby>不安<rt>ふあん</rt></ruby>と<ruby>期待<rt>きたい</rt></ruby>で<ruby>静<rt>しず</rt></ruby>まりかえっていた。</span><br>국경을 넘는 열차 안은 불안과 기대 속에 고요했다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>見ごろ<rt>みごろ</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">볼만한 때, 한창일 때</span><span class="level">N3</span>
+            <p class="ex"><span class="ja"><ruby>公園<rt>こうえん</rt></ruby>の<ruby>桜<rt>さくら</rt></ruby>は、<ruby>今週<rt>こんしゅう</rt></ruby>がちょうど<ruby>見ごろ<rt>みごろ</rt></ruby>だ。</span><br>공원의 벚꽃은 이번 주가 딱 보기 좋을 때다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>落石岬<rt>おちいしみさき</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">오치이시곶, 홋카이도 네무로 근처의 곶 이름</span><span class="level">N1</span>
+            <p class="ex"><span class="ja"><ruby>落石岬<rt>おちいしみさき</rt></ruby>からは、<ruby>霧<rt>きり</rt></ruby>の<ruby>向<rt>む</rt></ruby>こうに<ruby>北方領土<rt>ほっぽうりょうど</rt></ruby>を<ruby>望<rt>のぞ</rt></ruby>むことができる。</span><br>오치이시곶에서는 안개 너머로 북방영토를 바라볼 수 있다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-grammar">
+      <div class="sec-label" id="lb-grammar">
+        <span class="tag">文型</span><span class="tag-ko">오늘의 문형</span>
+      </div>
+      <div class="grammar">
+        <div class="pattern">〜を<ruby>迎<rt>むか</rt></ruby>える</div>
+        <div class="pattern-ko">〜을 맞이하다, ~ 시기를 맞다</div>
+        <p class="explain">어떤 시기나 상태, 국면에 도달했음을 말할 때 쓰는 표현이다. 계절, 생애의 단계, 사건의 시점 등 시간적 전환점에 자주 쓰이며, 다소 격식을 갖춘 문어체 느낌을 준다.</p>
+        <p class="ex"><span class="ja"><ruby>会社<rt>かいしゃ</rt></ruby>は<ruby>創立<rt>そうりつ</rt></ruby>５０<ruby>周年<rt>しゅうねん</rt></ruby>を<ruby>迎<rt>むか</rt></ruby>え、新しい<ruby>方針<rt>ほうしん</rt></ruby>を<ruby>打<rt>う</rt></ruby>ち<ruby>出<rt>だ</rt></ruby>した。</span><br>회사는 창립 50주년을 맞이해 새로운 방침을 내놓았다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-comment">
+      <div class="sec-label" id="lb-comment">
+        <span class="tag">解説</span><span class="tag-ko">한국어 해설</span>
+      </div>
+      <div class="prose">
+        <p>이 칼럼은 사건 그 자체보다 &#x27;과거에 그가 쓴 문장&#x27;을 먼저 불러내면서, 독자가 기자 개인의 시선 속으로 자연스럽게 들어가게 한다. 사카이츠츠지의 색과 만개한 시기 같은 구체적 풍경을 제시해, 무거운 러시아 구금 뉴스에 앞서 부드러운 이미지를 심어 놓는 점이 천성인어다운 장치이다. 이어서 꽃 이름의 유래를 좇아가며 독자를 과거의 국경선과 전쟁 전 역사의 자리로 이끌어, 짧은 분량 안에 시간과 공간을 크게 확장시킨다. 사실 설명과 정서적 이미지를 교차시키는 리듬 덕분에, 정치·외교 뉴스가 독자의 일상 감각과 연결되는 효과가 생긴다.</p>
+        <p>또한 이 글은 특정 기자의 구금이라는 비극을 선정적으로 다루지 않고, 그의 과거 글과 그가 바라보던 풍경을 통해 조용한 공감을 불러일으킨다. 일본과 러시아 사이의 복잡한 영토 문제를 전면에 내세우기보다, 국경 부근에서 피던 꽃의 이름에서 역사의 흔적을 읽어내는 방식이어서 한국 독자에게도 시사하는 바가 크다. 우리 역시 한반도 분단과 접경 지역을 떠올리며, 지명과 자연에 남은 역사의 그림자를 생각해 볼 수 있기 때문이다. 정치적 논쟁 대신 기억과 풍경을 매개로 독자에게 생각할 여지를 남기는 것이 이 칼럼의 인상적인 부분이다.</p>
+      </div>
+      <div class="oneline"><b>한 문장으로 —</b> 이번 천성인어는 러시아에 구금된 기자의 옛 글과 사카이츠츠지라는 꽃을 매개로, 일본·러시아 국경의 역사와 개인의 기억이 만나는 지점을 비추는 글이다.</div>
+    </section>
+
+    <section aria-labelledby="lb-bg">
+      <div class="sec-label" id="lb-bg">
+        <span class="tag">背景</span><span class="tag-ko">시대·문화적 배경</span>
+      </div>
+      <div class="prose">
+        <p>홋카이도 동쪽 끝 네무로와 그 주변 곶들은 러시아와의 거리가 매우 가까워, 북방영토 문제와 관련된 상징적 공간으로 자주 언급된다.</p>
+        <p>사할린(가라후토) 남부는 패전 전까지 일본의 식민지였으며, 그 시기 남사할린과 일소 국경 주변 지명·자연물에는 일본어 이름과 기억이 겹겹이 남아 있다.</p>
+        <p>일본 언론에서는 해외에서 취재 중 구금·억류된 자사 기자의 사연을 다룰 때, 단순한 피해 호소가 아니라 그 기자의 과거 기사나 시선을 되짚어 인물상과 시대성을 함께 조명하는 칼럼이 자주 쓰인다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-wp">
+      <div class="sec-label" id="lb-wp">
+        <span class="tag">作法</span><span class="tag-ko">글쓰기 포인트</span>
+      </div>
+      <div class="wp">
+        <p><span class="n">一</span>무거운 시사 사건도 구체적인 풍경이나 사소한 사물(여기서는 꽃)을 출발점으로 삼으면 독자에게 더 쉽게 다가갈 수 있다.</p>
+        <p><span class="n">二</span>사실 설명 사이사이에 이름의 유래나 지리적 배경 같은 작은 이야기들을 끼워 넣으면 글의 밀도가 높아지고 독자의 호기심을 유지시킬 수 있다.</p>
+        <p><span class="n">三</span>당사자의 고통을 직접적으로 반복하기보다, 그가 남긴 글과 시선을 통해 간접적으로 비추면 잔잔하지만 깊은 공감을 이끌어낼 수 있다.</p>
+      </div>
+    </section>
+
+    <section class="today" aria-labelledby="lb-today">
+      <span class="ja" id="lb-today"><ruby>静<rt>しず</rt></ruby>かな<ruby>花<rt>はな</rt></ruby>の<ruby>名<rt>な</rt></ruby>は、<ruby>激<rt>はげ</rt></ruby>しい<ruby>国境<rt>こっきょう</rt></ruby>の<ruby>歴史<rt>れきし</rt></ruby>を<ruby>語<rt>かた</rt></ruby>っている。</span>
+      <span class="ko">고요한 꽃 이름은 격렬했던 국경의 역사를 말해 주고 있다.</span>
+    </section>
+
+    <footer>
+      <p class="src">원문: 아사히신문 天声人語 (2026-12-13) — <a href="https://www.asahi.com/articles/DA3S16607137.html?iref=pc_rensai_long_61_article" target="_blank" rel="noopener">기사 보기</a></p>
+      <p>본 페이지의 요약·해설·예문은 학습 목적으로 새로 작성한 것이며, 원문 저작권은 아사히신문사에 있습니다.</p>
+      <p class="nav"><a href="index.html">← 전체 목록</a><a href="https://cafe.naver.com/statepark62" target="_blank" rel="noopener">네이버 카페</a></p>
+    </footer>
+  </main>
+
+</div>
+<script>
+(function(){
+  try {
+    var GAS_URL = "https://script.google.com/macros/s/AKfycbzcXdFIOuEEMrvp34WC31ba2kWz9plgNJKqr4nVINKhva4xPjHkL2rmIxV6JLLWijXI/exec";
+    var uid = localStorage.getItem("tj_uid") || "", isNew = false;
+    if (!uid) {
+      uid = (self.crypto && crypto.randomUUID) ? crypto.randomUUID()
+            : Date.now() + "-" + Math.random().toString(36).slice(2);
+      localStorage.setItem("tj_uid", uid); isNew = true;
+    }
+    var m = location.pathname.match(/(\d{4}-\d{2}-\d{2})\.html/);
+    var page = m ? m[1] : "상세";
+    var key = "tj_logged_" + page;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+    var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "모바일" : "PC";
+    var qs = "action=log&uid=" + encodeURIComponent(uid) + "&page=" + encodeURIComponent(page) + "&dev=" + encodeURIComponent(dev) +
+             "&ref=" + encodeURIComponent((document.referrer||"").slice(0,120));
+    fetch(GAS_URL + "?" + qs, {mode:"no-cors"}).catch(function(){});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

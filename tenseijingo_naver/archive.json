@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-13",
+    "no": 159,
+    "topic_ja": "<ruby>記者<rt>きしゃ</rt></ruby>と<ruby>国境<rt>こっきょう</rt></ruby>の<ruby>記憶<rt>きおく</rt></ruby>",
+    "topic_ko": "기자와 국경의 기억",
+    "url": "https://www.asahi.com/articles/DA3S16607137.html?iref=pc_rensai_long_61_article",
+    "memo": "‘국경과 기억’, ‘기자와 시대’, ‘지명에 남은 역사’ — 러시아 구금 사건을 계기로, 한 기자가 바라본 풍경과 꽃 이름의 유래를 통해 국경과 식민지의 기억을 되짚는 글이므로 이 같은 장 제목이 어울린다.",
+    "pattern": "〜を<ruby>迎<rt>むか</rt></ruby>える"
+  },
+  {
     "date": "2026-12-12",
     "no": 158,
     "topic_ja": "<ruby>旧<rt>きゅう</rt></ruby><ruby>日本軍<rt>にほんぐん</rt></ruby>の<ruby>体罰<rt>たいばつ</rt></ruby>",
