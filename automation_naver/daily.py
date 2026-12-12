@@ -173,58 +173,108 @@ def fetch_article():
 # 2단계: AI 호출 (Gemini 또는 Claude)
 # ══════════════════════════════════════════════════════════
 def call_ai(prompt_text):
-    import requests
+    """PROVIDER 로 지정한 회사부터 호출하고, 실패하면 다음 회사로 자동 전환한다.
+    순서: PROVIDER_ORDER(쉼표 구분, 예 "claude,openai,gemini") 우선, 없으면 PROVIDER 뒤에 나머지.
+    API 키가 없는 회사는 건너뛴다."""
+    first = os.environ.get("PROVIDER", "gemini").lower()
+    order = [p.strip().lower() for p in os.environ.get("PROVIDER_ORDER", "").split(",") if p.strip()]
+    if not order:
+        order = [first] + [p for p in ("claude", "openai", "gemini") if p != first]
+    keyenv = {"claude": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY", "gemini": "GEMINI_API_KEY"}
+    last = None
+    for prov in order:
+        if not os.environ.get(keyenv.get(prov, ""), "").strip():
+            continue
+        try:
+            print(f"      AI 호출: {prov}")
+            return _call_ai_one(prov, prompt_text)
+        except Exception as e:
+            last = e
+            print(f"      ⚠ {prov} 실패 ({e}) — 다음 회사로 전환합니다.")
+    raise last or RuntimeError("사용 가능한 AI API 키가 없습니다.")
 
-    provider = os.environ.get("PROVIDER", "gemini").lower()
+
+def _call_ai_one(provider, prompt_text):
+    import requests
 
     if provider == "openai":
         key = os.environ["OPENAI_API_KEY"]
         model = os.environ.get("OPENAI_MODEL", "gpt-5-mini")
+        # 주 모델이 404(모델 없음/권한 없음) 등으로 막히면 예비 모델로 자동 전환한다.
+        fallbacks = [m.strip() for m in os.environ.get("OPENAI_MODEL_FALLBACKS", "gpt-5-mini,gpt-5.1,gpt-4.1").split(",") if m.strip()]
+        models = [model] + [m for m in fallbacks if m != model]
         last_err = None
-        for attempt in range(1, 4):  # 타임아웃·일시 오류 시 최대 3회 시도
-            try:
-                r = requests.post(
-                    "https://api.openai.com/v1/chat/completions",
-                    headers={
-                        "Authorization": f"Bearer {key}",
-                        "content-type": "application/json",
-                    },
-                    json={
-                        "model": model,
-                        "messages": [{"role": "user", "content": prompt_text}],
-                    },
-                    timeout=300,
-                )
-                if r.status_code in (429, 500, 502, 503, 504):
-                    raise requests.exceptions.RequestException(f"HTTP {r.status_code}")
-                r.raise_for_status()
+        for model in models:
+            for attempt in range(1, 4):  # 타임아웃·일시 오류 시 최대 3회 시도
+                try:
+                    r = requests.post(
+                        "https://api.openai.com/v1/chat/completions",
+                        headers={
+                            "Authorization": f"Bearer {key}",
+                            "content-type": "application/json",
+                        },
+                        json={
+                            "model": model,
+                            "messages": [{"role": "user", "content": prompt_text}],
+                        },
+                        timeout=300,
+                    )
+                    if r.status_code in (429, 500, 502, 503, 504):
+                        raise requests.exceptions.RequestException(f"HTTP {r.status_code}")
+                    if r.status_code >= 400:
+                        print(f"      OpenAI 오류 응답 [{model}] HTTP {r.status_code}: {r.text[:400]}")
+                    r.raise_for_status()
+                    last_err = None
+                    break
+                except requests.exceptions.HTTPError as e:   # 4xx: 같은 모델 재시도 무의미 → 다음 모델
+                    last_err = e
+                    print(f"      모델 {model} 사용 불가 — 다음 모델로 전환합니다.")
+                    break
+                except (requests.exceptions.Timeout, requests.exceptions.ConnectionError,
+                        requests.exceptions.RequestException) as e:
+                    last_err = e
+                    print(f"      OpenAI 호출 실패({model} {attempt}/3): {e}")
+                    if attempt == 3:
+                        break
+                    time.sleep(20 * attempt)
+            if last_err is None:
+                print(f"      사용 모델: {model}")
                 break
-            except (requests.exceptions.Timeout, requests.exceptions.ConnectionError,
-                    requests.exceptions.RequestException) as e:
-                last_err = e
-                print(f"      OpenAI 호출 실패({attempt}/3): {e}")
-                if attempt == 3:
-                    raise
-                time.sleep(20 * attempt)
+        if last_err is not None:
+            raise last_err
         return r.json()["choices"][0]["message"]["content"]
 
     if provider == "claude":
         key = os.environ["ANTHROPIC_API_KEY"]
         model = os.environ.get("CLAUDE_MODEL", "claude-haiku-4-5-20251001")
-        r = requests.post(
-            "https://api.anthropic.com/v1/messages",
-            headers={
-                "x-api-key": key,
-                "anthropic-version": "2023-06-01",
-                "content-type": "application/json",
-            },
-            json={
-                "model": model,
-                "max_tokens": 2000,
-                "messages": [{"role": "user", "content": prompt_text}],
-            },
-            timeout=90,
-        )
+        r = None
+        for attempt in range(1, 4):
+            try:
+                r = requests.post(
+                    "https://api.anthropic.com/v1/messages",
+                    headers={
+                        "x-api-key": key,
+                        "anthropic-version": "2023-06-01",
+                        "content-type": "application/json",
+                    },
+                    json={
+                        "model": model,
+                        "max_tokens": 8000,
+                        "messages": [{"role": "user", "content": prompt_text}],
+                    },
+                    timeout=180,
+                )
+                if r.status_code in (429, 500, 502, 503, 504, 529):
+                    raise requests.exceptions.RequestException(f"HTTP {r.status_code}")
+                break
+            except (requests.exceptions.Timeout, requests.exceptions.ConnectionError,
+                    requests.exceptions.RequestException) as e:
+                print(f"      Claude 호출 실패({attempt}/3): {e}")
+                if attempt == 3:
+                    raise
+                time.sleep(15 * attempt)
+        if r.status_code >= 400:
+            print(f"      Claude 오류 응답 HTTP {r.status_code}: {r.text[:400]}")
         r.raise_for_status()
         return r.json()["content"][0]["text"]
 
