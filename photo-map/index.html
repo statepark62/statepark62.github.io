@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>여행 사진 도구</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css">
+<style>
+body{margin:0;font-family:system-ui,"Malgun Gothic",sans-serif;font-size:18.5px;line-height:1.6;background:#f6f4ef;color:#222;text-align:center}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h1{font-size:clamp(30px,5vw,50px);margin:10px 0}
+.btn{display:inline-block;margin:6px;padding:12px 22px;border:0;border-radius:10px;background:#1f5f8b;color:#fff;font:inherit;cursor:pointer}
+.btn:disabled{background:#aaa;cursor:default}
+.tip{text-align:center;max-width:340px;white-space:normal;word-break:break-all;font-size:14px}
+.tip img{width:150px;height:110px;object-fit:cover;border-radius:6px;display:block;margin:auto}
+.tip .cell{display:inline-block;width:155px;margin:3px;vertical-align:top}
+#map{height:62vh;min-height:360px;border-radius:14px;margin:14px 0}
+details{background:#fff;border-radius:12px;padding:12px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:17px}
+td,th{border-bottom:1px solid #ddd;padding:8px;word-break:break-all}
+input.place{font:inherit;width:11em;max-width:100%;text-align:center}
+.pin{height:30px;line-height:28px;box-sizing:border-box;border:2px solid #fff;border-radius:15px;background:#c0392b;color:#fff;font-size:14px;font-weight:700;text-align:center;box-shadow:0 1px 5px #0006;position:relative}
+.pin::after{content:'';position:absolute;left:50%;top:27px;margin-left:-6px;border:6px solid transparent;border-top:10px solid #c0392b;border-bottom:0}
+.pop img{max-width:220px;max-height:200px}
+.pop{text-align:center}
+#report{display:none}
+.card{display:inline-block;width:215px;margin:5px;vertical-align:top;font-size:12px;word-break:break-all;break-inside:avoid}
+.card img{width:100%;height:150px;object-fit:cover}
+@media print{
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#fff}main{padding:0}h1{font-size:28px}
+.btn,label,.step,details,.tabs,#renameTab,.leaflet-control-zoom{display:none!important}
+#report{display:block}
+}
+body.printing #map{width:680px;height:460px;min-height:0;margin:10px auto}
+td img{width:90px;height:64px;object-fit:cover;border-radius:6px}
+td input[type=checkbox],#all{width:22px;height:22px;vertical-align:middle}
+.step{background:#fff;border:1px solid #ddd6c6;border-radius:14px;padding:12px;margin:12px 0}
+.step[hidden]{display:none}
+.step h2{font-size:21px;margin:0 0 6px}
+.step h2 b{display:inline-block;width:32px;height:32px;line-height:32px;border-radius:50%;background:#c0392b;color:#fff;font-size:18px}
+.step h2 small{font-weight:400;font-size:15px;color:#666}
+.btn.sub{background:#fff;color:#1f5f8b;box-shadow:inset 0 0 0 2px #1f5f8b}
+.btn:disabled{background:#aaa;color:#fff;box-shadow:none}
+#busy{position:fixed;inset:0;z-index:5000;background:#0005;display:flex;align-items:center;justify-content:center;padding:20px}
+#busy div{background:#fff;border-radius:14px;padding:22px 30px;box-shadow:0 6px 30px #0005;font-weight:700}
+#busy i{display:block;width:42px;height:42px;margin:0 auto 12px;border:5px solid #ddd;border-top-color:#1f5f8b;border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media print{#busy{display:none!important}}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.tabs button{font:inherit;font-weight:700;padding:14px 26px;border:2px solid #1f5f8b;border-radius:12px;background:#fff;color:#1f5f8b;cursor:pointer}
+.tabs button[aria-selected=true]{background:#1f5f8b;color:#fff}
+.choice{display:inline-block;width:175px;margin:5px;vertical-align:top;font-size:13px;word-break:break-all;background:#fff;border:2px solid #ddd;border-radius:10px;padding:6px;cursor:pointer}
+.choice img{width:100%;height:120px;object-fit:cover;border-radius:6px}
+.choice input{width:22px;height:22px}
+.drop{position:relative;display:inline-block}
+#menu{position:absolute;top:calc(100% + 4px);left:0;z-index:2000;background:#fff;border:2px solid #1f5f8b;border-radius:12px;box-shadow:0 8px 24px #0003;overflow:hidden;min-width:100%}
+.tabs #menu button{display:block;width:100%;white-space:nowrap;border:0;border-radius:0;background:#fff;color:#1f5f8b;font-weight:400}
+.tabs #menu button:disabled{color:#999;cursor:default;background:#fff}
+.tabs #menu button:not(:disabled):hover,.tabs #menu button:focus{background:#e6f0f7}
+.place-label{text-align:center;line-height:1.3}
+.place-label span{display:inline-block;background:#fffe;color:#111;font-size:14px;font-weight:700;border-radius:6px;padding:2px 8px;box-shadow:0 1px 4px #0007}
+#places{font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>여행 사진 도구</h1>
+<div class="tabs" role="tablist">
+<div class="drop"><button id="tabRename" role="tab" aria-selected="true" aria-haspopup="true" aria-expanded="false">📝 사진을 날짜별로 정리 ▾</button>
+<div id="menu" hidden>
+<button id="renameAll">📁 폴더 전체</button>
+<button id="renameSome">✅ 몇 장만</button>
+<button id="undo">↩️ 원래대로</button></div></div>
+<button id="tabMap" role="tab" aria-selected="false">🗺️ 사진 선택 및 지도표시</button>
+<button id="reload" type="button" title="처음 상태로 다시 시작">🔄 새로고침</button>
+</div>
+
+<div id="renameTab">
+<section class="step"><div>폴더 안의 파일 이름을 <b>연월일_시간_장소</b> 형식으로 바꿉니다.</div>
+<div id="rStatus"></div></section>
+<section class="step" id="chooser" hidden><div>바꿀 사진에 체크하세요.</div>
+<div id="grid"></div>
+<button class="btn" id="renameChosen" disabled>선택한 0개 이름 바꾸기</button></section>
+<details id="resultBox" hidden><summary>바꾼 결과 · 장소 이름 고치기</summary>
+<table><thead><tr><th>사진</th><th>원래 이름</th><th>장소</th><th>새 이름</th></tr></thead><tbody id="rows"></tbody></table></details>
+<details><summary>주의점</summary>
+<p>원본 파일 이름이 바로 바뀝니다(하위 폴더 제외). 처음에는 사본 폴더로 시험해 주세요.<br>
+rename_log.txt는 되돌리기에 필요하니 지우지 마세요. 크롬·엣지에서만 작동합니다.<br>
+장소 검색을 위해 사진의 좌표만 OpenStreetMap(Nominatim)에 전송됩니다.</p></details>
+</div>
+
+<div id="mapTab" hidden>
+<section class="step"><div>고른 사진을 지도에 표시합니다. <b>파일 이름은 바뀌지 않습니다.</b></div>
+<input id="file" type="file" accept="image/*,video/*,.heic,.heif,.mov" multiple hidden>
+<div id="status"></div></section>
+<div id="result" hidden>
+<button class="btn" id="saveHtml">HTML로 저장</button>
+<button class="btn" id="savePdf">PDF로 저장</button>
+<label><input type="checkbox" id="route" checked> 경로선</label>
+<div id="places"></div>
+<div id="map"></div>
+</div>
+<details><summary>지도 안내</summary>
+<p>지명을 찾기 위해 사진의 좌표만 OpenStreetMap(Nominatim)에 전송합니다. 지도를 볼 때 국토지리원, Esri 또는 OpenFreeMap 지도 서버에 접속합니다. 사진 파일은 전송되지 않습니다.<br>
+PDF는 인쇄 창에서 "PDF로 저장"을 선택합니다. 저장한 파일에는 썸네일과 위치 정보가 들어 있습니다.</p></details>
+<div id="report"></div>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/lite.umd.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let busy=false;
+const cache=new Map();
+function clean(s){return s.replace(/[\\/:*?"<>|\x00-\x1f]/g,'').trim().replace(/\s+/g,'')||'장소미상'}
+async function fileNames(){
+  const set=new Set();
+  for await(const n of dir.keys()) set.add(n.toLowerCase());
+  return set;
+}
+/* 파일 하나의 이름 바꾸기. 기존 파일은 덮어쓰지 않는다 */
+async function moveFile(p,to){
+  const from=p.name;
+  if(typeof p.handle.move==='function'){
+    try{await p.handle.move(to);p.handle=await dir.getFileHandle(to);p.name=to;return}
+    catch(err){}
+  }
+  const src=await (await dir.getFileHandle(from)).getFile();
+  const h=await dir.getFileHandle(to,{create:true});
+  try{
+    const w=await h.createWritable();await w.write(src);await w.close();
+    if((await h.getFile()).size!==src.size) throw new Error('size');
+  }catch(err){await dir.removeEntry(to);throw err}
+  await dir.removeEntry(from);
+  p.handle=h;p.name=to;
+}
+async function log(lines){
+  if(!lines.length) return;
+  const h=await dir.getFileHandle('rename_log.txt',{create:true});
+  const old=await (await h.getFile()).text();
+  const w=await h.createWritable();
+  await w.write(old+lines.map(l=>new Date().toLocaleString('ko-KR')+'\t'+l).join('\n')+'\n');
+  await w.close();
+}
+async function apply(list,target){
+  const taken=await fileNames(),lines=[];let fail=0;
+  for(const p of list){
+    const [base,ext]=target(p);
+    let to=base+ext,n=2;
+    while(to.toLowerCase()!==p.name.toLowerCase()&&taken.has(to.toLowerCase())) to=base+'_'+(n++)+ext;
+    if(to.toLowerCase()===p.name.toLowerCase()) continue;
+    const from=p.name;
+    try{await moveFile(p,to);taken.delete(from.toLowerCase());taken.add(to.toLowerCase());lines.push(from+' → '+to)}
+    catch(err){fail++}
+  }
+  try{await log(lines)}catch(err){}
+  return fail;
+}
+const split=n=>{const m=n.match(/\.[^.]+$/),ext=m?m[0]:'';return [n.slice(0,n.length-ext.length),ext]};
+const newName=p=>[(p.stamp||'날짜미상')+'_'+clean(p.place),split(p.name)[1]];
+async function thumb(file){
+  try{
+    const bmp=await createImageBitmap(file,{resizeWidth:300,imageOrientation:'from-image'});
+    const c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;
+    c.getContext('2d').drawImage(bmp,0,0);bmp.close();
+    return c.toDataURL('image/jpeg',.8);
+  }catch(err){return ''}
+}
+const pic=p=>(p.thumb?'<img src="'+p.thumb+'" alt="">':'<div>(미리보기 없음)</div>')+(p.video?'<div>▶ 동영상</div>':'');
+const isVideo=n=>/\.(mp4|mov|m4v|3gp)$/i.test(n);
+const isPhoto=n=>/\.(jpe?g|png|heic|heif|tiff?|webp)$/i.test(n)||isVideo(n);
+
+/* MP4·MOV 안의 촬영 시각과 위치 읽기 */
+const u32=(b,o)=>((b[o]<<24)|(b[o+1]<<16)|(b[o+2]<<8)|b[o+3])>>>0;
+const text=(b,o,n)=>new TextDecoder().decode(b.subarray(o,o+n));
+function atoms(b,from,to){
+  const r=[];
+  for(let o=from;o+8<=to;){
+    let size=u32(b,o),head=8;
+    if(size===1){size=u32(b,o+8)*4294967296+u32(b,o+12);head=16}
+    else if(size===0) size=to-o;
+    if(size<head||o+size>to) break;
+    r.push({type:String.fromCharCode(...b.subarray(o+4,o+8)),start:o+head,end:o+size});
+    o+=size;
+  }
+  return r;
+}
+async function readMoov(file){
+  for(let o=0;o+8<=file.size;){
+    const h=new Uint8Array(await file.slice(o,o+16).arrayBuffer());
+    let size=u32(h,0),head=8;
+    if(size===1){size=u32(h,8)*4294967296+u32(h,12);head=16}
+    else if(size===0) size=file.size-o;
+    if(size<head) break;
+    if(String.fromCharCode(...h.subarray(4,8))==='moov')
+      return new Uint8Array(await file.slice(o+head,o+Math.min(size,50e6)).arrayBuffer());
+    o+=size;
+  }
+  return null;
+}
+async function videoInfo(file){
+  const out={stamp:'',gps:null},b=await readMoov(file);
+  if(!b) return out;
+  let utc='',local='',loc='';
+  const pad=n=>String(n).padStart(2,'0');
+  function meta(a){
+    let o=a.start;
+    if(text(b,o+4,4)!=='hdlr') o+=4;
+    const kids=atoms(b,o,a.end),keys=kids.find(k=>k.type==='keys'),ilst=kids.find(k=>k.type==='ilst');
+    if(!keys||!ilst) return;
+    const names=atoms(b,keys.start+8,keys.end).map(k=>text(b,k.start,k.end-k.start));
+    for(const item of atoms(b,ilst.start,ilst.end)){
+      const i=u32(new Uint8Array([...item.type].map(c=>c.charCodeAt(0))),0)-1;
+      const d=atoms(b,item.start,item.end).find(k=>k.type==='data');
+      if(!d) continue;
+      const v=text(b,d.start+8,d.end-d.start-8);
+      if(names[i]==='com.apple.quicktime.location.ISO6709') loc=v;
+      if(names[i]==='com.apple.quicktime.creationdate') local=v;
+    }
+  }
+  for(const a of atoms(b,0,b.length)){
+    if(a.type==='mvhd'){
+      const sec=b[a.start]===1?u32(b,a.start+4)*4294967296+u32(b,a.start+8):u32(b,a.start+4);
+      if(sec>2082844800){
+        const d=new Date((sec-2082844800)*1000); /* UTC → 이 PC의 시간대 */
+        utc=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'_'+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds());
+      }
+    }
+    if(a.type==='meta') meta(a);
+    if(a.type==='udta') for(const k of atoms(b,a.start,a.end)){
+      if(k.type==='meta') meta(k);
+      if(k.type==='©xyz'&&!loc) loc=text(b,k.start+4,k.end-k.start-4);
+      if(k.type==='loci'&&!loc){
+        let o=k.start+6;while(o<k.end&&b[o]) o++;
+        o+=2; /* 이름 끝, 역할 다음에 경도·위도 */
+        if(o+8<=k.end){const f=p=>(u32(b,p)|0)/65536,sg=v=>(v<0?'':'+')+v.toFixed(5);loc=sg(f(o+4))+sg(f(o))}
+      }
+    }
+  }
+  const t=local.match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d):(\d\d)/);
+  out.stamp=t?t[1]+t[2]+t[3]+'_'+t[4]+t[5]+t[6]:utc;
+  const g=loc.match(/^([+-]\d+(?:\.\d+)?)([+-]\d+(?:\.\d+)?)/);
+  if(g&&Math.abs(+g[1])<=90&&Math.abs(+g[2])<=180&&(+g[1]||+g[2])) out.gps=[+g[1],+g[2]];
+  return out;
+}
+function videoThumb(file){
+  return new Promise(done=>{
+    const v=document.createElement('video'),url=URL.createObjectURL(file);
+    const end=r=>{clearTimeout(timer);v.removeAttribute('src');v.load();URL.revokeObjectURL(url);done(r)};
+    const timer=setTimeout(()=>end(''),5000);
+    v.muted=true;v.preload='auto';
+    v.onloadeddata=()=>{v.currentTime=Math.min(1,(v.duration||0)/2)||.01};
+    v.onseeked=()=>{
+      if(!v.videoWidth) return end('');
+      const c=document.createElement('canvas');c.width=300;c.height=Math.round(300*v.videoHeight/v.videoWidth);
+      const x=c.getContext('2d');x.drawImage(v,0,0,c.width,c.height);
+      end(c.toDataURL('image/jpeg',.8));
+    };
+    v.onerror=()=>end('');
+    v.src=url;
+  });
+}
+async function placeName([lat,lon]){
+  const key=lat.toFixed(3)+','+lon.toFixed(3);
+  if(cache.has(key)) return cache.get(key);
+  await new Promise(r=>setTimeout(r,1100)); /* 초당 1회 이하 */
+  const res=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=17&accept-language=ko&lat='+lat+'&lon='+lon,{signal:AbortSignal.timeout(8000)});
+  if(!res.ok) throw new Error(res.status);
+  const d=await res.json(),a=d.address||{};
+  const city=a.city||a.town||a.village||a.county||a.province||a.state||'';
+  const spot=d.name||a.neighbourhood||a.quarter||a.suburb||'';
+  const name=[city,spot!==city?spot:''].filter(Boolean).join('_')||'장소미상';
+  cache.set(key,name);return name;
+}
+
+/* 작업 중 표시. 글을 주면 보이고 null이면 닫는다 */
+function work(msg){
+  let el=document.getElementById('busy');
+  if(msg===null){if(el) el.remove();return}
+  if(!el){el=document.createElement('div');el.id='busy';el.setAttribute('role','status');el.innerHTML='<div><i></i><span></span></div>';document.body.appendChild(el)}
+  el.querySelector('span').textContent=msg;
+}
+function fileBase(){
+  const m=photos.map(p=>p.name.match(/^(\d{8})_/)).find(Boolean);
+  const day=(photos.find(p=>p.stamp)||{}).stamp||(m?m[1]:'');
+  return '여행지도'+(day?'_'+day.slice(0,8):'');
+}
+async function printReport(){
+  if(document.getElementById('busy')) return;
+  work('PDF 인쇄 화면을 준비하는 중입니다…');
+  map.closePopup();
+  $('report').innerHTML='<h2>사진 목록</h2>'+photos.map(p=>'<div class="card">'+pic(p)+(p.no?'<b>'+p.no+'번</b> ':'')+esc(p.name)+'</div>').join('');
+  document.body.classList.add('printing');
+  map.invalidateSize(false);
+  const pts=photos.filter(p=>p.gps).map(p=>p.gps);
+  if(pts.length) map.fitBounds(pts,{padding:[40,40],maxZoom:16,animate:false});
+  await new Promise(r=>{
+    const t=setTimeout(r,6000),done=()=>{clearTimeout(t);r()};
+    setTimeout(()=>{
+      const c=bases.current;
+      if(c.getMaplibreMap){const gl=c.getMaplibreMap();gl.resize();if(gl.loaded()) setTimeout(done,1200);else gl.once('idle',done)}
+      else if(!c.isLoading()) done();else c.once('load',done);
+    },300);
+  });
+  await new Promise(r=>setTimeout(r,500));
+  const title=document.title;
+  document.title=fileBase(); /* PDF 저장 시 기본 파일명 */
+  work(null);
+  window.print();
+  document.title=title;
+  document.body.classList.remove('printing');
+  map.invalidateSize(false);
+}
+$('savePdf').onclick=()=>printReport();
+function buildHtml(){
+  const data=photos.map(p=>({name:p.name,place:p.place,stamp:p.stamp,gps:p.gps,thumb:p.thumb,video:!!p.video}));
+  const json=JSON.stringify(data).replace(/</g,'\\u003c');
+  const lib='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet';
+  const code=[
+    "const $=id=>document.getElementById(id);",
+    "const esc="+esc.toString()+";",
+    "const pic="+pic.toString()+";",
+    seqLabel.toString(),draw.toString(),fileBase.toString(),work.toString(),printReport.toString(),
+    "const photos="+json+";",
+    "const map=L.map('map').setView([35.5,133],5);",
+    "const layer=L.layerGroup().addTo(map);",
+    makeBases.toString(),"const bases=makeBases(map);",
+    "draw(true);",
+    "$('cards').innerHTML=photos.map(p=>'<div class=\"card\">'+pic(p)+(p.no?'<b>'+p.no+'번</b> ':'')+esc(p.name)+'</div>').join('');",
+    "$('route').onchange=()=>draw(false);$('savePdf').onclick=()=>printReport();"
+  ].join('\n');
+  return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>여행 지도</title>'
+    +'<link rel="stylesheet" href="'+lib+'.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css"><style>'+document.querySelector('style').textContent+'</style></head><body><main><h1>여행 지도</h1>'
+    +'<button class="btn" id="savePdf">PDF로 저장</button> <label><input type="checkbox" id="route"'+($('route').checked?' checked':'')+'> 경로선</label>'
+    +'<div id="places">'+esc($('places').textContent)+'</div><div id="map"></div><details><summary>사진 목록 ('+photos.length+'개) 펼치기</summary><div id="cards"></div></details><div id="report"></div></main>'
+    +'<script src="'+lib+'.js"><\/script><script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js"><\/script><script src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"><\/script><script>'+code+'<\/script></body></html>';
+}
+$('saveHtml').onclick=async()=>{
+  work('HTML 파일을 만드는 중입니다…');
+  await new Promise(r=>setTimeout(r,600)); /* 표시가 화면에 그려질 시간 */
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([buildHtml()],{type:'text/html'}));
+  a.download=fileBase()+'.html';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  work(null);
+  $('status').textContent='HTML 파일을 저장했습니다. 사진 썸네일과 위치 정보가 들어 있으니 공유할 때 주의하세요.';
+};
+
+/* 파일 하나에서 촬영 시각, 위치, 썸네일을 읽는다 */
+async function readInfo(file,name){
+  const video=isVideo(name),p={stamp:'',gps:null,video,thumb:video?await videoThumb(file):await thumb(file)};
+  if(video){try{Object.assign(p,await videoInfo(file))}catch(err){}return p}
+  try{
+    const t=await exifr.parse(file,{reviveValues:false});
+    const m=String(t&&(t.DateTimeOriginal||t.CreateDate)||'').match(/^(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)/);
+    if(m&&m[1]!=='0000') p.stamp=m[1]+m[2]+m[3]+'_'+m[4]+m[5]+m[6];
+  }catch(err){}
+  try{
+    const g=await exifr.gps(file);
+    if(g&&Number.isFinite(g.latitude)&&Number.isFinite(g.longitude)) p.gps=[g.latitude,g.longitude];
+  }catch(err){}
+  return p;
+}
+function progress(id,msg){$(id).textContent=msg;if(busy) work(msg)}
+function start(){busy=true;work('작업 중입니다…')}
+function stop(){busy=false;work(null)}
+
+/* ───── 1. 파일명 바꾸기 ───── */
+let dir=null,items=[],done=[];
+async function openFolder(){
+  if(!window.showDirectoryPicker){$('rStatus').textContent='PC의 크롬이나 엣지로 열어 주세요.';return false}
+  try{dir=await window.showDirectoryPicker({mode:'readwrite'})}
+  catch(err){$('rStatus').textContent='폴더를 허용하지 않아 아무것도 바꾸지 않았습니다.';return false}
+  items=[];done=[];$('chooser').hidden=true;$('resultBox').hidden=true;
+  return true;
+}
+async function listFolder(){
+  const found=[];
+  for await(const h of dir.values()) if(h.kind==='file'&&isPhoto(h.name)) found.push(h);
+  found.sort((a,b)=>a.name.localeCompare(b.name));
+  for(const [i,h] of found.entries()){
+    progress('rStatus','파일 읽는 중 '+(i+1)+'/'+found.length);
+    const info=await readInfo(await h.getFile(),h.name);
+    /* 이미 새 형식인 파일은 적힌 장소 이름을 유지 */
+    const old=split(h.name)[0].match(/^(?:\d{8}_\d{6}|날짜미상)_(.+?)(?:_\d{1,3})?$/);
+    items.push(Object.assign(info,{handle:h,name:h.name,original:h.name,place:old?old[1]:'장소미상',known:!!old,sel:false}));
+  }
+}
+async function rename(list){
+  list.sort((a,b)=>(a.stamp||'9').localeCompare(b.stamp||'9')||a.name.localeCompare(b.name));
+  let failed=0;const need=list.filter(p=>p.gps&&(!p.known||p.place==='장소미상'));
+  for(const [i,p] of need.entries()){
+    progress('rStatus','장소 이름 찾는 중 '+(i+1)+'/'+need.length);
+    if(failed<3){try{p.place=await placeName(p.gps)}catch(err){failed++}}
+  }
+  progress('rStatus','파일 이름 바꾸는 중');
+  let fail=list.length;
+  try{fail=await apply(list,newName)}catch(err){}
+  done=list;table();
+  $('resultBox').hidden=!list.length;$('resultBox').open=!!list.length;
+  $('rStatus').textContent=list.length+'개 중 '+list.filter(p=>p.name!==p.original).length+'개 이름 변경'+(fail?' · 실패 '+fail+'개':'')+(failed?' · 장소 검색 실패분은 아래에서 직접 입력해 주세요.':'');
+}
+async function job(fn){
+  start();
+  try{await fn();await refreshUndo()}catch(err){$('rStatus').textContent='처리 중 오류가 났습니다: '+err.message}
+  stop();
+}
+$('renameAll').onclick=async()=>{
+  if(busy||!await openFolder()) return;
+  await job(async()=>{await listFolder();await rename(items.slice())});
+};
+$('renameSome').onclick=async()=>{
+  if(busy||!await openFolder()) return;
+  await job(async()=>{
+    await listFolder();
+    $('grid').innerHTML=items.map((p,i)=>'<label class="choice">'+pic(p)+'<input type="checkbox" data-s="'+i+'"><br>'+esc(p.name)+'</label>').join('');
+    $('chooser').hidden=!items.length;countChosen();
+    $('rStatus').textContent=items.length?'폴더의 파일 '+items.length+'개 중에서 골라 주세요.':'폴더에 사진이나 동영상이 없습니다.';
+  });
+};
+function countChosen(){
+  const n=items.filter(p=>p.sel).length;
+  $('renameChosen').textContent='선택한 '+n+'개 이름 바꾸기';$('renameChosen').disabled=!n;
+}
+$('grid').onchange=e=>{items[e.target.dataset.s].sel=e.target.checked;countChosen()};
+$('renameChosen').onclick=async()=>{
+  if(busy) return;
+  await job(async()=>{$('chooser').hidden=true;await rename(items.filter(p=>p.sel))});
+};
+function table(){
+  $('rows').innerHTML=done.map((p,i)=>'<tr><td>'+(p.thumb?'<img src="'+p.thumb+'" alt="">':'')+'</td><td>'+esc(p.original)+'</td><td><input class="place" data-i="'+i+'" value="'+esc(p.place)+'"></td><td>'+esc(p.name)+'</td></tr>').join('');
+}
+$('rows').onchange=async e=>{
+  if(busy) return;
+  const p=done[e.target.dataset.i];p.place=e.target.value;
+  await job(async()=>{
+    const fail=await apply([p],newName);table();
+    $('rStatus').textContent=fail?'이름을 바꾸지 못했습니다.':'바꿨습니다: '+p.name;
+  });
+};
+/* 기록을 차례로 따라가 현재 이름 → 처음 이름을 구한다 */
+function originals(log){
+  const m=new Map();
+  for(const line of log.split(/\r?\n/)){
+    const x=line.slice(line.indexOf('\t')+1).split(' → ');
+    if(line.indexOf('\t')<0||x.length!==2) continue;
+    const orig=m.get(x[0])||x[0];
+    m.delete(x[0]);m.set(x[1],orig);
+  }
+  return m;
+}
+/* 지금 폴더에서 되돌릴 수 있는 파일 목록 */
+async function restorable(){
+  let before;
+  try{before=originals(await (await (await dir.getFileHandle('rename_log.txt')).getFile()).text())}
+  catch(err){return []}
+  const list=[];
+  for await(const h of dir.values()){
+    const orig=h.kind==='file'&&before.get(h.name);
+    if(orig&&orig!==h.name) list.push({handle:h,name:h.name,original:orig});
+  }
+  return list;
+}
+/* 되돌릴 것이 없으면 버튼을 끈다 */
+async function refreshUndo(){
+  const n=dir?(await restorable()).length:null;
+  $('undo').disabled=n===0;
+  $('undo').textContent='↩️ 원래대로'+(n===null?'':n?' ('+n+'개)':' (없음)');
+}
+$('undo').onclick=async()=>{
+  if(busy) return;
+  const say=t=>$('rStatus').textContent=t;
+  if(!dir){
+    if(!await openFolder()) return;
+    await refreshUndo();
+  }
+  if(await dir.requestPermission({mode:'readwrite'})!=='granted'){say('수정 권한이 없어 되돌리지 않았습니다.');return}
+  const list=await restorable();
+  if(!list.length){say('"'+dir.name+'" 폴더에는 되돌릴 파일이 없습니다.');await refreshUndo();return}
+  if(!window.confirm('"'+dir.name+'" 폴더의 파일 '+list.length+'개를 원래 이름으로 되돌릴까요?')) return;
+  await job(async()=>{
+    const fail=await apply(list,p=>split(p.original));
+    $('resultBox').hidden=true;$('chooser').hidden=true;
+    say(fail?(list.length-fail)+'개를 되돌렸고 '+fail+'개는 실패했습니다.':list.length+'개를 원래 이름으로 되돌렸습니다.');
+  });
+};
+
+/* ───── 2. 지도에 표시 ───── */
+let photos=[],map=null,layer=null,bases=null;
+/* 지도 배경: 일본은 국토지리원, 그 밖은 한글 지명이 있는 OpenFreeMap */
+function makeBases(map){
+  const gsi=L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{maxZoom:19,maxNativeZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>'});
+  const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:17,attribution:'Tiles © Esri'});
+  let vec=null;
+  if(window.maplibregl&&L.maplibreGL){
+    vec=L.maplibreGL({style:'https://tiles.openfreemap.org/styles/liberty',canvasContextAttributes:{preserveDrawingBuffer:true},
+      attribution:'<a href="https://openfreemap.org">OpenFreeMap</a> © OpenMapTiles, OpenStreetMap'});
+  }
+  map.setMaxZoom(19);
+  const list={};
+  if(vec) list['일반 지도 (한글 지명)']=vec;
+  list['일본 지도 (국토지리원)']=gsi;list['위성사진 (Esri)']=sat;
+  let current=sat.addTo(map);
+  L.control.layers(list).addTo(map);
+  /* 지도 글자를 한글 이름 우선으로 바꾼다 */
+  function korean(){
+    const gl=vec.getMaplibreMap();
+    if(!gl||gl.koreanReady) return;
+    gl.koreanReady=true;
+    const set=()=>{for(const l of gl.getStyle().layers){
+      if(l.type==='symbol'&&l.layout&&JSON.stringify(l.layout['text-field']||'').includes('name'))
+        gl.setLayoutProperty(l.id,'text-field',['coalesce',['get','name:ko'],['get','name']]);
+    }};
+    if(gl.isStyleLoaded()) set();else gl.once('styledata',set);
+  }
+  map.on('baselayerchange',e=>{current=e.layer;if(current===vec) korean()});
+  function show(next){
+    if(next!==current){map.removeLayer(current);next.addTo(map);current=next}
+    if(current===vec) korean();
+  }
+  return {
+    get current(){return current},
+    auto(points){
+      const jp=([a,o])=>a>=24&&a<=46&&o<=146&&((o>=129.5&&a<=34.8)||o>=131.5);
+      const next=points.length&&points.every(jp)?gsi:(vec||sat);
+      try{show(next)}catch(err){show(sat)} /* 그래픽 가속이 안 되면 위성사진 */
+    }
+  };
+}
+/* 지도에 쓸 행정 지명: 도·시군·읍면동 */
+async function areaName([lat,lon]){
+  const key='area:'+lat.toFixed(3)+','+lon.toFixed(3);
+  if(cache.has(key)) return cache.get(key);
+  await new Promise(r=>setTimeout(r,1100)); /* 초당 1회 이하 */
+  const res=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=14&accept-language=ko&lat='+lat+'&lon='+lon,{signal:AbortSignal.timeout(8000)});
+  if(!res.ok) throw new Error(res.status);
+  const d=await res.json(),a=d.address||{};
+  const parts=[a.province||a.state,a.city||a.county,a.town||a.village||a.borough||a.suburb||a.quarter||a.neighbourhood];
+  const name=[...new Set(parts.filter(Boolean))].join(' ')||d.name||'';
+  cache.set(key,name);return name;
+}
+/* 촬영 순번 표시: [1,2,3,7] → "1-3,7" */
+function seqLabel(a){
+  const r=[];
+  for(const n of a){const last=r[r.length-1];if(last&&n===last[1]+1) last[1]=n;else r.push([n,n])}
+  const t=r.map(([x,y])=>x===y?String(x):x+'-'+y);
+  return t.length>2?t[0]+','+t[1]+'…':t.join(',');
+}
+function draw(fit){
+  layer.clearLayers();
+  const groups=new Map(),line=[];let no=0;
+  for(const p of photos){
+    if(!p.gps) continue;
+    p.no=++no;
+    const k=p.gps[0].toFixed(4)+','+p.gps[1].toFixed(4);
+    if(!groups.has(k)) groups.set(k,[]);
+    groups.get(k).push(p);line.push(p.gps);
+  }
+  const shown=new Set();
+  for(const g of groups.values()){
+    /* 같은 지명은 지도에 한 번만 쓴다 */
+    const place=g[0].place;
+    if(place&&!shown.has(place)){
+      shown.add(place);
+      L.marker(g[0].gps,{interactive:false,keyboard:false,zIndexOffset:10000,icon:L.divIcon({className:'',iconSize:[240,0],iconAnchor:[120,-6],html:'<div class="place-label"><span>'+esc(place)+'</span></div>'})}).addTo(layer);
+    }
+    const tip=(place?'<b>'+esc(place)+'</b><br>':'')+g.slice(0,4).map(p=>'<div class="cell">'+pic(p)+'<b>'+p.no+'번</b> '+esc(p.name)+'</div>').join('')+(g.length>4?'<div>외 '+(g.length-4)+'장 (핀을 클릭하세요)</div>':'');
+    const label=seqLabel(g.map(p=>p.no)),w=Math.max(30,label.length*9+16);
+    const icon=L.divIcon({className:'',iconSize:[w,40],iconAnchor:[w/2,40],
+      html:'<div class="pin" style="width:'+w+'px">'+label+'</div>'});
+    L.marker(g[0].gps,{icon,riseOnHover:true,zIndexOffset:g[0].no*10}).bindTooltip(tip,{direction:'top',className:'tip',offset:[0,-36]})
+      .bindPopup('<div class="pop" style="max-height:300px;overflow:auto">'+g.map(p=>pic(p)+'<br><b>'+p.no+'번</b> '+esc(p.name)).join('<hr>')+'</div>',{offset:[0,-34]})
+      .addTo(layer);
+  }
+  if($('route').checked&&line.length>1) L.polyline(line,{color:'#1f5f8b',weight:3,dashArray:'6 8'}).addTo(layer);
+  if(fit) bases.auto(line);
+  if(fit&&line.length) map.fitBounds(line,{padding:[50,50],maxZoom:16});
+}
+function initMap(){
+  if(map) return;
+  map=L.map('map').setView([35.5,133],5);
+  layer=L.layerGroup().addTo(map);
+  bases=makeBases(map);
+  $('route').onchange=()=>draw(false);
+}
+$('file').onchange=async e=>{
+  const files=[...e.target.files].filter(f=>isPhoto(f.name));e.target.value='';
+  if(!files.length||busy) return;
+  start();
+  try{
+    const list=[];
+    for(const [i,f] of files.entries()){
+      progress('status','파일 읽는 중 '+(i+1)+'/'+files.length);
+      list.push(Object.assign(await readInfo(f,f.name),{name:f.name}));
+    }
+    list.sort((a,b)=>(a.stamp||'9').localeCompare(b.stamp||'9')||a.name.localeCompare(b.name));
+    photos=list;
+    $('result').hidden=false;initMap();map.invalidateSize(false);draw(true);
+    const n=photos.filter(p=>p.gps).length;
+    $('places').textContent='';
+    let failed=0;
+    const gps=photos.filter(p=>p.gps);
+    for(const [i,p] of gps.entries()){
+      progress('status','지명 찾는 중 '+(i+1)+'/'+gps.length);
+      if(failed<3){try{p.place=await areaName(p.gps)}catch(err){failed++}}
+    }
+    draw(false);
+    const names=[...new Set(gps.map(p=>p.place).filter(Boolean))];
+    $('places').textContent=names.length?'촬영 장소: '+names.join(' → '):(failed?'지명을 찾지 못했습니다. 인터넷 연결을 확인해 주세요.':'');
+    $('status').textContent=n?'':'고른 파일에 위치 정보가 없어 지도에 표시할 수 없습니다.';
+  }catch(err){$('status').textContent='처리 중 오류가 났습니다: '+err.message}
+  stop();
+};
+function tab(name){
+  const m=name==='map';
+  $('mapTab').hidden=!m;$('renameTab').hidden=m;
+  $('tabMap').setAttribute('aria-selected',m);$('tabRename').setAttribute('aria-selected',!m);
+  if(m&&map) map.invalidateSize(false);
+}
+$('reload').onclick=()=>{if(!busy) location.reload()};
+function menu(open){$('menu').hidden=!open;$('tabRename').setAttribute('aria-expanded',open)}
+$('tabRename').onclick=()=>{tab('rename');menu($('menu').hidden)};
+$('tabMap').onclick=()=>{if(busy) return;menu(false);tab('map');$('file').click()}; /* 누르면 바로 사진 선택 창 */
+/* 항목을 고르거나 바깥을 누르면 목록을 닫는다 */
+document.addEventListener('click',e=>{if(e.target!==$('tabRename')) menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape') menu(false)});
+</script>
+</body>
+</html>
