@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-12",
+    "no": 158,
+    "topic_ja": "<ruby>旧<rt>きゅう</rt></ruby><ruby>日本軍<rt>にほんぐん</rt></ruby>の<ruby>体罰<rt>たいばつ</rt></ruby>",
+    "topic_ko": "구 일본군의 체벌 문화",
+    "url": "https://www.asahi.com/articles/DA3S16606491.html?iref=pc_rensai_long_61_article",
+    "memo": "‘군대와 폭력’, ‘조직 문화와 개인’, ‘전쟁 체험의 기억’ — 구 일본군의 체벌과 사적인 제재를 다루면서, 조직이 폭력을 어떻게 합리화하는지와 그 속에서 개인이 겪는 상처를 동시에 보여 주기 때문에 이 같은 주제어가 어울린다.",
+    "pattern": "〜ほど"
+  },
+  {
     "date": "2026-12-11",
     "no": 157,
     "topic_ja": "<ruby>関西空港<rt>かんさいくうこう</rt></ruby>の<ruby>奇跡<rt>きせき</rt></ruby>",

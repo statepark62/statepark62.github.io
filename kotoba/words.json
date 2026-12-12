@@ -16041,5 +16041,55 @@
   "example": "安全管理を徹底する。",
   "exampleReading": "あんぜんかんりをてっていする。",
   "exampleMeaning": "안전 관리를 철저히 하다."
+ },
+ {
+  "id": "tj755",
+  "word": "横行",
+  "reading": "おうこう",
+  "meaning": "횡행함, 판치고 돌아다님",
+  "level": "N1",
+  "example": "当時は賄賂が政治の世界で横行していた。",
+  "exampleReading": "とうじはわいろがせいじのせかいでおうこうしていた。",
+  "exampleMeaning": "당시는 뇌물이 정치 세계에서 판치고 있었다."
+ },
+ {
+  "id": "tj756",
+  "word": "しごき",
+  "reading": "しごき",
+  "meaning": "호된 갈굼, 가혹한 훈련",
+  "level": "N2",
+  "example": "新人のころは先輩の厳しいしごきに毎日泣かされた。",
+  "exampleReading": "しんじんのころはせんぱいのきびしいしごきにまいにちなかされた。",
+  "exampleMeaning": "신입 때는 선배들의 심한 갈굼에 매일 울었다."
+ },
+ {
+  "id": "tj757",
+  "word": "私的制裁",
+  "reading": "してきせいさい",
+  "meaning": "사적인 제재, 사적 폭력",
+  "level": "N1",
+  "example": "上司による私的制裁は決して許<rtゆる</rt>されない。",
+  "exampleReading": "じょうしによるしてきせいさいはけっしてゆるされない。",
+  "exampleMeaning": "상사에 의한 사적인 제재는 결코 허용되어서는 안 된다."
+ },
+ {
+  "id": "tj758",
+  "word": "少年兵",
+  "reading": "しょうねんへい",
+  "meaning": "소년병",
+  "level": "N2",
+  "example": "戦争では多<rtおお</rt>くの少年兵が前線に送<rtおく</rt>られた。",
+  "exampleReading": "せんそうではおおくのしょうねんへいがぜんせんにおくられた。",
+  "exampleMeaning": "전쟁에서는 많은 소년병이 전선으로 보내졌다."
+ },
+ {
+  "id": "tj759",
+  "word": "整列",
+  "reading": "せいれつ",
+  "meaning": "정렬, 줄 맞춰 섬",
+  "level": "N3",
+  "example": "生徒たちは校庭に静<rtしず</rt>かに整列した。",
+  "exampleReading": "せいとたちはこうていにしずかにせいれつした。",
+  "exampleMeaning": "학생들은 운동장에 조용히 정렬했다."
  }
 ]
