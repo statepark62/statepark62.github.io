@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  ことば帖 (Kotoba-cho) v1.8 — 일본어 단어 자동학습 PWA
+  ことば帖 (Kotoba-cho) v1.9 — 일본어 단어 자동학습 PWA
   © 2026 박상태 (Sangtae Park), Kongju National University.
   All rights reserved. 무단 복제·수정·재배포를 금지합니다.
   Unauthorized copying, modification or redistribution is prohibited.
@@ -24,10 +24,9 @@
     --ok:#3E7C4F; --radius:14px;
     --content-w:680px;
   }
-  /* 화면이 넉넉한 태블릿·PC에서는 본문을 화면 폭의 2/3까지 넓힘.
-     휴대폰처럼 좁은 화면에서는 2/3이 오히려 더 좁아지므로 680px을 유지. */
+  /* 태블릿·PC에서는 본문을 화면 폭의 절반 정도(680~900px)로 유지. */
   @media (min-width:900px){
-    :root{ --content-w:min(1400px, 66.6667vw); }
+    :root{ --content-w:clamp(680px, 50vw, 900px); }
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{-webkit-text-size-adjust:100%;}
@@ -234,7 +233,7 @@
       <button class="btn blue" onclick="speakCurrent()">🔊</button>
     </div>
     <div class="opts">
-      <label>카드 간격 <input type="range" id="interval" min="4" max="15" value="7">
+      <label id="intervalLabel" style="display:none">카드 간격 <input type="range" id="interval" min="4" max="15" value="7">
         <span id="intervalVal">7초</span></label>
       <label><input type="checkbox" id="ttsOn" checked> 음성 읽기</label>
       <label><input type="checkbox" id="shuffleOn" checked> 무작위 순서</label>
@@ -336,7 +335,7 @@
 
 
 <footer>
-  <span class="jp">ことば帖</span> v1.8 · © 2026 박상태 (Sangtae Park) · All rights reserved. · 무단 복제·재배포 금지<br>
+  <span class="jp">ことば帖</span> v1.9 · © 2026 박상태 (Sangtae Park) · All rights reserved. · 무단 복제·재배포 금지<br>
   💬 <a href="https://forms.gle/1oTmcoWRLYCgucX79" target="_blank" rel="noopener">의견 보내기</a>
   &nbsp;·&nbsp; 문의: <a href="https://cafe.naver.com/statepark62" target="_blank" rel="noopener">네이버 카페</a><br>
   <span id="visitInfo" class="visit-badge" style="display:none;"></span>
@@ -388,8 +387,17 @@ window.addEventListener('load', () => {
   buildChips('autoChips','auto'); buildChips('quizChips','quiz'); buildChips('listChips','list');
   document.getElementById('interval').addEventListener('input', e => {
     document.getElementById('intervalVal').textContent = e.target.value + '초';
-    if (autoTimer) { stopAuto(); startAuto(); }
+    if (autoPlaying) runAutoCycle();
   });
+  const ttsBox = document.getElementById('ttsOn');
+  const syncInterval = () => {
+    document.getElementById('intervalLabel').style.display = ttsBox.checked ? 'none' : '';
+  };
+  ttsBox.addEventListener('change', () => {
+    syncInterval();
+    if (autoPlaying) runAutoCycle(); else stopSpeech();
+  });
+  syncInterval();
 
   fetchWords(true);
 
@@ -493,14 +501,55 @@ function pickVoice(){
 if ('speechSynthesis' in window){
   pickVoice(); speechSynthesis.onvoiceschanged = pickVoice;
 }
+/* 읽기 완료 콜백 cb(ok): 끝까지 읽으면 true, 읽지 못하면 false.
+   새로 읽기 시작하거나 stopSpeech()를 부르면 이전 콜백은 무시한다. */
+let speechToken = 0, speechWatch = null, currentUtter = null;
+function stopSpeech(){
+  speechToken++;
+  clearInterval(speechWatch);
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+}
 function speak(text, cb){
-  if (!('speechSynthesis' in window) || !text) { if(cb) cb(); return; }
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'ja-JP'; if (jpVoice) u.voice = jpVoice;
-  u.rate = 0.9;
-  if (cb) u.onend = cb;
-  speechSynthesis.speak(u);
+  stopSpeech();
+  const token = speechToken;
+  const done = ok => {
+    if (token !== speechToken) return;
+    speechToken++;
+    clearInterval(speechWatch);
+    if (cb) cb(ok);
+  };
+  if (!('speechSynthesis' in window) || !text) { done(false); return; }
+  // 긴 예문은 문장 단위로 나눠 읽음 (Chrome은 긴 발화가 중간에 끊길 수 있음)
+  const parts = text.match(/[^。！？!?]+[。！？!?」』）)]*/g) || [text];
+  let i = 0;
+  const next = () => {
+    if (token !== speechToken) return;
+    if (i >= parts.length) { done(true); return; }
+    const part = parts[i++];
+    const u = new SpeechSynthesisUtterance(part);
+    u.lang = 'ja-JP'; if (jpVoice) u.voice = jpVoice;
+    u.rate = 0.9;
+    let finished = false, started = false, quiet = 0, waited = 0;
+    const end = () => { if (finished) return; finished = true; clearInterval(speechWatch); next(); };
+    const fail = () => { if (finished) return; finished = true; done(false); };
+    u.onstart = () => { started = true; };
+    u.onend = end;
+    u.onerror = fail;
+    currentUtter = u;  // 참조를 유지해야 onend가 누락되지 않음
+    // 일부 브라우저는 onend를 보내지 않으므로 상태를 직접 확인
+    const limit = 10000 + part.length * 700;
+    speechWatch = setInterval(() => {
+      waited += 250;
+      const busy = speechSynthesis.speaking || speechSynthesis.pending;
+      if (speechSynthesis.speaking) started = true;
+      quiet = busy ? 0 : quiet + 250;
+      if (started && quiet >= 750) end();
+      else if (!started && waited >= 4000) fail();
+      else if (waited >= limit) { speechSynthesis.cancel(); end(); }
+    }, 250);
+    speechSynthesis.speak(u);
+  };
+  next();
 }
 
 /* ====================== 진도 기록 (로컬) ====================== */
@@ -518,7 +567,8 @@ function recordAnswer(word, correct){
 }
 
 /* ====================== 자동학습 ====================== */
-let autoDeck = [], autoIdx = 0, autoTimer = null, revealTimer = null;
+let autoDeck = [], autoIdx = 0, autoPlaying = false, autoTimer = null;
+const AUTO_PAUSE = 1000;  // 읽기가 끝난 뒤 기다리는 시간(ms)
 
 function initAuto(){
   autoDeck = filtered('auto');
@@ -538,32 +588,44 @@ function renderAuto(reveal){
   m.textContent = w.meaning; e.textContent = w.example||''; em.textContent = w.exampleMeaning||'';
   [m,e,em].forEach(x => x.style.visibility = show);
 }
-function toggleAuto(){ autoTimer ? stopAuto() : startAuto(); }
+function toggleAuto(){ autoPlaying ? stopAuto() : startAuto(); }
 function startAuto(){
   if (!autoDeck.length) return;
   document.getElementById('playBtn').textContent = '⏸ 일시정지';
   document.getElementById('playBtn').classList.remove('primary');
+  autoPlaying = true;
   runAutoCycle();
-  const sec = Number(document.getElementById('interval').value);
-  autoTimer = setInterval(() => { autoIdx = (autoIdx+1)%autoDeck.length; runAutoCycle(); }, sec*1000);
 }
+// 단어 읽기 → 1초 → 뜻·예문 표시와 예문 읽기 → 1초 → 다음 단어
 function runAutoCycle(){
-  clearTimeout(revealTimer);
+  clearTimeout(autoTimer);
+  stopSpeech();
   renderAuto(false);
   const w = autoDeck[autoIdx];
   const tts = document.getElementById('ttsOn').checked;
-  if (tts) speak(w.reading || w.word);
-  const sec = Number(document.getElementById('interval').value);
-  revealTimer = setTimeout(() => {
-    renderAuto(true);
-    if (tts && w.example) speak(w.exampleReading || w.example);
-  }, Math.min(2500, sec*400));
+  const cardMs = Number(document.getElementById('interval').value) * 1000;
+  const later = (fn, ms) => { if (autoPlaying) autoTimer = setTimeout(fn, ms); };
+  const advance = () => { autoIdx = (autoIdx+1)%autoDeck.length; runAutoCycle(); };
+  // 음성을 끄면 '카드 간격'에 따라 진행
+  const silent = () => later(() => { renderAuto(true); later(advance, cardMs*0.6); }, cardMs*0.4);
+  if (!tts) { silent(); return; }
+
+  speak(w.reading || w.word, ok => {
+    if (!ok) { silent(); return; }   // 음성을 쓸 수 없는 환경
+    later(() => {
+      renderAuto(true);
+      if (!w.example) { later(advance, AUTO_PAUSE*2); return; }
+      speak(w.exampleReading || w.example,
+            ok2 => later(advance, ok2 ? AUTO_PAUSE : cardMs*0.6));
+    }, AUTO_PAUSE);
+  });
 }
 function stopAuto(){
-  clearInterval(autoTimer); clearTimeout(revealTimer); autoTimer = null;
+  autoPlaying = false;
+  clearTimeout(autoTimer);
   const b = document.getElementById('playBtn');
   if (b){ b.textContent = '▶ 자동 재생'; b.classList.add('primary'); }
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  stopSpeech();
 }
 function autoNext(manual){
   if (!autoDeck.length) return;
@@ -579,6 +641,7 @@ function autoPrev(){
 }
 function speakCurrent(){
   if (!autoDeck.length) return;
+  if (autoPlaying) { runAutoCycle(); return; }   // 재생 중이면 현재 카드를 다시 읽음
   const w = autoDeck[autoIdx];
   speak(w.reading || w.word, () => { if (w.example) speak(w.exampleReading || w.example); });
 }
