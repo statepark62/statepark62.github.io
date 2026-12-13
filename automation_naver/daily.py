@@ -335,7 +335,19 @@ def build_cafe_content(data, today, issue_no, page_url):
     L.append(page_url)
     L.append("")
     L.append("전체 목록: https://statepark62.github.io/tenseijingo_naver/")
-    return "\n".join(L)
+    # 네이버 카페 본문은 HTML로 처리되어 '\n'이 무시된다 → 줄바꿈을 <br>로, 소제목(▶)은 굵게 바꾼다.
+    import html as _html
+    out = []
+    for line in L:
+        if line == "":
+            out.append("<br>")
+        elif line.startswith("▶ "):
+            out.append(f"<b>{_html.escape(line)}</b><br>")
+        elif line.startswith("■ "):
+            out.append(f"<b>{_html.escape(line)}</b><br>")
+        else:
+            out.append(_html.escape(line) + "<br>")
+    return "".join(out)
 
 
 def korean_fields_ok(data):
