@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Noto+Serif+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
+  /* fs-v2 */
   :root{
     --paper:#F6F2E9;
     --ink:#26221C;
@@ -76,16 +77,16 @@
     font-family:var(--ja);font-weight:800;font-size:clamp(28px,4.2vw,40px);
     line-height:1.6;margin:34px 0 6px;letter-spacing:1px;
   }
-  .topic-ko{font-size:17px;color:var(--ink-soft);margin-bottom:22px}
+  .topic-ko{font-size:19.5px;color:var(--ink-soft);margin-bottom:22px}
 
   /* 핵심 구절 인용 */
   .keyquote{
     margin-bottom:40px;padding:22px 20px 14px;
     border-left:3px solid var(--shu);background:var(--card);
   }
-  .keyquote .ja{font-family:var(--ja);font-weight:600;font-size:19px;line-height:2}
-  .keyquote .ko{font-size:13.5px;color:var(--ink-soft);margin-top:2px}
-  .keyquote .src{font-size:12px;color:var(--ink-soft)}
+  .keyquote .ja{font-family:var(--ja);font-weight:600;font-size:22px;line-height:2}
+  .keyquote .ko{font-size:16px;color:var(--ink-soft);margin-top:2px}
+  .keyquote .src{font-size:14px;color:var(--ink-soft)}
 
   section{margin-bottom:44px}
   .sec-label{
@@ -95,7 +96,7 @@
     font-family:var(--ja);font-weight:600;font-size:15px;color:var(--paper);
     background:var(--ink);padding:3px 12px;letter-spacing:3px;
   }
-  .sec-label .tag-ko{font-size:13px;color:var(--ink-soft)}
+  .sec-label .tag-ko{font-size:15px;color:var(--ink-soft)}
 
   /* 요약 (일한 병기) */
   .summary .s-item{
@@ -103,8 +104,8 @@
   }
   .summary .s-item+.s-item{margin-top:8px}
   .summary .s-item:first-child{border-left-color:var(--shu)}
-  .summary .ja{font-family:var(--ja);font-size:17px;line-height:1.85}
-  .summary .ko{font-size:14.5px;color:var(--ink-soft);margin-top:2px}
+  .summary .ja{font-family:var(--ja);font-size:20px;line-height:1.85}
+  .summary .ko{font-size:17px;color:var(--ink-soft);margin-top:2px}
 
   /* 단어장 */
   .vocab{display:flex;flex-direction:column}
@@ -115,13 +116,13 @@
   .vocab-item:last-child{border-bottom:none}
   .vocab-word{font-family:var(--ja);font-weight:600;font-size:27px;line-height:1.25}
   .vocab-word rt{font-size:12px;font-weight:500;color:var(--shu);letter-spacing:1px}
-  .vocab-body .mean{font-size:16.5px;font-weight:600}
+  .vocab-body .mean{font-size:19px;font-weight:600}
   .vocab-body .level{
     display:inline-block;font-family:var(--mono);font-size:11px;
     color:var(--ai);border:1px solid var(--ai);border-radius:3px;
     padding:0 6px;margin-left:8px;vertical-align:2px;
   }
-  .vocab-body .ex{margin-top:6px;font-size:14.5px;color:var(--ink-soft)}
+  .vocab-body .ex{margin-top:6px;font-size:17px;color:var(--ink-soft)}
   .vocab-body .ex .ja{font-family:var(--ja);color:var(--ink)}
 
   /* 문법 */
@@ -132,23 +133,23 @@
     font-family:var(--ja);font-weight:800;font-size:24px;color:var(--shu);
     line-height:1.9;padding-top:6px;
   }
-  .grammar .pattern-ko{font-size:15px;color:var(--ink-soft);margin-bottom:12px}
-  .grammar .explain{font-size:15.5px;margin-bottom:12px}
-  .grammar .ex{font-size:14.5px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:12px}
+  .grammar .pattern-ko{font-size:17.5px;color:var(--ink-soft);margin-bottom:12px}
+  .grammar .explain{font-size:18px;margin-bottom:12px}
+  .grammar .ex{font-size:17px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:12px}
   .grammar .ex .ja{font-family:var(--ja);color:var(--ink)}
 
   /* 해설·배경 산문 */
-  .prose p{font-size:16px;margin-bottom:14px}
+  .prose p{font-size:18.5px;margin-bottom:14px}
   .prose p:last-child{margin-bottom:0}
   .oneline{
     margin-top:18px;padding:14px 18px;background:var(--card);
-    border:1px solid var(--line);font-size:15.5px;
+    border:1px solid var(--line);font-size:18px;
   }
   .oneline b{color:var(--shu);font-weight:700}
 
   /* 글쓰기 포인트 */
   .wp p{
-    font-size:15.5px;padding:8px 0 8px 34px;position:relative;
+    font-size:18px;padding:8px 0 8px 34px;position:relative;
   }
   .wp p .n{
     position:absolute;left:0;top:8px;
@@ -164,11 +165,11 @@
     font-family:var(--ja);font-weight:600;font-size:clamp(19px,3vw,24px);
     line-height:1.7;display:block;margin-bottom:10px;
   }
-  .today .ko{font-size:14.5px;color:var(--ink-soft)}
+  .today .ko{font-size:17px;color:var(--ink-soft)}
 
   /* 푸터 */
   footer{
-    font-size:13px;color:var(--ink-soft);line-height:1.9;
+    font-size:14.5px;color:var(--ink-soft);line-height:1.9;
     border-top:1px solid var(--line);padding-top:18px;
   }
   footer .src{font-family:var(--mono);font-size:12.5px}
