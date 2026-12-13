@@ -27,6 +27,46 @@ button.chip{border:2px solid var(--navy);background:#fff;color:var(--navy);borde
 button.chip.on{background:var(--navy);color:#fff}
 button.btn{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--navy);border-radius:20px;padding:2px 14px;margin:3px;cursor:pointer;background:var(--navy);color:#fff}
 button.btn.alt{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+#tab-cards .tb{align-items:center;margin:6px 0 14px}
+#tab-cards .tb select{border-radius:20px;padding:3px 12px}
+#tab-cards .tb #catsel{width:116px}
+#tab-cards .tb #scope{width:176px}
+label.chk.tg{border:2px solid var(--navy);border-radius:20px;padding:2px 12px;cursor:pointer;color:var(--navy);font-weight:700}
+label.chk.tg input{position:absolute;opacity:0;pointer-events:none}
+label.chk.tg:has(input:checked){background:var(--navy);color:#fff}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:20px;overflow:hidden}
+.seg button{font:inherit;font-size:16px;font-weight:700;border:0;background:#fff;color:var(--navy);padding:2px 16px;cursor:pointer}
+.seg button.on{background:var(--navy);color:#fff}
+button.chip.ico{padding:2px 10px}
+#theCard{position:relative;padding-top:38px}
+#theCard .cnt{position:absolute;left:16px;top:10px;font-size:14px;color:#6a6f96}
+#theCard .spk{position:absolute;right:12px;top:8px;width:38px;height:38px;border-radius:50%;border:2px solid var(--navy);background:#fff;font-size:18px;line-height:1;cursor:pointer;padding:0}
+.nav4{display:grid;grid-template-columns:52px 1fr 1fr 52px;gap:8px;margin:12px auto 0}
+.nav4 button{font:inherit;font-size:17px;font-weight:700;border:2px solid var(--navy);border-radius:22px;height:46px;cursor:pointer;background:#fff;color:var(--navy)}
+.nav4 .no{background:var(--orange);border-color:var(--orange);color:#fff}
+.nav4 .yes{background:var(--navy);color:#fff}
+button.chip.pri{background:var(--orange);border-color:var(--orange);color:#fff}
+.bar[hidden]{display:none}
+.seg button.chip{border:0;border-radius:0;padding:2px 14px}
+.gx{display:grid;gap:6px;margin:8px 0 0}
+.gx.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:480px){.gx button{font-size:14px;padding:2px 2px}}.gx.g3{grid-template-columns:repeat(3,1fr)}.gx.g2{grid-template-columns:repeat(2,1fr)}
+.gx button{white-space:nowrap;font:inherit;font-size:15px;font-weight:700;border:2px solid var(--navy);border-radius:22px;min-height:42px;background:#fff;color:var(--navy);cursor:pointer;padding:2px 6px}
+.gx button.pri,.gx button.on{background:var(--navy);color:#fff}
+.gx button.org{background:var(--orange);border-color:var(--orange);color:#fff}
+.gx button:disabled,.nav4 button:disabled,.spk:disabled{opacity:.4;cursor:default}
+.nav4.n3{grid-template-columns:52px 1fr 52px}
+#sCard{position:relative;padding-top:38px}
+#sCard .cnt,#sCard .spk{position:absolute}
+#sCard .cnt{left:16px;top:10px;font-size:14px;color:#6a6f96}
+.spk{width:38px;height:38px;border-radius:50%;border:2px solid var(--navy);background:#fff;font-size:18px;line-height:1;cursor:pointer;padding:0}
+#sCard .spk{right:12px;top:8px}
+.wpanel{position:relative}
+#wSay.spk{position:absolute;right:12px;top:10px}
+.winfo{padding:0 46px}
+#tab-puzzle .tb select,#tab-speak .tb select,#tab-write .tb select{border-radius:20px;padding:3px 12px}
+#pScope{width:176px}#pSize{width:136px}#possel{width:116px}#rsel{width:176px}#wGroup{width:150px}#wRow{width:150px}
+#tab-puzzle .tb,#tab-speak .tb,#tab-write .tb{align-items:center;margin:6px 0 14px}
 button.btn.org{background:var(--orange);border-color:var(--orange)}
 button.btn:disabled{opacity:.4}
 select{border:2px solid var(--navy);border-radius:14px;padding:4px 10px;background:#fff;color:var(--ink);max-width:100%}
@@ -124,50 +164,54 @@ button.chip:disabled{opacity:.4;cursor:default}
  <button data-tab="write"><span>✍️</span>글자쓰기</button>
 </nav>
 <div class="wrap">
-<header><h1>🧩 일본어 단어 놀이터</h1><p class="subt">카드로 익히고, 퍼즐로 풀고, 말로 써먹기</p><p id="stat"></p><p id="src" class="srcline"></p><p class="srcline"><a href="#" id="fbOpen" style="color:#2f3170;font-weight:700">💬 의견 보내기</a> · <a href="notice.html" style="color:#2f3170;font-weight:700">📣 안내문 · QR 코드</a> <span style="color:#9a9cb8;font-size:12px">· 버전 1206-2020</span></p></header>
+<header><h1>🧩 일본어 단어 놀이터</h1><p class="subt">카드로 익히고, 퍼즐로 풀고, 말로 써먹기</p><p id="stat"></p><p id="src" class="srcline"></p><p class="srcline"><a href="#" id="fbOpen" style="color:#2f3170;font-weight:700">💬 의견 보내기</a> · <a href="notice.html" style="color:#2f3170;font-weight:700">📣 안내문 · QR 코드</a> <span style="color:#9a9cb8;font-size:12px">· 버전 1213-1600</span></p></header>
 
 <!-- 단어 카드 -->
 <section id="tab-cards">
- <div class="bar" id="catbar"></div>
- <div class="bar"><select id="scope"></select>
-  <label class="chk"><input type="checkbox" id="onlyUnknown"> 모르는 단어만</label></div>
- <div class="bar"><button class="chip on" data-mode="card">카드</button><button class="chip" data-mode="list">목록</button></div>
+ <div class="bar tb">
+  <select id="catsel" aria-label="품사"></select>
+  <select id="scope" aria-label="범위"></select>
+  <label class="chk tg"><input type="checkbox" id="onlyUnknown"><span>모르는 것만</span></label>
+  <span class="seg"><button data-mode="card" class="on">카드</button><button data-mode="list">목록</button></span>
+  <button class="chip ico" id="tShuf" title="섞기" aria-label="섞기">🔀</button>
+ </div>
  <div id="cardArea"></div>
 </section>
 
 <!-- 낱말퍼즐 -->
 <section id="tab-puzzle" hidden>
- <div class="opts">
-  <div class="bar">
-   <select id="pScope"></select>
-   <select id="pSize"><option value="s">작게 (8단어)</option><option value="m" selected>보통 (12단어)</option><option value="l">크게 (16단어)</option></select>
-  </div>
-  <div class="bar">
-   <label class="chk"><input type="checkbox" id="pSmall"> 작은 글자(ゃ·っ) 포함</label>
-   <label class="chk"><input type="checkbox" id="pKata"> 가타카나 단어 포함</label>
-   <label class="chk"><input type="checkbox" id="pPad"> 글자 키패드 사용</label>
-  </div>
-  <button class="btn org" id="pNew">새 퍼즐 만들기</button>
+ <div class="bar tb">
+  <select id="pScope" aria-label="범위"></select>
+  <select id="pSize" aria-label="크기"><option value="s">작게 (8)</option><option value="m" selected>보통 (12)</option><option value="l">크게 (16)</option></select>
+  <button class="chip" id="pOptBtn">⚙ 옵션</button>
+  <button class="chip pri" id="pNew">🔄 새 퍼즐</button>
+ </div>
+ <div class="bar" id="pOpts" hidden>
+  <label class="chk tg"><input type="checkbox" id="pSmall"><span>작은 글자(ゃ·っ) 포함</span></label>
+  <label class="chk tg"><input type="checkbox" id="pKata"><span>가타카나 단어 포함</span></label>
+  <label class="chk tg"><input type="checkbox" id="pPad"><span>글자 키패드 사용</span></label>
  </div>
  <div class="sm" id="pNote"></div>
  <div class="cur" id="cur"></div>
  <div id="gridBox"></div>
  <div class="msg" id="pMsg"></div>
  <div id="padBox"></div>
- <div class="bar">
-  <button class="btn" id="pCheck">정답 확인</button>
-  <button class="btn alt" id="pHint">글자 힌트</button>
-  <button class="btn alt" id="pReveal">정답 보기</button>
-  <button class="btn alt" id="pClear">다시 하기</button>
+ <div class="gx g4" style="grid-template-columns:1.5fr 1fr 1fr 1fr">
+  <button class="pri" id="pCheck">정답 확인</button>
+  <button id="pHint">💡 힌트</button>
+  <button id="pReveal">정답 보기</button>
+  <button id="pClear">다시 하기</button>
  </div>
  <div class="clues"><div class="card"><h3>가로</h3><ul id="clA"></ul></div><div class="card"><h3>세로</h3><ul id="clD"></ul></div></div>
 </section>
 
 <!-- 말하기 -->
 <section id="tab-speak" hidden>
- <div class="bar" id="posbar"></div>
- <div class="bar"><select id="rsel"></select>
-  <label class="chk"><input type="checkbox" id="onlyNew" checked> 안 푼 문제만</label></div>
+ <div class="bar tb">
+  <select id="possel" aria-label="품사"></select>
+  <select id="rsel" aria-label="라운드"></select>
+  <label class="chk tg"><input type="checkbox" id="onlyNew" checked><span>안 푼 것만</span></label>
+ </div>
  <div id="speakArea"></div>
 </section>
 </div>
@@ -176,34 +220,16 @@ button.chip:disabled{opacity:.4;cursor:default}
 
 
 <section id="tab-write" hidden>
- <div class="bar" id="wScript"></div>
- <div class="bar" id="wGroup"></div>
- <div class="bar"><select id="wRow"></select></div>
+ <div class="bar tb"><span class="seg" id="wScript"></span><select id="wGroup" aria-label="묶음"></select><select id="wRow" aria-label="행"></select></div>
  <p class="wnote" id="wProg"></p>
  <div class="wpanel">
+  <button class="spk" id="wSay" title="듣기" aria-label="듣기">🔊</button>
   <div class="winfo" id="wInfo"></div>
   <div class="wmain"><div id="wSide"></div><div id="wbox"><div class="wg" id="wg"></div><svg id="wsv" viewBox="0 0 109 109" preserveAspectRatio="xMidYMid meet"></svg><canvas id="wcv"></canvas><div class="wg" id="wo"></div></div></div>
-  <div class="bar" style="margin-top:8px">
-   <button class="chip" id="wPrev">◀ 이전</button>
-   <button class="chip" id="wSay">🔊 듣기</button>
-   <button class="chip" id="wNext">다음 ▶</button>
-  </div>
-  <div class="bar" style="margin:0">
-   <button class="chip" id="wDak">゛ 탁점 붙이기</button>
-   <button class="chip" id="wHan">゜ 반탁점 붙이기</button>
-  </div>
-  <div class="bar" style="margin:0">
-   <button class="chip" id="wSv">▶ 획순 보기</button>
-   <button class="chip" id="wTr">✍ 획순 따라 쓰기</button>
-   <button class="chip" id="wRe">↻ 다시</button>
-  </div>
-  <div class="bar" style="margin:0">
-   <button class="chip" id="wGuide">모범 가리기</button>
-   <button class="chip" id="wOver">겹쳐 보기</button>
-   <button class="chip" id="wUndo">한 획 취소</button>
-   <button class="chip" id="wClear">지우기</button>
-  </div>
-  <div class="bar" style="margin:0"><button class="chip org" id="wDone">✓ 연습했어요</button></div>
+  <div class="gx g4"><button id="wUndo">↶ 취소</button><button id="wClear">지우기</button><button id="wGuide">모범 끄기</button><button id="wOver">겹쳐 보기</button></div>
+  <div class="gx g3"><button id="wSv">▶ 획순 보기</button><button id="wTr">✍ 따라 쓰기</button><button id="wRe">↻ 다시</button></div>
+  <div class="gx g2"><button id="wDak">゛ 탁점</button><button id="wHan">゜ 반탁점</button></div>
+  <div class="nav4 n3"><button id="wPrev" aria-label="이전">◀</button><button class="no" id="wDone">✓ 연습했어요</button><button id="wNext" aria-label="다음">▶</button></div>
   <p class="wnote">손가락이나 마우스로 네모 안에 써 보세요. 종이에 함께 써 보면 더 좋아요.</p>
  </div>
  <div id="wGrid"></div>
@@ -368,9 +394,9 @@ function saveKnown(){ store.set('nh_known', [...known]); updStat(); }
 function updStat(){ $('#stat').textContent = `알고 있는 단어 ${known.size} / ${D.words.length}`; }
 
 function catBar(){
-  const items = [['all','전체'], ...Object.entries(CATN)];
-  $('#catbar').innerHTML = items.map(([k,n]) => `<button class="chip${CS.cat===k?' on':''}" data-c="${k}">${n}</button>`).join('');
-  $$('#catbar button').forEach(b => b.onclick = () => { CS.cat = b.dataset.c; CS.idx = 0; CS.flip = false; catBar(); buildDeck(); renderCards(); });
+  const sel = $('#catsel');
+  sel.innerHTML = [['all','전체 품사'], ...Object.entries(CATN)].map(([k,n]) => `<option value="${k}"${CS.cat===k?' selected':''}>${n}</option>`).join('');
+  sel.onchange = e => { CS.cat = e.target.value; CS.idx = 0; CS.flip = false; buildDeck(); renderCards(); };
 }
 function buildDeck(){
   CS.deck = D.words.filter(w => (CS.cat === 'all' || w.c === CS.cat) && inScope(w, CS.scope) && !(CS.unk && known.has(w.k)));
@@ -393,18 +419,16 @@ function renderCards(){
     <div class="pron" style="margin-top:6px">${esc(w.pol)} · ${esc(w.pr)}</div>
     <div class="card g" style="margin:12px 0 0;padding:12px"><div class="jp" style="font-size:21px">${esc(w.ex)}</div><div class="sm">${esc(w.xk)}</div></div>
     ${w.nt ? `<div class="tip">💡 ${esc(w.nt)}</div>` : ''}`;
-  box.innerHTML = `<div class="prog">${CS.idx + 1} / ${dk.length}${known.has(w.k) ? ' · ✅ 알아요' : ''}</div>
-    <div class="card fade" id="theCard" style="cursor:pointer">${CS.flip ? back : front}</div>
-    <div class="bar"><button class="btn alt" id="bPrev">◀ 이전</button><button class="btn alt" id="bSay">🔊 듣기</button><button class="btn alt" id="bNext">다음 ▶</button></div>
-    <div class="bar"><button class="btn" id="bYes">알아요 ✓</button><button class="btn org" id="bNo">아직이에요</button><button class="btn alt" id="bShuf">섞기</button></div>`;
+  box.innerHTML = `<div class="card fade" id="theCard" style="cursor:pointer"><span class="cnt">${CS.idx + 1} / ${dk.length}${known.has(w.k) ? ' · ✅' : ''}</span><button class="spk" id="bSay" title="듣기" aria-label="듣기">🔊</button>${CS.flip ? back : front}</div>
+    <div class="nav4"><button id="bPrev" aria-label="이전">◀</button><button class="no" id="bNo">아직이에요</button><button class="yes" id="bYes">알아요 ✓</button><button id="bNext" aria-label="다음">▶</button></div>`;
   $('#theCard').onclick = () => { CS.flip = !CS.flip; renderCards(); };
   $('#bPrev').onclick = () => { ttsStop(); CS.idx = (CS.idx - 1 + dk.length) % dk.length; CS.flip = false; renderCards(); };
   $('#bNext').onclick = () => { ttsStop(); CS.idx = (CS.idx + 1) % dk.length; CS.flip = false; renderCards(); };
-  $('#bSay').onclick = () => (CS.flip && w.ex) ? say(w.r, [w.ex]) : say(w.r);
+  $('#bSay').onclick = e => { e.stopPropagation(); (CS.flip && w.ex) ? say(w.r, [w.ex]) : say(w.r); };
   $('#bYes').onclick = () => { known.add(w.k); saveKnown(); CS.idx = (CS.idx + 1) % dk.length; CS.flip = false; if(CS.unk) buildDeck(); renderCards(); };
   $('#bNo').onclick = () => { known.delete(w.k); saveKnown(); CS.idx = (CS.idx + 1) % dk.length; CS.flip = false; renderCards(); };
-  $('#bShuf').onclick = () => { shuf(CS.deck); CS.idx = 0; CS.flip = false; renderCards(); };
 }
+$('#tShuf').onclick = () => { ttsStop(); shuf(CS.deck); CS.idx = 0; CS.flip = false; renderCards(); };
 scopeOptions($('#scope'), CS.scope);
 $('#onlyUnknown').checked = CS.unk;
 $('#scope').onchange = e => { CS.scope = e.target.value; store.set('nh_scope', CS.scope); CS.idx = 0; CS.flip = false; buildDeck(); renderCards(); };
@@ -418,6 +442,7 @@ const SMALL = /[ゃゅょっャュョッ]/, HIRA = /^[ぁ-ゖー]+$/, KATA = /[�
 const toHira = s => s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
 scopeOptions($('#pScope'), store.get('nh_pscope', 'all'));
 $('#pSize').value = store.get('nh_psize', 'm');
+$('#pOptBtn').onclick = () => { const o = $('#pOpts'); o.hidden = !o.hidden; $('#pOptBtn').classList.toggle('on', !o.hidden); };
 $('#pSmall').checked = store.get('nh_psmall', false);
 $('#pKata').checked = store.get('nh_pkata', false);
 const touch = window.matchMedia && matchMedia('(pointer:coarse)').matches;
@@ -638,22 +663,21 @@ function renderSpeak(){
   if(!dk.length){ box.innerHTML = '<div class="card g">풀 문제가 없어요 🎉<br><span class="sm">필터를 바꾸거나 ‘안 푼 문제만’을 꺼 보세요.</span></div><div class="bar"><button class="btn alt" id="sReset">푼 기록 지우기</button></div>'; $('#sReset').onclick = () => { seen.clear(); store.set('nh_seen', []); buildSpeak(); renderSpeak(); }; return; }
   const {q, i} = dk[SP.i];
   const posName = ({n:'명사', a:'형용사', v:'동사', x:'표현', b:'종합 도전'})[q.p];
-  box.innerHTML = `<div class="prog">${SP.i + 1} / ${dk.length} · 푼 문제 ${D.qs.filter(x => seen.has(x.q)).length} / ${D.qs.length}</div>
-   <div class="card fade" id="sCard" style="cursor:pointer">
+  box.innerHTML = `<div class="card fade" id="sCard" style="cursor:pointer"><span class="cnt">${SP.i + 1} / ${dk.length} · 푼 문제 ${D.qs.filter(x => seen.has(x.q)).length} / ${D.qs.length}</span><button class="spk" id="sSay" title="듣기" aria-label="듣기"${SP.show >= 2 ? '' : ' disabled'}>🔊</button>
     <div class="say">“${esc(q.q)}”</div>
     ${SP.show >= 1 ? `<div class="hint sm">힌트: ${esc(q.h)}</div>` : ''}
     ${SP.show < 2 ? '<div class="sm" style="margin-top:10px">눌러서 정답 보기</div>' : ''}${SP.show >= 2 ? `<div class="ans">${q.a.map(a => `<div class="jp">${esc(a)}</div>`).join('')}</div>${q.t ? `<div class="tip">${q.k === 'g' ? '📘 문법' : '🎎 문화'} · ${esc(q.t)}</div>` : ''}` : ''}</div>
-   <div class="bar"><button class="btn alt" id="sHint"${SP.show >= 1 ? ' disabled' : ''}>힌트</button><button class="btn alt" id="sSay"${SP.show >= 2 ? '' : ' disabled'}>🔊 듣기</button></div>
-   <div class="bar"><button class="btn alt" id="sPrev">◀ 이전</button><button class="btn" id="sNext">다음 문제 ▶</button></div>`;
+   <div class="nav4" style="grid-template-columns:52px 1fr 1.4fr"><button id="sPrev" aria-label="이전">◀</button><button class="no" id="sHint"${SP.show >= 1 ? ' disabled' : ''}>💡 힌트</button><button class="yes" id="sNext">다음 ▶</button></div>`;
   $('#sHint').onclick = () => { SP.show = Math.max(SP.show, 1); renderSpeak(); };
   $('#sCard').onclick = () => { if(SP.show >= 2){ SP.show = SP.pre || 0; } else { SP.pre = SP.show; SP.show = 2; } renderSpeak(); };
-  $('#sSay').onclick = () => say(q.a[0].replace(/[○◯（(][^）)]*[）)]/g, '').replace(/[／/].*$/, '').replace(/[○◯△□]/g, ''));
+  $('#sSay').onclick = e => { e.stopPropagation(); say(q.a[0].replace(/[○◯（(][^）)]*[）)]/g, '').replace(/[／/].*$/, '').replace(/[○◯△□]/g, '')); };
   $('#sNext').onclick = () => { seen.add(i); store.set('nh_seen', [...seen]); SP.i = (SP.i + 1) % dk.length; SP.show = 0; if(SP.i === 0 && SP.onlyNew){ buildSpeak(); } renderSpeak(); };
   $('#sPrev').onclick = () => { SP.i = (SP.i - 1 + dk.length) % dk.length; SP.show = 0; renderSpeak(); };
 }
 function posBar(){
-  $('#posbar').innerHTML = POSN.map(([k, n]) => `<button class="chip${SP.pos===k?' on':''}" data-p="${k}">${n}</button>`).join('');
-  $$('#posbar button').forEach(b => b.onclick = () => { SP.pos = b.dataset.p; posBar(); buildSpeak(); renderSpeak(); });
+  const s = $('#possel');
+  s.innerHTML = POSN.map(([k, n]) => `<option value="${k}"${SP.pos===k?' selected':''}>${n}</option>`).join('');
+  s.onchange = e => { SP.pos = e.target.value; buildSpeak(); renderSpeak(); };
 }
 function setRounds(){ $('#rsel').innerHTML = '<option value="all">전체 라운드</option>' + D.rounds.map((r, i) => `<option value="${i}">${esc(r.t)}</option>`).join(''); $('#rsel').value = 'all'; SP.round = 'all'; }
 setRounds();
@@ -705,7 +729,7 @@ function wRowLabel(r, i){
 }
 function wRender(){
   $('#wScript').innerHTML = `<button class="chip ${WS.sc==='h'?'on':''}" data-sc="h">히라가나</button><button class="chip ${WS.sc==='k'?'on':''}" data-sc="k">카타카나</button>`;
-  $('#wGroup').innerHTML = Object.keys(WGRP).map(g => `<button class="chip ${WS.grp===g?'on':''}" data-g="${g}">${WGRP[g]}</button>`).join('');
+  $('#wGroup').innerHTML = Object.keys(WGRP).map(g => `<option value="${g}"${WS.grp===g?' selected':''}>${WGRP[g]}</option>`).join('');
   const rows = wRowsAll(); if(WS.row === null || WS.row >= rows.length || WS.row < 0) WS.row = 0;
   const all = []; rows.forEach(r => r.forEach(h => { if(h) all.push(h); }));
   WS.list = rows[WS.row].filter(Boolean);
@@ -746,7 +770,7 @@ function wGuideDraw(){
   for(const id of ['wg', 'wo']){ const e = $('#' + id); e.textContent = d; e.style.fontSize = fs + 'px'; }
   $('#wg').style.visibility = (WS.guide && WS.sv === 'off') ? 'visible' : 'hidden';
   $('#wo').style.display = WS.over ? 'flex' : 'none';
-  $('#wGuide').textContent = WS.guide ? '모범 가리기' : '모범 보이기';
+  $('#wGuide').textContent = WS.guide ? '모범 끄기' : '모범 켜기';
   $('#wOver').classList.toggle('on', WS.over);
 }
 
@@ -829,7 +853,7 @@ const wEnd = () => {
 function wMove(d){ const i = Math.max(0, WS.list.indexOf(WS.cur)); wSelect(WS.list[(i + d + WS.list.length) % WS.list.length]); }
 function wShow(){ if(!WS.built){ WS.built = true; wRender(); } wSize(); }
 $('#wScript').onclick = e => { const b = e.target.closest('[data-sc]'); if(!b) return; const old = WS.sc; WS.sc = b.dataset.sc; store.set('nh_wsc', WS.sc); if(old !== WS.sc) wRender(); };
-$('#wGroup').onclick = e => { const b = e.target.closest('[data-g]'); if(!b) return; WS.grp = b.dataset.g; WS.row = 0; store.set('nh_wrow', 0); store.set('nh_wgrp', WS.grp); wRender(); };
+$('#wGroup').onchange = e => { WS.grp = e.target.value; WS.row = 0; store.set('nh_wrow', 0); store.set('nh_wgrp', WS.grp); wRender(); };
 const wTileClick = e => {
   const b = e.target.closest('.wt'); if(!b) return; wSelect(b.dataset.h); if(e.currentTarget.id === 'wGrid') $('#tab-write .wpanel').scrollIntoView({behavior: 'smooth', block: 'nearest'});
 };
@@ -939,7 +963,7 @@ async function loadSheet(){
 
 
 /* ---------- 의견 보내기 ---------- */
-const APP_VER = '1206-2020';
+const APP_VER = '1213-1600';
 let fbCat = '불편·오류', fbBusy = false;
 const fbOpen = () => { $('#fbBack').classList.add('on'); $('#fbMsg').textContent = ''; $('#fbTxt').focus(); };
 const fbShut = () => $('#fbBack').classList.remove('on');
