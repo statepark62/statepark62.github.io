@@ -85,11 +85,13 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
 .wke{position:absolute;left:2px;right:2px;border-radius:6px;overflow:hidden;font-size:13px;line-height:1.3;padding:2px 5px}
 .wkw{background:rgba(11,122,59,.22);border:1px solid #0b7a3b;border-left-width:4px;color:#075a2b;cursor:pointer;z-index:2}
 .wkw:hover{background:rgba(11,122,59,.34)}
-.nhead{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:12px 4px;cursor:pointer;text-align:left;font:inherit;color:inherit}
-.nhead:hover{background:rgba(106,61,201,.06)}
+button.nhead{display:flex;align-items:center;gap:10px;width:100%;background:transparent;color:var(--ink,#1d1d2b);border:0;border-top:3px solid var(--tc,var(--pri));border-radius:0;padding:12px 4px;cursor:pointer;text-align:left;white-space:normal;font-size:inherit;font-weight:inherit}
+#list .item{border-top:0;padding:0;margin-top:10px}
+button.nhead:hover{background:rgba(0,0,0,.04)}
 .nhead .nt{flex:1;font-weight:800;font-size:1.05em}
-.nhead .arr{color:#6a3dc9;font-size:1.1em}
+.nhead .arr{color:var(--tc,var(--pri));font-size:1.1em}
 .ndet{padding:0 4px 12px}
+.ndet .meta .chip{display:none}
 .wkw.editing{background:rgba(42,91,215,.22);border-color:#2a5bd7;color:#1d3f9c}
 .wkx{background:repeating-linear-gradient(45deg,rgba(90,101,120,.30) 0 6px,rgba(90,101,120,.18) 6px 12px);border:1px solid #8b95a8;color:#2a3246;pointer-events:none;z-index:3}
 .wkb{background:#fdf0d5;border:1px solid #b45309;color:#6b3a05;z-index:4;font-weight:600}
@@ -103,8 +105,8 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
 .card.t{border-top:6px solid var(--tc);background:var(--tb);border-color:var(--tl);border-top-color:var(--tc)}
 .card.t h2{color:var(--tc);padding-bottom:10px;margin-bottom:14px;border-bottom:2px solid var(--tl)}
 .card.t h2::before{content:attr(data-ic);margin-right:8px}
-.card.t button:not(.ghost):not(.danger){background:var(--tc)}
-.card.t button:not(.ghost):not(.danger):hover:not(:disabled){filter:brightness(.88)}
+.card.t button:not(.ghost):not(.danger):not(.nhead){background:var(--tc)}
+.card.t button:not(.ghost):not(.danger):not(.nhead):hover:not(:disabled){filter:brightness(.88)}
 .card.t input:focus,.card.t select:focus,.card.t textarea:focus{outline-color:var(--tc);border-color:var(--tc)}
 .t-stat{--tc:#475569;--tb:#f6f7f9;--tl:#d9dee6}
 .t-post{--tc:#2a5bd7;--tb:#f5f8ff;--tl:#cfdcfa}
