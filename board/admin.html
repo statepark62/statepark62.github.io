@@ -85,6 +85,11 @@ button:disabled{background:#c9cfdc;border-color:#c9cfdc;color:#fff;cursor:not-al
 .wke{position:absolute;left:2px;right:2px;border-radius:6px;overflow:hidden;font-size:13px;line-height:1.3;padding:2px 5px}
 .wkw{background:rgba(11,122,59,.22);border:1px solid #0b7a3b;border-left-width:4px;color:#075a2b;cursor:pointer;z-index:2}
 .wkw:hover{background:rgba(11,122,59,.34)}
+.nhead{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:12px 4px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.nhead:hover{background:rgba(106,61,201,.06)}
+.nhead .nt{flex:1;font-weight:800;font-size:1.05em}
+.nhead .arr{color:#6a3dc9;font-size:1.1em}
+.ndet{padding:0 4px 12px}
 .wkw.editing{background:rgba(42,91,215,.22);border-color:#2a5bd7;color:#1d3f9c}
 .wkx{background:repeating-linear-gradient(45deg,rgba(90,101,120,.30) 0 6px,rgba(90,101,120,.18) 6px 12px);border:1px solid #8b95a8;color:#2a3246;pointer-events:none;z-index:3}
 .wkb{background:#fdf0d5;border:1px solid #b45309;color:#6b3a05;z-index:4;font-weight:600}
@@ -392,18 +397,24 @@ function render() {
     const cbtn = el('button', { class: 'ghost sm', type: 'button', 'aria-expanded': 'false' });
     const cpanel = commentPanel(n, cbtn);
     const ebtn = el('button', { class: 'ghost sm', type: 'button', text: '수정' });
-    const view = el('div', {}, el('h3', { text: n.title }), el('div', { class: 'body', text: n.content }));
+    const view = el('div', {}, el('div', { class: 'body', text: n.content }));
     const form = noticeEditForm(n, () => { form.classList.add('hidden'); view.classList.remove('hidden'); ebtn.disabled = false; });
     form.classList.add('hidden');
     ebtn.onclick = () => { form.classList.remove('hidden'); view.classList.add('hidden'); ebtn.disabled = true; };
-    list.append(el('div', { class: 'item' },
-      el('div', { class: 'meta' }, el('span', { class: 'chip', text: n.target === '전체' ? '전체 공지' : n.target }),
-        document.createTextNode(n.date + (n.sent ? ' · 메일 ' + n.sent + '명 발송' : ' · 메일 미발송') + ' · '), el('span', { class: 'rdcnt', title: '이 공지를 연 브라우저 수(한 사람이 휴대폰과 PC로 열면 2로 셉니다). 누가 읽었는지는 저장하지 않습니다.', text: '👁 읽음 ' + (n.reads || 0) + '명' })),
-      view, form,
-      el('div', { style: 'margin-top:8px;display:flex;gap:6px;flex-wrap:wrap' }, cbtn, ebtn, del),
-      cpanel));
+    const meta = el('div', { class: 'meta' }, el('span', { class: 'chip', text: n.target === '전체' ? '전체 공지' : n.target }),
+        document.createTextNode(n.date + (n.sent ? ' · 메일 ' + n.sent + '명 발송' : ' · 메일 미발송') + ' · '), el('span', { class: 'rdcnt', title: '이 공지를 연 브라우저 수(한 사람이 휴대폰과 PC로 열면 2로 셉니다). 누가 읽었는지는 저장하지 않습니다.', text: '👁 읽음 ' + (n.reads || 0) + '명' }));
+    const chip = el('span', { class: 'chip', text: n.target === '전체' ? '전체 공지' : n.target });
+    const arrow = el('span', { class: 'arr', text: '▾', 'aria-hidden': 'true' });
+    const head = el('button', { class: 'nhead', type: 'button', 'aria-expanded': 'false' }, chip, el('span', { class: 'nt', text: n.title }), arrow);
+    const det = el('div', { class: 'ndet hidden' }, meta, view, form,
+      el('div', { style: 'margin-top:8px;display:flex;gap:6px;flex-wrap:wrap' }, cbtn, ebtn, del), cpanel);
+    const setOpen = open => { det.classList.toggle('hidden', !open); head.setAttribute('aria-expanded', open); arrow.textContent = open ? '▴' : '▾'; open ? openNotices.add(n.id) : openNotices.delete(n.id); };
+    head.onclick = () => setOpen(det.classList.contains('hidden'));
+    if (openNotices.has(n.id)) setOpen(true);
+    list.append(el('div', { class: 'item' }, head, det));
   });
 }
+const openNotices = new Set();      // 다시 그릴 때(수정·새로고침) 펼쳐 둔 공지 유지
 async function load() {
   info = await api('adminInfo');
   $('#login').classList.add('hidden'); $('#lock').classList.add('hidden');
