@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-15",
+    "no": 161,
+    "topic_ja": "<ruby>星新一<rt>ほししんいち</rt></ruby>と<ruby>未来<rt>みらい</rt></ruby>の<ruby>神<rt>かみ</rt></ruby>",
+    "topic_ko": "호시 신이치와 미래의 신",
+    "url": "https://www.asahi.com/articles/DA3S16607736.html?iref=pc_rensai_long_61_article",
+    "memo": "‘과학과 상상력’, ‘AI와 신성 개념’ — 이 칼럼은 SF 작가의 미발표 원고를 통해 과학기술과 종교적 상상력이 만나는 지점을 비추고 있어, 과학철학이나 SF 문화사를 다루는 장에 배치하기에 어울린다.",
+    "pattern": "〜とみられる"
+  },
+  {
     "date": "2026-12-13",
     "no": 159,
     "topic_ja": "<ruby>記者<rt>きしゃ</rt></ruby>と<ruby>国境<rt>こっきょう</rt></ruby>の<ruby>記憶<rt>きおく</rt></ruby>",

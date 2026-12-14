@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-15 天声人語로 배우는 일본어 — 호시 신이치와 미래의 신</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Noto+Serif+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* fs-v2 */
+  :root{
+    --paper:#F6F2E9;
+    --ink:#26221C;
+    --ink-soft:#6E6558;
+    --shu:#BE3A34;      /* 朱色 — 낙관 도장의 붉은색 */
+    --ai:#33547A;       /* 藍色 — 보조 색 */
+    --line:#DCD3C2;
+    --card:#FCFAF4;
+    --ja:'Shippori Mincho','Noto Serif KR',serif;
+    --ko:'Noto Serif KR',serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  /* 후리가나(ruby) 공통 스타일 — AI가 삽입한 <ruby><rt> 태그 전체에 적용 */
+  ruby{ruby-position:over}
+  rt{font-family:var(--ko);font-size:0.5em;font-weight:500;color:var(--ink-soft);
+     letter-spacing:0;user-select:none}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--ko);
+    line-height:1.75;
+    background-image:radial-gradient(rgba(38,34,28,0.035) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  a{color:var(--ai)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
+
+  .frame{
+    max-width:1180px;margin:0 auto;padding:48px 24px 64px;
+    display:grid;grid-template-columns:96px 1fr;gap:36px;
+  }
+
+  /* ── 세로쓰기 제호 ── */
+  .mast{
+    display:flex;flex-direction:column;align-items:center;gap:20px;
+    border-right:1px solid var(--line);padding-right:28px;
+  }
+  .seal{
+    width:64px;height:64px;border:2.5px solid var(--shu);color:var(--shu);
+    display:grid;place-items:center;
+    font-family:var(--ja);font-weight:800;font-size:20px;line-height:1.15;
+    writing-mode:vertical-rl;letter-spacing:2px;
+    border-radius:4px;
+  }
+  .mast-title{
+    writing-mode:vertical-rl;
+    font-family:var(--ja);font-weight:600;font-size:26px;letter-spacing:10px;
+    color:var(--ink);
+  }
+  .mast-sub{
+    writing-mode:vertical-rl;
+    font-family:var(--mono);font-size:11px;letter-spacing:4px;color:var(--ink-soft);
+  }
+
+  /* ── 본문 열 ── */
+  .meta{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:13px;color:var(--ink-soft);
+    border-bottom:2px solid var(--ink);padding-bottom:12px;
+  }
+  .meta .no{color:var(--shu);font-weight:600}
+  h1{
+    font-family:var(--ja);font-weight:800;font-size:clamp(28px,4.2vw,40px);
+    line-height:1.6;margin:34px 0 6px;letter-spacing:1px;
+  }
+  .topic-ko{font-size:19.5px;color:var(--ink-soft);margin-bottom:22px}
+
+  /* 핵심 구절 인용 */
+  .keyquote{
+    margin-bottom:40px;padding:22px 20px 14px;
+    border-left:3px solid var(--shu);background:var(--card);
+  }
+  .keyquote .ja{font-family:var(--ja);font-weight:600;font-size:22px;line-height:2}
+  .keyquote .ko{font-size:16px;color:var(--ink-soft);margin-top:2px}
+  .keyquote .src{font-size:14px;color:var(--ink-soft)}
+
+  section{margin-bottom:44px}
+  .sec-label{
+    display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .sec-label .tag{
+    font-family:var(--ja);font-weight:600;font-size:15px;color:var(--paper);
+    background:var(--ink);padding:3px 12px;letter-spacing:3px;
+  }
+  .sec-label .tag-ko{font-size:15px;color:var(--ink-soft)}
+
+  /* 요약 (일한 병기) */
+  .summary .s-item{
+    padding:10px 0 10px 18px;border-left:3px solid var(--line);
+  }
+  .summary .s-item+.s-item{margin-top:8px}
+  .summary .s-item:first-child{border-left-color:var(--shu)}
+  .summary .ja{font-family:var(--ja);font-size:20px;line-height:1.85}
+  .summary .ko{font-size:17px;color:var(--ink-soft);margin-top:2px}
+
+  /* 단어장 */
+  .vocab{display:flex;flex-direction:column}
+  .vocab-item{
+    display:grid;grid-template-columns:180px 1fr;gap:20px;
+    padding:20px 4px;border-bottom:1px dashed var(--line);align-items:start;
+  }
+  .vocab-item:last-child{border-bottom:none}
+  .vocab-word{font-family:var(--ja);font-weight:600;font-size:27px;line-height:1.25}
+  .vocab-word rt{font-size:12px;font-weight:500;color:var(--shu);letter-spacing:1px}
+  .vocab-body .mean{font-size:19px;font-weight:600}
+  .vocab-body .level{
+    display:inline-block;font-family:var(--mono);font-size:11px;
+    color:var(--ai);border:1px solid var(--ai);border-radius:3px;
+    padding:0 6px;margin-left:8px;vertical-align:2px;
+  }
+  .vocab-body .ex{margin-top:6px;font-size:17px;color:var(--ink-soft)}
+  .vocab-body .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 문법 */
+  .grammar{
+    background:var(--card);border:1px solid var(--line);padding:26px 28px;
+  }
+  .grammar .pattern{
+    font-family:var(--ja);font-weight:800;font-size:24px;color:var(--shu);
+    line-height:1.9;padding-top:6px;
+  }
+  .grammar .pattern-ko{font-size:17.5px;color:var(--ink-soft);margin-bottom:12px}
+  .grammar .explain{font-size:18px;margin-bottom:12px}
+  .grammar .ex{font-size:17px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:12px}
+  .grammar .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 해설·배경 산문 */
+  .prose p{font-size:18.5px;margin-bottom:14px}
+  .prose p:last-child{margin-bottom:0}
+  .oneline{
+    margin-top:18px;padding:14px 18px;background:var(--card);
+    border:1px solid var(--line);font-size:18px;
+  }
+  .oneline b{color:var(--shu);font-weight:700}
+
+  /* 글쓰기 포인트 */
+  .wp p{
+    font-size:18px;padding:8px 0 8px 34px;position:relative;
+  }
+  .wp p .n{
+    position:absolute;left:0;top:8px;
+    font-family:var(--ja);color:var(--shu);font-weight:800;font-size:17px;
+  }
+
+  /* 오늘의 한 문장 */
+  .today{
+    text-align:center;padding:34px 20px;
+    border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  }
+  .today .ja{
+    font-family:var(--ja);font-weight:600;font-size:clamp(19px,3vw,24px);
+    line-height:1.7;display:block;margin-bottom:10px;
+  }
+  .today .ko{font-size:17px;color:var(--ink-soft)}
+
+  /* 푸터 */
+  footer{
+    font-size:14.5px;color:var(--ink-soft);line-height:1.9;
+    border-top:1px solid var(--line);padding-top:18px;
+  }
+  footer .src{font-family:var(--mono);font-size:12.5px}
+  .nav{margin-top:10px;font-family:var(--mono);font-size:12.5px}
+  .nav a{margin-right:16px}
+
+  /* ── 모바일 ── */
+  @media (max-width:680px){
+    .frame{grid-template-columns:1fr;padding:28px 18px 48px;gap:22px}
+    .mast{
+      flex-direction:row;justify-content:flex-start;
+      border-right:none;border-bottom:1px solid var(--line);
+      padding:0 0 18px;
+    }
+    .mast-title,.mast-sub{writing-mode:horizontal-tb;letter-spacing:6px}
+    .mast-title{font-size:22px}
+    .seal{width:52px;height:52px;font-size:16px}
+    .vocab-item{grid-template-columns:1fr;gap:8px}
+  }
+</style>
+  <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="tj-apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="tj-icon-192.png">
+</head>
+<body>
+<div class="frame">
+
+  <aside class="masthead" aria-label="제호">
+    <div class="seal" aria-hidden="true">天声<br>人語</div>
+    <div class="masthead-title">天声人語</div>
+    <div class="masthead-sub">で学ぶ日本語</div>
+  </aside>
+
+  <main>
+    <div class="meta">
+      <span>2026-12-15</span>
+      <span>2026년 12월 15일 (화)</span>
+    </div>
+
+    <h1><ruby>星新一<rt>ほししんいち</rt></ruby>と<ruby>未来<rt>みらい</rt></ruby>の<ruby>神<rt>かみ</rt></ruby></h1>
+    <p class="topic-ko">호시 신이치와 미래의 신</p>
+
+    <div class="keyquote">
+      <div class="ja">「<ruby>神<rt>かみ</rt></ruby>を<ruby>生<rt>う</rt></ruby>み出す」</div>
+      <div class="ko">신을 만들어 내다 <span class="src">— 오늘의 핵심 구절</span></div>
+    </div>
+
+    <section class="summary" aria-labelledby="lb-summary">
+      <div class="sec-label" id="lb-summary">
+        <span class="tag">要約</span><span class="tag-ko">오늘의 칼럼, 세 문장으로</span>
+      </div>
+      <div class="s-item"><p class="ja">この<ruby>欄<rt>らん</rt></ruby>は、<ruby>ＳＦ作家<rt>えすえふさっか</rt></ruby><ruby>星新一<rt>ほししんいち</rt></ruby>の<ruby>未公開<rt>みこうかい</rt></ruby><ruby>原稿<rt>げんこう</rt></ruby>が<ruby>発表<rt>はっぴょう</rt></ruby>され、<ruby>科学<rt>かがく</rt></ruby>が<ruby>発達<rt>はったつ</rt></ruby>した<ruby>未来<rt>みらい</rt></ruby>に<ruby>人工的<rt>じんこうてき</rt></ruby>な「<ruby>神<rt>かみ</rt></ruby>」を<ruby>生<rt>う</rt></ruby>み<ruby>出<rt>だ</rt></ruby>すという<ruby>設定<rt>せってい</rt></ruby>を<ruby>紹介<rt>しょうかい</rt></ruby>して<ruby>始<rt>はじ</rt></ruby>まる。</p><p class="ko">칼럼은 공상과학 소설가 호시 신이치의 미발표 원고가 공개되었다는 소식에서 출발해, 과학이 발전한 미래에 인공적으로 ‘신’을 만든다는 설정을 소개한다.</p></div>
+      <div class="s-item"><p class="ja">１９５０<ruby>年代<rt>ねんだい</rt></ruby>に<ruby>書<rt>か</rt></ruby>かれたにもかかわらず、その<ruby>内容<rt>ないよう</rt></ruby>が<ruby>現代<rt>げんだい</rt></ruby>のＡＩ<ruby>向<rt>む</rt></ruby>けデータセンターを<ruby>思<rt>おも</rt></ruby>わせることから、<ruby>筆者<rt>ひっしゃ</rt></ruby>は<ruby>星<rt>ほし</rt></ruby>の<ruby>先見性<rt>せんけんせい</rt></ruby>に<ruby>注目<rt>ちゅうもく</rt></ruby>する。</p><p class="ko">1950년대에 쓰인 이 원고의 내용이 오늘날 AI를 위한 데이터 센터를 떠올리게 할 만큼 현대적이라는 점을 짚으며, 작가의 놀라운 선견지명을 강조한다.</p></div>
+      <div class="s-item"><p class="ja"><ruby>過去<rt>かこ</rt></ruby>の<ruby>想像力<rt>そうぞうりょく</rt></ruby>が<ruby>現在<rt>げんざい</rt></ruby>の<ruby>現実<rt>げんじつ</rt></ruby>と<ruby>重<rt>かさ</rt></ruby>なり<ruby>合<rt>あ</rt></ruby>うさまを<ruby>描<rt>えが</rt></ruby>きながら、<ruby>科学技術<rt>かがくぎじゅつ</rt></ruby>と<ruby>人間<rt>にんげん</rt></ruby>の「<ruby>神<rt>かみ</rt></ruby>」<ruby>観<rt>かん</rt></ruby>の<ruby>関係<rt>かんけい</rt></ruby>を<ruby>静<rt>しず</rt></ruby>かに<ruby>問い<rt>と</rt></ruby>かけている。</p><p class="ko">필자는 과거의 상상력이 현재 현실과 겹쳐지는 장면을 통해, 과학기술과 인간의 신 개념이 어떻게 연결되고 있는지를 조용히 되묻는다.</p></div>
+    </section>
+
+    <section aria-labelledby="lb-vocab">
+      <div class="sec-label" id="lb-vocab">
+        <span class="tag">語彙</span><span class="tag-ko">중요 표현 5</span>
+      </div>
+      <div class="vocab">
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>発達<rt>はったつ</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">발달, 발전</span><span class="level">N3</span>
+            <p class="ex"><span class="ja"><ruby>情報技術<rt>じょうほうぎじゅつ</rt></ruby>が<ruby>発達<rt>はったつ</rt></ruby>して、<ruby>生活<rt>せいかつ</rt></ruby>が<ruby>便利<rt>べんり</rt></ruby>になった。</span><br>정보 기술이 발달해서 생활이 편리해졌다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>膨大<rt>ぼうだい</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">방대함, 엄청 많음</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>膨大<rt>ぼうだい</rt></ruby>なデータを<ruby>短時間<rt>たんじかん</rt></ruby>で<ruby>処理<rt>しょり</rt></ruby>することが<ruby>求<rt>もと</rt></ruby>められている。</span><br>방대한 데이터를 단시간에 처리하는 것이 요구되고 있다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>未公開<rt>みこうかい</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">미공개, 아직 발표되지 않음</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>未公開<rt>みこうかい</rt></ruby>の<ruby>資料<rt>しりょう</rt></ruby>が<ruby>研究者<rt>けんきゅうしゃ</rt></ruby>に<ruby>公開<rt>こうかい</rt></ruby>された。</span><br>미공개 자료가 연구자들에게 공개되었다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>聖地<rt>せいち</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">성지, 신성한 장소</span><span class="level">N2</span>
+            <p class="ex"><span class="ja">この<ruby>町<rt>まち</rt></ruby>はアニメファンの<ruby>聖地<rt>せいち</rt></ruby>として<ruby>知<rt>し</rt></ruby>られている。</span><br>이 도시는 애니메이션 팬들의 성지로 알려져 있다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>連想させる<rt>れんそうさせる</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">연상시키다</span><span class="level">N2</span>
+            <p class="ex"><span class="ja">このデザインは<ruby>近未来<rt>きんみらい</rt></ruby>の<ruby>都市<rt>とし</rt></ruby>を<ruby>連想<rt>れんそう</rt></ruby>させる。</span><br>이 디자인은 근미래의 도시를 연상시킨다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-grammar">
+      <div class="sec-label" id="lb-grammar">
+        <span class="tag">文型</span><span class="tag-ko">오늘의 문형</span>
+      </div>
+      <div class="grammar">
+        <div class="pattern">〜とみられる</div>
+        <div class="pattern-ko">〜로 보이다, ~인 것으로 여겨지다</div>
+        <p class="explain">확실히 단정할 수는 없지만 그런 판단이 널리 받아들여지거나 근거가 있을 때 쓰는 표현이다. 신문 기사나 보고서에서 ‘~라고 추정된다’, ‘~인 것으로 보인다’라는 객관적인 뉘앙스를 줄 때 많이 사용된다.</p>
+        <p class="ex"><span class="ja">この<ruby>作品<rt>さくひん</rt></ruby>は５０<ruby>年前<rt>ねんまえ</rt></ruby>に<ruby>書<rt>か</rt></ruby>かれたものだとみられる。</span><br>이 작품은 50년 전에 쓰인 것으로 보인다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-comment">
+      <div class="sec-label" id="lb-comment">
+        <span class="tag">解説</span><span class="tag-ko">한국어 해설</span>
+      </div>
+      <div class="prose">
+        <p>이 칼럼은 호시 신이치의 미공개 원고라는 뉴스성 소재에서 출발하지만, 단순한 신간 소개에 머무르지 않고 그 설정이 암시하는 ‘과학이 만든 신’이라는 아이디어를 앞으로 끌어당긴다. 짧은 분량 안에 미래의 거대한 전력 소비, 데이터 센터, 인공지능이라는 이미지를 차례로 환기시키며 독자의 상상력을 자극한다. 특히 ‘과학의 발전’과 ‘신의 탄생’이라는 상반되어 보이는 개념을 병치함으로써, 천성인어 특유의 가볍지만 여운이 남는 사색의 분위기를 만든다. 정보 전달과 철학적 질문을 한 문단 안에서 겹쳐 쓰는 이 방식이 칼럼의 리듬을 형성한다.</p>
+        <p>또한 1950년대라는 시점을 일부러 짚어 주면서, 과거의 상상력이 오늘날 현실 기술과 어떻게 겹쳐지는지를 독자가 스스로 비교하게 만든다. AI 데이터 센터를 ‘연상시킨다’는 한마디로, 독자는 곧바로 자신의 주변에 있는 클라우드, 서버 팜, 전력 문제까지 떠올리게 된다. 한국 독자의 입장에서는 일본의 국민 작가가 이미 반세기 전에 이런 상상을 했다는 사실 자체가 흥미로운 문화적 단서가 된다. 동시에 한국에서도 활발한 AI 논쟁과 맞물려, ‘신 같은 기술’을 어떻게 받아들여야 할지 되묻게 만드는 글이다.</p>
+      </div>
+      <div class="oneline"><b>한 문장으로 —</b> 이번 천성인어는 호시 신이치의 미발표 원고를 통해 과학기술이 만들어 내는 ‘신’과 그 선견지명을 돌아보게 하는 글이다.</div>
+    </section>
+
+    <section aria-labelledby="lb-bg">
+      <div class="sec-label" id="lb-bg">
+        <span class="tag">背景</span><span class="tag-ko">시대·문화적 배경</span>
+      </div>
+      <div class="prose">
+        <p>호시 신이치(星新一)는 짧은 ‘쇼트쇼트’ 형식으로 유명한 일본의 대표적인 SF 작가로, 과학 발전과 인간 사회를 풍자적으로 다루는 작품이 많다.</p>
+        <p>일본에서는 AI와 데이터 센터가 쓰 consume하는 막대한 전력, 그리고 거대한 서버 시설의 입지 문제가 최근 사회적 논쟁거리가 되고 있다.</p>
+        <p>‘성지(聖地)’라는 말은 원래 종교적 장소를 가리키지만, 일본 대중문화에서는 팬들이 열광적으로 찾는 장소를 비유적으로 부를 때도 자주 쓰인다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-wp">
+      <div class="sec-label" id="lb-wp">
+        <span class="tag">作法</span><span class="tag-ko">글쓰기 포인트</span>
+      </div>
+      <div class="wp">
+        <p><span class="n">一</span>구체적인 신간 정보에서 출발해 곧바로 시대적 문제의식으로 연결시키는 점에서, 소재와 메시지를 자연스럽게 엮는 방법을 배울 수 있다.</p>
+        <p><span class="n">二</span>작품이 쓰인 연대(1950년대)를 강조해 과거와 현재를 대비시키는 구조는, 짧은 글에서도 시간의 깊이를 만드는 효과적인 장치이다.</p>
+        <p><span class="n">三</span>막연한 주장 대신 ‘데이터 센터를 연상시킨다’처럼 독자의 머릿속에 구체적 이미지를 떠올리게 하는 표현을 사용해 설득력을 높인다.</p>
+      </div>
+    </section>
+
+    <section class="today" aria-labelledby="lb-today">
+      <span class="ja" id="lb-today"><ruby>昔<rt>むかし</rt></ruby>の<ruby>空想<rt>くうそう</rt></ruby>が、<ruby>今<rt>いま</rt></ruby>の<ruby>現実<rt>げんじつ</rt></ruby>を<ruby>映<rt>うつ</rt></ruby>し<ruby>出<rt>だ</rt></ruby>している。</span>
+      <span class="ko">옛 상상이 지금의 현실을 비추어 내고 있다.</span>
+    </section>
+
+    <footer>
+      <p class="src">원문: 아사히신문 天声人語 (2026-12-15) — <a href="https://www.asahi.com/articles/DA3S16607736.html?iref=pc_rensai_long_61_article" target="_blank" rel="noopener">기사 보기</a></p>
+      <p>본 페이지의 요약·해설·예문은 학습 목적으로 새로 작성한 것이며, 원문 저작권은 아사히신문사에 있습니다.</p>
+      <p class="nav"><a href="index.html">← 전체 목록</a><a href="https://cafe.naver.com/statepark62" target="_blank" rel="noopener">네이버 카페</a></p>
+    </footer>
+  </main>
+
+</div>
+<script>
+(function(){
+  try {
+    var GAS_URL = "https://script.google.com/macros/s/AKfycbzcXdFIOuEEMrvp34WC31ba2kWz9plgNJKqr4nVINKhva4xPjHkL2rmIxV6JLLWijXI/exec";
+    var uid = localStorage.getItem("tj_uid") || "", isNew = false;
+    if (!uid) {
+      uid = (self.crypto && crypto.randomUUID) ? crypto.randomUUID()
+            : Date.now() + "-" + Math.random().toString(36).slice(2);
+      localStorage.setItem("tj_uid", uid); isNew = true;
+    }
+    var m = location.pathname.match(/(\d{4}-\d{2}-\d{2})\.html/);
+    var page = m ? m[1] : "상세";
+    var key = "tj_logged_" + page;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+    var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "모바일" : "PC";
+    var qs = "action=log&uid=" + encodeURIComponent(uid) + "&page=" + encodeURIComponent(page) + "&dev=" + encodeURIComponent(dev) +
+             "&ref=" + encodeURIComponent((document.referrer||"").slice(0,120));
+    fetch(GAS_URL + "?" + qs, {mode:"no-cors"}).catch(function(){});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
