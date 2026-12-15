@@ -32,7 +32,7 @@
   /* ---------- 접속 기록·피드백: 개발자의 구글 시트(Apps Script)로 전송 ---------- */
   var LOGCFG = window.KJ_LOG || {};
   var UIDKEY = 'kj_uid', OUTKEY = 'kj_outbox', EMAILKEY = 'kj_email', LASTKEY = 'kj_lastvisit';
-  var APPVER = 'v22';
+  var APPVER = 'v23';
   function myUid() {
     try { var u = localStorage.getItem(UIDKEY); if (!u) { u = Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4); localStorage.setItem(UIDKEY, u); } return u; } catch (e) { return 'na'; }
   }
@@ -345,9 +345,12 @@
     warn: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
     gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'
   };
+  function sessActive() { return !!(V.sess && V.sess.step && V.sess.step.kind !== 'done'); }
   function tabs() {
-    var items = [['home', '홈'], ['study', '학습'], ['list', '한자'], ['warn', '주의'], ['set', '설정']];
-    return '<div class="tabs"><nav>' + items.map(function (t) {
+    var items = [['home', '오늘']];
+    if (sessActive() || V.view === 'study') items.push(['study', '학습 중']);
+    items.push(['list', '한자표'], ['warn', '헷갈림'], ['set', '설정']);
+    return '<div class="tabs"><nav style="grid-template-columns:repeat(' + items.length + ',1fr)">' + items.map(function (t) {
       var cur = V.view === t[0] ? ' aria-current="page"' : '';
       return '<button class="tab" data-act="tab" data-v="' + t[0] + '"' + cur + '><svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[t[0] === 'set' ? 'gear' : t[0]] + '</svg>' + t[1] + '</button>';
     }).join('') + '</nav></div>';
@@ -396,24 +399,33 @@
   /* ---------- 화면 ---------- */
   function viewHome() {
     var due = dueList().length, nl = Math.min(newLeft(), pickPool().length);
-    var mastered = KJ.filter(function (e) { return stateOf(e.k) === 2; }).length;
     var seenN = KJ.filter(function (e) { return stateOf(e.k) >= 1; }).length;
+    var can = due + nl > 0, live = sessActive();
     var h = '<div class="top"><div class="brand lang-ja" lang="ja">漢字 → 한자</div><h1>한자 징검다리</h1>';
-    h += '<p class="lead muted">학교(學校)처럼 한국어에 이미 있는 한자어를 디딤돌 삼아, 일본어 한자의 음독을 건너가요.</p></div>';
-    h += '<div class="stats"><div class="stat"><b>' + due + '</b><span>복습할 한자</span></div><div class="stat"><b>' + nl + '</b><span>배울 새 한자</span></div><div class="stat"><b>' + seenN + '<small class="muted" style="font-size:16px">/' + KJ.length + '</small></b><span>공부한 한자</span></div></div>';
-    h += '<div class="sect"><details><summary>복습은 어떻게 정해지나요?</summary><ul class="small">' +
-      '<li><b>복습할 한자</b>는 이미 배운 한자 중 오늘 다시 볼 차례가 된 한자예요. 한 번에 최대 20개까지 나와요.</li>' +
-      '<li>맞히면 다음 복습이 점점 멀어져요: ' + INTERVALS.slice(1).join('일 → ') + '일 뒤.</li>' +
-      '<li>틀리면 두 단계 되돌아가서 더 자주 나오고, 그 학습 안에서 한 번 더 물어봐요.</li>' +
-      '<li><b>배울 새 한자</b>는 하루에 새로 배울 수 있는 남은 수예요. 설정에서 하루 개수를 바꿀 수 있어요.</li>' +
-      '<li><b>공부한 한자</b>는 지금까지 배우기 시작한 한자의 수예요.</li></ul></details></div>';
-    var can = due + nl > 0;
-    h += '<div class="row"><button class="btn primary wide" data-act="start"' + (can ? '' : ' disabled') + '>' + (can ? '오늘 학습 시작' : '오늘 학습을 모두 마쳤어요') + '</button>';
-    h += '</div>';
-    if (nextNew(1).length) {
-      h += '<div class="sect"><button class="btn wide" data-act="more" data-n="5">+ 새 한자 5개 더 불러오기</button><p class="small muted center">오늘 한도와 상관없이 아직 안 본 한자를 무작위로 불러와요.</p></div>';
+    h += '<p class="lead muted">한국어에 있는 한자어를 디딤돌 삼아 일본어 한자의 음독을 익혀요.</p></div>';
+    /* 오늘 할 일: 이 화면의 중심. 위에서 아래로 한 번만 따라가면 된다 */
+    h += '<section class="today"><h2>오늘 할 일</h2><ol class="todo">';
+    h += '<li class="' + (due ? '' : 'done') + '"><span class="num">' + (due ? '1' : '✓') + '</span><div><b>' + (due ? '복습 ' + due + '개' : '복습할 한자가 없어요') + '</b><small>' + (due ? '전에 배운 한자를 다시 확인해요. 먼저 나와요.' : '배운 한자의 복습 차례가 되면 여기에 표시돼요.') + '</small></div></li>';
+    h += '<li class="' + (nl ? '' : 'done') + '"><span class="num">' + (nl ? (due ? '2' : '1') : '✓') + '</span><div><b>' + (nl ? '새 한자 ' + nl + '개' : '오늘 새 한자는 모두 배웠어요') + '</b><small>' + (nl ? '카드를 읽고 바로 퀴즈로 확인해요.' : '내일 새 한자가 다시 열려요.') + '</small></div></li>';
+    h += '</ol>';
+    if (live) h += '<button class="btn primary wide" data-act="tab" data-v="study">학습 이어서 하기</button>';
+    else h += '<button class="btn primary wide" data-act="start"' + (can ? '' : ' disabled') + '>' + (can ? '오늘 학습 시작' : '오늘 학습을 모두 마쳤어요') + '</button>';
+    h += '<p class="small muted center">공부한 한자 ' + seenN + ' / ' + KJ.length + '</p>';
+    h += '<div class="pbar"><i style="width:' + Math.max(seenN ? 2 : 0, Math.round(100 * seenN / KJ.length)) + '%"></i></div></section>';
+    /* 공부 순서: 처음이면 펼쳐 두고, 익숙해지면 접어 둔다 */
+    h += '<div class="sect"><details' + (seenN === 0 ? ' open' : '') + '><summary>' + (seenN === 0 ? '처음이라면: 이렇게 공부하세요' : '공부 순서 보기') + '</summary><ol class="steps small">' +
+      '<li><b>오늘 학습 시작</b>을 눌러요. 복습할 한자가 있으면 먼저, 이어서 새 한자가 나와요.</li>' +
+      '<li>새 한자는 <b>카드를 읽어요</b>. 한국음에서 일본 음독으로 이어지는 설명과 예시 단어를 보세요.</li>' +
+      '<li><b>퀴즈로 확인하기</b>를 눌러 문제를 풀어요. 틀려도 괜찮아요. 틀린 한자는 곧 다시 나와요.</li>' +
+      '<li>끝나면 오늘은 여기까지예요. <b>내일 다시</b> 오면 복습할 한자가 표시돼요. 매일 조금씩이 가장 좋아요.</li>' +
+      '<li>궁금하면 <b>한자표</b>에서 한자를 찾아보고, <b>헷갈림</b>에서 한국어와 뜻이 다른 단어를 확인해요. 하루 개수는 <b>설정</b>에서 바꿔요.</li></ol></details></div>';
+    if (nextNew(1).length && !live) {
+      h += '<div class="sect"><details><summary>더 공부하고 싶다면</summary><button class="btn wide" data-act="more" data-n="5">+ 새 한자 5개 더 불러오기</button><p class="small muted center">오늘 한도와 상관없이 아직 안 본 한자를 무작위로 불러와요.</p></details></div>';
     }
-    if (seenN === 0) h += '<div class="callout">처음이시군요. ‘오늘 학습 시작’을 누르면 새 한자 ' + S.cfg.perDay + '개를 카드로 보고 바로 퀴즈로 확인해요.</div>';
+    h += '<div class="sect"><details><summary>복습은 어떻게 정해지나요?</summary><ul class="small">' +
+      '<li>이미 배운 한자 중 오늘 다시 볼 차례가 된 한자가 나와요. 한 번에 최대 20개까지예요.</li>' +
+      '<li>맞히면 다음 복습이 점점 멀어져요: ' + INTERVALS.slice(1).join('일 → ') + '일 뒤.</li>' +
+      '<li>틀리면 두 단계 되돌아가서 더 자주 나오고, 그 학습 안에서 한 번 더 물어봐요.</li></ul></details></div>';
     var ex = [['学', '학', '', 'がく'], ['入', '입', 'ㅂ', 'にゅう'], ['日', '일', 'ㄹ', 'にち'], ['本', '본', 'ㄴ', 'ほん'], ['三', '삼', 'ㅁ', 'さん'], ['工', '공', 'ㅇ', 'こう']];
     h += '<div class="sect"><details><summary>한국음 받침으로 일본 음독 끝소리 짐작하기</summary>';
     h += '<div class="scroll-x"><table class="rule"><tr><th>한국음 받침</th><th>일본 음독 끝소리</th><th>예</th></tr>';
@@ -480,7 +492,7 @@
       if (!q) return true;
       return e.k.indexOf(q) >= 0 || (e.hun || '').indexOf(q) >= 0 || e.ko.join(' ').indexOf(q) >= 0 || e.on.join(' ').indexOf(q) >= 0 || e.kun.join(' ').indexOf(q) >= 0;
     });
-    var h = '<div class="top"><h1>한자</h1></div>';
+    var h = '<div class="top"><h1>한자표</h1><p class="lead muted">모든 한자를 찾아보는 곳이에요. 한자를 누르면 카드가 열려요. 공부 순서는 ‘오늘’ 탭에서 정해져요.</p></div>';
     h += '<div class="tools"><input id="q" type="search" placeholder="한자·훈음·한국음·읽기 검색" value="' + esc(V.q) + '" aria-label="검색">';
     h += '<select id="lv" aria-label="급 선택"><option value="0"' + (V.lv === 0 ? ' selected' : '') + '>전체</option><option value="5"' + (V.lv === 5 ? ' selected' : '') + '>N5</option><option value="4"' + (V.lv === 4 ? ' selected' : '') + '>N4</option><option value="3"' + (V.lv === 3 ? ' selected' : '') + '>N3</option></select></div>';
     h += '<div class="legend"><span><i></i>아직 안 봄</span><span><i class="s1"></i>학습 중</span><span><i class="s2"></i>익힘</span><span>' + list.length + '자</span></div>';

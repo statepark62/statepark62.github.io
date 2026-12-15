@@ -209,3 +209,17 @@ label { font-weight: 700; font-size: 16px; display: block; margin-bottom: 4px; }
 .sect.fbbox h2 { color: var(--accent); }
 .sect.fbbox input[type="text"] { width: 100%; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
 .sect.fbbox select { width: 100%; }
+
+/* 홈: 오늘 할 일 */
+.today { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.today h2 { margin: 0; font-size: 20px; color: var(--accent); }
+.todo { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.todo li { display: flex; gap: 12px; align-items: flex-start; }
+.todo .num { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 800; font-size: 16px; }
+.todo li.done .num { background: var(--surface2); color: var(--ink2); }
+.todo li.done b { color: var(--ink2); }
+.todo b { display: block; font-size: 18px; line-height: 1.35; }
+.todo small { display: block; color: var(--ink2); font-size: 14px; line-height: 1.45; }
+.pbar { height: 8px; border-radius: 999px; background: var(--surface2); overflow: hidden; }
+.pbar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.steps { margin: 4px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; line-height: 1.55; }
