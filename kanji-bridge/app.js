@@ -32,7 +32,7 @@
   /* ---------- 접속 기록·피드백: 개발자의 구글 시트(Apps Script)로 전송 ---------- */
   var LOGCFG = window.KJ_LOG || {};
   var UIDKEY = 'kj_uid', OUTKEY = 'kj_outbox', EMAILKEY = 'kj_email', LASTKEY = 'kj_lastvisit';
-  var APPVER = 'v23';
+  var APPVER = 'v27';
   function myUid() {
     try { var u = localStorage.getItem(UIDKEY); if (!u) { u = Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4); localStorage.setItem(UIDKEY, u); } return u; } catch (e) { return 'na'; }
   }
@@ -557,7 +557,7 @@
     h += '<div class="sect"><label>데이터 출처</label><p class="small">' + (SYNC.src === '시트' ? '구글 시트' : '앱에 들어 있는 데이터') + (SYNC.t ? ' · 마지막 갱신 ' + new Date(SYNC.t).toLocaleString('ko-KR') : '') + '</p>' +
       (SYNC.msg ? '<p class="small ' + (SYNC.state === 'err' ? 'bad' : 'muted') + '">' + esc(SYNC.msg) + '</p>' : '') +
       (CFG.kanjiCsv ? '<button class="btn" data-act="sync">지금 갱신</button>' : '<p class="small muted">구글 시트 주소가 아직 설정되지 않았어요.</p>') + '</div>';
-    h += '<div class="sect small muted"><p>데이터: 한자 ' + KJ.length + '자 · 빌드 ' + esc(DATA.meta.built || '') + '</p><p>획순 데이터: KanjiVG (kanjivg.tagaini.net), CC BY-SA 3.0</p>' + (LOGCFG.url ? '<p>기기 번호: ' + esc(myUid()) + '</p>' : '') + '<p>한자 설명은 AI 초안을 바탕으로 해요. ‘AI 초안’ 표시가 있거나 이상한 곳이 보이면 한자 카드의 ‘오류 신고’를 눌러 주세요.</p></div>';
+    h += '<div class="sect small muted"><p>출처: 획순 KanjiVG (CC BY-SA 3.0) · 한자 정보 KANJIDIC2, JMdict (EDRDG)</p><p>데이터: 한자 ' + KJ.length + '자 · 빌드 ' + esc(DATA.meta.built || '') + '</p>' + (LOGCFG.url ? '<p>기기 번호: ' + esc(myUid()) + '</p>' : '') + '<p>한자 설명은 AI 초안을 바탕으로 해요. ‘AI 초안’ 표시가 있거나 이상한 곳이 보이면 한자 카드의 ‘오류 신고’를 눌러 주세요.</p></div>';
     return h;
   }
 
@@ -577,10 +577,15 @@
     return h;
   }
 
+  /* 저작권 서명: 공통 모듈 sp-sign.js (점 모노그램 + 손글씨 서명 + ©). 점 색만 앱마다 다르다. */
+  function footer() {
+    return SPSign.html({ accent: '#2F6FED', hidden: V.view === 'study' && sessActive(), link: { text: '출처', attrs: 'data-act="tab" data-v="set"' } });
+  }
+
   function render() {
     var body = { home: viewHome, study: viewStudy, list: viewList, warn: viewWarn, set: viewSet }[V.view]();
     var ae = document.activeElement, keepId = ae && (ae.id === 'q' || ae.id === 'fbtext' || ae.id === 'fbcontact') ? ae.id : '';
-    app.innerHTML = body + tabs() + overlays();
+    app.innerHTML = body + footer() + tabs() + overlays();
     if (keepId) { var el = document.getElementById(keepId); if (el) { el.focus(); var l = el.value.length; try { el.setSelectionRange(l, l); } catch (e) {} } }
   }
   var toastTimer = null;
