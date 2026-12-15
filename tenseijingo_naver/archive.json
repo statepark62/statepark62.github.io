@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-16",
+    "no": 162,
+    "topic_ja": "<ruby>実家<rt>じっか</rt></ruby>の<ruby>防犯<rt>ぼうはん</rt></ruby>を<ruby>見直<rt>みなお</rt></ruby>す",
+    "topic_ko": "본가의 방범을 다시 살피기",
+    "url": "https://www.asahi.com/articles/DA3S16608510.html?iref=pc_rensai_long_61_article",
+    "memo": "주제어 후보: '고령 사회의 불안', '가족과 방범'. 고향 집과 고령자 가구가 범죄의 표적이 되는 현실을 다루면서, 귀성이라는 가족적 행위와 연결시켜 독자가 자신의 부모와 집을 떠올리게 하기 때문이다. 사회 문제를 가족 서사와 엮는 장(章)에 배치하기에 알맞다.",
+    "pattern": "〜のでは"
+  },
+  {
     "date": "2026-12-15",
     "no": 161,
     "topic_ja": "<ruby>星新一<rt>ほししんいち</rt></ruby>と<ruby>未来<rt>みらい</rt></ruby>の<ruby>神<rt>かみ</rt></ruby>",
