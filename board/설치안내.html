@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>수강생 게시판 설치 안내</title>
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#1c2333;--sub:#5a6578;--line:#e1e6f0;--pri:#2a5bd7;--warn:#b42318;--ok:#0b7a3b}
+:root{--sp-fg:var(--sub);--bg:#f4f6fb;--card:#fff;--ink:#1c2333;--sub:#5a6578;--line:#e1e6f0;--pri:#2a5bd7;--warn:#b42318;--ok:#0b7a3b}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:18.5px;line-height:1.8;text-align:center}
 .wrap{max-width:1180px;margin:0 auto;padding:36px 20px 80px}
@@ -233,5 +233,7 @@ td:first-child{font-weight:700;white-space:nowrap}
 
   <p class="small">수강생 게시판 설치 안내 · 자세한 구성과 속성 목록은 README.md를 참고하세요.</p>
 </div>
+<script src="sp-sign.js"></script>
+<script>SPSign.mount({ accent: '#2a5bd7' });</script>
 </body>
 </html>

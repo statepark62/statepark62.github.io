@@ -11,7 +11,7 @@
 <title>수강생 게시판</title>
 <style>
 html{overflow-y:scroll;scrollbar-gutter:stable}
-:root{--bg:#f4f6fb;--card:#fff;--ink:#1c2333;--sub:#5a6578;--line:#e1e6f0;--pri:#2a5bd7;--pri-d:#1d44a8;--warn:#b42318;--chip:#e8eefc;--all:#fdf0d5;--all-ink:#7a4b00}
+:root{--sp-fg:var(--sub);--bg:#f4f6fb;--card:#fff;--ink:#1c2333;--sub:#5a6578;--line:#e1e6f0;--pri:#2a5bd7;--pri-d:#1d44a8;--warn:#b42318;--chip:#e8eefc;--all:#fdf0d5;--all-ink:#7a4b00}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:18.5px;line-height:1.7}
 .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 70px}
@@ -118,6 +118,7 @@ button:disabled{background:#c9cfdc;color:#fff;cursor:not-allowed}
   <div id="count" class="count"></div>
 </div>
 
+<script src="sp-sign.js"></script>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbxsFf5DMwNEWFWORE0T-Zgn8Fzx_paQ1a0dZXYGCuwDeta3UFNK7myRB83m_9WUJNiHlA/exec';
 const $ = s => document.querySelector(s);
@@ -391,5 +392,6 @@ function setupPush(cfg) {
 load();
 addRefresh(document.querySelector('.actions'), () => load(true).then(() => { if (document.querySelector('#list .msg.err')) throw new Error('불러오지 못했습니다.'); }), true);
 </script>
+<script>SPSign.mount({ accent: '#2a5bd7' });</script>
 </body>
 </html>
