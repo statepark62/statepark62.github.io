@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-17 天声人語로 배우는 일본어 — 인질 사건과 적십자</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Noto+Serif+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* fs-v2 */
+  :root{
+    --paper:#F6F2E9;
+    --ink:#26221C;
+    --ink-soft:#6E6558;
+    --shu:#BE3A34;      /* 朱色 — 낙관 도장의 붉은색 */
+    --ai:#33547A;       /* 藍色 — 보조 색 */
+    --line:#DCD3C2;
+    --card:#FCFAF4;
+    --ja:'Shippori Mincho','Noto Serif KR',serif;
+    --ko:'Noto Serif KR',serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  /* 후리가나(ruby) 공통 스타일 — AI가 삽입한 <ruby><rt> 태그 전체에 적용 */
+  ruby{ruby-position:over}
+  rt{font-family:var(--ko);font-size:0.5em;font-weight:500;color:var(--ink-soft);
+     letter-spacing:0;user-select:none}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--ko);
+    line-height:1.75;
+    background-image:radial-gradient(rgba(38,34,28,0.035) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  a{color:var(--ai)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
+
+  .frame{
+    max-width:1180px;margin:0 auto;padding:48px 24px 64px;
+    display:grid;grid-template-columns:96px 1fr;gap:36px;
+  }
+
+  /* ── 세로쓰기 제호 ── */
+  .mast{
+    display:flex;flex-direction:column;align-items:center;gap:20px;
+    border-right:1px solid var(--line);padding-right:28px;
+  }
+  .seal{
+    width:64px;height:64px;border:2.5px solid var(--shu);color:var(--shu);
+    display:grid;place-items:center;
+    font-family:var(--ja);font-weight:800;font-size:20px;line-height:1.15;
+    writing-mode:vertical-rl;letter-spacing:2px;
+    border-radius:4px;
+  }
+  .mast-title{
+    writing-mode:vertical-rl;
+    font-family:var(--ja);font-weight:600;font-size:26px;letter-spacing:10px;
+    color:var(--ink);
+  }
+  .mast-sub{
+    writing-mode:vertical-rl;
+    font-family:var(--mono);font-size:11px;letter-spacing:4px;color:var(--ink-soft);
+  }
+
+  /* ── 본문 열 ── */
+  .meta{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:13px;color:var(--ink-soft);
+    border-bottom:2px solid var(--ink);padding-bottom:12px;
+  }
+  .meta .no{color:var(--shu);font-weight:600}
+  h1{
+    font-family:var(--ja);font-weight:800;font-size:clamp(28px,4.2vw,40px);
+    line-height:1.6;margin:34px 0 6px;letter-spacing:1px;
+  }
+  .topic-ko{font-size:19.5px;color:var(--ink-soft);margin-bottom:22px}
+
+  /* 핵심 구절 인용 */
+  .keyquote{
+    margin-bottom:40px;padding:22px 20px 14px;
+    border-left:3px solid var(--shu);background:var(--card);
+  }
+  .keyquote .ja{font-family:var(--ja);font-weight:600;font-size:22px;line-height:2}
+  .keyquote .ko{font-size:16px;color:var(--ink-soft);margin-top:2px}
+  .keyquote .src{font-size:14px;color:var(--ink-soft)}
+
+  section{margin-bottom:44px}
+  .sec-label{
+    display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .sec-label .tag{
+    font-family:var(--ja);font-weight:600;font-size:15px;color:var(--paper);
+    background:var(--ink);padding:3px 12px;letter-spacing:3px;
+  }
+  .sec-label .tag-ko{font-size:15px;color:var(--ink-soft)}
+
+  /* 요약 (일한 병기) */
+  .summary .s-item{
+    padding:10px 0 10px 18px;border-left:3px solid var(--line);
+  }
+  .summary .s-item+.s-item{margin-top:8px}
+  .summary .s-item:first-child{border-left-color:var(--shu)}
+  .summary .ja{font-family:var(--ja);font-size:20px;line-height:1.85}
+  .summary .ko{font-size:17px;color:var(--ink-soft);margin-top:2px}
+
+  /* 단어장 */
+  .vocab{display:flex;flex-direction:column}
+  .vocab-item{
+    display:grid;grid-template-columns:180px 1fr;gap:20px;
+    padding:20px 4px;border-bottom:1px dashed var(--line);align-items:start;
+  }
+  .vocab-item:last-child{border-bottom:none}
+  .vocab-word{font-family:var(--ja);font-weight:600;font-size:27px;line-height:1.25}
+  .vocab-word rt{font-size:12px;font-weight:500;color:var(--shu);letter-spacing:1px}
+  .vocab-body .mean{font-size:19px;font-weight:600}
+  .vocab-body .level{
+    display:inline-block;font-family:var(--mono);font-size:11px;
+    color:var(--ai);border:1px solid var(--ai);border-radius:3px;
+    padding:0 6px;margin-left:8px;vertical-align:2px;
+  }
+  .vocab-body .ex{margin-top:6px;font-size:17px;color:var(--ink-soft)}
+  .vocab-body .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 문법 */
+  .grammar{
+    background:var(--card);border:1px solid var(--line);padding:26px 28px;
+  }
+  .grammar .pattern{
+    font-family:var(--ja);font-weight:800;font-size:24px;color:var(--shu);
+    line-height:1.9;padding-top:6px;
+  }
+  .grammar .pattern-ko{font-size:17.5px;color:var(--ink-soft);margin-bottom:12px}
+  .grammar .explain{font-size:18px;margin-bottom:12px}
+  .grammar .ex{font-size:17px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:12px}
+  .grammar .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 해설·배경 산문 */
+  .prose p{font-size:18.5px;margin-bottom:14px}
+  .prose p:last-child{margin-bottom:0}
+  .oneline{
+    margin-top:18px;padding:14px 18px;background:var(--card);
+    border:1px solid var(--line);font-size:18px;
+  }
+  .oneline b{color:var(--shu);font-weight:700}
+
+  /* 글쓰기 포인트 */
+  .wp p{
+    font-size:18px;padding:8px 0 8px 34px;position:relative;
+  }
+  .wp p .n{
+    position:absolute;left:0;top:8px;
+    font-family:var(--ja);color:var(--shu);font-weight:800;font-size:17px;
+  }
+
+  /* 오늘의 한 문장 */
+  .today{
+    text-align:center;padding:34px 20px;
+    border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  }
+  .today .ja{
+    font-family:var(--ja);font-weight:600;font-size:clamp(19px,3vw,24px);
+    line-height:1.7;display:block;margin-bottom:10px;
+  }
+  .today .ko{font-size:17px;color:var(--ink-soft)}
+
+  /* 푸터 */
+  footer{
+    font-size:14.5px;color:var(--ink-soft);line-height:1.9;
+    border-top:1px solid var(--line);padding-top:18px;
+  }
+  footer .src{font-family:var(--mono);font-size:12.5px}
+  .nav{margin-top:10px;font-family:var(--mono);font-size:12.5px}
+  .nav a{margin-right:16px}
+
+  /* ── 모바일 ── */
+  @media (max-width:680px){
+    .frame{grid-template-columns:1fr;padding:28px 18px 48px;gap:22px}
+    .mast{
+      flex-direction:row;justify-content:flex-start;
+      border-right:none;border-bottom:1px solid var(--line);
+      padding:0 0 18px;
+    }
+    .mast-title,.mast-sub{writing-mode:horizontal-tb;letter-spacing:6px}
+    .mast-title{font-size:22px}
+    .seal{width:52px;height:52px;font-size:16px}
+    .vocab-item{grid-template-columns:1fr;gap:8px}
+  }
+</style>
+  <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="tj-apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="tj-icon-192.png">
+</head>
+<body>
+<div class="frame">
+
+  <aside class="masthead" aria-label="제호">
+    <div class="seal" aria-hidden="true">天声<br>人語</div>
+    <div class="masthead-title">天声人語</div>
+    <div class="masthead-sub">で学ぶ日本語</div>
+  </aside>
+
+  <main>
+    <div class="meta">
+      <span>2026-12-17</span>
+      <span>2026년 12월 17일 (목)</span>
+    </div>
+
+    <h1><ruby>人質<rt>ひとじち</rt></ruby><ruby>事件<rt>じけん</rt></ruby>と<ruby>赤十字<rt>せきじゅうじ</rt></ruby></h1>
+    <p class="topic-ko">인질 사건과 적십자</p>
+
+    <div class="keyquote">
+      <div class="ja">「<ruby>居合<rt>いあ</rt></ruby>わせていなければ」</div>
+      <div class="ko">그가 그 자리에 없었다면 <span class="src">— 오늘의 핵심 구절</span></div>
+    </div>
+
+    <section class="summary" aria-labelledby="lb-summary">
+      <div class="sec-label" id="lb-summary">
+        <span class="tag">要約</span><span class="tag-ko">오늘의 칼럼, 세 문장으로</span>
+      </div>
+      <div class="s-item"><p class="ja">このコラムは、１９９６年にペルーの<ruby>日本<rt>にほん</rt></ruby><ruby>大使<rt>たいし</rt></ruby><ruby>公邸<rt>こうてい</rt></ruby>で<ruby>起<rt>お</rt></ruby>きた<ruby>人質<rt>ひとじち</rt></ruby><ruby>事件<rt>じけん</rt></ruby>に、<ruby>赤十字<rt>せきじゅうじ</rt></ruby><ruby>国際<rt>こくさい</rt></ruby><ruby>委員会<rt>いいんかい</rt></ruby>の<ruby>代表<rt>だいひょう</rt></ruby>が<ruby>居合<rt>いあ</rt></ruby>わせていたことから<ruby>語<rt>かた</rt></ruby>り<ruby>始<rt>はじ</rt></ruby>める。</p><p class="ko">칼럼은 1996년 페루 주재 일본 대사 공관 인질 사건에서 적십자 국제위원회 대표가 현장에 있었던 사실을 출발점으로 삼는다.</p></div>
+      <div class="s-item"><p class="ja"><ruby>数百人<rt>すうひゃくにん</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まったパーティーが<ruby>武装<rt>ぶそう</rt></ruby><ruby>ゲリラ<rt>げりら</rt></ruby>に<ruby>襲撃<rt>しゅうげき</rt></ruby>される<ruby>緊迫<rt>きんぱく</rt></ruby>した<ruby>状況<rt>じょうきょう</rt></ruby>のなかで、<ruby>彼<rt>かれ</rt></ruby>は<ruby>自分<rt>じぶん</rt></ruby>が<ruby>赤十字<rt>せきじゅうじ</rt></ruby>の<ruby>関係者<rt>かんけいしゃ</rt></ruby>だと<ruby>名乗<rt>なの</rt></ruby>り、<ruby>特別<rt>とくべつ</rt></ruby>な<ruby>役割<rt>やくわり</rt></ruby>を<ruby>担<rt>にな</rt></ruby>うことになる。</p><p class="ko">수백 명이 모인 파티가 무장 게릴라의 습격을 받는 긴박한 상황 속에서, 그는 자신이 적십자 관계자임을 알리며 특수한 역할을 맡게 된다.</p></div>
+      <div class="s-item"><p class="ja"><ruby>筆者<rt>ひっしゃ</rt></ruby>はこの<ruby>出来事<rt>できごと</rt></ruby>をとおして、<ruby>紛争<rt>ふんそう</rt></ruby>の<ruby>現場<rt>げんば</rt></ruby>で<ruby>中立<rt>ちゅうりつ</rt></ruby>と<ruby>人道主義<rt>じんどうしゅぎ</rt></ruby>を<ruby>掲<rt>かか</rt></ruby>げる<ruby>存在<rt>そんざい</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>を<ruby>考<rt>かんが</rt></ruby>え、<ruby>一人<rt>ひとり</rt></ruby>の<ruby>存在<rt>そんざい</rt></ruby>が<ruby>歴史<rt>れきし</rt></ruby>の<ruby>流<rt>なが</rt></ruby>れを<ruby>変<rt>か</rt></ruby>えうることを<ruby>示唆<rt>しさ</rt></ruby>している。</p><p class="ko">필자는 이 사건을 통해 분쟁 현장에서 중립성과 인도주의를 내세우는 존재가 어떤 의미를 갖는지 되묻고, 개인 한 사람의 존재가 역사의 전개를 바꿀 수 있음을 시사한다.</p></div>
+    </section>
+
+    <section aria-labelledby="lb-vocab">
+      <div class="sec-label" id="lb-vocab">
+        <span class="tag">語彙</span><span class="tag-ko">중요 표현 5</span>
+      </div>
+      <div class="vocab">
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>居合わせる<rt>いあわせる</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">우연히 그 자리에 있다, 마주치다</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>駅<rt>えき</rt></ruby>で<ruby>高校<rt>こうこう</rt></ruby><ruby>時代<rt>じだい</rt></ruby>の<ruby>友人<rt>ゆうじん</rt></ruby>と<ruby>居合<rt>いあ</rt></ruby>わせておどろいた。</span><br>역에서 고등학교 시절 친구와 우연히 마주쳐서 놀랐다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>悲惨<rt>ひさん</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">비참함, 참혹함</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>戦争<rt>せんそう</rt></ruby>の<ruby>悲惨<rt>ひさん</rt></ruby>な<ruby>現実<rt>げんじつ</rt></ruby>を<ruby>伝<rt>つた</rt></ruby>える<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>見<rt>み</rt></ruby>た。</span><br>전쟁의 비참한 현실을 전하는 사진을 보았다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>襲撃<rt>しゅうげき</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">습격</span><span class="level">N1</span>
+            <p class="ex"><span class="ja"><ruby>大使<rt>たいし</rt></ruby><ruby>館<rt>かん</rt></ruby>が<ruby>武装<rt>ぶそう</rt></ruby><ruby>集団<rt>しゅうだん</rt></ruby>に<ruby>襲撃<rt>しゅうげき</rt></ruby>されたニュースが<ruby>流<rt>なが</rt></ruby>れた。</span><br>대사관이 무장 집단에게 습격당했다는 뉴스가 흘러나왔다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>現地代表<rt>げんちだいひょう</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">현지 대표</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>現地代表<rt>げんちだいひょう</rt></ruby>として、<ruby>彼<rt>かれ</rt></ruby>は<ruby>交渉<rt>こうしょう</rt></ruby>の<ruby>最前線<rt>さいぜんせん</rt></ruby>に<ruby>立<rt>た</rt></ruby>った。</span><br>현지 대표로서 그는 협상의 최전선에 섰다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>銃撃戦<rt>じゅうげきせん</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">총격전</span><span class="level">N1</span>
+            <p class="ex"><span class="ja"><ruby>夜<rt>よる</rt></ruby>の<ruby>街<rt>まち</rt></ruby>で<ruby>警察<rt>けいさつ</rt></ruby>と<ruby>犯人<rt>はんにん</rt></ruby>の<ruby>銃撃戦<rt>じゅうげきせん</rt></ruby>が<ruby>起<rt>お</rt></ruby>きた。</span><br>밤 거리에서 경찰과 범인의 총격전이 벌어졌다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-grammar">
+      <div class="sec-label" id="lb-grammar">
+        <span class="tag">文型</span><span class="tag-ko">오늘의 문형</span>
+      </div>
+      <div class="grammar">
+        <div class="pattern">〜ていなければ</div>
+        <div class="pattern-ko">~하지 않았더라면, ~이 아니었더라면</div>
+        <p class="explain">가정형 〜ていない에 조건 표현 〜ければ가 결합된 형태로, 과거 혹은 현재의 사실이 달랐다면 결과도 달랐을 것이라는 가정·후회를 나타낸다. 말하는 이는 실제로는 일어나지 않은 가상 상황을 떠올리며, &#x27;만약 ~하지 않았더라면 …했을 것이다&#x27;라는 뉘앙스로 사용한다.</p>
+        <p class="ex"><span class="ja"><ruby>彼<rt>かれ</rt></ruby>がそこに<ruby>居合<rt>いあ</rt></ruby>わせていなければ、<ruby>助<rt>たす</rt></ruby>かった<ruby>人<rt>ひと</rt></ruby>はもっと<ruby>少<rt>すく</rt></ruby>なかっただろう。</span><br>그가 그 자리에 없었더라면, 살아난 사람은 더 적었을 것이다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-comment">
+      <div class="sec-label" id="lb-comment">
+        <span class="tag">解説</span><span class="tag-ko">한국어 해설</span>
+      </div>
+      <div class="prose">
+        <p>이 칼럼은 독자가 비교적 잘 기억하지 못할 수 있는 해외 인질 사건을, 한 사람의 존재에 초점을 맞추어 다시 불러낸다. 서두에서 ‘그가 없었다면 더 비극적이었을 것’이라는 가정문으로 시작해 긴장감을 조성하고, 곧바로 시간·장소·인물 정보를 차분히 제시하며 현장을 눈앞에 펼치듯 재구성한다. 특히 파티, 700명, 총격전, 적십자 대표라는 요소를 차례로 배치해, 독자가 상황의 심각성과 동시에 우연의 특수성을 함께 느끼도록 유도한다. 천성인어 특유의 짧고 리듬감 있는 문장과 정보의 압축이, 뉴스 기사였던 사건을 하나의 인간 드라마로 전환시키는 효과를 낳는다.</p>
+        <p>또한 이 글은 특정 인물을 영웅적으로 미화하기보다, 적십자라는 조직의 성격과 &#x27;중립&#x27;이 갖는 힘을 독자가 스스로 떠올리게 만드는 방향으로 전개되는 것으로 보인다. 한국 독자의 시각에서는 일본 외교와 테러, 그리고 국제 인도주의 단체가 한 사건 안에서 만나는 장면이 낯설면서도 흥미롭게 다가온다. 특히 &#x27;그 자리에 우연히 있었던 사람&#x27;이 역사의 방향을 바꿀 수 있다는 암시는, 재난과 분쟁을 겪는 동아시아 전체에 보편적인 질문을 던진다. 단순한 사건 회고를 넘어, 위험 속에서 인간과 조직이 어떤 선택을 해야 하는지 조용히 성찰하게 만드는 글이다.</p>
+      </div>
+      <div class="oneline"><b>한 문장으로 —</b> 이번 천성인어는 페루 일본대사 공관 인질 사건을 통해 한 사람과 적십자가 비극의 규모를 바꾸는 힘을 지닌다는 점을 성찰하는 글이다.</div>
+    </section>
+
+    <section aria-labelledby="lb-bg">
+      <div class="sec-label" id="lb-bg">
+        <span class="tag">背景</span><span class="tag-ko">시대·문화적 배경</span>
+      </div>
+      <div class="prose">
+        <p>1996년 페루 일본대사 공관 인질 사건은 좌익 게릴라 조직 MRTA가 일본 대사관저 파티를 습격해 수개월간 인질을 붙잡았던 사건으로, 당시 국제 뉴스로 크게 보도되었다. 일본 입장에서는 자국 외교 시설과 자국민이 공격을 받은 중대 사건으로 기억된다.</p>
+        <p>적십자 국제위원회(ICRC)는 전쟁과 분쟁 상황에서 부상자와 민간인을 보호하는 중립적 인도주의 단체로, 교전 당사자 사이의 연락·협상 통로 역할을 맡는 경우가 많다. 이 때문에 인질 사건이나 내전 현장에서는 적십자 관계자가 현장에서 중요한 조정자 역할을 하는 일이 종종 있다.</p>
+        <p>1990년대는 냉전 종식 이후에도 남미, 발칸, 아프리카 등에서 내전과 테러가 이어지던 시기로, 외교 시설에 대한 공격 역시 국제 사회의 큰 우려 대상이었다. 일본 언론은 이런 사건을 다루며 자국의 해외 진출 확대와 그에 따른 위험, 그리고 국제 공조의 필요성을 자주 논의했다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-wp">
+      <div class="sec-label" id="lb-wp">
+        <span class="tag">作法</span><span class="tag-ko">글쓰기 포인트</span>
+      </div>
+      <div class="wp">
+        <p><span class="n">一</span>독자에게 낯선 사건도 시간·장소·인물·숫자를 간결하게 제시하면 생생한 현장으로 끌어올 수 있다는 점을 보여준다.</p>
+        <p><span class="n">二</span>가정 표현으로 문을 열어 ‘만약 ~하지 않았다면’이라는 생각을 먼저 던짐으로써, 실제 전개보다 그 가능성의 무게를 느끼게 한다.</p>
+        <p><span class="n">三</span>개인 한 사람의 우연한 존재를 중심에 두어, 거대한 국제 사건을 독자가 감정 이입할 수 있는 인간 이야기로 축소·재구성하는 방식이 인상적이다.</p>
+      </div>
+    </section>
+
+    <section class="today" aria-labelledby="lb-today">
+      <span class="ja" id="lb-today"><ruby>一人<rt>ひとり</rt></ruby>の<ruby>決断<rt>けつだん</rt></ruby>が、<ruby>多<rt>おお</rt></ruby>くの<ruby>命<rt>いのち</rt></ruby>を<ruby>救<rt>すく</rt></ruby>うこともある。</span>
+      <span class="ko">한 사람의 결단이 많은 생명을 구할 때도 있다.</span>
+    </section>
+
+    <footer>
+      <p class="src">원문: 아사히신문 天声人語 (2026-12-17) — <a href="https://www.asahi.com/articles/DA3S16609201.html?iref=pc_rensai_long_61_article" target="_blank" rel="noopener">기사 보기</a></p>
+      <p>본 페이지의 요약·해설·예문은 학습 목적으로 새로 작성한 것이며, 원문 저작권은 아사히신문사에 있습니다.</p>
+      <p class="nav"><a href="index.html">← 전체 목록</a><a href="https://cafe.naver.com/statepark62" target="_blank" rel="noopener">네이버 카페</a></p>
+    </footer>
+  </main>
+
+</div>
+<script>
+(function(){
+  try {
+    var GAS_URL = "https://script.google.com/macros/s/AKfycbzcXdFIOuEEMrvp34WC31ba2kWz9plgNJKqr4nVINKhva4xPjHkL2rmIxV6JLLWijXI/exec";
+    var uid = localStorage.getItem("tj_uid") || "", isNew = false;
+    if (!uid) {
+      uid = (self.crypto && crypto.randomUUID) ? crypto.randomUUID()
+            : Date.now() + "-" + Math.random().toString(36).slice(2);
+      localStorage.setItem("tj_uid", uid); isNew = true;
+    }
+    var m = location.pathname.match(/(\d{4}-\d{2}-\d{2})\.html/);
+    var page = m ? m[1] : "상세";
+    var key = "tj_logged_" + page;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+    var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "모바일" : "PC";
+    var qs = "action=log&uid=" + encodeURIComponent(uid) + "&page=" + encodeURIComponent(page) + "&dev=" + encodeURIComponent(dev) +
+             "&ref=" + encodeURIComponent((document.referrer||"").slice(0,120));
+    fetch(GAS_URL + "?" + qs, {mode:"no-cors"}).catch(function(){});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

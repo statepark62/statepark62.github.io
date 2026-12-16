@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-17",
+    "no": 163,
+    "topic_ja": "<ruby>人質<rt>ひとじち</rt></ruby><ruby>事件<rt>じけん</rt></ruby>と<ruby>赤十字<rt>せきじゅうじ</rt></ruby>",
+    "topic_ko": "인질 사건과 적십자",
+    "url": "https://www.asahi.com/articles/DA3S16609201.html?iref=pc_rensai_long_61_article",
+    "memo": "주제어 후보: '분쟁과 인도주의', '우연과 책임'. 페루 인질 사건이라는 국제 분쟁 속에서 적십자 대표라는 개인이 어떤 역할을 했는지를 다루므로, 전쟁·테러 상황에서의 인도주의 실천과 한 사람의 존재가 지닌 책임감을 생각하게 하는 글이다.",
+    "pattern": "〜ていなければ"
+  },
+  {
     "date": "2026-12-16",
     "no": 162,
     "topic_ja": "<ruby>実家<rt>じっか</rt></ruby>の<ruby>防犯<rt>ぼうはん</rt></ruby>を<ruby>見直<rt>みなお</rt></ruby>す",
