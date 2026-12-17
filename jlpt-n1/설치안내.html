@@ -1,0 +1,23 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>N1 매일 한 세트 설치 안내</title>
+<style>body{max-width:1180px;margin:0 auto;padding:16px;font:18.5px/1.8 system-ui,sans-serif;text-align:center;word-break:keep-all}h1{font-size:clamp(28px,5vw,50px)}details{border:1px solid #ccc;border-radius:12px;padding:14px;margin:12px 0}summary{font-size:21px;font-weight:700;cursor:pointer}ol{list-style-position:inside;padding:0}</style>
+<h1>N1 매일 한 세트 설치 안내</h1>
+<details open><summary>1단계. GitHub Pages에 올리기</summary><ol>
+<li>statepark62.github.io 저장소에 <b>jlpt-n1</b> 폴더를 만듭니다.</li>
+<li>index.html, app.js, seed.js, sw.js, manifest.json, icon-192.png, icon-512.png를 그 폴더에 올립니다.</li>
+<li>https://statepark62.github.io/jlpt-n1/ 에 접속하면 샘플 문제가 나옵니다.</li></ol></details>
+<details><summary>2단계. 구글 시트와 Apps Script</summary><ol>
+<li>새 구글 시트를 만들고 [확장 프로그램] → [Apps Script]를 엽니다.</li>
+<li>Code.gs의 내용을 모두 붙여 넣고 저장합니다.</li>
+<li>[프로젝트 설정] → [스크립트 속성]에 ANTHROPIC_API_KEY를 추가합니다. 키는 본인이 직접 입력하고, 웹 파일에는 넣지 마세요.</li>
+<li>편집기에서 setup 함수를 실행하고 권한을 승인합니다. 첫 문제 생성에는 몇 분이 걸릴 수 있습니다.</li></ol></details>
+<details><summary>3단계. 웹 앱 배포와 연결</summary><ol>
+<li>[배포] → [새 배포] → 유형 [웹 앱]을 선택합니다.</li>
+<li>실행 사용자는 '나', 액세스 권한은 '모든 사용자'로 지정합니다.</li>
+<li>주소를 아는 사람은 문제를 읽고 오류 신고를 남길 수 있으므로, 주소를 공개하지 마세요.</li>
+<li>…/exec 주소를 복사해 앱의 [설정]에 붙여 넣고 저장합니다.</li></ol></details>
+<details><summary>4단계. 휴대폰에 설치</summary><p>Chrome 메뉴의 '홈 화면에 추가', iPhone은 Safari 공유 메뉴의 '홈 화면에 추가'를 누릅니다.</p></details>
+<details><summary>문제가 생길 때</summary><ol>
+<li>새 문제가 안 나오면 Apps Script의 [실행] 기록에서 오류를 확인합니다.</li>
+<li>스크립트가 시간 제한(6분)을 넘으면 makeDailySet을 다시 실행합니다.</li>
+<li>Code.gs를 고친 뒤에는 [배포 관리]에서 새 버전으로 다시 배포합니다.</li></ol></details>
+</html>
