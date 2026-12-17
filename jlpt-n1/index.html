@@ -11,32 +11,50 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f3ee;color:#222;font:18.5px/1.7 system-ui,"Noto Sans KR","Noto Sans JP",sans-serif;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
-main{max-width:1180px;margin:0 auto;padding:16px}
-h1{font-size:clamp(30px,6vw,50px);margin:14px 0 0;color:#1f3a5f}
-h2{font-size:28px;margin:8px 0}
-.sub{font-size:19.5px;color:#555;margin:4px 0 14px}
-nav,.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
-button{font:inherit;border:1px solid #1f3a5f;background:#fff;color:#1f3a5f;border-radius:10px;padding:8px 18px;cursor:pointer}
-button.on{background:#1f3a5f;color:#fff}
-.card{background:#fff;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 1px 5px #0001}
-details>summary{cursor:pointer;font-size:21px;font-weight:700;color:#1f3a5f}
-.q{font-size:20px}
-.opts{display:grid;gap:8px;max-width:760px;margin:12px auto}
-.opts button.ok{background:#1d7a46;border-color:#1d7a46;color:#fff}
-.opts button.ng{background:#b3362b;border-color:#b3362b;color:#fff}
-.opts button:disabled{cursor:default}
-.ex{background:#eef2f8;border-radius:10px;padding:12px;margin-top:10px}
-.ja{line-height:2}
-.small{font-size:16px;color:#666}
-input{font:inherit;width:100%;max-width:700px;padding:8px;text-align:center;border:1px solid #bbb;border-radius:8px}
-footer{font-size:15px;color:#777;padding:14px}
+body{margin:0;background:#dedbd3;color:#111;font:18.5px/1.55 system-ui,"Noto Sans KR","Noto Sans JP",sans-serif;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1180px;margin:0 auto;padding:8px}
+header{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:center}
+h1{font-size:clamp(24px,4vw,34px);margin:4px 0}
+.sub{font-size:16px;color:#444}
+nav,.row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+button{font:inherit;border:1px solid #333;background:#fff;color:#111;border-radius:6px;padding:4px 14px;cursor:pointer}
+button.on{background:#222;color:#fff}
+.paper{background:#fff;border:1px solid #999;padding:14px 18px;text-align:left;word-break:normal;line-break:strict}
+.paper *{word-break:normal}
+.paper .res,.paper .res *{word-break:keep-all}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;border-bottom:3px double #222;padding-bottom:4px;margin-bottom:8px;font-weight:700}
+.cols{column-gap:34px;column-rule:1px solid #bbb}
+@media(min-width:900px){.cols{columns:2}}
+h2{font-size:18px;margin:8px 0 6px;padding:2px 8px;background:#eee;border-left:5px solid #222;break-after:avoid}
+.q{break-inside:avoid;margin:0 0 12px;font-family:"Noto Serif JP","Yu Mincho","Noto Serif KR",serif}
+.stem{display:flex;gap:8px}
+.no{flex:none;min-width:1.8em;height:1.5em;border:1.5px solid #222;text-align:center;font:700 16px/1.4 system-ui,sans-serif}
+.passage{border:1px solid #555;padding:8px 12px;margin:0 0 6px;line-height:1.8}
+.opts{display:grid;gap:0 6px;margin:2px 0 0 1.6em;grid-template-columns:1fr}
+.opts.c2{grid-template-columns:1fr 1fr}
+.opts.c4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:520px){.opts.c4{grid-template-columns:1fr 1fr}.paper{padding:10px}}
+.opts button{border:0;border-radius:4px;background:none;text-align:left;padding:3px 4px;display:flex;gap:5px}
+.opts button:disabled{color:#111;cursor:default}
+.opts button i{font-style:normal}
+.opts button.sel{background:#222;color:#fff}
+.opts button.ok{background:#cdeeda;color:#111;font-weight:700}
+.opts button.ng{background:#f6cfcb;color:#111;text-decoration:line-through}
+.res{margin-left:2em;font:16px/1.6 system-ui,sans-serif}
+.res summary{cursor:pointer;color:#1f3a5f}
+.res button,.play{font-size:15px;padding:1px 10px}
+.score{font-size:21px;font-weight:700;margin:8px 0}
+.card{background:#fff;border:1px solid #999;padding:14px;margin:8px 0}
+summary{cursor:pointer}
+.small{font-size:16px;color:#444;margin:4px}
+input{font:inherit;width:100%;max-width:700px;padding:8px;text-align:center}
+footer{font-size:14px;color:#555;padding:10px}
+@media print{body{background:#fff;font-size:11pt}nav,footer,header,.submit,.res,.play,.small{display:none}main{max-width:none;padding:0}.paper{border:0;padding:0}.cols{columns:2}.opts button.sel{background:none;color:#111}}
 </style>
 </head>
 <body>
 <main>
-<h1>N1 매일 한 세트</h1>
-<div class="sub" id="dday"></div>
+<header><h1>N1 매일 한 세트</h1><span class="sub" id="dday"></span></header>
 <nav>
   <button data-tab="today" class="on">오늘의 문제</button>
   <button data-tab="review">복습 <span id="due"></span></button>

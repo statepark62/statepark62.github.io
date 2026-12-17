@@ -7,7 +7,7 @@ const day = (n=0) => { const d=new Date(); d.setDate(d.getDate()+n); return d.to
 // 시트에서 온 글은 <u> 밑줄만 허용
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))
   .replace(/&lt;(\/?)u&gt;/g,"<$1u>");
-let wrong = load("wrong",{}), log = load("log",{}), answered = load("answered",{}), today = null, tab = "today", note = "";
+let wrong = load("wrong",{}), log = load("log",{}), marks = load("marks",{}), today = null, tab = "today", note = "";
 
 const valid = s => s && Array.isArray(s.items) && s.items.length && s.items.every(i =>
   i.id && i.q && Array.isArray(i.opts) && i.opts.length===4 && Number.isInteger(i.a) && i.a>=0 && i.a<4);
@@ -44,36 +44,85 @@ function record(item, ok, isReview){
   save("log",log); save("wrong",wrong); badge();
 }
 
-function card(item, n, isReview){
-  const el = document.createElement("div"); el.className="card";
-  el.innerHTML = `<div class="small">${n}. ${esc(item.type)}</div>
-    ${item.passage?`<p class="ja" lang="ja">${esc(item.passage)}</p>`:""}
-    ${item.audio?`<div class="row"><button class="play">▶ 듣기</button></div>`:""}
-    <p class="q">${esc(item.q)}</p><div class="opts" lang="ja"></div><div class="res"></div>`;
-  const box = el.querySelector(".opts");
-  // 정답 위치가 굳지 않도록 보기를 섞음
-  const order = [0,1,2,3].sort(()=>Math.random()-.5);
-  const show = picked => {
-    [...box.children].forEach((b,j)=>{ b.disabled=true;
-      if(order[j]===item.a) b.classList.add("ok"); else if(order[j]===picked) b.classList.add("ng"); });
-    el.querySelector(".res").innerHTML = `<p><b>${picked===item.a?"정답입니다.":"오답입니다."}</b></p>
-      <details class="ex"><summary>해설 보기</summary><p>${esc(item.ex)}</p>
-      ${item.audio?`<p class="ja" lang="ja">${esc(item.audio)}</p>`:""}
-      <button class="rep">문제 오류 신고</button></details>`;
-    el.querySelector(".rep").onclick = e => report(item, e.target);
-  };
-  order.forEach(i=>{
-    const b=document.createElement("button"); b.innerHTML=esc(item.opts[i]);
-    b.onclick=()=>{ record(item, i===item.a, isReview);
-      if(!isReview){ answered[today.date+"|"+item.id]=i; save("answered",answered); }
-      show(i); };
-    box.append(b);
+const SECTIONS = {어휘:"文字・語彙", 문법:"文法", 독해:"読解", 청해:"聴解"};
+const NUM = ["①","②","③","④"];
+
+// 같은 문제는 언제 열어도 같은 보기 순서
+function shuffled(seed){
+  let h=2166136261; for(const c of seed) h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
+  const o=[0,1,2,3];
+  for(let i=3;i>0;i--){ h=(Math.imul(h,1664525)+1013904223)>>>0; const j=(h>>>16)%(i+1); [o[i],o[j]]=[o[j],o[i]]; }
+  return o;
+}
+
+function paper(items, title, date, isReview){
+  const el=document.createElement("div"); el.className="paper";
+  el.innerHTML=`<div class="head"><span>JLPT N1 ${esc(title)}</span><span>${esc(date)} · ${items.length}問</span></div>
+    <div class="cols"></div><div class="row submit"></div>`;
+  const cols=el.querySelector(".cols"), foot=el.querySelector(".submit");
+  // 복습은 날마다 새로 풂. 오늘 문제의 표시는 저장해 둠
+  const store = isReview ? {} : marks;
+  const key = i => `${date}|${i.id}|${i.q}`;
+  const rows=[]; let n=0;
+  Object.keys(SECTIONS).forEach((t,k)=>{
+    const list=items.filter(i=>i.type===t); if(!list.length) return;
+    cols.insertAdjacentHTML("beforeend",`<h2>問題${k+1}　${SECTIONS[t]}</h2>`);
+    list.forEach(item=>{
+      const q=document.createElement("div"); q.className="q"; const no=++n;
+      const len=Math.max(...item.opts.map(o=>String(o).length));
+      q.innerHTML=`${item.passage?`<div class="passage" lang="ja">${esc(item.passage)}</div>`:""}
+        <div class="stem"><span class="no">${no}</span><span>${esc(item.q)}
+        ${item.audio?`<button class="play">▶ 듣기</button>`:""}</span></div>
+        <div class="opts ${len<=5?"c4":len<=12?"c2":""}" lang="ja"></div><div class="res"></div>`;
+      const box=q.querySelector(".opts");
+      const order=shuffled(key(item));
+      order.forEach((i,j)=>{
+        const b=document.createElement("button"); b.innerHTML=`<i>${NUM[j]}</i><span>${esc(item.opts[i])}</span>`;
+        b.onclick=()=>{ store[key(item)]={pick:i}; if(!isReview) save("marks",marks); paint(); };
+        box.append(b);
+      });
+      const paint=()=>{
+        const m=store[key(item)];
+        [...box.children].forEach((b,j)=>{
+          const i=order[j]; b.disabled=!!m?.done;
+          b.classList.toggle("sel",!m?.done && m?.pick===i);
+          b.classList.toggle("ok",!!m?.done && i===item.a);
+          b.classList.toggle("ng",!!m?.done && i!==item.a && m.pick===i);
+          b.setAttribute("aria-pressed", m?.pick===i);
+        });
+        const res=q.querySelector(".res");
+        if(m?.done && !res.innerHTML){
+          res.innerHTML=`<details><summary>${m.pick===item.a?"⭕ 정답":"❌ 오답"} · 해설</summary><p>${esc(item.ex)}</p>
+            ${item.audio?`<p lang="ja">${esc(item.audio)}</p>`:""}<button class="rep">문제 오류 신고</button></details>`;
+          res.querySelector(".rep").onclick=e=>report(item,e.target);
+        }
+      };
+      const p=q.querySelector(".play");
+      if(p) p.onclick=()=>{ if(!window.speechSynthesis) return alert("이 브라우저는 음성합성을 지원하지 않습니다.");
+        speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(item.audio); u.lang="ja-JP";
+        const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith("ja")); if(v) u.voice=v; speechSynthesis.speak(u); };
+      rows.push({item,paint}); cols.append(q); paint();
+    });
   });
-  if(!isReview && answered[today.date+"|"+item.id]!==undefined) show(answered[today.date+"|"+item.id]);
-  const p = el.querySelector(".play");
-  if(p) p.onclick=()=>{ if(!window.speechSynthesis) return alert("이 브라우저는 음성합성을 지원하지 않습니다.");
-    speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(item.audio); u.lang="ja-JP"; u.rate=1;
-    const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith("ja")); if(v) u.voice=v; speechSynthesis.speak(u); };
+  const status=()=>{
+    const ms=rows.map(r=>[r.item,store[key(r.item)]]);
+    if(ms.every(([,m])=>m?.done)){
+      const ok=ms.filter(([i,m])=>m.pick===i.a).length;
+      foot.innerHTML=`<div class="score">得点 ${ok} / ${rows.length}</div>`;
+    } else {
+      foot.innerHTML=`<button class="on">채점하기</button>`;
+      foot.firstChild.onclick=()=>{
+        const todo=rows.filter(r=>!store[key(r.item)]?.done);
+        const blank=todo.filter(r=>store[key(r.item)]?.pick===undefined).length;
+        if(blank && !confirm(`풀지 않은 문제가 ${blank}개 있습니다. 오답으로 처리하고 채점할까요?`)) return;
+        todo.forEach(r=>{ const m=store[key(r.item)] ||= {pick:-1}; m.done=true;
+          record(r.item, m.pick===r.item.a, isReview); r.paint(); });
+        if(!isReview) save("marks",marks);
+        status();
+      };
+    }
+  };
+  status();
   return el;
 }
 
@@ -93,17 +142,11 @@ function render(){
   const v=$("#view"); v.innerHTML=""; badge();
   if(tab==="today"){
     if(note) v.innerHTML=`<p class="small">${esc(note)}</p>`;
-    let n=0;
-    ["어휘","문법","독해","청해"].forEach((t,k)=>{
-      const list=today.items.filter(i=>i.type===t); if(!list.length) return;
-      const d=document.createElement("details"); d.className="card"; d.open=k===0;
-      d.innerHTML=`<summary>${t} ${list.length}문항</summary>`;
-      list.forEach(i=>d.append(card(i,++n,false))); v.append(d);
-    });
+    v.append(paper(today.items,"오늘의 문제",today.date==="sample"?"샘플":today.date,false));
   } else if(tab==="review"){
     const list=dueList();
     if(!list.length) v.innerHTML=`<div class="card">오늘 복습할 문제가 없습니다.<br><span class="small">틀린 문제는 다음 날부터 1·3·7일 간격으로 나옵니다.</span></div>`;
-    list.forEach((w,i)=>v.append(card(w.item,i+1,true)));
+    else v.append(paper(list.map(w=>w.item),"복습",day(),true));
   } else if(tab==="stats"){
     const days=Object.keys(log).sort().reverse();
     v.innerHTML = days.length ? days.map((d,i)=>`<details class="card" ${i?"":"open"}><summary>${d} : ${log[d].ok}/${log[d].n}</summary>

@@ -1,4 +1,4 @@
-const C="n1-v2", F=["./","index.html","app.js","seed.js","manifest.json","icons/icon.svg","icons/favicon-32.png","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png"];
+const C="n1-v3", F=["./","index.html","app.js","seed.js","manifest.json","icons/icon.svg","icons/favicon-32.png","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F))));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("n1-")&&x!==C).map(x=>caches.delete(x))))));
 self.addEventListener("fetch",e=>{
