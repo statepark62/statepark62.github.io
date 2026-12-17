@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-18",
+    "no": 164,
+    "topic_ja": "<ruby>自衛隊<rt>じえいたい</rt></ruby>と<ruby>訓練<rt>くんれん</rt></ruby>の<ruby>闇<rt>やみ</rt></ruby>",
+    "topic_ko": "자위대와 훈련에 드리운 어둠",
+    "url": "https://www.asahi.com/articles/DA3S16609963.html?iref=pc_rensai_long_61_article",
+    "memo": "주제어 후보: ‘군대와 폭력’, ‘조직 책임’, ‘유족의 목소리’. 한 젊은 자위관의 죽음을 통해 군사 조직에서의 가혹 행위와 책임 소재를 다루고, 유족의 말로 시작해 피해자의 존엄을 중심에 두기 때문에 이 같은 장 분류가 어울린다.",
+    "pattern": "〜なぜ〜のか"
+  },
+  {
     "date": "2026-12-17",
     "no": 163,
     "topic_ja": "<ruby>人質<rt>ひとじち</rt></ruby><ruby>事件<rt>じけん</rt></ruby>と<ruby>赤十字<rt>せきじゅうじ</rt></ruby>",

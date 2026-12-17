@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-18 天声人語로 배우는 일본어 — 자위대와 훈련에 드리운 어둠</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Noto+Serif+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* fs-v2 */
+  :root{
+    --paper:#F6F2E9;
+    --ink:#26221C;
+    --ink-soft:#6E6558;
+    --shu:#BE3A34;      /* 朱色 — 낙관 도장의 붉은색 */
+    --ai:#33547A;       /* 藍色 — 보조 색 */
+    --line:#DCD3C2;
+    --card:#FCFAF4;
+    --ja:'Shippori Mincho','Noto Serif KR',serif;
+    --ko:'Noto Serif KR',serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  /* 후리가나(ruby) 공통 스타일 — AI가 삽입한 <ruby><rt> 태그 전체에 적용 */
+  ruby{ruby-position:over}
+  rt{font-family:var(--ko);font-size:0.5em;font-weight:500;color:var(--ink-soft);
+     letter-spacing:0;user-select:none}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--ko);
+    line-height:1.75;
+    background-image:radial-gradient(rgba(38,34,28,0.035) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  a{color:var(--ai)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
+
+  .frame{
+    max-width:1180px;margin:0 auto;padding:48px 24px 64px;
+    display:grid;grid-template-columns:96px 1fr;gap:36px;
+  }
+
+  /* ── 세로쓰기 제호 ── */
+  .mast{
+    display:flex;flex-direction:column;align-items:center;gap:20px;
+    border-right:1px solid var(--line);padding-right:28px;
+  }
+  .seal{
+    width:64px;height:64px;border:2.5px solid var(--shu);color:var(--shu);
+    display:grid;place-items:center;
+    font-family:var(--ja);font-weight:800;font-size:20px;line-height:1.15;
+    writing-mode:vertical-rl;letter-spacing:2px;
+    border-radius:4px;
+  }
+  .mast-title{
+    writing-mode:vertical-rl;
+    font-family:var(--ja);font-weight:600;font-size:26px;letter-spacing:10px;
+    color:var(--ink);
+  }
+  .mast-sub{
+    writing-mode:vertical-rl;
+    font-family:var(--mono);font-size:11px;letter-spacing:4px;color:var(--ink-soft);
+  }
+
+  /* ── 본문 열 ── */
+  .meta{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:13px;color:var(--ink-soft);
+    border-bottom:2px solid var(--ink);padding-bottom:12px;
+  }
+  .meta .no{color:var(--shu);font-weight:600}
+  h1{
+    font-family:var(--ja);font-weight:800;font-size:clamp(28px,4.2vw,40px);
+    line-height:1.6;margin:34px 0 6px;letter-spacing:1px;
+  }
+  .topic-ko{font-size:19.5px;color:var(--ink-soft);margin-bottom:22px}
+
+  /* 핵심 구절 인용 */
+  .keyquote{
+    margin-bottom:40px;padding:22px 20px 14px;
+    border-left:3px solid var(--shu);background:var(--card);
+  }
+  .keyquote .ja{font-family:var(--ja);font-weight:600;font-size:22px;line-height:2}
+  .keyquote .ko{font-size:16px;color:var(--ink-soft);margin-top:2px}
+  .keyquote .src{font-size:14px;color:var(--ink-soft)}
+
+  section{margin-bottom:44px}
+  .sec-label{
+    display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .sec-label .tag{
+    font-family:var(--ja);font-weight:600;font-size:15px;color:var(--paper);
+    background:var(--ink);padding:3px 12px;letter-spacing:3px;
+  }
+  .sec-label .tag-ko{font-size:15px;color:var(--ink-soft)}
+
+  /* 요약 (일한 병기) */
+  .summary .s-item{
+    padding:10px 0 10px 18px;border-left:3px solid var(--line);
+  }
+  .summary .s-item+.s-item{margin-top:8px}
+  .summary .s-item:first-child{border-left-color:var(--shu)}
+  .summary .ja{font-family:var(--ja);font-size:20px;line-height:1.85}
+  .summary .ko{font-size:17px;color:var(--ink-soft);margin-top:2px}
+
+  /* 단어장 */
+  .vocab{display:flex;flex-direction:column}
+  .vocab-item{
+    display:grid;grid-template-columns:180px 1fr;gap:20px;
+    padding:20px 4px;border-bottom:1px dashed var(--line);align-items:start;
+  }
+  .vocab-item:last-child{border-bottom:none}
+  .vocab-word{font-family:var(--ja);font-weight:600;font-size:27px;line-height:1.25}
+  .vocab-word rt{font-size:12px;font-weight:500;color:var(--shu);letter-spacing:1px}
+  .vocab-body .mean{font-size:19px;font-weight:600}
+  .vocab-body .level{
+    display:inline-block;font-family:var(--mono);font-size:11px;
+    color:var(--ai);border:1px solid var(--ai);border-radius:3px;
+    padding:0 6px;margin-left:8px;vertical-align:2px;
+  }
+  .vocab-body .ex{margin-top:6px;font-size:17px;color:var(--ink-soft)}
+  .vocab-body .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 문법 */
+  .grammar{
+    background:var(--card);border:1px solid var(--line);padding:26px 28px;
+  }
+  .grammar .pattern{
+    font-family:var(--ja);font-weight:800;font-size:24px;color:var(--shu);
+    line-height:1.9;padding-top:6px;
+  }
+  .grammar .pattern-ko{font-size:17.5px;color:var(--ink-soft);margin-bottom:12px}
+  .grammar .explain{font-size:18px;margin-bottom:12px}
+  .grammar .ex{font-size:17px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:12px}
+  .grammar .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 해설·배경 산문 */
+  .prose p{font-size:18.5px;margin-bottom:14px}
+  .prose p:last-child{margin-bottom:0}
+  .oneline{
+    margin-top:18px;padding:14px 18px;background:var(--card);
+    border:1px solid var(--line);font-size:18px;
+  }
+  .oneline b{color:var(--shu);font-weight:700}
+
+  /* 글쓰기 포인트 */
+  .wp p{
+    font-size:18px;padding:8px 0 8px 34px;position:relative;
+  }
+  .wp p .n{
+    position:absolute;left:0;top:8px;
+    font-family:var(--ja);color:var(--shu);font-weight:800;font-size:17px;
+  }
+
+  /* 오늘의 한 문장 */
+  .today{
+    text-align:center;padding:34px 20px;
+    border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  }
+  .today .ja{
+    font-family:var(--ja);font-weight:600;font-size:clamp(19px,3vw,24px);
+    line-height:1.7;display:block;margin-bottom:10px;
+  }
+  .today .ko{font-size:17px;color:var(--ink-soft)}
+
+  /* 푸터 */
+  footer{
+    font-size:14.5px;color:var(--ink-soft);line-height:1.9;
+    border-top:1px solid var(--line);padding-top:18px;
+  }
+  footer .src{font-family:var(--mono);font-size:12.5px}
+  .nav{margin-top:10px;font-family:var(--mono);font-size:12.5px}
+  .nav a{margin-right:16px}
+
+  /* ── 모바일 ── */
+  @media (max-width:680px){
+    .frame{grid-template-columns:1fr;padding:28px 18px 48px;gap:22px}
+    .mast{
+      flex-direction:row;justify-content:flex-start;
+      border-right:none;border-bottom:1px solid var(--line);
+      padding:0 0 18px;
+    }
+    .mast-title,.mast-sub{writing-mode:horizontal-tb;letter-spacing:6px}
+    .mast-title{font-size:22px}
+    .seal{width:52px;height:52px;font-size:16px}
+    .vocab-item{grid-template-columns:1fr;gap:8px}
+  }
+</style>
+  <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="tj-apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="tj-icon-192.png">
+</head>
+<body>
+<div class="frame">
+
+  <aside class="masthead" aria-label="제호">
+    <div class="seal" aria-hidden="true">天声<br>人語</div>
+    <div class="masthead-title">天声人語</div>
+    <div class="masthead-sub">で学ぶ日本語</div>
+  </aside>
+
+  <main>
+    <div class="meta">
+      <span>2026-12-18</span>
+      <span>2026년 12월 18일 (금)</span>
+    </div>
+
+    <h1><ruby>自衛隊<rt>じえいたい</rt></ruby>と<ruby>訓練<rt>くんれん</rt></ruby>の<ruby>闇<rt>やみ</rt></ruby></h1>
+    <p class="topic-ko">자위대와 훈련에 드리운 어둠</p>
+
+    <div class="keyquote">
+      <div class="ja">「<ruby>胸<rt>むね</rt></ruby>をえぐられる」</div>
+      <div class="ko">가슴이 도려내이는 듯하다 <span class="src">— 오늘의 핵심 구절</span></div>
+    </div>
+
+    <section class="summary" aria-labelledby="lb-summary">
+      <div class="sec-label" id="lb-summary">
+        <span class="tag">要約</span><span class="tag-ko">오늘의 칼럼, 세 문장으로</span>
+      </div>
+      <div class="s-item"><p class="ja"><ruby>若<rt>わか</rt></ruby>い<ruby>自衛官<rt>じえいかん</rt></ruby>が<ruby>訓練中<rt>くんれんちゅう</rt></ruby>の<ruby>暴力<rt>ぼうりょく</rt></ruby>で<ruby>命<rt>いのち</rt></ruby>を<ruby>落<rt>お</rt></ruby>とした<ruby>事件<rt>じけん</rt></ruby>をめぐり、<ruby>遺族<rt>いぞく</rt></ruby>のことばがこのコラムの<ruby>出発点<rt>しゅっぱつてん</rt></ruby>となっている。</p><p class="ko">젊은 자위대 장교가 훈련 중 폭력으로 숨진 사건을 둘러싸고, 유족의 증언이 칼럼의 출발점이 된다.</p></div>
+      <div class="s-item"><p class="ja"><ruby>鞭<rt>むち</rt></ruby>やスタンガンまで<ruby>使<rt>つか</rt></ruby>われた<ruby>行為<rt>こうい</rt></ruby>がなぜ「<ruby>格闘技<rt>かくとうぎ</rt></ruby><ruby>訓練<rt>くんれん</rt></ruby>」と<ruby>呼<rt>よ</rt></ruby>ばれたのか、コラムはその<ruby>名目<rt>めいもく</rt></ruby>と<ruby>実態<rt>じったい</rt></ruby>のずれを<ruby>問<rt>と</rt></ruby>いかける。</p><p class="ko">채찍과 전기 충격기까지 동원된 가혹 행위가 왜 ‘격투기 훈련’으로 불렸는지, 칼럼은 그 명목과 실태의 괴리를 묻는다.</p></div>
+      <div class="s-item"><p class="ja"><ruby>筆者<rt>ひっしゃ</rt></ruby>はこの<ruby>事件<rt>じけん</rt></ruby>を<ruby>通<rt>とお</rt></ruby>して、<ruby>組織<rt>そしき</rt></ruby>の<ruby>名<rt>な</rt></ruby>のもとに<ruby>正当化<rt>せいとうか</rt></ruby>される<ruby>暴力<rt>ぼうりょく</rt></ruby>と<ruby>責任<rt>せきにん</rt></ruby>について<ruby>読者<rt>どくしゃ</rt></ruby>に<ruby>考<rt>かんが</rt></ruby>えるよう<ruby>静<rt>しず</rt></ruby>かに<ruby>促<rt>うなが</rt></ruby>している。</p><p class="ko">필자는 이 사건을 통해 조직이란 이름 아래 정당화되는 폭력과 책임 문제를 독자에게 생각해 보라고 조용히 요구한다.</p></div>
+    </section>
+
+    <section aria-labelledby="lb-vocab">
+      <div class="sec-label" id="lb-vocab">
+        <span class="tag">語彙</span><span class="tag-ko">중요 표현 5</span>
+      </div>
+      <div class="vocab">
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>遺族<rt>いぞく</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">유족, 남은 가족</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>遺族<rt>いぞく</rt></ruby>は<ruby>真実<rt>しんじつ</rt></ruby>を<ruby>知<rt>し</rt></ruby>りたいと<ruby>訴<rt>うった</rt></ruby>えている。</span><br>유족은 진실을 알고 싶다고 호소하고 있다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>暴行<rt>ぼうこう</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">폭행</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>彼<rt>かれ</rt></ruby>は<ruby>暴行<rt>ぼうこう</rt></ruby><ruby>事件<rt>じけん</rt></ruby>の<ruby>容疑<rt>ようぎ</rt></ruby>で<ruby>逮捕<rt>たいほ</rt></ruby>された。</span><br>그는 폭행 사건의 용의로 체포되었다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>企画<rt>きかく</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">기획, 계획하여 함</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>新<rt>あたら</rt></ruby>しいイベントを<ruby>企画<rt>きかく</rt></ruby>する<ruby>担当者<rt>たんとうしゃ</rt></ruby>を<ruby>探<rt>さが</rt></ruby>している。</span><br>새 이벤트를 기획할 담당자를 찾고 있다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>現役<rt>げんえき</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">현역, 지금 활동 중인 상태</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>今<rt>いま</rt></ruby>も<ruby>現役<rt>げんえき</rt></ruby>の<ruby>看護師<rt>かんごし</rt></ruby>として<ruby>病院<rt>びょういん</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>いている。</span><br>그녀는 지금도 현역 간호사로 병원에서 일하고 있다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>企画者<rt>きかくしゃ</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">기획자</span><span class="level">N3</span>
+            <p class="ex"><span class="ja"><ruby>企画者<rt>きかくしゃ</rt></ruby>の<ruby>意図<rt>いと</rt></ruby>を<ruby>理解<rt>りかい</rt></ruby>して<ruby>資料<rt>しりょう</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る。</span><br>기획자의 의도를 이해하고 자료를 만든다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-grammar">
+      <div class="sec-label" id="lb-grammar">
+        <span class="tag">文型</span><span class="tag-ko">오늘의 문형</span>
+      </div>
+      <div class="grammar">
+        <div class="pattern">〜なぜ〜のか</div>
+        <div class="pattern-ko">왜 …한 것인가, 무엇 때문에 …한 것인가</div>
+        <p class="explain">의문사 なぜ와 설명을 요구하는 のか가 결합해, 강한 의문이나 납득하기 어려운 마음을 드러낼 때 쓰는 표현이다. 단순히 정보를 묻는다기보다 이유를 따지고 싶을 때, 혹은 스스로 되묻는 독백에서도 자주 쓰인다.</p>
+        <p class="ex"><span class="ja"><ruby>彼<rt>かれ</rt></ruby>は<ruby>一言<rt>ひとこと</rt></ruby>も<ruby>謝<rt>あやま</rt></ruby>らない、いったいなぜそうなのか。</span><br>그는 한마디도 사과하지 않는다, 도대체 왜 그런 것인가.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-comment">
+      <div class="sec-label" id="lb-comment">
+        <span class="tag">解説</span><span class="tag-ko">한국어 해설</span>
+      </div>
+      <div class="prose">
+        <p>이 칼럼은 유족의 인용문으로 바로 문을 열어, 독자로 하여금 사건의 추상이 아니라 상처 입은 한 가족의 얼굴을 먼저 떠올리게 만든다. 이어서 연령, 계급, 체포된 인원 등 최소한의 사실 정보만 차분히 제시해 감정을 자극하면서도 과열되지 않게 톤을 조절한다. 채찍과 스턴건이라는 단어를 병치해 폭력의 실상을 상상하게 하고, 그것이 ‘격투기 훈련’이라는 명목 아래 이루어졌다는 대조를 통해 비판의 방향을 암시한다. 이처럼 직접적인 규탄보다는 구체적 디테일과 어휘 선택으로 독자가 스스로 분노와 의문을 느끼게 하는 점이 천성인어 특유의 작법이다.</p>
+        <p>또한 칼럼은 일본 사회에서 자위대라는 조직이 갖는 미묘한 위치를 정면으로 설명하기보다, 한 젊은 장교의 죽음을 통해 간접적으로 드러낸다. 한국 독자의 눈에는 ‘훈련’과 ‘폭행’이 뒤섞인 장면이 군대 문화 전반에 대한 질문으로 자연스럽게 이어질 것이다. 일본 역시 징병제가 아님에도 불구하고, 폐쇄적인 조직 안에서 책임이 흐려지고 폭력이 은폐되는 구조가 존재한다는 점에서 한국과의 공통점이 느껴진다. 이 칼럼은 특정 사건의 비극을 넘어, 조직을 이유로 개인의 존엄이 짓밟힐 때 사회가 어디까지 개입해야 하는지를 조용히 묻는 글이다.</p>
+      </div>
+      <div class="oneline"><b>한 문장으로 —</b> 이번 천성인어는 자위대 훈련 중 사망 사건을 통해 조직이 정당화한 폭력과 그 책임을 되묻는 글이다.</div>
+    </section>
+
+    <section aria-labelledby="lb-bg">
+      <div class="sec-label" id="lb-bg">
+        <span class="tag">背景</span><span class="tag-ko">시대·문화적 배경</span>
+      </div>
+      <div class="prose">
+        <p>자위대는 전쟁을 포기한 일본 헌법 아래에서 ‘군대가 아니다’라는 애매한 위치에 놓여 있어, 대외적으로는 방위 조직이면서도 내부 문화는 군대와 비슷한 면이 많다고 지적되어 왔다.</p>
+        <p>일본에서도 학교 운동부나 동아리, 기업 연수 등에서 ‘훈련’과 ‘지도’를 명분으로 한 체벌과 가혹 행위가 사회 문제로 반복해서 보도되어 왔다.</p>
+        <p>천성인어는 사회적 사건을 다룰 때도 거친 슬로건 대신 개인의 목소리나 짧은 인용문에서 출발해, 독자 스스로 구조적 문제를 떠올리게 만드는 서술 방식을 자주 사용한다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-wp">
+      <div class="sec-label" id="lb-wp">
+        <span class="tag">作法</span><span class="tag-ko">글쓰기 포인트</span>
+      </div>
+      <div class="wp">
+        <p><span class="n">一</span>강렬한 인용문으로 글을 시작해 독자의 감정을 바로 붙잡은 뒤, 최소한의 사실 정보를 배치해 균형을 잡는 구성이 돋보인다.</p>
+        <p><span class="n">二</span>사건의 평가를 직접적으로 내리기보다 세부 상황과 단어 선택을 통해 독자가 스스로 문제의식을 느끼도록 유도하는 간접적 비판이 효과적이다.</p>
+        <p><span class="n">三</span>개별 사건을 넘어서 조직 문화와 사회 구조의 문제로 자연스럽게 시선을 확장시키는 마무리 방향 설정을 배울 만하다.</p>
+      </div>
+    </section>
+
+    <section class="today" aria-labelledby="lb-today">
+      <span class="ja" id="lb-today"><ruby>訓練<rt>くんれん</rt></ruby>の<ruby>名<rt>な</rt></ruby>のもとで<ruby>人<rt>ひと</rt></ruby>の<ruby>尊厳<rt>そんげん</rt></ruby>を<ruby>傷<rt>きず</rt></ruby>つけてはならない。</span>
+      <span class="ko">훈련이라는 이름 아래 사람의 존엄을 훼손해서는 안 된다.</span>
+    </section>
+
+    <footer>
+      <p class="src">원문: 아사히신문 天声人語 (2026-12-18) — <a href="https://www.asahi.com/articles/DA3S16609963.html?iref=pc_rensai_long_61_article" target="_blank" rel="noopener">기사 보기</a></p>
+      <p>본 페이지의 요약·해설·예문은 학습 목적으로 새로 작성한 것이며, 원문 저작권은 아사히신문사에 있습니다.</p>
+      <p class="nav"><a href="index.html">← 전체 목록</a><a href="https://cafe.naver.com/statepark62" target="_blank" rel="noopener">네이버 카페</a></p>
+    </footer>
+  </main>
+
+</div>
+<script>
+(function(){
+  try {
+    var GAS_URL = "https://script.google.com/macros/s/AKfycbzcXdFIOuEEMrvp34WC31ba2kWz9plgNJKqr4nVINKhva4xPjHkL2rmIxV6JLLWijXI/exec";
+    var uid = localStorage.getItem("tj_uid") || "", isNew = false;
+    if (!uid) {
+      uid = (self.crypto && crypto.randomUUID) ? crypto.randomUUID()
+            : Date.now() + "-" + Math.random().toString(36).slice(2);
+      localStorage.setItem("tj_uid", uid); isNew = true;
+    }
+    var m = location.pathname.match(/(\d{4}-\d{2}-\d{2})\.html/);
+    var page = m ? m[1] : "상세";
+    var key = "tj_logged_" + page;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+    var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "모바일" : "PC";
+    var qs = "action=log&uid=" + encodeURIComponent(uid) + "&page=" + encodeURIComponent(page) + "&dev=" + encodeURIComponent(dev) +
+             "&ref=" + encodeURIComponent((document.referrer||"").slice(0,120));
+    fetch(GAS_URL + "?" + qs, {mode:"no-cors"}).catch(function(){});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

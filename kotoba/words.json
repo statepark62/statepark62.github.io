@@ -16291,5 +16291,55 @@
   "example": "夜の街で警察と犯人の銃撃戦が起きた。",
   "exampleReading": "よるのまちでけいさつとはんにんのじゅうげきせんがおきた。",
   "exampleMeaning": "밤 거리에서 경찰과 범인의 총격전이 벌어졌다."
+ },
+ {
+  "id": "tj780",
+  "word": "遺族",
+  "reading": "いぞく",
+  "meaning": "유족, 남은 가족",
+  "level": "N2",
+  "example": "遺族は真実を知りたいと訴えている。",
+  "exampleReading": "いぞくはしんじつをしりたいとうったえている。",
+  "exampleMeaning": "유족은 진실을 알고 싶다고 호소하고 있다."
+ },
+ {
+  "id": "tj781",
+  "word": "暴行",
+  "reading": "ぼうこう",
+  "meaning": "폭행",
+  "level": "N2",
+  "example": "彼は暴行事件の容疑で逮捕された。",
+  "exampleReading": "かれはぼうこうじけんのようぎでたいほされた。",
+  "exampleMeaning": "그는 폭행 사건의 용의로 체포되었다."
+ },
+ {
+  "id": "tj782",
+  "word": "企画",
+  "reading": "きかく",
+  "meaning": "기획, 계획하여 함",
+  "level": "N2",
+  "example": "新しいイベントを企画する担当者を探している。",
+  "exampleReading": "あたらしいいべんとをきかくするたんとうしゃをさがしている。",
+  "exampleMeaning": "새 이벤트를 기획할 담당자를 찾고 있다."
+ },
+ {
+  "id": "tj783",
+  "word": "現役",
+  "reading": "げんえき",
+  "meaning": "현역, 지금 활동 중인 상태",
+  "level": "N2",
+  "example": "彼女は今も現役の看護師として病院で働いている。",
+  "exampleReading": "かのじょはいまもげんえきのかんごしとしてびょういんではたらいている。",
+  "exampleMeaning": "그녀는 지금도 현역 간호사로 병원에서 일하고 있다."
+ },
+ {
+  "id": "tj784",
+  "word": "企画者",
+  "reading": "きかくしゃ",
+  "meaning": "기획자",
+  "level": "N3",
+  "example": "企画者の意図を理解して資料を作る。",
+  "exampleReading": "きかくしゃのいとをりかいしてしりょうをつくる。",
+  "exampleMeaning": "기획자의 의도를 이해하고 자료를 만든다."
  }
 ]
