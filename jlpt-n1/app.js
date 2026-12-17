@@ -1,3 +1,4 @@
+const DEFAULT_URL = "https://script.google.com/macros/s/AKfycbw6VgzlzLOKbKPACVmPXOx5mBHmkdErWz6RGsCdJSye7tNsH7-Hh5zPP9uE970zZMSD/exec"; // 따옴표 안에 …/exec 주소를 넣으면 기기마다 입력하지 않아도 됨
 const EXAM = "2027-07-04"; // 예상일. 공식 공고 후 확인
 const $ = s => document.querySelector(s);
 const load = (k,d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
@@ -12,11 +13,13 @@ const valid = s => s && Array.isArray(s.items) && s.items.length && s.items.ever
   i.id && i.q && Array.isArray(i.opts) && i.opts.length===4 && Number.isInteger(i.a) && i.a>=0 && i.a<4);
 
 async function loadToday(){
-  const url = load("url","");
+  const url = (load("url","") || DEFAULT_URL);
   today = SEED; note = "샘플 문제입니다. '설정'에서 시트를 연결하면 매일 새 문제가 나옵니다.";
-  if(url){
+  const key = load("key","");
+  if(url && !key) note = "샘플 문제입니다. '설정'에서 비밀번호를 저장하면 새 문제를 불러옵니다.";
+  if(url && key){
     try{
-      const s = await (await fetch(url+"?date="+day())).json();
+      const s = await (await fetch(url,{method:"POST",body:JSON.stringify({action:"get",key,date:day()})})).json();
       if(!valid(s)) throw new Error(s.error || "문제 형식 오류");
       today = s; note = s.date===day() ? "" : `오늘 문제가 아직 없어 ${s.date} 세트를 보여 드립니다.`;
       save("cache",s);
@@ -75,10 +78,10 @@ function card(item, n, isReview){
 }
 
 async function report(item, btn){
-  const url=load("url",""); if(!url) return alert("시트를 연결한 뒤 신고할 수 있습니다.");
+  const url=(load("url","") || DEFAULT_URL); if(!url) return alert("시트를 연결한 뒤 신고할 수 있습니다.");
   btn.disabled=true;
   try{
-    const r = await (await fetch(url,{method:"POST",body:JSON.stringify({id:item.id,q:item.q})})).json();
+    const r = await (await fetch(url,{method:"POST",body:JSON.stringify({action:"report",key:load("key",""),id:item.id,q:item.q})})).json();
     if(!r.ok) throw 0; btn.textContent="신고했습니다";
   }catch{ btn.disabled=false; btn.textContent="전송 실패, 다시 누르기"; }
 }
@@ -108,11 +111,12 @@ function render(){
       : `<div class="card">아직 기록이 없습니다.</div>`;
   } else {
     v.innerHTML=`<div class="card"><h2>시트 연결</h2><p>Apps Script 웹 앱 주소(…/exec)</p>
-      <input id="url" value="${esc(load("url",""))}"><div class="row"><button id="ok">저장</button></div>
+      <input id="url" value="${esc((load("url","") || DEFAULT_URL))}"><p>비밀번호 (스크립트 속성 APP_PASSWORD와 같은 값)</p>
+      <input id="key" type="password" autocomplete="current-password" value="${esc(load("key",""))}"><div class="row"><button id="ok">저장</button></div>
       <p class="small">기록과 오답은 이 기기의 브라우저에만 저장됩니다.</p></div>`;
     $("#ok").onclick=()=>{ const u=$("#url").value.trim();
       if(u && !u.startsWith("https://script.google.com/")) return alert("https://script.google.com/ 으로 시작해야 합니다.");
-      save("url",u); if(!u) save("cache",null); go("today"); loadToday(); };
+      save("url",u===DEFAULT_URL?"":u); save("key",$("#key").value.trim()); go("today"); loadToday(); };
   }
 }
 function go(t){ tab=t; document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t)); render(); }
