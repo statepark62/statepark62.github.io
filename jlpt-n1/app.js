@@ -1,0 +1,123 @@
+const EXAM = "2027-07-04"; // 예상일. 공식 공고 후 확인
+const $ = s => document.querySelector(s);
+const load = (k,d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const save = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const day = (n=0) => { const d=new Date(); d.setDate(d.getDate()+n); return d.toLocaleDateString("sv-SE"); };
+// 시트에서 온 글은 <u> 밑줄만 허용
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))
+  .replace(/&lt;(\/?)u&gt;/g,"<$1u>");
+let wrong = load("wrong",{}), log = load("log",{}), answered = load("answered",{}), today = null, tab = "today", note = "";
+
+const valid = s => s && Array.isArray(s.items) && s.items.length && s.items.every(i =>
+  i.id && i.q && Array.isArray(i.opts) && i.opts.length===4 && Number.isInteger(i.a) && i.a>=0 && i.a<4);
+
+async function loadToday(){
+  const url = load("url","");
+  today = SEED; note = "샘플 문제입니다. '설정'에서 시트를 연결하면 매일 새 문제가 나옵니다.";
+  if(url){
+    try{
+      const s = await (await fetch(url+"?date="+day())).json();
+      if(!valid(s)) throw new Error(s.error || "문제 형식 오류");
+      today = s; note = s.date===day() ? "" : `오늘 문제가 아직 없어 ${s.date} 세트를 보여 드립니다.`;
+      save("cache",s);
+    }catch(e){
+      const c = load("cache",null); if(valid(c)) today = c;
+      note = "불러오기 실패: " + e.message + (c ? " (저장해 둔 문제를 표시합니다)" : " (샘플을 표시합니다)");
+    }
+  }
+  render();
+}
+
+function record(item, ok, isReview){
+  const t = log[day()] ||= {n:0,ok:0,type:{}};
+  t.n++; if(ok) t.ok++;
+  const k = t.type[item.type] ||= [0,0]; k[1]++; if(ok) k[0]++;
+  const w = wrong[item.id], gap=[1,3,7];
+  if(!ok) wrong[item.id] = {item,step:0,due:day(1)};
+  else if(w && isReview){
+    w.step++;
+    if(w.step>=gap.length) delete wrong[item.id]; else w.due = day(gap[w.step]);
+  }
+  save("log",log); save("wrong",wrong); badge();
+}
+
+function card(item, n, isReview){
+  const el = document.createElement("div"); el.className="card";
+  el.innerHTML = `<div class="small">${n}. ${esc(item.type)}</div>
+    ${item.passage?`<p class="ja" lang="ja">${esc(item.passage)}</p>`:""}
+    ${item.audio?`<div class="row"><button class="play">▶ 듣기</button></div>`:""}
+    <p class="q">${esc(item.q)}</p><div class="opts" lang="ja"></div><div class="res"></div>`;
+  const box = el.querySelector(".opts");
+  // 정답 위치가 굳지 않도록 보기를 섞음
+  const order = [0,1,2,3].sort(()=>Math.random()-.5);
+  const show = picked => {
+    [...box.children].forEach((b,j)=>{ b.disabled=true;
+      if(order[j]===item.a) b.classList.add("ok"); else if(order[j]===picked) b.classList.add("ng"); });
+    el.querySelector(".res").innerHTML = `<p><b>${picked===item.a?"정답입니다.":"오답입니다."}</b></p>
+      <details class="ex"><summary>해설 보기</summary><p>${esc(item.ex)}</p>
+      ${item.audio?`<p class="ja" lang="ja">${esc(item.audio)}</p>`:""}
+      <button class="rep">문제 오류 신고</button></details>`;
+    el.querySelector(".rep").onclick = e => report(item, e.target);
+  };
+  order.forEach(i=>{
+    const b=document.createElement("button"); b.innerHTML=esc(item.opts[i]);
+    b.onclick=()=>{ record(item, i===item.a, isReview);
+      if(!isReview){ answered[today.date+"|"+item.id]=i; save("answered",answered); }
+      show(i); };
+    box.append(b);
+  });
+  if(!isReview && answered[today.date+"|"+item.id]!==undefined) show(answered[today.date+"|"+item.id]);
+  const p = el.querySelector(".play");
+  if(p) p.onclick=()=>{ if(!window.speechSynthesis) return alert("이 브라우저는 음성합성을 지원하지 않습니다.");
+    speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(item.audio); u.lang="ja-JP"; u.rate=1;
+    const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith("ja")); if(v) u.voice=v; speechSynthesis.speak(u); };
+  return el;
+}
+
+async function report(item, btn){
+  const url=load("url",""); if(!url) return alert("시트를 연결한 뒤 신고할 수 있습니다.");
+  btn.disabled=true;
+  try{
+    const r = await (await fetch(url,{method:"POST",body:JSON.stringify({id:item.id,q:item.q})})).json();
+    if(!r.ok) throw 0; btn.textContent="신고했습니다";
+  }catch{ btn.disabled=false; btn.textContent="전송 실패, 다시 누르기"; }
+}
+
+const dueList = () => Object.values(wrong).filter(w=>w.due<=day());
+const badge = () => $("#due").textContent = dueList().length ? `(${dueList().length})` : "";
+
+function render(){
+  const v=$("#view"); v.innerHTML=""; badge();
+  if(tab==="today"){
+    if(note) v.innerHTML=`<p class="small">${esc(note)}</p>`;
+    let n=0;
+    ["어휘","문법","독해","청해"].forEach((t,k)=>{
+      const list=today.items.filter(i=>i.type===t); if(!list.length) return;
+      const d=document.createElement("details"); d.className="card"; d.open=k===0;
+      d.innerHTML=`<summary>${t} ${list.length}문항</summary>`;
+      list.forEach(i=>d.append(card(i,++n,false))); v.append(d);
+    });
+  } else if(tab==="review"){
+    const list=dueList();
+    if(!list.length) v.innerHTML=`<div class="card">오늘 복습할 문제가 없습니다.<br><span class="small">틀린 문제는 다음 날부터 1·3·7일 간격으로 나옵니다.</span></div>`;
+    list.forEach((w,i)=>v.append(card(w.item,i+1,true)));
+  } else if(tab==="stats"){
+    const days=Object.keys(log).sort().reverse();
+    v.innerHTML = days.length ? days.map((d,i)=>`<details class="card" ${i?"":"open"}><summary>${d} : ${log[d].ok}/${log[d].n}</summary>
+      ${Object.entries(log[d].type).map(([t,[o,n]])=>`<div>${esc(t)} ${o}/${n}</div>`).join("")}</details>`).join("")
+      : `<div class="card">아직 기록이 없습니다.</div>`;
+  } else {
+    v.innerHTML=`<div class="card"><h2>시트 연결</h2><p>Apps Script 웹 앱 주소(…/exec)</p>
+      <input id="url" value="${esc(load("url",""))}"><div class="row"><button id="ok">저장</button></div>
+      <p class="small">기록과 오답은 이 기기의 브라우저에만 저장됩니다.</p></div>`;
+    $("#ok").onclick=()=>{ const u=$("#url").value.trim();
+      if(u && !u.startsWith("https://script.google.com/")) return alert("https://script.google.com/ 으로 시작해야 합니다.");
+      save("url",u); if(!u) save("cache",null); go("today"); loadToday(); };
+  }
+}
+function go(t){ tab=t; document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t)); render(); }
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
+const left=Math.round((new Date(EXAM)-new Date(day()))/864e5);
+$("#dday").textContent = left>=0 ? `2027년 7월 시험(예상 7/4)까지 D-${left}` : "";
+loadToday();
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
