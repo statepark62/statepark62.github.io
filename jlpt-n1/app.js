@@ -7,7 +7,7 @@ const day = (n=0) => { const d=new Date(); d.setDate(d.getDate()+n); return d.to
 // 시트에서 온 글은 <u> 밑줄만 허용
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))
   .replace(/&lt;(\/?)u&gt;/g,"<$1u>");
-let wrong = load("wrong",{}), log = load("log",{}), marks = load("marks",{}), today = null, tab = "today", note = "";
+let wrong = load("wrong",{}), log = load("log",{}), marks = load("marks",{}), today = null, tab = "today", note = "", making = false;
 
 const valid = s => s && Array.isArray(s.items) && s.items.length && s.items.every(i =>
   i.id && i.q && Array.isArray(i.opts) && i.opts.length===4 && Number.isInteger(i.a) && i.a>=0 && i.a<4);
@@ -78,7 +78,8 @@ function quiz(items, title, date, isReview){
       const order=shuffled(key(item));
       order.forEach((i,j)=>{
         const b=document.createElement("button"); b.innerHTML=`<i>${NUM[j]}</i><span>${esc(item.opts[i])}</span>`;
-        b.onclick=()=>{ store[key(item)]={pick:i}; if(!isReview) save("marks",marks); paint(); };
+        b.onclick=()=>{ // 같은 답을 다시 누르면 선택 취소
+          if(store[key(item)]?.pick===i) delete store[key(item)]; else store[key(item)]={pick:i}; if(!isReview) save("marks",marks); paint(); };
         box.append(b);
       });
       const paint=()=>{
@@ -133,6 +134,21 @@ function quiz(items, title, date, isReview){
   return el;
 }
 
+// 앱에서 문제 만들기 (몇 분 걸릴 수 있음)
+async function make(force){
+  if(force && !confirm("오늘 문제를 새로 만들까요? 지금 문제는 새 문제로 바뀌고, API 사용료가 발생합니다.")) return;
+  making=true; note="문제를 만드는 중입니다. 몇 분 걸릴 수 있으니 화면을 닫지 마세요."; render();
+  try{
+    const url=load("url","") || DEFAULT_URL;
+    const s=await (await fetch(url,{method:"POST",body:JSON.stringify({action:"make",key:load("key",""),force})})).json();
+    if(!valid(s)) throw new Error(s.error || "문제 형식 오류");
+    today=s; save("cache",s); note="새 문제를 만들었습니다.";
+  }catch(e){
+    note="만들기 결과를 받지 못했습니다: "+e.message+" (몇 분 뒤 새로고침해 확인하세요)";
+  }
+  making=false; render();
+}
+
 async function report(item, btn){
   const url=(load("url","") || DEFAULT_URL); if(!url) return alert("시트를 연결한 뒤 신고할 수 있습니다.");
   btn.disabled=true;
@@ -149,6 +165,13 @@ function render(){
   const v=$("#view"); v.innerHTML=""; badge();
   if(tab==="today"){
     if(note) v.innerHTML=`<p class="small">${esc(note)}</p>`;
+    if(load("key","")){
+      const has=today.date===day();
+      const row=document.createElement("div"); row.className="row";
+      row.innerHTML=`<button ${making?"disabled":""}>${making?"만드는 중…":has?"오늘 문제 다시 만들기":"오늘 문제 만들기"}</button>`;
+      row.firstChild.onclick=()=>make(has);
+      v.append(row);
+    }
     v.append(quiz(today.items,"오늘의 문제",today.date==="sample"?"샘플":today.date,false));
   } else if(tab==="review"){
     const list=dueList();
