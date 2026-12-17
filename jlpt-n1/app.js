@@ -55,11 +55,11 @@ function shuffled(seed){
   return o;
 }
 
-function paper(items, title, date, isReview){
-  const el=document.createElement("div"); el.className="paper";
-  el.innerHTML=`<div class="head"><span>JLPT N1 ${esc(title)}</span><span>${esc(date)} · ${items.length}問</span></div>
-    <div class="cols"></div><div class="row submit"></div>`;
-  const cols=el.querySelector(".cols"), foot=el.querySelector(".submit");
+function quiz(items, title, date, isReview){
+  const el=document.createElement("div");
+  el.innerHTML=`<div class="meta">${esc(title)} · ${esc(date)} · ${items.length}문항</div>
+    <div class="list"></div><div class="row submit"></div>`;
+  const cols=el.querySelector(".list"), foot=el.querySelector(".submit");
   // 복습은 날마다 새로 풂. 오늘 문제의 표시는 저장해 둠
   const store = isReview ? {} : marks;
   const key = i => `${date}|${i.id}|${i.q}`;
@@ -71,13 +71,13 @@ function paper(items, title, date, isReview){
       const q=document.createElement("div"); q.className="q"; const no=++n;
       const len=Math.max(...item.opts.map(o=>String(o).length));
       q.innerHTML=`${item.passage?`<div class="passage" lang="ja">${esc(item.passage)}</div>`:""}
-        <div class="stem"><span class="no">${no}</span><span>${esc(item.q)}
-        ${item.audio?`<button class="play">▶ 듣기</button>`:""}</span></div>
-        <div class="opts ${len<=5?"c4":len<=12?"c2":""}" lang="ja"></div><div class="res"></div>`;
+        <p class="stem"><span class="no">${no}</span>${esc(item.q)}
+        ${item.audio?`<button class="play">▶ 듣기</button>`:""}</p>
+        <div class="opts ${len>16?"long":""}" lang="ja"></div><div class="res"></div>`;
       const box=q.querySelector(".opts");
       const order=shuffled(key(item));
       order.forEach((i,j)=>{
-        const b=document.createElement("button"); b.innerHTML=`<i>${NUM[j]}</i><span>${esc(item.opts[i])}</span>`;
+        const b=document.createElement("button"); b.innerHTML=`${NUM[j]} ${esc(item.opts[i])}`;
         b.onclick=()=>{ store[key(item)]={pick:i}; if(!isReview) save("marks",marks); paint(); };
         box.append(b);
       });
@@ -92,7 +92,12 @@ function paper(items, title, date, isReview){
         });
         const res=q.querySelector(".res");
         if(m?.done && !res.innerHTML){
-          res.innerHTML=`<details><summary>${m.pick===item.a?"⭕ 정답":"❌ 오답"} · 해설</summary><p>${esc(item.ex)}</p>
+          // 보기마다 맞는 이유, 틀린 이유 (화면에 보이는 번호 순서)
+          const why = Array.isArray(item.why) ? `<ul>${order.map((i,j)=>
+            `<li class="${i===item.a?"ok":m.pick===i?"ng":""}"><b>${NUM[j]} <span lang="ja">${esc(item.opts[i])}</span></b>
+             ${i===item.a?"⭕ 정답":"✕ 오답"}${m.pick===i?" (내 답)":""}<br>${esc(item.why[i])}</li>`).join("")}</ul>` : "";
+          res.innerHTML=`<details open><summary>${m.pick===item.a?"⭕ 맞았습니다":m.pick<0?"풀지 않았습니다":"❌ 틀렸습니다"} · 해설</summary>
+            <p>${esc(item.ex)}</p>${why}
             ${item.audio?`<p lang="ja">${esc(item.audio)}</p>`:""}<button class="rep">문제 오류 신고</button></details>`;
           res.querySelector(".rep").onclick=e=>report(item,e.target);
         }
@@ -108,7 +113,9 @@ function paper(items, title, date, isReview){
     const ms=rows.map(r=>[r.item,store[key(r.item)]]);
     if(ms.every(([,m])=>m?.done)){
       const ok=ms.filter(([i,m])=>m.pick===i.a).length;
-      foot.innerHTML=`<div class="score">得点 ${ok} / ${rows.length}</div>`;
+      foot.innerHTML=`<div class="score">${ok} / ${rows.length} 정답</div><button class="fold">해설 모두 접기</button>`;
+      foot.querySelector(".fold").onclick=e=>{ const d=[...el.querySelectorAll(".res details")], open=!d.some(x=>x.open);
+        d.forEach(x=>x.open=open); e.target.textContent=open?"해설 모두 접기":"해설 모두 펼치기"; };
     } else {
       foot.innerHTML=`<button class="on">채점하기</button>`;
       foot.firstChild.onclick=()=>{
@@ -142,11 +149,11 @@ function render(){
   const v=$("#view"); v.innerHTML=""; badge();
   if(tab==="today"){
     if(note) v.innerHTML=`<p class="small">${esc(note)}</p>`;
-    v.append(paper(today.items,"오늘의 문제",today.date==="sample"?"샘플":today.date,false));
+    v.append(quiz(today.items,"오늘의 문제",today.date==="sample"?"샘플":today.date,false));
   } else if(tab==="review"){
     const list=dueList();
     if(!list.length) v.innerHTML=`<div class="card">오늘 복습할 문제가 없습니다.<br><span class="small">틀린 문제는 다음 날부터 1·3·7일 간격으로 나옵니다.</span></div>`;
-    else v.append(paper(list.map(w=>w.item),"복습",day(),true));
+    else v.append(quiz(list.map(w=>w.item),"복습",day(),true));
   } else if(tab==="stats"){
     const days=Object.keys(log).sort().reverse();
     v.innerHTML = days.length ? days.map((d,i)=>`<details class="card" ${i?"":"open"}><summary>${d} : ${log[d].ok}/${log[d].n}</summary>
