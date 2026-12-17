@@ -45,7 +45,7 @@ function record(item, ok, isReview){
 }
 
 const SECTIONS = {어휘:"文字・語彙", 문법:"文法", 독해:"読解", 청해:"聴解"};
-const NUM = ["①","②","③","④"];
+const NUM = ["1","2","3","4"];
 
 // 같은 문제는 언제 열어도 같은 보기 순서
 function shuffled(seed){
@@ -71,13 +71,13 @@ function quiz(items, title, date, isReview){
       const q=document.createElement("div"); q.className="q"; const no=++n;
       const len=Math.max(...item.opts.map(o=>String(o).length));
       q.innerHTML=`${item.passage?`<div class="passage" lang="ja">${esc(item.passage)}</div>`:""}
-        <p class="stem"><span class="no">${no}</span>${esc(item.q)}
-        ${item.audio?`<button class="play">▶ 듣기</button>`:""}</p>
-        <div class="opts ${len>16?"long":""}" lang="ja"></div><div class="res"></div>`;
+        <p class="stem"><span class="no">${no}.</span><span>${esc(item.q)}
+        ${item.audio?`<button class="play">▶ 듣기</button>`:""}</span></p>
+        <div class="opts ${len<=4?"c4":len<=12?"c2":""}" lang="ja"></div><div class="res"></div>`;
       const box=q.querySelector(".opts");
       const order=shuffled(key(item));
       order.forEach((i,j)=>{
-        const b=document.createElement("button"); b.innerHTML=`${NUM[j]} ${esc(item.opts[i])}`;
+        const b=document.createElement("button"); b.innerHTML=`<i>${NUM[j]}</i><span>${esc(item.opts[i])}</span>`;
         b.onclick=()=>{ store[key(item)]={pick:i}; if(!isReview) save("marks",marks); paint(); };
         box.append(b);
       });
@@ -94,7 +94,7 @@ function quiz(items, title, date, isReview){
         if(m?.done && !res.innerHTML){
           // 보기마다 맞는 이유, 틀린 이유 (화면에 보이는 번호 순서)
           const why = Array.isArray(item.why) ? `<ul>${order.map((i,j)=>
-            `<li class="${i===item.a?"ok":m.pick===i?"ng":""}"><b>${NUM[j]} <span lang="ja">${esc(item.opts[i])}</span></b>
+            `<li class="${i===item.a?"ok":m.pick===i?"ng":""}"><b>${NUM[j]}. <span lang="ja">${esc(item.opts[i])}</span></b>
              ${i===item.a?"⭕ 정답":"✕ 오답"}${m.pick===i?" (내 답)":""}<br>${esc(item.why[i])}</li>`).join("")}</ul>` : "";
           res.innerHTML=`<details open><summary>${m.pick===item.a?"⭕ 맞았습니다":m.pick<0?"풀지 않았습니다":"❌ 틀렸습니다"} · 해설</summary>
             <p>${esc(item.ex)}</p>${why}

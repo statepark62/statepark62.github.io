@@ -11,40 +11,46 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f7f8fa;color:#1c2430;font:18.5px/1.65 system-ui,"Noto Sans KR","Noto Sans JP",sans-serif;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
-main{max-width:1180px;margin:0 auto;padding:10px}
-header{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:center}
-h1{font-size:clamp(26px,4vw,38px);margin:6px 0;color:#1f3a5f}
-.sub{font-size:16px;color:#667}
-nav,.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
-button{font:inherit;border:1px solid #ccd3de;background:#fff;color:#1c2430;border-radius:999px;padding:4px 16px;cursor:pointer}
-button.on{background:#1f3a5f;border-color:#1f3a5f;color:#fff}
-.meta{font-size:16px;color:#667}
-h2{font-size:19px;color:#1f3a5f;margin:18px 0 6px}
-.q{background:#fff;border-radius:14px;box-shadow:0 1px 4px #0001;padding:12px 14px;margin:8px 0;word-break:normal;line-break:strict}
-.stem{margin:0 0 8px}
-.no{display:inline-block;min-width:1.8em;margin-right:6px;border-radius:999px;background:#e8edf5;color:#1f3a5f;font-size:15px;font-weight:700}
-.passage{text-align:left;max-width:820px;margin:0 auto 10px;background:#f3f5f9;border-radius:10px;padding:12px 16px;line-height:1.9}
-.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.opts.long{flex-direction:column;max-width:760px;margin:0 auto}
-.opts button{border-radius:12px;padding:5px 18px}
-.opts button:disabled{color:#1c2430;cursor:default}
-.opts button.sel{background:#1f3a5f;border-color:#1f3a5f;color:#fff}
-.opts button.ok{background:#dff3e6;border-color:#2f8f5b;font-weight:700}
-.opts button.ng{background:#fbe3e0;border-color:#c0453a}
-.res summary{cursor:pointer;margin-top:10px;font-weight:700;color:#1f3a5f}
-.res ul{list-style:none;padding:0;max-width:820px;margin:8px auto;text-align:left;word-break:keep-all}
-.res li{border-left:4px solid #d5dae3;padding:3px 10px;margin:6px 0;font-size:17px}
-.res li.ok{border-color:#2f8f5b;background:#f0faf3}
-.res li.ng{border-color:#c0453a;background:#fdf1ef}
-.res p{margin:6px auto;max-width:820px;font-size:17px;word-break:keep-all}
-.res button,.play{font-size:15px;padding:1px 12px}
-.score{font-size:24px;font-weight:700;margin:10px 0}
-.card{background:#fff;border-radius:14px;box-shadow:0 1px 4px #0001;padding:14px;margin:8px 0}
+body{margin:0;background:#fff;color:#111;font:18.5px/1.6 system-ui,"Noto Sans KR","Noto Sans JP",sans-serif;text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1180px;margin:0 auto;padding:10px 14px}
+header{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+h1{font-size:clamp(24px,4vw,32px);margin:4px 0}
+.sub,.small,footer{font-size:16px;color:#555}
+nav,.row{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+nav button.on{font-weight:700;text-decoration:underline;text-underline-offset:6px}
+.row button,.play,.rep{border:1px solid #555;border-radius:3px;padding:1px 12px}
+.meta{font-weight:700;border-bottom:2px solid #111;padding:4px 0;margin-bottom:8px}
+.list{column-gap:36px;column-rule:1px solid #999}
+@media(min-width:800px){.list{columns:2}}
+h2{font-size:19px;margin:6px 0 8px;break-after:avoid}
+.q{margin:0 0 18px;word-break:normal;line-break:strict;font-family:"Noto Serif JP","Yu Mincho","Noto Serif KR",serif}
+.stem{display:flex;gap:8px;margin:0 0 4px;break-inside:avoid;break-after:avoid}
+.no{flex:none;min-width:1.6em;font-weight:700}
+.passage{border:1px solid #444;padding:8px 12px;margin:0 0 8px;line-height:1.85}
+.opts{display:grid;gap:0 10px;padding-left:calc(1.6em + 8px);grid-template-columns:1fr;break-inside:avoid}
+.opts.c2{grid-template-columns:1fr 1fr}
+.opts.c4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:520px){.opts.c4{grid-template-columns:1fr 1fr}}
+.opts button{display:flex;gap:8px;align-items:baseline}
+.opts button:disabled{color:#111;cursor:default}
+.opts i{font-style:normal;min-width:1.25em;height:1.25em;line-height:1.2;text-align:center;border:1.5px solid transparent;border-radius:50%}
+.opts button.sel i{border-color:#111;background:#111;color:#fff}
+.opts button.ok{color:#17693c;font-weight:700}
+.opts button.ok i{border-color:#17693c}
+.opts button.ng{color:#b3261e;text-decoration:line-through}
+.res{padding-left:calc(1.6em + 8px);font:16.5px/1.65 system-ui,"Noto Sans KR",sans-serif;word-break:keep-all}
+.res summary{cursor:pointer;font-weight:700;margin-top:4px}
+.res ul{list-style:none;padding:0;margin:4px 0}
+.res li{margin:4px 0}
+.res li.ok b{color:#17693c}
+.res li.ng b{color:#b3261e}
+.res p{margin:4px 0}
+.score{font-size:22px;font-weight:700}
+.card{padding:10px 0;border-bottom:1px solid #bbb}
 summary{cursor:pointer}
-.small{font-size:16px;color:#556;margin:4px}
-input{font:inherit;width:100%;max-width:700px;padding:8px;text-align:center;border:1px solid #ccd3de;border-radius:10px}
-footer{font-size:14px;color:#778;padding:12px}
+input{font:inherit;width:100%;max-width:700px;padding:6px 8px;border:1px solid #777}
+footer{border-top:1px solid #bbb;margin-top:12px;padding:8px 0}
 </style>
 </head>
 <body>
