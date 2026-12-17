@@ -15,7 +15,7 @@ body{margin:0;background:#fff;color:#111;font:18.5px/1.6 system-ui,"Noto Sans KR
 main{max-width:1180px;margin:0 auto;padding:10px 14px}
 header{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
 h1{font-size:clamp(24px,4vw,32px);margin:4px 0}
-.sub,.small,footer{font-size:16px;color:#555}
+.sub,.small{font-size:16px;color:#555}
 nav,.row{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 nav button.on{font-weight:700;text-decoration:underline;text-underline-offset:6px}
@@ -50,7 +50,8 @@ h2{font-size:19px;margin:6px 0 8px;break-after:avoid}
 .card{padding:10px 0;border-bottom:1px solid #bbb}
 summary{cursor:pointer}
 input{font:inherit;width:100%;max-width:700px;padding:6px 8px;border:1px solid #777}
-footer{border-top:1px solid #bbb;margin-top:12px;padding:8px 0}
+.sp-sign{--sp-fg:#555;--sp-ink:#111;--sp-line:#bbb}
+main>.sp-sign{justify-content:flex-start;margin-top:12px;padding-top:8px}
 </style>
 </head>
 <body>
@@ -63,8 +64,9 @@ footer{border-top:1px solid #bbb;margin-top:12px;padding:8px 0}
   <button data-tab="set">설정</button>
 </nav>
 <div id="view"></div>
-<footer>© 2026 Sangtae PARK</footer>
 </main>
+<script src="sp-sign.js"></script>
+<script>SPSign.mount({ accent: '#B7791F', target: document.querySelector('main') });</script>
 <script src="seed.js"></script>
 <script src="app.js"></script>
 </body>
