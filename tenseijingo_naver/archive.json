@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-19",
+    "no": 165,
+    "topic_ja": "<ruby>国連<rt>こくれん</rt></ruby>インターンの<ruby>記憶<rt>きおく</rt></ruby>",
+    "topic_ko": "유엔 인턴 시절의 기억",
+    "url": "https://www.asahi.com/articles/DA3S16610637.html?iref=pc_rensai_long_61_article",
+    "memo": "주제어 후보: '국제협력의 이면', '동경과 현실의 간극'. 유엔난민기구와 인턴 경험을 다루면서도 화려한 국제기구 이미지보다 통계 확인, 보고서 초안 등 보이지 않는 일을 강조하므로, 국제협력의 무대 뒤와 젊은 세대의 직업 동경 사이의 거리를 성찰하는 장에 배치하기 좋다.",
+    "pattern": "〜たことがある"
+  },
+  {
     "date": "2026-12-18",
     "no": 164,
     "topic_ja": "<ruby>自衛隊<rt>じえいたい</rt></ruby>と<ruby>訓練<rt>くんれん</rt></ruby>の<ruby>闇<rt>やみ</rt></ruby>",
