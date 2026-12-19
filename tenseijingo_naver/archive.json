@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-20",
+    "no": 166,
+    "topic_ja": "<ruby>広告<rt>こうこく</rt></ruby>と<ruby>視聴者<rt>しちょうしゃ</rt></ruby>の<ruby>攻防<rt>こうぼう</rt></ruby>",
+    "topic_ko": "광고와 시청자의 공방",
+    "url": "https://www.asahi.com/articles/DA3S16611326.html?iref=pc_rensai_long_61_article",
+    "memo": "주제어 후보: '미디어와 소비', '광고의 미래'. 리모콘과 녹화 기능이라는 구체적 기술을 통해 광고와 시청 행태의 변화를 짚고 있어, 기술사라기보다 현대 소비 문화와 미디어 권력 관계를 다루는 장으로 묶기에 적합하다.",
+    "pattern": "こうして〜"
+  },
+  {
     "date": "2026-12-19",
     "no": 165,
     "topic_ja": "<ruby>国連<rt>こくれん</rt></ruby>インターンの<ruby>記憶<rt>きおく</rt></ruby>",

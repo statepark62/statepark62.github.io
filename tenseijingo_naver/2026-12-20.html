@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-20 天声人語로 배우는 일본어 — 광고와 시청자의 공방</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Noto+Serif+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* fs-v2 */
+  :root{
+    --paper:#F6F2E9;
+    --ink:#26221C;
+    --ink-soft:#6E6558;
+    --shu:#BE3A34;      /* 朱色 — 낙관 도장의 붉은색 */
+    --ai:#33547A;       /* 藍色 — 보조 색 */
+    --line:#DCD3C2;
+    --card:#FCFAF4;
+    --ja:'Shippori Mincho','Noto Serif KR',serif;
+    --ko:'Noto Serif KR',serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  /* 후리가나(ruby) 공통 스타일 — AI가 삽입한 <ruby><rt> 태그 전체에 적용 */
+  ruby{ruby-position:over}
+  rt{font-family:var(--ko);font-size:0.5em;font-weight:500;color:var(--ink-soft);
+     letter-spacing:0;user-select:none}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--ko);
+    line-height:1.75;
+    background-image:radial-gradient(rgba(38,34,28,0.035) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  a{color:var(--ai)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
+
+  .frame{
+    max-width:1180px;margin:0 auto;padding:48px 24px 64px;
+    display:grid;grid-template-columns:96px 1fr;gap:36px;
+  }
+
+  /* ── 세로쓰기 제호 ── */
+  .mast{
+    display:flex;flex-direction:column;align-items:center;gap:20px;
+    border-right:1px solid var(--line);padding-right:28px;
+  }
+  .seal{
+    width:64px;height:64px;border:2.5px solid var(--shu);color:var(--shu);
+    display:grid;place-items:center;
+    font-family:var(--ja);font-weight:800;font-size:20px;line-height:1.15;
+    writing-mode:vertical-rl;letter-spacing:2px;
+    border-radius:4px;
+  }
+  .mast-title{
+    writing-mode:vertical-rl;
+    font-family:var(--ja);font-weight:600;font-size:26px;letter-spacing:10px;
+    color:var(--ink);
+  }
+  .mast-sub{
+    writing-mode:vertical-rl;
+    font-family:var(--mono);font-size:11px;letter-spacing:4px;color:var(--ink-soft);
+  }
+
+  /* ── 본문 열 ── */
+  .meta{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:13px;color:var(--ink-soft);
+    border-bottom:2px solid var(--ink);padding-bottom:12px;
+  }
+  .meta .no{color:var(--shu);font-weight:600}
+  h1{
+    font-family:var(--ja);font-weight:800;font-size:clamp(28px,4.2vw,40px);
+    line-height:1.6;margin:34px 0 6px;letter-spacing:1px;
+  }
+  .topic-ko{font-size:19.5px;color:var(--ink-soft);margin-bottom:22px}
+
+  /* 핵심 구절 인용 */
+  .keyquote{
+    margin-bottom:40px;padding:22px 20px 14px;
+    border-left:3px solid var(--shu);background:var(--card);
+  }
+  .keyquote .ja{font-family:var(--ja);font-weight:600;font-size:22px;line-height:2}
+  .keyquote .ko{font-size:16px;color:var(--ink-soft);margin-top:2px}
+  .keyquote .src{font-size:14px;color:var(--ink-soft)}
+
+  section{margin-bottom:44px}
+  .sec-label{
+    display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .sec-label .tag{
+    font-family:var(--ja);font-weight:600;font-size:15px;color:var(--paper);
+    background:var(--ink);padding:3px 12px;letter-spacing:3px;
+  }
+  .sec-label .tag-ko{font-size:15px;color:var(--ink-soft)}
+
+  /* 요약 (일한 병기) */
+  .summary .s-item{
+    padding:10px 0 10px 18px;border-left:3px solid var(--line);
+  }
+  .summary .s-item+.s-item{margin-top:8px}
+  .summary .s-item:first-child{border-left-color:var(--shu)}
+  .summary .ja{font-family:var(--ja);font-size:20px;line-height:1.85}
+  .summary .ko{font-size:17px;color:var(--ink-soft);margin-top:2px}
+
+  /* 단어장 */
+  .vocab{display:flex;flex-direction:column}
+  .vocab-item{
+    display:grid;grid-template-columns:180px 1fr;gap:20px;
+    padding:20px 4px;border-bottom:1px dashed var(--line);align-items:start;
+  }
+  .vocab-item:last-child{border-bottom:none}
+  .vocab-word{font-family:var(--ja);font-weight:600;font-size:27px;line-height:1.25}
+  .vocab-word rt{font-size:12px;font-weight:500;color:var(--shu);letter-spacing:1px}
+  .vocab-body .mean{font-size:19px;font-weight:600}
+  .vocab-body .level{
+    display:inline-block;font-family:var(--mono);font-size:11px;
+    color:var(--ai);border:1px solid var(--ai);border-radius:3px;
+    padding:0 6px;margin-left:8px;vertical-align:2px;
+  }
+  .vocab-body .ex{margin-top:6px;font-size:17px;color:var(--ink-soft)}
+  .vocab-body .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 문법 */
+  .grammar{
+    background:var(--card);border:1px solid var(--line);padding:26px 28px;
+  }
+  .grammar .pattern{
+    font-family:var(--ja);font-weight:800;font-size:24px;color:var(--shu);
+    line-height:1.9;padding-top:6px;
+  }
+  .grammar .pattern-ko{font-size:17.5px;color:var(--ink-soft);margin-bottom:12px}
+  .grammar .explain{font-size:18px;margin-bottom:12px}
+  .grammar .ex{font-size:17px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:12px}
+  .grammar .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 해설·배경 산문 */
+  .prose p{font-size:18.5px;margin-bottom:14px}
+  .prose p:last-child{margin-bottom:0}
+  .oneline{
+    margin-top:18px;padding:14px 18px;background:var(--card);
+    border:1px solid var(--line);font-size:18px;
+  }
+  .oneline b{color:var(--shu);font-weight:700}
+
+  /* 글쓰기 포인트 */
+  .wp p{
+    font-size:18px;padding:8px 0 8px 34px;position:relative;
+  }
+  .wp p .n{
+    position:absolute;left:0;top:8px;
+    font-family:var(--ja);color:var(--shu);font-weight:800;font-size:17px;
+  }
+
+  /* 오늘의 한 문장 */
+  .today{
+    text-align:center;padding:34px 20px;
+    border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  }
+  .today .ja{
+    font-family:var(--ja);font-weight:600;font-size:clamp(19px,3vw,24px);
+    line-height:1.7;display:block;margin-bottom:10px;
+  }
+  .today .ko{font-size:17px;color:var(--ink-soft)}
+
+  /* 푸터 */
+  footer{
+    font-size:14.5px;color:var(--ink-soft);line-height:1.9;
+    border-top:1px solid var(--line);padding-top:18px;
+  }
+  footer .src{font-family:var(--mono);font-size:12.5px}
+  .nav{margin-top:10px;font-family:var(--mono);font-size:12.5px}
+  .nav a{margin-right:16px}
+
+  /* ── 모바일 ── */
+  @media (max-width:680px){
+    .frame{grid-template-columns:1fr;padding:28px 18px 48px;gap:22px}
+    .mast{
+      flex-direction:row;justify-content:flex-start;
+      border-right:none;border-bottom:1px solid var(--line);
+      padding:0 0 18px;
+    }
+    .mast-title,.mast-sub{writing-mode:horizontal-tb;letter-spacing:6px}
+    .mast-title{font-size:22px}
+    .seal{width:52px;height:52px;font-size:16px}
+    .vocab-item{grid-template-columns:1fr;gap:8px}
+  }
+</style>
+  <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="tj-apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="tj-icon-192.png">
+</head>
+<body>
+<div class="frame">
+
+  <aside class="masthead" aria-label="제호">
+    <div class="seal" aria-hidden="true">天声<br>人語</div>
+    <div class="masthead-title">天声人語</div>
+    <div class="masthead-sub">で学ぶ日本語</div>
+  </aside>
+
+  <main>
+    <div class="meta">
+      <span>2026-12-20</span>
+      <span>2026년 12월 20일 (일)</span>
+    </div>
+
+    <h1><ruby>広告<rt>こうこく</rt></ruby>と<ruby>視聴者<rt>しちょうしゃ</rt></ruby>の<ruby>攻防<rt>こうぼう</rt></ruby></h1>
+    <p class="topic-ko">광고와 시청자의 공방</p>
+
+    <div class="keyquote">
+      <div class="ja">「<ruby>広告<rt>こうこく</rt></ruby>を<ruby>飛<rt>と</rt></ruby>ばして」</div>
+      <div class="ko">광고를 건너뛰며 <span class="src">— 오늘의 핵심 구절</span></div>
+    </div>
+
+    <section class="summary" aria-labelledby="lb-summary">
+      <div class="sec-label" id="lb-summary">
+        <span class="tag">要約</span><span class="tag-ko">오늘의 칼럼, 세 문장으로</span>
+      </div>
+      <div class="s-item"><p class="ja"><ruby>米国<rt>べいこく</rt></ruby>の<ruby>電機<rt>でんき</rt></ruby><ruby>会社<rt>がいしゃ</rt></ruby>の<ruby>社員<rt>しゃいん</rt></ruby>が、<ruby>CM<rt>シーエム</rt></ruby>にうんざりした<ruby>社長<rt>しゃちょう</rt></ruby>の<ruby>命令<rt>めいれい</rt></ruby>で、<ruby>座<rt>すわ</rt></ruby>ったまま<ruby>音<rt>おと</rt></ruby>を<ruby>消<rt>け</rt></ruby>せる<ruby>小<rt>ちい</rt></ruby>さな<ruby>機械<rt>きかい</rt></ruby>を<ruby>開発<rt>かいはつ</rt></ruby>した<ruby>話<rt>はなし</rt></ruby>から<ruby>書<rt>か</rt></ruby>き<ruby>出<rt>だ</rt></ruby>している。</p><p class="ko">미국의 한 전기 회사 직원이 TV 광고에 질려 있던 사장의 지시에 따라, 앉은 자리에서 소리를 끌 수 있는 작은 기계를 개발한 이야기가 서두에 소개된다.</p></div>
+      <div class="s-item"><p class="ja"><ruby>この発明<rt>このはつめい</rt></ruby>は１９５５<ruby>年<rt>ねん</rt></ruby>に<ruby>世界初<rt>せかいはつ</rt></ruby>のテレビ<ruby>無線<rt>むせん</rt></ruby>リモコンとなり、<ruby>時代<rt>じだい</rt></ruby>が<ruby>進<rt>すす</rt></ruby>んでビデオ<ruby>録画<rt>ろくが</rt></ruby>が<ruby>広<rt>ひろ</rt></ruby>まると、<ruby>広告<rt>こうこく</rt></ruby>の<ruby>部分<rt>ぶぶん</rt></ruby>を<ruby>飛<rt>と</rt></ruby>ばして<ruby>見<rt>み</rt></ruby>る<ruby>視聴<rt>しちょう</rt></ruby><ruby>方法<rt>ほうほう</rt></ruby>が<ruby>登場<rt>とうじょう</rt></ruby>する。</p><p class="ko">이 발명은 1955년 세계 최초의 TV 무선 리모콘으로 이어지고, 시간이 지나 비디오 녹화 기능이 보급되면서 광고 구간을 건너뛰는 시청 방식이 등장한다.</p></div>
+      <div class="s-item"><p class="ja"><ruby>記事<rt>きじ</rt></ruby>は、<ruby>広告<rt>こうこく</rt></ruby>を<ruby>避<rt>さ</rt></ruby>けたい<ruby>視聴者<rt>しちょうしゃ</rt></ruby>と、どうにかして<ruby>見<rt>み</rt></ruby>せようとする<ruby>企業<rt>きぎょう</rt></ruby>との<ruby>綱引<rt>つなひ</rt></ruby>きをとおして、メディアと<ruby>消費<rt>しょうひ</rt></ruby>の<ruby>関係<rt>かんけい</rt></ruby>を<ruby>見直<rt>みなお</rt></ruby>そうとする<ruby>視点<rt>してん</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>している.</p><p class="ko">칼럼은 광고를 피하고 싶어 하는 시청자와 광고를 어떻게든 보이려는 기업 사이의 줄다리기를 통해, 미디어와 소비의 관계를 되짚어 보려는 시각을 드러낸다.</p></div>
+    </section>
+
+    <section aria-labelledby="lb-vocab">
+      <div class="sec-label" id="lb-vocab">
+        <span class="tag">語彙</span><span class="tag-ko">중요 표현 5</span>
+      </div>
+      <div class="vocab">
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>開発する<rt>かいはつする</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">개발하다</span><span class="level">N3</span>
+            <p class="ex"><span class="ja"><ruby>新<rt>あたら</rt></ruby>しいアプリを<ruby>開発<rt>かいはつ</rt></ruby>するために、チームで<ruby>毎日<rt>まいにち</rt></ruby><ruby>会議<rt>かいぎ</rt></ruby>をしている。</span><br>새로운 앱을 개발하기 위해 팀에서 매일 회의를 하고 있다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>無線<rt>むせん</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">무선</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>無線<rt>むせん</rt></ruby>イヤホンはコードが<ruby>邪魔<rt>じゃま</rt></ruby>にならないので、<ruby>通勤<rt>つうきん</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>によく<ruby>使<rt>つか</rt></ruby>っている。</span><br>무선 이어폰은 선이 방해되지 않아서 출근길에 자주 사용하고 있다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>録画<rt>ろくが</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">녹화</span><span class="level">N3</span>
+            <p class="ex"><span class="ja"><ruby>昨夜<rt>さくや</rt></ruby>のドラマを<ruby>録画<rt>ろくが</rt></ruby>しておいたので、<ruby>週末<rt>しゅうまつ</rt></ruby>に<ruby>一気<rt>いっき</rt></ruby>に<ruby>見<rt>み</rt></ruby>るつもりだ。</span><br>어젯밤 드라마를 녹화해 두었기 때문에 주말에 몰아서 볼 생각이다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>視聴者<rt>しちょうしゃ</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">시청자</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>番組<rt>ばんぐみ</rt></ruby>の<ruby>内容<rt>ないよう</rt></ruby>について、<ruby>視聴者<rt>しちょうしゃ</rt></ruby>からたくさんの<ruby>意見<rt>いけん</rt></ruby>が<ruby>寄<rt>よ</rt></ruby>せられた。</span><br>프로그램 내용에 대해 시청자들로부터 많은 의견이 모였다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>消費者<rt>しょうひしゃ</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">소비자</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>最近<rt>さいきん</rt></ruby>は、<ruby>環境<rt>かんきょう</rt></ruby>にやさしい<ruby>商品<rt>しょうひん</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶ<ruby>消費者<rt>しょうひしゃ</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えている。</span><br>최근에는 환경에 친화적인 상품을 선택하는 소비자가 늘고 있다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-grammar">
+      <div class="sec-label" id="lb-grammar">
+        <span class="tag">文型</span><span class="tag-ko">오늘의 문형</span>
+      </div>
+      <div class="grammar">
+        <div class="pattern">こうして〜</div>
+        <div class="pattern-ko">이렇게 해서 ~, 이렇게 하여 ~</div>
+        <p class="explain">앞에서 서술한 원인이나 과정을 받아 그 결과가 이렇게 나타났다는 흐름을 이어 줄 때 쓰는 표현이다. 설명글이나 이야기 전개에서 &#x27;그리하여&#x27;, &#x27;이리하여&#x27; 정도의 말투와 비슷하며, 다소 글말 느낌이 난다.</p>
+        <p class="ex"><span class="ja"><ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>の<ruby>協力<rt>きょうりょく</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まり、こうして<ruby>新<rt>あたら</rt></ruby>しい<ruby>図書館<rt>としょかん</rt></ruby>が<ruby>生<rt>う</rt></ruby>まれた。</span><br>많은 사람들의 협력이 모여, 이렇게 해서 새로운 도서관이 탄생했다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-comment">
+      <div class="sec-label" id="lb-comment">
+        <span class="tag">解説</span><span class="tag-ko">한국어 해설</span>
+      </div>
+      <div class="prose">
+        <p>이 칼럼은 한 개인 발명가의 일화에서 출발해, 기술의 발전이 일상 경험을 어떻게 바꾸었는지 자연스럽게 따라간다. 사장이 광고에 질려 있었다는 구체적인 감정을 제시하면서 독자가 바로 공감할 수 있는 상황을 만든 뒤, 연도를 짚어 주어 역사적 맥락을 부여한다. 이어 비디오 녹화와 광고 건너뛰기 기능으로 장면을 빠르게 전환하며, 기술과 광고, 소비 욕구의 얽힘을 간결한 서술로 드러낸다. 천성인어 특유의 짧은 문단과 리듬감 있는 전개가, 무거울 수 있는 미디어 논의를 가벼운 에피소드처럼 읽히게 만드는 효과를 낸다.</p>
+        <p>이 글이 남기는 여운은 단순히 &#x27;광고가 귀찮다&#x27;는 불평을 넘어, 누가 미디어의 주도권을 쥐고 있는가라는 질문에 있다. 광고를 피하려는 시청자와, 그 시선을 끝까지 붙잡으려는 기업의 힘겨루기는 한국의 OTT·유튜브 환경에서도 익숙한 풍경이다. 한국 독자의 눈으로 보면, 일본 신문 칼럼이 비교적 짧은 분량 안에서 이런 보편적인 디지털 소비 문제를 역사와 연결해 차분히 짚어 내는 방식이 흥미롭다. 기술 발전을 비판하거나 찬양하는 대신, 작은 발명에서 시작된 &#x27;공방&#x27;의 흐름을 보여 주며 독자 스스로 지금의 시청 습관을 돌아보게 만든다는 점이 인상적이다.</p>
+      </div>
+      <div class="oneline"><b>한 문장으로 —</b> 이번 천성인어는 TV 리모콘과 광고 건너뛰기 기능의 탄생을 통해, 광고와 시청자 사이의 미묘한 힘겨루기를 비춰 보는 글이다.</div>
+    </section>
+
+    <section aria-labelledby="lb-bg">
+      <div class="sec-label" id="lb-bg">
+        <span class="tag">背景</span><span class="tag-ko">시대·문화적 배경</span>
+      </div>
+      <div class="prose">
+        <p>일본에서도 1950년대부터 TV가 급속히 보급되면서, 광고는 방송사 재원을 떠받치는 핵심 요소가 되었고 시청자에게는 일상적인 &#x27;잡음&#x27;으로 인식되기 시작했다.</p>
+        <p>비디오 테이프 레코더(VTR)가 가정에 보급된 1980년대 이후, 광고를 빨리 감기로 넘기는 시청 방식이 확산되며 일본 기업들은 광고의 형식과 배치 전략을 바꾸기 시작했다.</p>
+        <p>오늘날 일본에서도 유튜브, 구독형 동영상 서비스가 확산되면서, 광고를 건너뛰거나 광고 없는 유료 모델을 선택하는 문화가 일본 사회의 세대·계층별 미디어 격차와도 맞물려 논의되고 있다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-wp">
+      <div class="sec-label" id="lb-wp">
+        <span class="tag">作法</span><span class="tag-ko">글쓰기 포인트</span>
+      </div>
+      <div class="wp">
+        <p><span class="n">一</span>구체적인 발명가와 사장의 일화를 도입부에 배치해, 기술·미디어라는 추상적인 주제를 친근하게 끌어오는 방식이 돋보인다.</p>
+        <p><span class="n">二</span>연도와 기술 변화를 짧게 짚어 주면서도 설명을 늘이지 않고, 장면 전환을 통해 시대의 흐름을 느끼게 하는 압축력이 강점이다.</p>
+        <p><span class="n">三</span>특정 가치판단을 강하게 내리기보다 대비되는 입장(시청자와 기업)을 나란히 놓고, 독자로 하여금 스스로 생각을 정리하게 만드는 여백 있는 결말 구성이 인상적이다.</p>
+      </div>
+    </section>
+
+    <section class="today" aria-labelledby="lb-today">
+      <span class="ja" id="lb-today"><ruby>広告<rt>こうこく</rt></ruby>を<ruby>避<rt>さ</rt></ruby>けようとする<ruby>視聴者<rt>しちょうしゃ</rt></ruby>と、<ruby>見<rt>み</rt></ruby>てほしい<ruby>企業<rt>きぎょう</rt></ruby>との<ruby>攻防<rt>こうぼう</rt></ruby>はこれからも<ruby>続<rt>つづ</rt></ruby>いていくだろう。</span>
+      <span class="ko">광고를 피하려는 시청자와 봐 주기를 바라는 기업의 공방은 앞으로도 계속될 것이다.</span>
+    </section>
+
+    <footer>
+      <p class="src">원문: 아사히신문 天声人語 (2026-12-20) — <a href="https://www.asahi.com/articles/DA3S16611326.html?iref=pc_rensai_long_61_article" target="_blank" rel="noopener">기사 보기</a></p>
+      <p>본 페이지의 요약·해설·예문은 학습 목적으로 새로 작성한 것이며, 원문 저작권은 아사히신문사에 있습니다.</p>
+      <p class="nav"><a href="index.html">← 전체 목록</a><a href="https://cafe.naver.com/statepark62" target="_blank" rel="noopener">네이버 카페</a></p>
+    </footer>
+  </main>
+
+</div>
+<script>
+(function(){
+  try {
+    var GAS_URL = "https://script.google.com/macros/s/AKfycbzcXdFIOuEEMrvp34WC31ba2kWz9plgNJKqr4nVINKhva4xPjHkL2rmIxV6JLLWijXI/exec";
+    var uid = localStorage.getItem("tj_uid") || "", isNew = false;
+    if (!uid) {
+      uid = (self.crypto && crypto.randomUUID) ? crypto.randomUUID()
+            : Date.now() + "-" + Math.random().toString(36).slice(2);
+      localStorage.setItem("tj_uid", uid); isNew = true;
+    }
+    var m = location.pathname.match(/(\d{4}-\d{2}-\d{2})\.html/);
+    var page = m ? m[1] : "상세";
+    var key = "tj_logged_" + page;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+    var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "모바일" : "PC";
+    var qs = "action=log&uid=" + encodeURIComponent(uid) + "&page=" + encodeURIComponent(page) + "&dev=" + encodeURIComponent(dev) +
+             "&ref=" + encodeURIComponent((document.referrer||"").slice(0,120));
+    fetch(GAS_URL + "?" + qs, {mode:"no-cors"}).catch(function(){});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
