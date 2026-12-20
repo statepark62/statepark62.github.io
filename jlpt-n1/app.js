@@ -7,6 +7,10 @@ const day = (n=0) => { const d=new Date(); d.setDate(d.getDate()+n); return d.to
 // 시트에서 온 글은 <u> 밑줄만 허용
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))
   .replace(/&lt;(\/?)u&gt;/g,"<$1u>");
+const ja = s => esc(s).replace(/\{([^{}|]+)\|([^{}|]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>");
+const plain = s => String(s ?? "").replace(/\{([^{}|]+)\|[^{}|]+\}/g,"$1");
+let furi = load("furi",true); document.body.classList.toggle("nofuri",!furi);
+let replays = load("replays",{});
 let wrong = load("wrong",{}), log = load("log",{}), marks = load("marks",{}), today = null, tab = "today", note = "", making = false;
 
 const valid = s => s && Array.isArray(s.items) && s.items.length && s.items.every(i =>
@@ -31,7 +35,8 @@ async function loadToday(){
   render();
 }
 
-function record(item, ok, isReview){
+function record(item, ok, isReview, replay){
+  if(replay) return; // 다시 풀기는 기록에 넣지 않음
   const t = log[day()] ||= {n:0,ok:0,type:{}};
   t.n++; if(ok) t.ok++;
   const k = t.type[item.type] ||= [0,0]; k[1]++; if(ok) k[0]++;
@@ -55,7 +60,8 @@ function shuffled(seed){
   return o;
 }
 
-function quiz(items, title, date, isReview){
+function quiz(items, title, date, isReview, roundArg){
+  const round = isReview ? (roundArg||0) : (replays[date]||0);
   const el=document.createElement("div");
   el.innerHTML=`<div class="meta">${esc(title)} · ${esc(date)} · ${items.length}문항</div>
     <div class="list"></div><div class="row submit"></div>`;
@@ -70,14 +76,14 @@ function quiz(items, title, date, isReview){
     list.forEach(item=>{
       const q=document.createElement("div"); q.className="q"; const no=++n;
       const len=Math.max(...item.opts.map(o=>String(o).length));
-      q.innerHTML=`${item.passage?`<div class="passage" lang="ja">${esc(item.passage)}</div>`:""}
-        <p class="stem"><span class="no">${no}.</span><span>${esc(item.q)}
+      q.innerHTML=`${item.passage?`<div class="passage" lang="ja">${ja(item.passage)}</div>`:""}
+        <p class="stem"><span class="no">${no}.</span><span>${ja(item.q)}
         ${item.audio?`<button class="play">▶ 듣기</button>`:""}</span></p>
         <div class="opts ${len<=4?"c4":len<=12?"c2":""}" lang="ja"></div><div class="res"></div>`;
       const box=q.querySelector(".opts");
-      const order=shuffled(key(item));
+      const order=shuffled(key(item)+"|"+round);
       order.forEach((i,j)=>{
-        const b=document.createElement("button"); b.innerHTML=`<i>${NUM[j]}</i><span>${esc(item.opts[i])}</span>`;
+        const b=document.createElement("button"); b.innerHTML=`<i>${NUM[j]}</i><span>${ja(item.opts[i])}</span>`;
         b.onclick=()=>{ // 같은 답을 다시 누르면 선택 취소
           if(store[key(item)]?.pick===i) delete store[key(item)]; else store[key(item)]={pick:i}; if(!isReview) save("marks",marks); paint(); };
         box.append(b);
@@ -95,17 +101,17 @@ function quiz(items, title, date, isReview){
         if(m?.done && !res.innerHTML){
           // 보기마다 맞는 이유, 틀린 이유 (화면에 보이는 번호 순서)
           const why = Array.isArray(item.why) ? `<ul>${order.map((i,j)=>
-            `<li class="${i===item.a?"ok":m.pick===i?"ng":""}"><b>${NUM[j]}. <span lang="ja">${esc(item.opts[i])}</span></b>
+            `<li class="${i===item.a?"ok":m.pick===i?"ng":""}"><b>${NUM[j]}. <span lang="ja">${ja(item.opts[i])}</span></b>
              ${i===item.a?"⭕ 정답":"✕ 오답"}${m.pick===i?" (내 답)":""}<br>${esc(item.why[i])}</li>`).join("")}</ul>` : "";
           res.innerHTML=`<details open><summary>${m.pick===item.a?"⭕ 맞았습니다":m.pick<0?"풀지 않았습니다":"❌ 틀렸습니다"} · 해설</summary>
             <p>${esc(item.ex)}</p>${why}
-            ${item.audio?`<p lang="ja">${esc(item.audio)}</p>`:""}<button class="rep">문제 오류 신고</button></details>`;
+            ${item.audio?`<p lang="ja">${ja(item.audio)}</p>`:""}<button class="rep">문제 오류 신고</button></details>`;
           res.querySelector(".rep").onclick=e=>report(item,e.target);
         }
       };
       const p=q.querySelector(".play");
       if(p) p.onclick=()=>{ if(!window.speechSynthesis) return alert("이 브라우저는 음성합성을 지원하지 않습니다.");
-        speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(item.audio); u.lang="ja-JP";
+        speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(plain(item.audio)); u.lang="ja-JP";
         const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith("ja")); if(v) u.voice=v; speechSynthesis.speak(u); };
       rows.push({item,paint}); cols.append(q); paint();
     });
@@ -114,7 +120,12 @@ function quiz(items, title, date, isReview){
     const ms=rows.map(r=>[r.item,store[key(r.item)]]);
     if(ms.every(([,m])=>m?.done)){
       const ok=ms.filter(([i,m])=>m.pick===i.a).length;
-      foot.innerHTML=`<div class="score">${ok} / ${rows.length} 정답</div><button class="fold">해설 모두 접기</button>`;
+      foot.innerHTML=`<div class="score">${ok} / ${rows.length} 정답</div><button class="fold">해설 모두 접기</button><button class="redo">새로고침 (다시 풀기)</button>`;
+      foot.querySelector(".redo").onclick=()=>{
+        if(!confirm("답을 지우고 이 문제들을 다시 풉니다. (다시 푼 결과는 기록에 넣지 않습니다.)")) return;
+        const nr=round+1;
+        if(!isReview){ rows.forEach(r=>delete marks[key(r.item)]); replays[date]=nr; save("marks",marks); save("replays",replays); }
+        const nx=quiz(items,title,date,isReview,nr); el.replaceWith(nx); nx.scrollIntoView(); };
       foot.querySelector(".fold").onclick=e=>{ const d=[...el.querySelectorAll(".res details")], open=!d.some(x=>x.open);
         d.forEach(x=>x.open=open); e.target.textContent=open?"해설 모두 접기":"해설 모두 펼치기"; };
     } else {
@@ -124,7 +135,7 @@ function quiz(items, title, date, isReview){
         const blank=todo.filter(r=>store[key(r.item)]?.pick===undefined).length;
         if(blank && !confirm(`풀지 않은 문제가 ${blank}개 있습니다. 오답으로 처리하고 채점할까요?`)) return;
         todo.forEach(r=>{ const m=store[key(r.item)] ||= {pick:-1}; m.done=true;
-          record(r.item, m.pick===r.item.a, isReview); r.paint(); });
+          record(r.item, m.pick===r.item.a, isReview, round>0); r.paint(); });
         if(!isReview) save("marks",marks);
         status();
       };
@@ -195,6 +206,8 @@ function render(){
 function go(t){ tab=t; document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t)); render(); }
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
 const left=Math.round((new Date(EXAM)-new Date(day()))/864e5);
+const fb=$("#furi"); const fl=()=>fb.textContent="후리가나 "+(furi?"켜짐":"꺼짐");
+fl(); fb.onclick=()=>{ furi=!furi; save("furi",furi); document.body.classList.toggle("nofuri",!furi); fl(); };
 $("#dday").textContent = left>=0 ? `2027년 7월 시험(예상 7/4)까지 D-${left}` : "";
 loadToday();
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
