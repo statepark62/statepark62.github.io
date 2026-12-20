@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-21 天声人語로 배우는 일본어 — ‘80억 분의 1’이 보여주는 한 사람의 인생</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Noto+Serif+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* fs-v2 */
+  :root{
+    --paper:#F6F2E9;
+    --ink:#26221C;
+    --ink-soft:#6E6558;
+    --shu:#BE3A34;      /* 朱色 — 낙관 도장의 붉은색 */
+    --ai:#33547A;       /* 藍色 — 보조 색 */
+    --line:#DCD3C2;
+    --card:#FCFAF4;
+    --ja:'Shippori Mincho','Noto Serif KR',serif;
+    --ko:'Noto Serif KR',serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  /* 후리가나(ruby) 공통 스타일 — AI가 삽입한 <ruby><rt> 태그 전체에 적용 */
+  ruby{ruby-position:over}
+  rt{font-family:var(--ko);font-size:0.5em;font-weight:500;color:var(--ink-soft);
+     letter-spacing:0;user-select:none}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--ko);
+    line-height:1.75;
+    background-image:radial-gradient(rgba(38,34,28,0.035) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  a{color:var(--ai)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
+
+  .frame{
+    max-width:1180px;margin:0 auto;padding:48px 24px 64px;
+    display:grid;grid-template-columns:96px 1fr;gap:36px;
+  }
+
+  /* ── 세로쓰기 제호 ── */
+  .mast{
+    display:flex;flex-direction:column;align-items:center;gap:20px;
+    border-right:1px solid var(--line);padding-right:28px;
+  }
+  .seal{
+    width:64px;height:64px;border:2.5px solid var(--shu);color:var(--shu);
+    display:grid;place-items:center;
+    font-family:var(--ja);font-weight:800;font-size:20px;line-height:1.15;
+    writing-mode:vertical-rl;letter-spacing:2px;
+    border-radius:4px;
+  }
+  .mast-title{
+    writing-mode:vertical-rl;
+    font-family:var(--ja);font-weight:600;font-size:26px;letter-spacing:10px;
+    color:var(--ink);
+  }
+  .mast-sub{
+    writing-mode:vertical-rl;
+    font-family:var(--mono);font-size:11px;letter-spacing:4px;color:var(--ink-soft);
+  }
+
+  /* ── 본문 열 ── */
+  .meta{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:13px;color:var(--ink-soft);
+    border-bottom:2px solid var(--ink);padding-bottom:12px;
+  }
+  .meta .no{color:var(--shu);font-weight:600}
+  h1{
+    font-family:var(--ja);font-weight:800;font-size:clamp(28px,4.2vw,40px);
+    line-height:1.6;margin:34px 0 6px;letter-spacing:1px;
+  }
+  .topic-ko{font-size:19.5px;color:var(--ink-soft);margin-bottom:22px}
+
+  /* 핵심 구절 인용 */
+  .keyquote{
+    margin-bottom:40px;padding:22px 20px 14px;
+    border-left:3px solid var(--shu);background:var(--card);
+  }
+  .keyquote .ja{font-family:var(--ja);font-weight:600;font-size:22px;line-height:2}
+  .keyquote .ko{font-size:16px;color:var(--ink-soft);margin-top:2px}
+  .keyquote .src{font-size:14px;color:var(--ink-soft)}
+
+  section{margin-bottom:44px}
+  .sec-label{
+    display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .sec-label .tag{
+    font-family:var(--ja);font-weight:600;font-size:15px;color:var(--paper);
+    background:var(--ink);padding:3px 12px;letter-spacing:3px;
+  }
+  .sec-label .tag-ko{font-size:15px;color:var(--ink-soft)}
+
+  /* 요약 (일한 병기) */
+  .summary .s-item{
+    padding:10px 0 10px 18px;border-left:3px solid var(--line);
+  }
+  .summary .s-item+.s-item{margin-top:8px}
+  .summary .s-item:first-child{border-left-color:var(--shu)}
+  .summary .ja{font-family:var(--ja);font-size:20px;line-height:1.85}
+  .summary .ko{font-size:17px;color:var(--ink-soft);margin-top:2px}
+
+  /* 단어장 */
+  .vocab{display:flex;flex-direction:column}
+  .vocab-item{
+    display:grid;grid-template-columns:180px 1fr;gap:20px;
+    padding:20px 4px;border-bottom:1px dashed var(--line);align-items:start;
+  }
+  .vocab-item:last-child{border-bottom:none}
+  .vocab-word{font-family:var(--ja);font-weight:600;font-size:27px;line-height:1.25}
+  .vocab-word rt{font-size:12px;font-weight:500;color:var(--shu);letter-spacing:1px}
+  .vocab-body .mean{font-size:19px;font-weight:600}
+  .vocab-body .level{
+    display:inline-block;font-family:var(--mono);font-size:11px;
+    color:var(--ai);border:1px solid var(--ai);border-radius:3px;
+    padding:0 6px;margin-left:8px;vertical-align:2px;
+  }
+  .vocab-body .ex{margin-top:6px;font-size:17px;color:var(--ink-soft)}
+  .vocab-body .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 문법 */
+  .grammar{
+    background:var(--card);border:1px solid var(--line);padding:26px 28px;
+  }
+  .grammar .pattern{
+    font-family:var(--ja);font-weight:800;font-size:24px;color:var(--shu);
+    line-height:1.9;padding-top:6px;
+  }
+  .grammar .pattern-ko{font-size:17.5px;color:var(--ink-soft);margin-bottom:12px}
+  .grammar .explain{font-size:18px;margin-bottom:12px}
+  .grammar .ex{font-size:17px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:12px}
+  .grammar .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 해설·배경 산문 */
+  .prose p{font-size:18.5px;margin-bottom:14px}
+  .prose p:last-child{margin-bottom:0}
+  .oneline{
+    margin-top:18px;padding:14px 18px;background:var(--card);
+    border:1px solid var(--line);font-size:18px;
+  }
+  .oneline b{color:var(--shu);font-weight:700}
+
+  /* 글쓰기 포인트 */
+  .wp p{
+    font-size:18px;padding:8px 0 8px 34px;position:relative;
+  }
+  .wp p .n{
+    position:absolute;left:0;top:8px;
+    font-family:var(--ja);color:var(--shu);font-weight:800;font-size:17px;
+  }
+
+  /* 오늘의 한 문장 */
+  .today{
+    text-align:center;padding:34px 20px;
+    border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  }
+  .today .ja{
+    font-family:var(--ja);font-weight:600;font-size:clamp(19px,3vw,24px);
+    line-height:1.7;display:block;margin-bottom:10px;
+  }
+  .today .ko{font-size:17px;color:var(--ink-soft)}
+
+  /* 푸터 */
+  footer{
+    font-size:14.5px;color:var(--ink-soft);line-height:1.9;
+    border-top:1px solid var(--line);padding-top:18px;
+  }
+  footer .src{font-family:var(--mono);font-size:12.5px}
+  .nav{margin-top:10px;font-family:var(--mono);font-size:12.5px}
+  .nav a{margin-right:16px}
+
+  /* ── 모바일 ── */
+  @media (max-width:680px){
+    .frame{grid-template-columns:1fr;padding:28px 18px 48px;gap:22px}
+    .mast{
+      flex-direction:row;justify-content:flex-start;
+      border-right:none;border-bottom:1px solid var(--line);
+      padding:0 0 18px;
+    }
+    .mast-title,.mast-sub{writing-mode:horizontal-tb;letter-spacing:6px}
+    .mast-title{font-size:22px}
+    .seal{width:52px;height:52px;font-size:16px}
+    .vocab-item{grid-template-columns:1fr;gap:8px}
+  }
+</style>
+  <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="tj-apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="tj-icon-192.png">
+</head>
+<body>
+<div class="frame">
+
+  <aside class="masthead" aria-label="제호">
+    <div class="seal" aria-hidden="true">天声<br>人語</div>
+    <div class="masthead-title">天声人語</div>
+    <div class="masthead-sub">で学ぶ日本語</div>
+  </aside>
+
+  <main>
+    <div class="meta">
+      <span>2026-12-21</span>
+      <span>2026년 12월 21일 (월)</span>
+    </div>
+
+    <h1>「８０<ruby>億<rt>おく</rt></ruby><ruby>分<rt>ぶん</rt></ruby>の１」の<ruby>人生<rt>じんせい</rt></ruby></h1>
+    <p class="topic-ko">‘80억 분의 1’이 보여주는 한 사람의 인생</p>
+
+    <div class="keyquote">
+      <div class="ja">「ゲーム<ruby>上<rt>じょう</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>だ」</div>
+      <div class="ko">게임 속에서의 이야기다 <span class="src">— 오늘의 핵심 구절</span></div>
+    </div>
+
+    <section class="summary" aria-labelledby="lb-summary">
+      <div class="sec-label" id="lb-summary">
+        <span class="tag">要約</span><span class="tag-ko">오늘의 칼럼, 세 문장으로</span>
+      </div>
+      <div class="s-item"><p class="ja">コラムは「８０<ruby>億<rt>おく</rt></ruby><ruby>分<rt>ぶん</rt></ruby>の１」というゲームで、テヘランの<ruby>貧<rt>まず</rt></ruby>しい<ruby>家庭<rt>かてい</rt></ruby>に<ruby>生<rt>う</rt></ruby>まれた<ruby>人物<rt>じんぶつ</rt></ruby>の<ruby>人生<rt>じんせい</rt></ruby>をたどるところから<ruby>書<rt>か</rt></ruby>き<ruby>出<rt>だ</rt></ruby>している。</p><p class="ko">칼럼은 게임 ‘80억 분의 1’ 속에서 테헤란의 가난한 집에 태어난 한 인물의 삶이 어떻게 설정되는지를 따라가며 이야기를 시작한다.</p></div>
+      <div class="s-item"><p class="ja"><ruby>露天商<rt>ろてんしょう</rt></ruby>の<ruby>父<rt>ちち</rt></ruby>と<ruby>子<rt>こ</rt></ruby>ども３<ruby>人<rt>にん</rt></ruby>を<ruby>育<rt>そだ</rt></ruby>てる<ruby>母<rt>はは</rt></ruby>、１０<ruby>代<rt>だい</rt></ruby>からの<ruby>労働<rt>ろうどう</rt></ruby>・<ruby>徴兵<rt>ちょうへい</rt></ruby>・<ruby>結婚<rt>けっこん</rt></ruby>と<ruby>扶養<rt>ふよう</rt></ruby>の<ruby>責任<rt>せきにん</rt></ruby>が<ruby>順<rt>じゅん</rt></ruby>に<ruby>示<rt>しめ</rt></ruby>されるが、やがてそれがシミュレーションにすぎないと<ruby>明<rt>あき</rt></ruby>かされる。</p><p class="ko">露天상인 아버지, 세 아이를 돌보는 어머니, 10대 후반부터 이어지는 노동·징병·결혼과 부양 책임이 차례로 제시되지만, 이것이 실제가 아니라 시뮬레이션이라는 점이 나중에 드러난다.</p></div>
+      <div class="s-item"><p class="ja"><ruby>筆者<rt>ひっしゃ</rt></ruby>はこのゲームで<ruby>統計<rt>とうけい</rt></ruby>が<ruby>作<rt>つく</rt></ruby>る「<ruby>仮想<rt>かそう</rt></ruby>のわたし」を<ruby>体験<rt>たいけん</rt></ruby>し、８０<ruby>億<rt>おく</rt></ruby><ruby>人<rt>にん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>の１<ruby>人<rt>にん</rt></ruby>として<ruby>生<rt>い</rt></ruby>きることの<ruby>重<rt>おも</rt></ruby>さと<ruby>偶然性<rt>ぐうぜんせい</rt></ruby>を<ruby>読者<rt>どくしゃ</rt></ruby>に<ruby>考<rt>かんが</rt></ruby>えさせている。</p><p class="ko">필자는 이 게임을 통해 통계가 만들어 내는 ‘가상의 나’를 체험하면서, 세계 80억 인구 속 한 사람의 삶이 지닌 무게와 우연성을 독자에게 생각해 보게 한다.</p></div>
+    </section>
+
+    <section aria-labelledby="lb-vocab">
+      <div class="sec-label" id="lb-vocab">
+        <span class="tag">語彙</span><span class="tag-ko">중요 표현 5</span>
+      </div>
+      <div class="vocab">
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>露天商<rt>ろてんしょう</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">노점상, 길거리 상인</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>彼<rt>かれ</rt></ruby>の<ruby>父<rt>ちち</rt></ruby>は<ruby>市場<rt>いちば</rt></ruby>で<ruby>果物<rt>くだもの</rt></ruby>を<ruby>売<rt>う</rt></ruby>る<ruby>露天商<rt>ろてんしょう</rt></ruby>だ。</span><br>그의 아버지는 시장에서 과일을 파는 노점상이다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>徴兵<rt>ちょうへい</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">징병, 병역 징집</span><span class="level">N1</span>
+            <p class="ex"><span class="ja"><ruby>戦争<rt>せんそう</rt></ruby>が<ruby>長引<rt>ながび</rt></ruby>き、<ruby>若者<rt>わかもの</rt></ruby>たちは<ruby>次々<rt>つぎつぎ</rt></ruby>と<ruby>徴兵<rt>ちょうへい</rt></ruby>された。</span><br>전쟁이 길어지면서 젊은이들은 잇달아 징병되었다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>首都<rt>しゅと</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">수도</span><span class="level">N3</span>
+            <p class="ex"><span class="ja"><ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>仕事<rt>しごと</rt></ruby>を<ruby>探<rt>さが</rt></ruby>すために<ruby>地方<rt>ちほう</rt></ruby>から<ruby>首都<rt>しゅと</rt></ruby>へ<ruby>出<rt>で</rt></ruby>てきた。</span><br>그녀는 일을 찾기 위해 지방에서 수도로 나왔다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>貧しい<rt>まずしい</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">가난하다, 빈곤하다</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>彼<rt>かれ</rt></ruby>は<ruby>貧<rt>まず</rt></ruby>しい<ruby>家庭<rt>かてい</rt></ruby>で<ruby>育<rt>そだ</rt></ruby>ったが、<ruby>勉強<rt>べんきょう</rt></ruby>に<ruby>打<rt>う</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>んで<ruby>大学<rt>だいがく</rt></ruby>に<ruby>進学<rt>しんがく</rt></ruby>した。</span><br>그는 가난한 가정에서 자랐지만 공부에 매진해 대학에 진학했다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>話題<rt>わだい</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">화제</span><span class="level">N3</span>
+            <p class="ex"><span class="ja"><ruby>今<rt>いま</rt></ruby>このドラマが<ruby>職場<rt>しょくば</rt></ruby>での<ruby>話題<rt>わだい</rt></ruby>になっている。</span><br>요즘 이 드라마가 직장에서 화제가 되고 있다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-grammar">
+      <div class="sec-label" id="lb-grammar">
+        <span class="tag">文型</span><span class="tag-ko">오늘의 문형</span>
+      </div>
+      <div class="grammar">
+        <div class="pattern">〜ながら</div>
+        <div class="pattern-ko">동사 ます어간＋ながら: ~하면서, ~과 동시에</div>
+        <p class="explain">두 가지 동작이나 상태가 동시에 진행될 때 쓰는 표현이다. 앞에 오는 동사는 주된 행동을 보조하거나, 그와 병행되는 상황을 나타낸다. 문어체에서도 자주 쓰이며, 맥락에 따라 ‘하지만’의 역접 뉘앙스가 섞일 때도 있다.</p>
+        <p class="ex"><span class="ja"><ruby>彼<rt>かれ</rt></ruby>は<ruby>働<rt>はたら</rt></ruby>きながら<ruby>夜<rt>よる</rt></ruby><ruby>間<rt>かん</rt></ruby><ruby>大学<rt>だいがく</rt></ruby>に<ruby>通<rt>かよ</rt></ruby>っている。</span><br>그는 일을 하면서 야간 대학에 다니고 있다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-comment">
+      <div class="sec-label" id="lb-comment">
+        <span class="tag">解説</span><span class="tag-ko">한국어 해설</span>
+      </div>
+      <div class="prose">
+        <p>이 칼럼은 먼저 1인칭 화자로 이란 테헤란에서 태어난 인물의 전기를 차분히 나열하며 시작한다. 독자는 처음에는 실제 인터뷰나 르포르타주라고 생각하기 쉽지만, 중간에 ‘게임 속 이야기’라는 전환이 나오면서 시점을 다시 보게 된다. 천성인어 특유의 짧은 문장을 이어 붙이는 방식과 점점 정보를 추가하는 구조가, 한 사람의 삶을 통계적 데이터로 환원하는 이 게임의 방식과 평행을 이루는 효과를 낸다. 현실처럼 느껴질 만큼 구체적인 디테일을 적어 둔 뒤, 그것이 알고 보니 시뮬레이션이었다고 밝히는 장치는 읽는 이에게 가벼운 배신감과 동시에 섬세한 충격을 준다.</p>
+        <p>이 글이 남기는 의미는 ‘나의 삶’이 사실은 세계 80억 인구 중 하나에 불과한 통계의 점이라는 자각과, 동시에 그 점 하나가 지닌 무게에 대한 재인식이다. 한국 독자의 입장에서도 병역·가족 부양·경제적 빈곤 같은 요소는 익숙한 주제라, 타국 이야기이면서도 묘하게 현실감 있게 다가온다. 특히 게임이라는 가벼운 매체를 매개로 삼아, 출생지와 계층이 삶의 궤적을 크게 결정한다는 냉혹한 사실을 부드럽게 드러내는 점이 인상적이다. 천성인어답게 직접적인 주장보다 사례를 던져 놓고, 독자가 스스로 ‘내가 이 게임 속 인물이라면 어땠을까’를 상상하게 만드는 열린 결말을 택하고 있다.</p>
+      </div>
+      <div class="oneline"><b>한 문장으로 —</b> 이번 천성인어는 게임 ‘80억 분의 1’을 통해 통계가 만들어 낸 가상의 인생을 따라가며, 한 개인의 삶과 세계 인구 속에서의 우연한 위치를 되짚어 보는 글이다.</div>
+    </section>
+
+    <section aria-labelledby="lb-bg">
+      <div class="sec-label" id="lb-bg">
+        <span class="tag">背景</span><span class="tag-ko">시대·문화적 배경</span>
+      </div>
+      <div class="prose">
+        <p>일본에서는 유엔 통계나 세계은행 데이터 등을 바탕으로 개인의 ‘가상 프로필’을 생성해 주는 웹 서비스나 게임형 콘텐츠가 화제가 되는 경우가 종종 있다.</p>
+        <p>세계 인구 80억 명이라는 숫자는 일본 언론에서도 자주 다뤄지며, 인구 문제·격차·난민과 전쟁 등 지구적 이슈를 생각하게 하는 계기로 활용된다.</p>
+        <p>이란과 같은 중동 국가의 정치 상황, 징병 제도, 경제 제재로 인한 생활고 등은 일본 대중에게 비교적 간접적으로만 알려져 있기 때문에, 신문 칼럼은 이런 지역의 삶을 소개하는 창구 역할도 겸한다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-wp">
+      <div class="sec-label" id="lb-wp">
+        <span class="tag">作法</span><span class="tag-ko">글쓰기 포인트</span>
+      </div>
+      <div class="wp">
+        <p><span class="n">一</span>독자의 기대를 의도적으로 비튼 뒤 ‘게임 속 이야기’라는 반전을 주어 주제를 부각하는 구성 방식을 배울 만하다.</p>
+        <p><span class="n">二</span>구체적인 숫자(나이, 자녀 수, 직업 등)를 나열해 통계적 느낌을 살리면서도, 1인칭 시점을 사용해 감정 이입을 유도하는 균형이 돋보인다.</p>
+        <p><span class="n">三</span>직접적인 결론을 내리지 않고 사례만 제시한 채, 독자가 스스로 세계 속 자신의 위치를 떠올리게 하는 여운 있는 마무리가 인상적이다.</p>
+      </div>
+    </section>
+
+    <section class="today" aria-labelledby="lb-today">
+      <span class="ja" id="lb-today">８０<ruby>億<rt>おく</rt></ruby><ruby>人<rt>にん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>生<rt>い</rt></ruby>きる１<ruby>人<rt>にん</rt></ruby>の<ruby>人生<rt>じんせい</rt></ruby>は、<ruby>数字<rt>すうじ</rt></ruby>ではなく<ruby>物語<rt>ものがたり</rt></ruby>だ。</span>
+      <span class="ko">80억 명 속에서 살아가는 한 사람의 인생은 숫자가 아니라 하나의 이야기다.</span>
+    </section>
+
+    <footer>
+      <p class="src">원문: 아사히신문 天声人語 (2026-12-21) — <a href="https://www.asahi.com/articles/DA3S16611523.html?iref=pc_rensai_long_61_article" target="_blank" rel="noopener">기사 보기</a></p>
+      <p>본 페이지의 요약·해설·예문은 학습 목적으로 새로 작성한 것이며, 원문 저작권은 아사히신문사에 있습니다.</p>
+      <p class="nav"><a href="index.html">← 전체 목록</a><a href="https://cafe.naver.com/statepark62" target="_blank" rel="noopener">네이버 카페</a></p>
+    </footer>
+  </main>
+
+</div>
+<script>
+(function(){
+  try {
+    var GAS_URL = "https://script.google.com/macros/s/AKfycbzcXdFIOuEEMrvp34WC31ba2kWz9plgNJKqr4nVINKhva4xPjHkL2rmIxV6JLLWijXI/exec";
+    var uid = localStorage.getItem("tj_uid") || "", isNew = false;
+    if (!uid) {
+      uid = (self.crypto && crypto.randomUUID) ? crypto.randomUUID()
+            : Date.now() + "-" + Math.random().toString(36).slice(2);
+      localStorage.setItem("tj_uid", uid); isNew = true;
+    }
+    var m = location.pathname.match(/(\d{4}-\d{2}-\d{2})\.html/);
+    var page = m ? m[1] : "상세";
+    var key = "tj_logged_" + page;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+    var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "모바일" : "PC";
+    var qs = "action=log&uid=" + encodeURIComponent(uid) + "&page=" + encodeURIComponent(page) + "&dev=" + encodeURIComponent(dev) +
+             "&ref=" + encodeURIComponent((document.referrer||"").slice(0,120));
+    fetch(GAS_URL + "?" + qs, {mode:"no-cors"}).catch(function(){});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

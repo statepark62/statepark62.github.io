@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-21",
+    "no": 167,
+    "topic_ja": "「８０<ruby>億<rt>おく</rt></ruby><ruby>分<rt>ぶん</rt></ruby>の１」の<ruby>人生<rt>じんせい</rt></ruby>",
+    "topic_ko": "‘80억 분의 1’이 보여주는 한 사람의 인생",
+    "url": "https://www.asahi.com/articles/DA3S16611523.html?iref=pc_rensai_long_61_article",
+    "memo": "‘세계와 나’, ‘통계와 개인’, ‘태어난 곳의 운명’ — 게임을 소재로 하지만, 실제로는 세계 인구 속에서 한 개인의 삶이 얼마나 조건에 의해 규정되는지를 성찰하게 하는 글이므로 이런 장(章)에 배치하기 좋다.",
+    "pattern": "〜ながら"
+  },
+  {
     "date": "2026-12-20",
     "no": 166,
     "topic_ja": "<ruby>広告<rt>こうこく</rt></ruby>と<ruby>視聴者<rt>しちょうしゃ</rt></ruby>の<ruby>攻防<rt>こうぼう</rt></ruby>",
