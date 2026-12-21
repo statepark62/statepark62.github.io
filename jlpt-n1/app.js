@@ -9,6 +9,8 @@ const day = (n=0) => { const d=new Date(); d.setDate(d.getDate()+n); return d.to
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))
   .replace(/&lt;(\/?)u&gt;/g,"<$1u>");
 const ja = s => esc(s).replace(/\{([^{}|]+)\|([^{}|]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>");
+// 대본은 화자(男・女)가 바뀔 때마다 줄을 나눠 보여 줌
+const turns = s => String(s ?? "").split(/\s*(?=[男女][:：])/).filter(x=>x.trim()).map(l=>`<div class="turn">${ja(l).replace(/^([男女])[:：]/,"<b>$1</b>：")}</div>`).join("");
 const plain = s => String(s ?? "").replace(/\{([^{}|]+)\|[^{}|]+\}/g,"$1");
 let furi = load("furi",true) !== false; document.body.classList.toggle("nofuri",!furi);
 let replays = load("replays",{});
@@ -110,7 +112,7 @@ function quiz(items, title, date, isReview, roundArg, opt={}){
              ${i===item.a?"⭕ 정답":"✕ 오답"}${m.pick===i?" (내 답)":""}<br>${ja(item.why[i])}${item.words?.[i]?`<br><span class="words">📖 ${ja(item.words[i])}</span>`:""}</li>`).join("")}</ul>` : "";
           res.innerHTML=`<details open><summary>${m.pick===item.a?"⭕ 맞았습니다":m.pick<0?"풀지 않았습니다":"❌ 틀렸습니다"} · 해설</summary>
             <p>${ja(item.ex)}</p>${why}
-            ${item.audio?`<p lang="ja">${ja(item.audio)}</p>`:""}<button class="rep">문제 오류 신고</button></details>`;
+            ${item.audio?`<div class="script" lang="ja">${turns(item.audio)}</div>`:""}<button class="rep">문제 오류 신고</button></details>`;
           res.querySelector(".rep").onclick=e=>report(item,e.target);
         }
       };
