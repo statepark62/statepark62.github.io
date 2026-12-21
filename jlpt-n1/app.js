@@ -16,6 +16,8 @@ let wrong = load("wrong",{}), log = load("log",{}), marks = load("marks",{}), to
 const valid = s => s && Array.isArray(s.items) && s.items.length && s.items.every(i =>
   i.id && i.q && Array.isArray(i.opts) && i.opts.length===4 && Number.isInteger(i.a) && i.a>=0 && i.a<4);
 
+// 메일 링크(?d=날짜)로 들어오면 그날 세트를 연다
+const want = (/^\d{4}-\d{2}-\d{2}$/.test(new URLSearchParams(location.search).get("d")||"") ? new URLSearchParams(location.search).get("d") : day());
 async function loadToday(){
   const url = (load("url","") || DEFAULT_URL);
   today = SEED; note = "샘플 문제입니다. '설정'에서 시트를 연결하면 매일 새 문제가 나옵니다.";
@@ -23,9 +25,9 @@ async function loadToday(){
   if(url && !key) note = "샘플 문제입니다. '설정'에서 비밀번호를 저장하면 새 문제를 불러옵니다.";
   if(url && key){
     try{
-      const s = await (await fetch(url,{method:"POST",body:JSON.stringify({action:"get",key,date:day()})})).json();
+      const s = await (await fetch(url,{method:"POST",body:JSON.stringify({action:"get",key,date:want})})).json();
       if(!valid(s)) throw new Error(s.error || "문제 형식 오류");
-      today = s; note = s.date===day() ? "" : `오늘 문제가 아직 없어 ${s.date} 세트를 보여 드립니다.`;
+      today = s; note = s.date===want ? "" : `${want} 문제가 아직 없어 ${s.date} 세트를 보여 드립니다.`;
       save("cache",s);
     }catch(e){
       const c = load("cache",null); if(valid(c)) today = c;
