@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-22 天声人語로 배우는 일본어 — 동지와 가지이 모토지로</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Noto+Serif+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* fs-v2 */
+  :root{
+    --paper:#F6F2E9;
+    --ink:#26221C;
+    --ink-soft:#6E6558;
+    --shu:#BE3A34;      /* 朱色 — 낙관 도장의 붉은색 */
+    --ai:#33547A;       /* 藍色 — 보조 색 */
+    --line:#DCD3C2;
+    --card:#FCFAF4;
+    --ja:'Shippori Mincho','Noto Serif KR',serif;
+    --ko:'Noto Serif KR',serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  /* 후리가나(ruby) 공통 스타일 — AI가 삽입한 <ruby><rt> 태그 전체에 적용 */
+  ruby{ruby-position:over}
+  rt{font-family:var(--ko);font-size:0.5em;font-weight:500;color:var(--ink-soft);
+     letter-spacing:0;user-select:none}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--ko);
+    line-height:1.75;
+    background-image:radial-gradient(rgba(38,34,28,0.035) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  a{color:var(--ai)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
+
+  .frame{
+    max-width:1180px;margin:0 auto;padding:48px 24px 64px;
+    display:grid;grid-template-columns:96px 1fr;gap:36px;
+  }
+
+  /* ── 세로쓰기 제호 ── */
+  .mast{
+    display:flex;flex-direction:column;align-items:center;gap:20px;
+    border-right:1px solid var(--line);padding-right:28px;
+  }
+  .seal{
+    width:64px;height:64px;border:2.5px solid var(--shu);color:var(--shu);
+    display:grid;place-items:center;
+    font-family:var(--ja);font-weight:800;font-size:20px;line-height:1.15;
+    writing-mode:vertical-rl;letter-spacing:2px;
+    border-radius:4px;
+  }
+  .mast-title{
+    writing-mode:vertical-rl;
+    font-family:var(--ja);font-weight:600;font-size:26px;letter-spacing:10px;
+    color:var(--ink);
+  }
+  .mast-sub{
+    writing-mode:vertical-rl;
+    font-family:var(--mono);font-size:11px;letter-spacing:4px;color:var(--ink-soft);
+  }
+
+  /* ── 본문 열 ── */
+  .meta{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:13px;color:var(--ink-soft);
+    border-bottom:2px solid var(--ink);padding-bottom:12px;
+  }
+  .meta .no{color:var(--shu);font-weight:600}
+  h1{
+    font-family:var(--ja);font-weight:800;font-size:clamp(28px,4.2vw,40px);
+    line-height:1.6;margin:34px 0 6px;letter-spacing:1px;
+  }
+  .topic-ko{font-size:19.5px;color:var(--ink-soft);margin-bottom:22px}
+
+  /* 핵심 구절 인용 */
+  .keyquote{
+    margin-bottom:40px;padding:22px 20px 14px;
+    border-left:3px solid var(--shu);background:var(--card);
+  }
+  .keyquote .ja{font-family:var(--ja);font-weight:600;font-size:22px;line-height:2}
+  .keyquote .ko{font-size:16px;color:var(--ink-soft);margin-top:2px}
+  .keyquote .src{font-size:14px;color:var(--ink-soft)}
+
+  section{margin-bottom:44px}
+  .sec-label{
+    display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .sec-label .tag{
+    font-family:var(--ja);font-weight:600;font-size:15px;color:var(--paper);
+    background:var(--ink);padding:3px 12px;letter-spacing:3px;
+  }
+  .sec-label .tag-ko{font-size:15px;color:var(--ink-soft)}
+
+  /* 요약 (일한 병기) */
+  .summary .s-item{
+    padding:10px 0 10px 18px;border-left:3px solid var(--line);
+  }
+  .summary .s-item+.s-item{margin-top:8px}
+  .summary .s-item:first-child{border-left-color:var(--shu)}
+  .summary .ja{font-family:var(--ja);font-size:20px;line-height:1.85}
+  .summary .ko{font-size:17px;color:var(--ink-soft);margin-top:2px}
+
+  /* 단어장 */
+  .vocab{display:flex;flex-direction:column}
+  .vocab-item{
+    display:grid;grid-template-columns:180px 1fr;gap:20px;
+    padding:20px 4px;border-bottom:1px dashed var(--line);align-items:start;
+  }
+  .vocab-item:last-child{border-bottom:none}
+  .vocab-word{font-family:var(--ja);font-weight:600;font-size:27px;line-height:1.25}
+  .vocab-word rt{font-size:12px;font-weight:500;color:var(--shu);letter-spacing:1px}
+  .vocab-body .mean{font-size:19px;font-weight:600}
+  .vocab-body .level{
+    display:inline-block;font-family:var(--mono);font-size:11px;
+    color:var(--ai);border:1px solid var(--ai);border-radius:3px;
+    padding:0 6px;margin-left:8px;vertical-align:2px;
+  }
+  .vocab-body .ex{margin-top:6px;font-size:17px;color:var(--ink-soft)}
+  .vocab-body .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 문법 */
+  .grammar{
+    background:var(--card);border:1px solid var(--line);padding:26px 28px;
+  }
+  .grammar .pattern{
+    font-family:var(--ja);font-weight:800;font-size:24px;color:var(--shu);
+    line-height:1.9;padding-top:6px;
+  }
+  .grammar .pattern-ko{font-size:17.5px;color:var(--ink-soft);margin-bottom:12px}
+  .grammar .explain{font-size:18px;margin-bottom:12px}
+  .grammar .ex{font-size:17px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:12px}
+  .grammar .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 해설·배경 산문 */
+  .prose p{font-size:18.5px;margin-bottom:14px}
+  .prose p:last-child{margin-bottom:0}
+  .oneline{
+    margin-top:18px;padding:14px 18px;background:var(--card);
+    border:1px solid var(--line);font-size:18px;
+  }
+  .oneline b{color:var(--shu);font-weight:700}
+
+  /* 글쓰기 포인트 */
+  .wp p{
+    font-size:18px;padding:8px 0 8px 34px;position:relative;
+  }
+  .wp p .n{
+    position:absolute;left:0;top:8px;
+    font-family:var(--ja);color:var(--shu);font-weight:800;font-size:17px;
+  }
+
+  /* 오늘의 한 문장 */
+  .today{
+    text-align:center;padding:34px 20px;
+    border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  }
+  .today .ja{
+    font-family:var(--ja);font-weight:600;font-size:clamp(19px,3vw,24px);
+    line-height:1.7;display:block;margin-bottom:10px;
+  }
+  .today .ko{font-size:17px;color:var(--ink-soft)}
+
+  /* 푸터 */
+  footer{
+    font-size:14.5px;color:var(--ink-soft);line-height:1.9;
+    border-top:1px solid var(--line);padding-top:18px;
+  }
+  footer .src{font-family:var(--mono);font-size:12.5px}
+  .nav{margin-top:10px;font-family:var(--mono);font-size:12.5px}
+  .nav a{margin-right:16px}
+
+  /* ── 모바일 ── */
+  @media (max-width:680px){
+    .frame{grid-template-columns:1fr;padding:28px 18px 48px;gap:22px}
+    .mast{
+      flex-direction:row;justify-content:flex-start;
+      border-right:none;border-bottom:1px solid var(--line);
+      padding:0 0 18px;
+    }
+    .mast-title,.mast-sub{writing-mode:horizontal-tb;letter-spacing:6px}
+    .mast-title{font-size:22px}
+    .seal{width:52px;height:52px;font-size:16px}
+    .vocab-item{grid-template-columns:1fr;gap:8px}
+  }
+</style>
+  <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="tj-apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="tj-icon-192.png">
+</head>
+<body>
+<div class="frame">
+
+  <aside class="masthead" aria-label="제호">
+    <div class="seal" aria-hidden="true">天声<br>人語</div>
+    <div class="masthead-title">天声人語</div>
+    <div class="masthead-sub">で学ぶ日本語</div>
+  </aside>
+
+  <main>
+    <div class="meta">
+      <span>2026-12-22</span>
+      <span>2026년 12월 22일 (화)</span>
+    </div>
+
+    <h1><ruby>冬至<rt>とうじ</rt></ruby>と<ruby>梶井基次郎<rt>かじいもとじろう</rt></ruby></h1>
+    <p class="topic-ko">동지와 가지이 모토지로</p>
+
+    <div class="keyquote">
+      <div class="ja">「<ruby>冬陽<rt>ふゆび</rt></ruby>は<ruby>郵便受<rt>ゆうびんうけ</rt></ruby>のなかへ」</div>
+      <div class="ko">겨울 햇살은 우편함 안까지 <span class="src">— 오늘의 핵심 구절</span></div>
+    </div>
+
+    <section class="summary" aria-labelledby="lb-summary">
+      <div class="sec-label" id="lb-summary">
+        <span class="tag">要約</span><span class="tag-ko">오늘의 칼럼, 세 문장으로</span>
+      </div>
+      <div class="s-item"><p class="ja">筆者は<ruby>冬至<rt>とうじ</rt></ruby>を<ruby>控<rt>ひか</rt></ruby>えた<ruby>季節<rt>きせつ</rt></ruby>に、<ruby>大正<rt>たいしょう</rt></ruby>・<ruby>昭和<rt>しょうわ</rt></ruby>の<ruby>作家<rt>さっか</rt></ruby><ruby>梶井基次郎<rt>かじいもとじろう</rt></ruby>と<ruby>小説<rt>しょうせつ</rt></ruby>「<ruby>冬<rt>ふゆ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>」を<ruby>取<rt>と</rt></ruby>り<ruby>上<rt>あ</rt></ruby>げて<ruby>紹介<rt>しょうかい</rt></ruby>する。</p><p class="ko">필자는 동지를 앞둔 계절에 대정·쇼와기의 작가 가지이 모토지로와 그의 소설 「겨울의 날」을 꺼내 소개한다.</p></div>
+      <div class="s-item"><p class="ja">この<ruby>作品<rt>さくひん</rt></ruby>が１９２７<ruby>年<rt>ねん</rt></ruby>に<ruby>発表<rt>はっぴょう</rt></ruby>されたものの、<ruby>実際<rt>じっさい</rt></ruby>の<ruby>執筆<rt>しっぴつ</rt></ruby><ruby>時期<rt>じき</rt></ruby>はちょうど１００<ruby>年前<rt>ねんまえ</rt></ruby>のいまごろであることを<ruby>指摘<rt>してき</rt></ruby>し、<ruby>時間<rt>じかん</rt></ruby>の<ruby>隔<rt>へだ</rt></ruby>たりを<ruby>意識<rt>いしき</rt></ruby>させる。</p><p class="ko">이 작품이 1927년에 발표되었지만 실제 집필 시기는 정확히 100년 전, 지금과 비슷한 철이었다는 점을 짚으며 시간적 거리를 강조한다.</p></div>
+      <div class="s-item"><p class="ja">そして<ruby>作中<rt>さくちゅう</rt></ruby>の<ruby>描写<rt>びょうしゃ</rt></ruby>から、<ruby>冬<rt>ふゆ</rt></ruby>の<ruby>陽<rt>ひ</rt></ruby>や<ruby>石<rt>いし</rt></ruby>の<ruby>影<rt>かげ</rt></ruby>といった<ruby>細<rt>こま</rt></ruby>やかな<ruby>場面<rt>ばめん</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>き、<ruby>短<rt>みじか</rt></ruby>い<ruby>冬<rt>ふゆ</rt></ruby><ruby>日<rt>び</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>がもたらす<ruby>感覚<rt>かんかく</rt></ruby>を<ruby>読者<rt>どくしゃ</rt></ruby>と<ruby>共有<rt>きょうゆう</rt></ruby>させている。</p><p class="ko">이어 소설 속 묘사에서 겨울 햇살과 돌멩이 그림자 같은 세밀한 장면을 인용해, 짧은 겨울날의 빛이 주는 감각을 함께 음미하게 만든다.</p></div>
+    </section>
+
+    <section aria-labelledby="lb-vocab">
+      <div class="sec-label" id="lb-vocab">
+        <span class="tag">語彙</span><span class="tag-ko">중요 표현 5</span>
+      </div>
+      <div class="vocab">
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>冬至<rt>とうじ</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">동지, 해가 가장 짧은 날</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>冬至<rt>とうじ</rt></ruby>にはゆず<ruby>湯<rt>ゆ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>る<ruby>習慣<rt>しゅうかん</rt></ruby>がある。</span><br>동지에는 유자탕에 들어가는 풍습이 있다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>作家<rt>さっか</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">작가</span><span class="level">N3</span>
+            <p class="ex"><span class="ja"><ruby>彼<rt>かれ</rt></ruby>は<ruby>会社員<rt>かいしゃいん</rt></ruby>をやめて<ruby>作家<rt>さっか</rt></ruby>になった。</span><br>그는 회사원을 그만두고 작가가 되었다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>発表<rt>はっぴょう</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">발표</span><span class="level">N3</span>
+            <p class="ex"><span class="ja"><ruby>新<rt>あたら</rt></ruby>しい<ruby>小説<rt>しょうせつ</rt></ruby>が<ruby>雑誌<rt>ざっし</rt></ruby>に<ruby>発表<rt>はっぴょう</rt></ruby>された。</span><br>새 소설이 잡지에 발표되었다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>作品<rt>さくひん</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">작품</span><span class="level">N3</span>
+            <p class="ex"><span class="ja"><ruby>彼女<rt>かのじょ</rt></ruby>のデビュー<ruby>作<rt>さく</rt></ruby>は<ruby>今<rt>いま</rt></ruby>でも<ruby>代表的<rt>だいひょうてき</rt></ruby>な<ruby>作品<rt>さくひん</rt></ruby>だ。</span><br>그녀의 데뷔작은 지금도 대표적인 작품이다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>路上<rt>ろじょう</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">길 위, 노상</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>路上<rt>ろじょう</rt></ruby>での<ruby>演奏<rt>えんそう</rt></ruby>が<ruby>人々<rt>ひとびと</rt></ruby>の<ruby>足<rt>あし</rt></ruby>を<ruby>止<rt>と</rt></ruby>めた。</span><br>길거리 연주가 사람들의 발걸음을 멈추게 했다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-grammar">
+      <div class="sec-label" id="lb-grammar">
+        <span class="tag">文型</span><span class="tag-ko">오늘의 문형</span>
+      </div>
+      <div class="grammar">
+        <div class="pattern">〜たようだ</div>
+        <div class="pattern-ko">~했던 듯하다, ~했던 것 같다</div>
+        <p class="explain">과거에 있었던 일에 대해 화자가 직접 보지는 못했지만 정황상 그렇게 추측하거나 들은 정보를 전할 때 쓰는 표현이다. 확신을 단정하지 않고 살짝 여지를 남겨 부드럽게 말하고 싶을 때 자주 사용된다.</p>
+        <p class="ex"><span class="ja"><ruby>昨夜<rt>さくや</rt></ruby>は<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ったようだ。</span><br>어젯밤에는 눈이 왔던 것 같다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-comment">
+      <div class="sec-label" id="lb-comment">
+        <span class="tag">解説</span><span class="tag-ko">한국어 해설</span>
+      </div>
+      <div class="prose">
+        <p>이 칼럼은 계절의 전환점인 동지에서 출발해, 자연스럽게 근대 문학 작품으로 시선을 옮긴다. 지금 이 시기와 정확히 100년 전이라는 시간의 우연을 짚어내며 독자에게 ‘그때와 지금이 겹쳐 보이는’ 감각을 준다. 이어서 소설 속 한 대목을 인용함으로써, 신문 지면에 문학적인 이미지와 리듬을 불어넣는 것도 천성인어다운 구성이다. 짧은 분량이지만 계절감, 연도, 작가, 작품이 빠르게 연결되며 하나의 정경을 만들어 내는 점이 인상적이다.</p>
+        <p>또한 필자는 세기 차이를 강조하면서도 독자가 그 장면을 지금 자신의 눈으로 보는 것처럼 느끼게 만들고, 겨울 햇살과 그림자라는 감각적 디테일을 통해 시간의 거리를 좁힌다. 한국 독자의 입장에서 보면, 일본 신문 칼럼이 자국 근대문학의 한 구절을 이렇게 자연스럽게 호출해 계절을 이야기하는 방식이 흥미롭다. 계절과 문학을 함께 소환해 ‘지금 이 순간’을 깊이 있게 느끼게 하려는 태도는, 한국 신문의 사설·칼럼과 비교해 보는 데도 좋은 참고가 된다. 짧은 문단 안에서 정보 전달과 정서적 울림을 동시에 추구하는 점이 이 글의 특징이라 할 수 있다.</p>
+      </div>
+      <div class="oneline"><b>한 문장으로 —</b> 이번 천성인어는 동지를 맞는 지금, 100년 전 가지이 모토지로의 겨울 풍경을 불러와 시간과 계절의 감각을 함께 음미하게 하는 글이다.</div>
+    </section>
+
+    <section aria-labelledby="lb-bg">
+      <div class="sec-label" id="lb-bg">
+        <span class="tag">背景</span><span class="tag-ko">시대·문화적 배경</span>
+      </div>
+      <div class="prose">
+        <p>동지(冬至)는 일본에서도 해가 가장 짧은 날로, 유자탕에 몸을 담그거나 호박을 먹는 등 액운을 막고 건강을 비는 풍습이 이어지고 있다.</p>
+        <p>가지이 모토지로는 대정·초기 쇼와기에 활동한 단편 작가로, 섬세한 심리 묘사와 감각적인 문체로 현대에도 자주 언급되는 문학사적 인물이다.</p>
+        <p>일본 신문 칼럼인 ‘천성인어’는 계절감과 고전·근대 문학의 인용을 자주 활용하며, 시사 문제뿐 아니라 독자의 정서를 환기하는 문화적 장치로 문학 작품을 곧잘 끌어들인다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-wp">
+      <div class="sec-label" id="lb-wp">
+        <span class="tag">作法</span><span class="tag-ko">글쓰기 포인트</span>
+      </div>
+      <div class="wp">
+        <p><span class="n">一</span>지금 이 시기와 정확히 100년 전이라는 시간 정보를 제시해, 독자가 과거와 현재를 동시에 의식하게 만드는 구성이 돋보인다.</p>
+        <p><span class="n">二</span>계절을 설명할 때 단순한 날씨 묘사 대신 문학 작품의 인용을 활용해, 짧은 글에 깊이와 여운을 더하는 방법을 보여 준다.</p>
+        <p><span class="n">三</span>구체적인 이미지(겨울 햇살, 돌멩이 그림자 등)를 일부만 제시하고 나머지는 독자의 상상에 맡겨, 여백이 있는 묘사를 실천하고 있다.</p>
+      </div>
+    </section>
+
+    <section class="today" aria-labelledby="lb-today">
+      <span class="ja" id="lb-today"><ruby>冬至<rt>とうじ</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>は<ruby>短<rt>みじか</rt></ruby>いが、<ruby>記憶<rt>きおく</rt></ruby>の<ruby>中<rt>なか</rt></ruby>では<ruby>長<rt>なが</rt></ruby>く<ruby>残<rt>のこ</rt></ruby>る。</span>
+      <span class="ko">동짓날의 빛은 짧지만, 기억 속에서는 오래 남는다.</span>
+    </section>
+
+    <footer>
+      <p class="src">원문: 아사히신문 天声人語 (2026-12-22) — <a href="https://www.asahi.com/articles/DA3S16612317.html?iref=pc_rensai_long_61_article" target="_blank" rel="noopener">기사 보기</a></p>
+      <p>본 페이지의 요약·해설·예문은 학습 목적으로 새로 작성한 것이며, 원문 저작권은 아사히신문사에 있습니다.</p>
+      <p class="nav"><a href="index.html">← 전체 목록</a><a href="https://cafe.naver.com/statepark62" target="_blank" rel="noopener">네이버 카페</a></p>
+    </footer>
+  </main>
+
+</div>
+<script>
+(function(){
+  try {
+    var GAS_URL = "https://script.google.com/macros/s/AKfycbzcXdFIOuEEMrvp34WC31ba2kWz9plgNJKqr4nVINKhva4xPjHkL2rmIxV6JLLWijXI/exec";
+    var uid = localStorage.getItem("tj_uid") || "", isNew = false;
+    if (!uid) {
+      uid = (self.crypto && crypto.randomUUID) ? crypto.randomUUID()
+            : Date.now() + "-" + Math.random().toString(36).slice(2);
+      localStorage.setItem("tj_uid", uid); isNew = true;
+    }
+    var m = location.pathname.match(/(\d{4}-\d{2}-\d{2})\.html/);
+    var page = m ? m[1] : "상세";
+    var key = "tj_logged_" + page;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+    var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "모바일" : "PC";
+    var qs = "action=log&uid=" + encodeURIComponent(uid) + "&page=" + encodeURIComponent(page) + "&dev=" + encodeURIComponent(dev) +
+             "&ref=" + encodeURIComponent((document.referrer||"").slice(0,120));
+    fetch(GAS_URL + "?" + qs, {mode:"no-cors"}).catch(function(){});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

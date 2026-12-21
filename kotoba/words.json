@@ -16491,5 +16491,55 @@
   "example": "今このドラマが職場での話題になっている。",
   "exampleReading": "いまこのどらまがしょくばでのわだいになっている。",
   "exampleMeaning": "요즘 이 드라마가 직장에서 화제가 되고 있다."
+ },
+ {
+  "id": "tj800",
+  "word": "冬至",
+  "reading": "とうじ",
+  "meaning": "동지, 해가 가장 짧은 날",
+  "level": "N2",
+  "example": "冬至にはゆず湯に入る習慣がある。",
+  "exampleReading": "とうじにはゆずゆにはいるしゅうかんがある。",
+  "exampleMeaning": "동지에는 유자탕에 들어가는 풍습이 있다."
+ },
+ {
+  "id": "tj801",
+  "word": "作家",
+  "reading": "さっか",
+  "meaning": "작가",
+  "level": "N3",
+  "example": "彼は会社員をやめて作家になった。",
+  "exampleReading": "かれはかいしゃいんをやめてさっかになった。",
+  "exampleMeaning": "그는 회사원을 그만두고 작가가 되었다."
+ },
+ {
+  "id": "tj802",
+  "word": "発表",
+  "reading": "はっぴょう",
+  "meaning": "발표",
+  "level": "N3",
+  "example": "新しい小説が雑誌に発表された。",
+  "exampleReading": "あたらしいしょうせつがざっしにはっぴょうされた。",
+  "exampleMeaning": "새 소설이 잡지에 발표되었다."
+ },
+ {
+  "id": "tj803",
+  "word": "作品",
+  "reading": "さくひん",
+  "meaning": "작품",
+  "level": "N3",
+  "example": "彼女のデビュー作は今でも代表的な作品だ。",
+  "exampleReading": "かのじょのでびゅーさくはいまでもだいひょうてきなさくひんだ。",
+  "exampleMeaning": "그녀의 데뷔작은 지금도 대표적인 작품이다."
+ },
+ {
+  "id": "tj804",
+  "word": "路上",
+  "reading": "ろじょう",
+  "meaning": "길 위, 노상",
+  "level": "N2",
+  "example": "路上での演奏が人々の足を止めた。",
+  "exampleReading": "ろじょうでのえんそうがひとびとのあしをとめた。",
+  "exampleMeaning": "길거리 연주가 사람들의 발걸음을 멈추게 했다."
  }
 ]

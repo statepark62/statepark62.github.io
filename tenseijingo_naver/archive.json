@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-22",
+    "no": 168,
+    "topic_ja": "<ruby>冬至<rt>とうじ</rt></ruby>と<ruby>梶井基次郎<rt>かじいもとじろう</rt></ruby>",
+    "topic_ko": "동지와 가지이 모토지로",
+    "url": "https://www.asahi.com/articles/DA3S16612317.html?iref=pc_rensai_long_61_article",
+    "memo": "주제어 후보: '계절과 문학', '시간의 겹침'. 겨울 동지라는 계절적 순간과 100년 전 소설의 시점을 포개어 보여 주며, 짧은 빛과 긴 시간을 동시에 느끼게 하는 글이라 이 두 키워드가 잘 어울린다.",
+    "pattern": "〜たようだ"
+  },
+  {
     "date": "2026-12-21",
     "no": 167,
     "topic_ja": "「８０<ruby>億<rt>おく</rt></ruby><ruby>分<rt>ぶん</rt></ruby>の１」の<ruby>人生<rt>じんせい</rt></ruby>",
