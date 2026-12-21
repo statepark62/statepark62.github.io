@@ -1,15 +1,16 @@
 const DEFAULT_URL = "https://script.google.com/macros/s/AKfycbw6VgzlzLOKbKPACVmPXOx5mBHmkdErWz6RGsCdJSye7tNsH7-Hh5zPP9uE970zZMSD/exec"; // 따옴표 안에 …/exec 주소를 넣으면 기기마다 입력하지 않아도 됨
 const EXAM = "2027-07-04"; // 예상일. 공식 공고 후 확인
 const $ = s => document.querySelector(s);
-const load = (k,d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-const save = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+// 같은 주소(statepark62.github.io)의 다른 앱과 저장 키가 겹치지 않도록 n1: 접두어를 붙임
+const load = (k,d) => { try { return JSON.parse(localStorage.getItem("n1:"+k)) ?? d; } catch { return d; } };
+const save = (k,v) => { try { localStorage.setItem("n1:"+k, JSON.stringify(v)); } catch {} };
 const day = (n=0) => { const d=new Date(); d.setDate(d.getDate()+n); return d.toLocaleDateString("sv-SE"); };
 // 시트에서 온 글은 <u> 밑줄만 허용
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))
   .replace(/&lt;(\/?)u&gt;/g,"<$1u>");
 const ja = s => esc(s).replace(/\{([^{}|]+)\|([^{}|]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>");
 const plain = s => String(s ?? "").replace(/\{([^{}|]+)\|[^{}|]+\}/g,"$1");
-let furi = load("furi",true); document.body.classList.toggle("nofuri",!furi);
+let furi = load("furi",true) !== false; document.body.classList.toggle("nofuri",!furi);
 let replays = load("replays",{});
 let wrong = load("wrong",{}), log = load("log",{}), marks = load("marks",{}), today = null, tab = "today", note = "", making = false;
 
