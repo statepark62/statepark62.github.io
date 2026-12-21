@@ -40,6 +40,7 @@ function record(item, ok, isReview, replay){
   const t = log[day()] ||= {n:0,ok:0,type:{}};
   t.n++; if(ok) t.ok++;
   const k = t.type[item.type] ||= [0,0]; k[1]++; if(ok) k[0]++;
+  if(item.sub){ const s = (t.sub ||= {})[item.type+" / "+item.sub] ||= [0,0]; s[1]++; if(ok) s[0]++; }
   const w = wrong[item.id], gap=[1,3,7];
   if(!ok) wrong[item.id] = {item,step:0,due:day(1)};
   else if(w && isReview){
@@ -51,6 +52,7 @@ function record(item, ok, isReview, replay){
 
 const SECTIONS = {어휘:"文字・語彙", 문법:"文法", 독해:"読解", 청해:"聴解"};
 const NUM = ["1","2","3","4"];
+const TYPES = {어휘:["한자 읽기","문맥 규정","유의 표현","용법"],문법:["문법 형식 판단","문장 만들기","글의 문법"],독해:["단문","중문","장문","통합 이해","주장 이해","정보 검색"],청해:["과제 이해","포인트 이해","개요 이해","즉시 응답","통합 이해"]};
 
 // 같은 문제는 언제 열어도 같은 보기 순서
 function shuffled(seed){
@@ -60,14 +62,14 @@ function shuffled(seed){
   return o;
 }
 
-function quiz(items, title, date, isReview, roundArg){
+function quiz(items, title, date, isReview, roundArg, opt={}){
   const round = isReview ? (roundArg||0) : (replays[date]||0);
   const el=document.createElement("div");
   el.innerHTML=`<div class="meta">${esc(title)} · ${esc(date)} · ${items.length}문항</div>
     <div class="list"></div><div class="row submit"></div>`;
   const cols=el.querySelector(".list"), foot=el.querySelector(".submit");
   // 복습은 날마다 새로 풂. 오늘 문제의 표시는 저장해 둠
-  const store = isReview ? {} : marks;
+  const store = isReview ? {} : marks; // opt.bank: 은행 연습은 기록에 넣지 않음
   const key = i => `${date}|${i.id}|${i.q}`;
   const rows=[]; let n=0;
   Object.keys(SECTIONS).forEach((t,k)=>{
@@ -76,7 +78,7 @@ function quiz(items, title, date, isReview, roundArg){
     list.forEach(item=>{
       const q=document.createElement("div"); q.className="q"; const no=++n;
       const len=Math.max(...item.opts.map(o=>String(o).length));
-      q.innerHTML=`${item.passage?`<div class="passage" lang="ja">${ja(item.passage)}</div>`:""}
+      q.innerHTML=`${item.sub?`<div class="stag">${esc(item.sub)}</div>`:""}${item.passage?`<div class="passage" lang="ja">${ja(item.passage)}</div>`:""}
         <p class="stem"><span class="no">${no}.</span><span>${ja(item.q)}
         ${item.audio?`<button class="play">▶ 듣기</button>`:""}</span></p>
         <div class="opts ${len<=4?"c4":len<=12?"c2":""}" lang="ja"></div><div class="res"></div>`;
@@ -102,9 +104,9 @@ function quiz(items, title, date, isReview, roundArg){
           // 보기마다 맞는 이유, 틀린 이유 (화면에 보이는 번호 순서)
           const why = Array.isArray(item.why) ? `<ul>${order.map((i,j)=>
             `<li class="${i===item.a?"ok":m.pick===i?"ng":""}"><b>${NUM[j]}. <span lang="ja">${ja(item.opts[i])}</span></b>
-             ${i===item.a?"⭕ 정답":"✕ 오답"}${m.pick===i?" (내 답)":""}<br>${esc(item.why[i])}</li>`).join("")}</ul>` : "";
+             ${i===item.a?"⭕ 정답":"✕ 오답"}${m.pick===i?" (내 답)":""}<br>${ja(item.why[i])}${item.words?.[i]?`<br><span class="words">📖 ${ja(item.words[i])}</span>`:""}</li>`).join("")}</ul>` : "";
           res.innerHTML=`<details open><summary>${m.pick===item.a?"⭕ 맞았습니다":m.pick<0?"풀지 않았습니다":"❌ 틀렸습니다"} · 해설</summary>
-            <p>${esc(item.ex)}</p>${why}
+            <p>${ja(item.ex)}</p>${why}
             ${item.audio?`<p lang="ja">${ja(item.audio)}</p>`:""}<button class="rep">문제 오류 신고</button></details>`;
           res.querySelector(".rep").onclick=e=>report(item,e.target);
         }
@@ -125,7 +127,7 @@ function quiz(items, title, date, isReview, roundArg){
         if(!confirm("답을 지우고 이 문제들을 다시 풉니다. (다시 푼 결과는 기록에 넣지 않습니다.)")) return;
         const nr=round+1;
         if(!isReview){ rows.forEach(r=>delete marks[key(r.item)]); replays[date]=nr; save("marks",marks); save("replays",replays); }
-        const nx=quiz(items,title,date,isReview,nr); el.replaceWith(nx); nx.scrollIntoView(); };
+        const nx=quiz(items,title,date,isReview,nr,opt); el.replaceWith(nx); nx.scrollIntoView(); };
       foot.querySelector(".fold").onclick=e=>{ const d=[...el.querySelectorAll(".res details")], open=!d.some(x=>x.open);
         d.forEach(x=>x.open=open); e.target.textContent=open?"해설 모두 접기":"해설 모두 펼치기"; };
     } else {
@@ -135,7 +137,7 @@ function quiz(items, title, date, isReview, roundArg){
         const blank=todo.filter(r=>store[key(r.item)]?.pick===undefined).length;
         if(blank && !confirm(`풀지 않은 문제가 ${blank}개 있습니다. 오답으로 처리하고 채점할까요?`)) return;
         todo.forEach(r=>{ const m=store[key(r.item)] ||= {pick:-1}; m.done=true;
-          record(r.item, m.pick===r.item.a, isReview, round>0); r.paint(); });
+          record(r.item, m.pick===r.item.a, isReview, round>0||opt.bank); r.paint(); });
         if(!isReview) save("marks",marks);
         status();
       };
@@ -158,6 +160,44 @@ async function make(force){
     note="만들기 결과를 받지 못했습니다: "+e.message+" (몇 분 뒤 새로고침해 확인하세요)";
   }
   making=false; render();
+}
+
+// 문제 은행: 영역별 시트에 쌓인 문제를 골라 풀기 (기록 점수에는 넣지 않음)
+let B = {area:"",sub:"",mailed:false,all:null,pick:null,round:0,msg:"",busy:false};
+async function loadBank(){
+  const url=load("url","") || DEFAULT_URL, key=load("key","");
+  B.busy=true; B.msg="불러오는 중…"; B.pick=null; render();
+  try{
+    const r=await (await fetch(url,{method:"POST",body:JSON.stringify({action:"bank",key,area:B.area,sub:B.sub})})).json();
+    if(!Array.isArray(r.items)) throw new Error(r.error||"형식 오류");
+    B.all=r.items.filter(i=>valid({items:[i]})); B.msg="";
+  }catch(e){ B.all=null; B.msg="불러오기 실패: "+e.message; }
+  B.busy=false; render();
+}
+function bankView(v){
+  const key=load("key","");
+  if(!key){ v.innerHTML=`<div class="card">'설정'에서 비밀번호를 저장하면 쌓인 문제를 불러올 수 있습니다.</div>`; return; }
+  const subs=B.area?TYPES[B.area]:[];
+  const box=document.createElement("div"); box.className="card";
+  box.innerHTML=`<h2>문제 은행</h2><div class="fl">
+    <select id="ba"><option value="">전체 영역</option>${Object.keys(TYPES).map(a=>`<option ${a===B.area?"selected":""}>${a}</option>`).join("")}</select>
+    <select id="bs" ${B.area?"":"disabled"}><option value="">전체 소영역</option>${subs.map(s=>`<option ${s===B.sub?"selected":""}>${s}</option>`).join("")}</select>
+    <label><input type="checkbox" id="bm" ${B.mailed?"checked":""} style="width:auto"> 메일로 보낸 문제만</label>
+    <span class="row"><button id="bl" ${B.busy?"disabled":""}>불러오기</button></span></div>
+    <p class="small">${esc(B.msg)}${B.all?`${B.all.length}문항 (최근 400문항까지)`:""}</p>`;
+  v.append(box);
+  box.querySelector("#ba").onchange=e=>{B.area=e.target.value;B.sub="";B.all=null;B.pick=null;render();};
+  box.querySelector("#bs").onchange=e=>{B.sub=e.target.value;B.all=null;B.pick=null;render();};
+  box.querySelector("#bm").onchange=e=>{B.mailed=e.target.checked;B.pick=null;render();};
+  box.querySelector("#bl").onclick=loadBank;
+  if(!B.all) return;
+  const pool=B.all.filter(i=>!B.mailed||i.mailed);
+  const draw=(rand)=>{ const l=rand?[...pool].sort(()=>Math.random()-.5):pool; B.pick=l.slice(0,10); B.round++; render(); };
+  const row=document.createElement("div"); row.className="row";
+  row.innerHTML=pool.length?`<button id="r">무작위 10문제</button><button id="n">최신 10문제</button>`:`<span class="small">조건에 맞는 문제가 없습니다.</span>`;
+  v.append(row);
+  if(pool.length){ row.querySelector("#r").onclick=()=>draw(true); row.querySelector("#n").onclick=()=>draw(false); }
+  if(B.pick) v.append(quiz(B.pick,"문제 은행","연습",true,B.round,{bank:true}));
 }
 
 async function report(item, btn){
@@ -184,15 +224,19 @@ function render(){
       v.append(row);
     }
     v.append(quiz(today.items,"오늘의 문제",today.date==="sample"?"샘플":today.date,false));
+  } else if(tab==="bank"){
+    bankView(v);
   } else if(tab==="review"){
     const list=dueList();
     if(!list.length) v.innerHTML=`<div class="card">오늘 복습할 문제가 없습니다.<br><span class="small">틀린 문제는 다음 날부터 1·3·7일 간격으로 나옵니다.</span></div>`;
     else v.append(quiz(list.map(w=>w.item),"복습",day(),true));
   } else if(tab==="stats"){
     const days=Object.keys(log).sort().reverse();
-    v.innerHTML = days.length ? days.map((d,i)=>`<details class="card" ${i?"":"open"}><summary>${d} : ${log[d].ok}/${log[d].n}</summary>
+    const agg={}; days.forEach(d=>Object.entries(log[d].sub||{}).forEach(([k,[o,n]])=>{ const s=agg[k]||=[0,0]; s[0]+=o; s[1]+=n; }));
+    const subHtml=Object.keys(agg).length?`<details class="card"><summary>소영역별 정답률 (누적)</summary>${Object.entries(agg).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1]).map(([k,[o,n]])=>`<div>${esc(k)} ${o}/${n} (${Math.round(o/n*100)}%)</div>`).join("")}<p class="small">정답률이 낮은 순서입니다. 은행 연습은 포함하지 않습니다.</p></details>`:"";
+    v.innerHTML = subHtml + (days.length ? days.map((d,i)=>`<details class="card" ${i?"":"open"}><summary>${d} : ${log[d].ok}/${log[d].n}</summary>
       ${Object.entries(log[d].type).map(([t,[o,n]])=>`<div>${esc(t)} ${o}/${n}</div>`).join("")}</details>`).join("")
-      : `<div class="card">아직 기록이 없습니다.</div>`;
+      : `<div class="card">아직 기록이 없습니다.</div>`);
   } else {
     v.innerHTML=`<div class="card"><h2>시트 연결</h2><p>Apps Script 웹 앱 주소(…/exec)</p>
       <input id="url" value="${esc((load("url","") || DEFAULT_URL))}"><p>비밀번호 (스크립트 속성 APP_PASSWORD와 같은 값)</p>
