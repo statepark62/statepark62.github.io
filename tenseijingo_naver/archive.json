@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-24",
+    "no": 170,
+    "topic_ja": "<ruby>人間<rt>にんげん</rt></ruby>と<ruby>機械<rt>きかい</rt></ruby>の<ruby>役割<rt>やくわり</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>",
+    "topic_ko": "인간과 기계의 역할 변화",
+    "url": "https://www.asahi.com/articles/DA3S16613848.html?iref=pc_rensai_long_61_article",
+    "memo": "주제어 후보: '직업과 언어의 변천', 'AI 시대의 인간 역할'. 직업명과 일상어의 의미 변화에서 출발해, 프로그래머와 컴퓨터처럼 인간이 하던 일을 기계가 맡게 되는 흐름을 다루므로, 직업의 미래와 언어에 비친 시대상을 함께 묶는 장에 넣기 좋다.",
+    "pattern": "〜を<ruby>務<rt>つと</rt></ruby>める"
+  },
+  {
     "date": "2026-12-23",
     "no": 169,
     "topic_ja": "「<ruby>面白<rt>おもしろ</rt></ruby>い」をめぐる<ruby>誤解<rt>ごかい</rt></ruby>",
