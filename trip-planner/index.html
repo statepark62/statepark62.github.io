@@ -2083,10 +2083,12 @@ function renderNotifBanner(){
   return `<div class="notif-banner"><span>${t('notifOffBanner')}</span><button class="btn btn-sm btn-ghost" id="enableNotif">${t('enableNotifBtn')}</button></div>`;
 }
 
+/* 여행 목록 정렬: 시작일 → 종료일 순(빠른 날짜가 위) */
+function tripDateCmp_(a,b){ return String(a.startDate||'').localeCompare(String(b.startDate||'')) || String(a.endDate||'').localeCompare(String(b.endDate||'')); }
 function openPastTripsModal(){
   const overlay = document.createElement('div');
   overlay.className='overlay';
-  const sorted = state.trips.slice().sort((a,b)=> b.startDate.localeCompare(a.startDate));
+  const sorted = state.trips.slice().sort(tripDateCmp_);
   overlay.innerHTML = `<div class="sheet">
     <h3>${t('pastTripsTitle')}</h3>
     <div class="morning-list">${sorted.map(tr=>`
@@ -2154,7 +2156,7 @@ function render(){
       <div class="topbar-actions">
         ${langSwitcherHtml()}
         ${guideLinkHtml()}
-        ${state.trips.length>1?`<select id="tripSwitch" class="btn btn-line btn-sm">${state.trips.map(tr=>`<option value="${tr.id}" ${tr.id===state.activeTripId?'selected':''}>${escapeHtml(tr.title)}</option>`).join('')}</select>`:''}
+        ${state.trips.length>1?`<select id="tripSwitch" class="btn btn-line btn-sm">${state.trips.slice().sort(tripDateCmp_).map(tr=>`<option value="${tr.id}" ${tr.id===state.activeTripId?'selected':''}>${escapeHtml(tr.title)}</option>`).join('')}</select>`:''}
         <button class="btn btn-line btn-sm" id="deleteTripBtn" title="${t('deleteTripTitle_attr')}">${t('deleteTripBtn')}</button>
         <button class="btn btn-line btn-sm" id="newTripBtn2">${t('newTripBtnShort')}</button>
         ${isDevMode()?`<button class="btn btn-line btn-sm" id="pdfImportBtn2">PDF로 추가</button>
