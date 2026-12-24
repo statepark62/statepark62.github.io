@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#2f5d8a">
 
 <style>
-  :root{--ink:#1f2933;--sub:#52606d;--line:#d9e0e7;--bg:#f6f8fa;--card:#fff;--accent:#2f5d8a;--del:#fde2e2;--delt:#a61b1b;--ins:#dff5e3;--inst:#16672a;}
+  :root{--sp-fg:#52606d;--ink:#1f2933;--sub:#52606d;--line:#d9e0e7;--bg:#f6f8fa;--card:#fff;--accent:#2f5d8a;--del:#fde2e2;--delt:#a61b1b;--ins:#dff5e3;--inst:#16672a;}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;font-size:18.5px;line-height:1.75;text-align:center}
   .wrap{max-width:1180px;margin:0 auto;padding:40px 20px 80px}
@@ -62,6 +62,11 @@
   .post .body{white-space:pre-wrap;word-break:keep-all}
   .post .reply{margin-top:12px;background:#f3f6fa;border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px;white-space:pre-wrap}
   .post .reply .rmeta{font-size:15px;color:var(--accent);font-weight:600;margin-bottom:4px}
+  .post.has-reply{cursor:pointer}
+  .post.has-reply:hover{border-color:#b9c9dc}
+  .post .reply{display:none}
+  .post.open .reply{display:block}
+  .post .toggle{font-size:14.5px;color:var(--accent)}
   .post .pdel{margin-left:auto}
   .post .pdel button{font-size:14.5px;padding:3px 12px;margin:0}
   .post.mine{border-color:#b9c9dc}
@@ -185,9 +190,11 @@
   <div id="bdPages" class="pages"></div>
 
   <p class="notice">이 도우미는 운영 개선을 위해 사용 시각, 기기·브라우저 종류, 검사한 글자 수를 기록합니다. 검사한 문장 내용은 저장하지 않습니다.</p>
-  <p class="small" id="ver">화면 버전: 2026-12-04a</p>
+  <p class="small" id="ver">화면 버전: 2026-12-24b</p>
   <p class="small">AI가 규정을 근거로 교정한 결과이므로 중요한 문서는 국립국어원(korean.go.kr)의 「한글 맞춤법」 및 표준국어대사전으로 최종 확인해 주세요.</p>
+  <div id="spSign"></div>
 </div>
+<script src="sp-sign.js"></script>
 
 <script>
 // ▼ Apps Script 웹 앱 배포 URL을 여기에 넣으세요 (…/exec)
@@ -342,19 +349,25 @@ function post(obj){ return fetch(API_URL,{method:"POST",headers:{"Content-Type":
 })();
 
 // ── 의견 게시판: 접속 코드가 맞는 회원만 읽고 쓸 수 있음 ──
-let POSTS = [], PG = 0; const PER = 5;    // 한 쪽에 5개씩
+let POSTS = [], PG = 0, OPEN = new Set(); const PER = 5;    // 한 쪽에 5개씩
 function renderBoard(){
   const box=$("board"); box.innerHTML="";
   const pages = Math.max(1, Math.ceil(POSTS.length/PER));
   if(PG >= pages) PG = pages-1;
   if(!POSTS.length){ box.innerHTML='<p class="count">아직 올라온 글이 없습니다. 첫 의견을 남겨 주세요.</p>'; $("bdPages").innerHTML=""; return; }
   POSTS.slice(PG*PER, PG*PER+PER).forEach(p=>{
-    const d=document.createElement("div"); d.className="post"+(p.mine?" mine":"");
+    const key=String(p.no), open=OPEN.has(key);
+    const d=document.createElement("div"); d.className="post"+(p.mine?" mine":"")+(p.reply?" has-reply":"")+(open?" open":"");
     d.innerHTML='<div class="meta"><b>'+esc(String(p.no))+'번</b><span>'+esc(p.who)+(p.mine?' (나)':'')+'</span><span>'+esc(p.when)+'</span>'
-      +(p.reply?'<span class="badge">답변 완료</span>':'<span class="badge wait">답변 대기</span>')
+      +(p.reply?'<span class="badge">답변 완료</span><span class="toggle">'+(open?'▾ 답변 접기':'▸ 답변 보기')+'</span>':'<span class="badge wait">답변 대기</span>')
       +(p.mine?'<span class="pdel"><button class="ghost" data-no="'+esc(String(p.no))+'">지우기</button></span>':'')+'</div>'
       +'<div class="body">'+esc(p.text)+'</div>'
       +(p.reply?'<div class="reply"><div class="rmeta">관리자 답변'+(p.replyWhen?' · '+esc(p.replyWhen):'')+'</div>'+esc(p.reply)+'</div>':'');
+    if(p.reply) d.onclick=e=>{
+      if(e.target.closest("button")) return;                 // 지우기 버튼은 펼치기와 따로
+      if(window.getSelection && String(window.getSelection())) return;   // 글자를 고르는 중이면 그대로
+      OPEN.has(key)?OPEN.delete(key):OPEN.add(key); renderBoard();
+    };
     box.appendChild(d);
   });
   box.querySelectorAll(".pdel button").forEach(btn=>btn.onclick=()=>delPost(btn.dataset.no));
@@ -685,6 +698,9 @@ $("copy").onclick = async () => {
   setTimeout(()=>$("copy").textContent="수정문 복사", ok?1500:4000);
 };
 
+
+// 공통 저작권 서명 (sp-sign.js) — 이 앱의 점 색은 --accent
+try{ if(window.SPSign) SPSign.mount({ accent:'#2f5d8a', target:document.getElementById('spSign') }); }catch(e){}
 </script>
 </body>
 </html>

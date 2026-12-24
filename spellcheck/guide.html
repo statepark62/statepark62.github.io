@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#2f5d8a">
 <style>
-  :root{--ink:#1f2933;--sub:#52606d;--line:#d9e0e7;--bg:#f6f8fa;--card:#fff;--accent:#2f5d8a}
+  :root{--sp-fg:#52606d;--ink:#1f2933;--sub:#52606d;--line:#d9e0e7;--bg:#f6f8fa;--card:#fff;--accent:#2f5d8a}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;font-size:18.5px;line-height:1.8;text-align:center}
   .wrap{max-width:1180px;margin:0 auto;padding:40px 20px 80px}
@@ -124,6 +124,9 @@
 
   <a class="btn" href="./">맞춤법 검사하러 가기</a>
   <p class="small">근거 자료: 국립국어원 「한글 맞춤법」·「표준어 규정」·「외래어 표기법」 및 해설</p>
+  <div id="spSign"></div>
 </div>
+<script src="sp-sign.js"></script>
+<script>try{ if(window.SPSign) SPSign.mount({ accent:'#2f5d8a', target:document.getElementById('spSign') }); }catch(e){}</script>
 </body>
 </html>
