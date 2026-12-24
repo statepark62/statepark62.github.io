@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-25",
+    "no": 171,
+    "topic_ja": "<ruby>人生<rt>じんせい</rt></ruby>の<ruby>特等席<rt>とくとうせき</rt></ruby>と<ruby>老<rt>ろう</rt></ruby>スカウト",
+    "topic_ko": "인생의 특등석과 늙은 스카우트",
+    "url": "https://www.asahi.com/articles/DA3S16614578.html?iref=pc_rensai_long_61_article",
+    "memo": "‘노년과 일’, ‘변화와 고집’ — 나이를 먹으면서도 계속 일하는 사람의 자존심과, 변화에 뒤처질지 모른다는 불안을 함께 다루기 때문이다. ‘영화와 인생 읽기’ — 대중영화를 거울 삼아 자신의 삶과 사회를 비춰보는 칼럼이어서 이 묶음에도 잘 들어맞는다.",
+    "pattern": "〜かもしれない"
+  },
+  {
     "date": "2026-12-24",
     "no": 170,
     "topic_ja": "<ruby>人間<rt>にんげん</rt></ruby>と<ruby>機械<rt>きかい</rt></ruby>の<ruby>役割<rt>やくわり</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>",
