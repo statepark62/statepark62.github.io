@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-26",
+    "no": 172,
+    "topic_ja": "<ruby>引<rt>ひ</rt></ruby>き<ruby>揚<rt>あ</rt></ruby>げ<ruby>船<rt>せん</rt></ruby>と<ruby>冬<rt>ふゆ</rt></ruby>の<ruby>俳<rt>はい</rt></ruby><ruby>句<rt>く</rt></ruby>",
+    "topic_ko": "귀환선과 겨울 하이쿠",
+    "url": "https://www.asahi.com/articles/DA3S16615290.html?iref=pc_rensai_long_61_article",
+    "memo": "주제어: ‘전후의 그림자’, ‘귀환과 기억’ — 경제 성장으로 ‘전후의 끝’을 선언하던 시기에, 시베리아 억류자의 귀환이라는 늦게 끝난 전쟁을 다루어 개인의 기억과 국가 서사의 간극을 보여 주기 때문이다. 또한 ‘역사를 보는 눈’이라는 장 안에서, 숫자 정보와 시적 이미지가 어떻게 결합해 과거를 현재 독자에게 되살리는지 생각하게 하는 글이다.",
+    "pattern": "〜を<ruby>乗<rt>の</rt></ruby>せて"
+  },
+  {
     "date": "2026-12-25",
     "no": 171,
     "topic_ja": "<ruby>人生<rt>じんせい</rt></ruby>の<ruby>特等席<rt>とくとうせき</rt></ruby>と<ruby>老<rt>ろう</rt></ruby>スカウト",

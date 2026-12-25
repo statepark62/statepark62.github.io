@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-26 天声人語로 배우는 일본어 — 귀환선과 겨울 하이쿠</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Noto+Serif+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* fs-v2 */
+  :root{
+    --paper:#F6F2E9;
+    --ink:#26221C;
+    --ink-soft:#6E6558;
+    --shu:#BE3A34;      /* 朱色 — 낙관 도장의 붉은색 */
+    --ai:#33547A;       /* 藍色 — 보조 색 */
+    --line:#DCD3C2;
+    --card:#FCFAF4;
+    --ja:'Shippori Mincho','Noto Serif KR',serif;
+    --ko:'Noto Serif KR',serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  /* 후리가나(ruby) 공통 스타일 — AI가 삽입한 <ruby><rt> 태그 전체에 적용 */
+  ruby{ruby-position:over}
+  rt{font-family:var(--ko);font-size:0.5em;font-weight:500;color:var(--ink-soft);
+     letter-spacing:0;user-select:none}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--ko);
+    line-height:1.75;
+    background-image:radial-gradient(rgba(38,34,28,0.035) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  a{color:var(--ai)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
+
+  .frame{
+    max-width:1180px;margin:0 auto;padding:48px 24px 64px;
+    display:grid;grid-template-columns:96px 1fr;gap:36px;
+  }
+
+  /* ── 세로쓰기 제호 ── */
+  .mast{
+    display:flex;flex-direction:column;align-items:center;gap:20px;
+    border-right:1px solid var(--line);padding-right:28px;
+  }
+  .seal{
+    width:64px;height:64px;border:2.5px solid var(--shu);color:var(--shu);
+    display:grid;place-items:center;
+    font-family:var(--ja);font-weight:800;font-size:20px;line-height:1.15;
+    writing-mode:vertical-rl;letter-spacing:2px;
+    border-radius:4px;
+  }
+  .mast-title{
+    writing-mode:vertical-rl;
+    font-family:var(--ja);font-weight:600;font-size:26px;letter-spacing:10px;
+    color:var(--ink);
+  }
+  .mast-sub{
+    writing-mode:vertical-rl;
+    font-family:var(--mono);font-size:11px;letter-spacing:4px;color:var(--ink-soft);
+  }
+
+  /* ── 본문 열 ── */
+  .meta{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:13px;color:var(--ink-soft);
+    border-bottom:2px solid var(--ink);padding-bottom:12px;
+  }
+  .meta .no{color:var(--shu);font-weight:600}
+  h1{
+    font-family:var(--ja);font-weight:800;font-size:clamp(28px,4.2vw,40px);
+    line-height:1.6;margin:34px 0 6px;letter-spacing:1px;
+  }
+  .topic-ko{font-size:19.5px;color:var(--ink-soft);margin-bottom:22px}
+
+  /* 핵심 구절 인용 */
+  .keyquote{
+    margin-bottom:40px;padding:22px 20px 14px;
+    border-left:3px solid var(--shu);background:var(--card);
+  }
+  .keyquote .ja{font-family:var(--ja);font-weight:600;font-size:22px;line-height:2}
+  .keyquote .ko{font-size:16px;color:var(--ink-soft);margin-top:2px}
+  .keyquote .src{font-size:14px;color:var(--ink-soft)}
+
+  section{margin-bottom:44px}
+  .sec-label{
+    display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .sec-label .tag{
+    font-family:var(--ja);font-weight:600;font-size:15px;color:var(--paper);
+    background:var(--ink);padding:3px 12px;letter-spacing:3px;
+  }
+  .sec-label .tag-ko{font-size:15px;color:var(--ink-soft)}
+
+  /* 요약 (일한 병기) */
+  .summary .s-item{
+    padding:10px 0 10px 18px;border-left:3px solid var(--line);
+  }
+  .summary .s-item+.s-item{margin-top:8px}
+  .summary .s-item:first-child{border-left-color:var(--shu)}
+  .summary .ja{font-family:var(--ja);font-size:20px;line-height:1.85}
+  .summary .ko{font-size:17px;color:var(--ink-soft);margin-top:2px}
+
+  /* 단어장 */
+  .vocab{display:flex;flex-direction:column}
+  .vocab-item{
+    display:grid;grid-template-columns:180px 1fr;gap:20px;
+    padding:20px 4px;border-bottom:1px dashed var(--line);align-items:start;
+  }
+  .vocab-item:last-child{border-bottom:none}
+  .vocab-word{font-family:var(--ja);font-weight:600;font-size:27px;line-height:1.25}
+  .vocab-word rt{font-size:12px;font-weight:500;color:var(--shu);letter-spacing:1px}
+  .vocab-body .mean{font-size:19px;font-weight:600}
+  .vocab-body .level{
+    display:inline-block;font-family:var(--mono);font-size:11px;
+    color:var(--ai);border:1px solid var(--ai);border-radius:3px;
+    padding:0 6px;margin-left:8px;vertical-align:2px;
+  }
+  .vocab-body .ex{margin-top:6px;font-size:17px;color:var(--ink-soft)}
+  .vocab-body .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 문법 */
+  .grammar{
+    background:var(--card);border:1px solid var(--line);padding:26px 28px;
+  }
+  .grammar .pattern{
+    font-family:var(--ja);font-weight:800;font-size:24px;color:var(--shu);
+    line-height:1.9;padding-top:6px;
+  }
+  .grammar .pattern-ko{font-size:17.5px;color:var(--ink-soft);margin-bottom:12px}
+  .grammar .explain{font-size:18px;margin-bottom:12px}
+  .grammar .ex{font-size:17px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:12px}
+  .grammar .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 해설·배경 산문 */
+  .prose p{font-size:18.5px;margin-bottom:14px}
+  .prose p:last-child{margin-bottom:0}
+  .oneline{
+    margin-top:18px;padding:14px 18px;background:var(--card);
+    border:1px solid var(--line);font-size:18px;
+  }
+  .oneline b{color:var(--shu);font-weight:700}
+
+  /* 글쓰기 포인트 */
+  .wp p{
+    font-size:18px;padding:8px 0 8px 34px;position:relative;
+  }
+  .wp p .n{
+    position:absolute;left:0;top:8px;
+    font-family:var(--ja);color:var(--shu);font-weight:800;font-size:17px;
+  }
+
+  /* 오늘의 한 문장 */
+  .today{
+    text-align:center;padding:34px 20px;
+    border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  }
+  .today .ja{
+    font-family:var(--ja);font-weight:600;font-size:clamp(19px,3vw,24px);
+    line-height:1.7;display:block;margin-bottom:10px;
+  }
+  .today .ko{font-size:17px;color:var(--ink-soft)}
+
+  /* 푸터 */
+  footer{
+    font-size:14.5px;color:var(--ink-soft);line-height:1.9;
+    border-top:1px solid var(--line);padding-top:18px;
+  }
+  footer .src{font-family:var(--mono);font-size:12.5px}
+  .nav{margin-top:10px;font-family:var(--mono);font-size:12.5px}
+  .nav a{margin-right:16px}
+
+  /* ── 모바일 ── */
+  @media (max-width:680px){
+    .frame{grid-template-columns:1fr;padding:28px 18px 48px;gap:22px}
+    .mast{
+      flex-direction:row;justify-content:flex-start;
+      border-right:none;border-bottom:1px solid var(--line);
+      padding:0 0 18px;
+    }
+    .mast-title,.mast-sub{writing-mode:horizontal-tb;letter-spacing:6px}
+    .mast-title{font-size:22px}
+    .seal{width:52px;height:52px;font-size:16px}
+    .vocab-item{grid-template-columns:1fr;gap:8px}
+  }
+</style>
+  <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="tj-apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="tj-icon-192.png">
+</head>
+<body>
+<div class="frame">
+
+  <aside class="masthead" aria-label="제호">
+    <div class="seal" aria-hidden="true">天声<br>人語</div>
+    <div class="masthead-title">天声人語</div>
+    <div class="masthead-sub">で学ぶ日本語</div>
+  </aside>
+
+  <main>
+    <div class="meta">
+      <span>2026-12-26</span>
+      <span>2026년 12월 26일 (토)</span>
+    </div>
+
+    <h1><ruby>引<rt>ひ</rt></ruby>き<ruby>揚<rt>あ</rt></ruby>げ<ruby>船<rt>せん</rt></ruby>と<ruby>冬<rt>ふゆ</rt></ruby>の<ruby>俳<rt>はい</rt></ruby><ruby>句<rt>く</rt></ruby></h1>
+    <p class="topic-ko">귀환선과 겨울 하이쿠</p>
+
+    <div class="keyquote">
+      <div class="ja">「<ruby>シベリア<rt>しべりあ</rt></ruby><ruby>抑留<rt>よくりゅう</rt></ruby>」</div>
+      <div class="ko">시베리아 억류 <span class="src">— 오늘의 핵심 구절</span></div>
+    </div>
+
+    <section class="summary" aria-labelledby="lb-summary">
+      <div class="sec-label" id="lb-summary">
+        <span class="tag">要約</span><span class="tag-ko">오늘의 칼럼, 세 문장으로</span>
+      </div>
+      <div class="s-item"><p class="ja">１９５６<ruby>年<rt>ねん</rt></ruby>の<ruby>冬<rt>ふゆ</rt></ruby>、<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>る<ruby>舞鶴<rt>まいづる</rt></ruby><ruby>港<rt>こう</rt></ruby>にシベリア<ruby>抑留<rt>よくりゅう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>を<ruby>乗<rt>の</rt></ruby>せた<ruby>最後<rt>さいご</rt></ruby>の<ruby>引<rt>ひ</rt></ruby>き<ruby>揚<rt>あ</rt></ruby>げ<ruby>船<rt>せん</rt></ruby>が<ruby>到着<rt>とうちゃく</rt></ruby>したようすが<ruby>描<rt>えが</rt></ruby>かれている。</p><p class="ko">1956년 겨울, 시베리아 억류자의 마지막 귀환선이 눈 내리는 마이즈루 항에 도착한 장면이 소개된다.</p></div>
+      <div class="s-item"><p class="ja"><ruby>終戦<rt>しゅうせん</rt></ruby>から１１<ruby>年<rt>ねん</rt></ruby>が<ruby>過<rt>す</rt></ruby>ぎ、「もはや<ruby>戦後<rt>せんご</rt></ruby>ではない」と<ruby>言<rt>い</rt></ruby>われる<ruby>経済<rt>けいざい</rt></ruby><ruby>成長<rt>せいちょう</rt></ruby>の<ruby>時代<rt>じだい</rt></ruby>に、<ruby>船内<rt>せんない</rt></ruby>では「アムール<ruby>句会<rt>くかい</rt></ruby>」と<ruby>呼<rt>よ</rt></ruby>ばれる<ruby>俳句<rt>はいく</rt></ruby>の<ruby>集<rt>つど</rt></ruby>いが<ruby>開<rt>ひら</rt></ruby>かれていたことが<ruby>語<rt>かた</rt></ruby>られる。</p><p class="ko">종전 후 11년이 지나 일본 사회가 ‘더 이상 전후가 아니다’라고 말하던 경제 성장기의 공기와 함께, 귀환선 안에서는 하이쿠 모임이 열리고 있었다는 점이 언급된다.</p></div>
+      <div class="s-item"><p class="ja">寒さむい冬ふゆの日本海にほんかいと一句いっくの俳句はいくを通とおして、国くにの復興ふっこうが進すすむ陰かげで今&lt;rtいまも戦争せんそうの影かげを背負せおう人々ひとびとの心こころをそっと見みつめている。</p><p class="ko">칼럼은 차가운 겨울바다와 시 속 한 구절을 통해, 국가적 재건의 한복판에서도 전쟁의 그림자를 짊어진 사람들의 마음을 조용히 비춰본다.</p></div>
+    </section>
+
+    <section aria-labelledby="lb-vocab">
+      <div class="sec-label" id="lb-vocab">
+        <span class="tag">語彙</span><span class="tag-ko">중요 표현 5</span>
+      </div>
+      <div class="vocab">
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>抑留<rt>よくりゅう</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">억류, 구금하여 머물게 함</span><span class="level">N1</span>
+            <p class="ex"><span class="ja"><ruby>戦後<rt>せんご</rt></ruby>も<ruby>長<rt>なが</rt></ruby>く<ruby>抑留<rt>よくりゅう</rt></ruby>されていた<ruby>人々<rt>ひとびと</rt></ruby>が<ruby>故郷<rt>こきょう</rt></ruby>へ<ruby>戻<rt>もど</rt></ruby>った。</span><br>전후에도 오래 억류되어 있던 사람들이 고향으로 돌아왔다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>引き揚げ船<rt>ひきあげせん</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">귀환선, 철수선</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>多<rt>おお</rt></ruby>くの<ruby>家族<rt>かぞく</rt></ruby>が<ruby>引<rt>ひ</rt></ruby>き<ruby>揚<rt>あ</rt></ruby>げ<ruby>船<rt>せん</rt></ruby>の<ruby>到着<rt>とうちゃく</rt></ruby>を<ruby>港<rt>みなと</rt></ruby>で<ruby>待<rt>ま</rt></ruby>ち<ruby>続<rt>つづ</rt></ruby>けた。</span><br>많은 가족들이 귀환선 도착을 항구에서 계속 기다렸다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>玄関口<rt>げんかんぐち</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">현관, 관문이라는 비유적 표현</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>成田<rt>なりた</rt></ruby><ruby>空港<rt>くうこう</rt></ruby>は<ruby>日本<rt>にほん</rt></ruby>の<ruby>空<rt>そら</rt></ruby>の<ruby>玄関口<rt>げんかんぐち</rt></ruby>と<ruby>呼<rt>よ</rt></ruby>ばれている。</span><br>나리타 공항은 일본의 하늘 관문이라고 불린다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>銀幕<rt>ぎんまく</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">은막, 스크린(영화계를 비유적으로 이르는 말)</span><span class="level">N1</span>
+            <p class="ex"><span class="ja"><ruby>彼<rt>かれ</rt></ruby>は<ruby>若<rt>わか</rt></ruby>くして<ruby>銀幕<rt>ぎんまく</rt></ruby>のスターになった。</span><br>그는 젊은 나이에 은막의 스타가 되었다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>句会<rt>くかい</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">하이쿠 모임, 하이쿠 동인회</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>毎月<rt>まいつき</rt></ruby><ruby>第三<rt>だいさん</rt></ruby><ruby>土曜<rt>どよう</rt></ruby>に<ruby>公民館<rt>こうみんかん</rt></ruby>で<ruby>句会<rt>くかい</rt></ruby>が<ruby>開<rt>ひら</rt></ruby>かれている。</span><br>매달 셋째 주 토요일에 공민관에서 하이쿠 모임이 열린다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-grammar">
+      <div class="sec-label" id="lb-grammar">
+        <span class="tag">文型</span><span class="tag-ko">오늘의 문형</span>
+      </div>
+      <div class="grammar">
+        <div class="pattern">〜を<ruby>乗<rt>の</rt></ruby>せて</div>
+        <div class="pattern-ko">~을 태우고, 싣고</div>
+        <p class="explain">동사 「乗せる」의 te형에 목적어를 붙여, 사람이나 물건을 운송 수단에 태운 상태로 어떤 행위를 하거나 상황이 이어짐을 나타내는 표현이다. 글에서는 주로 배·차·버스 등이 무엇을 태운 채 도착하거나 움직이는 모습을 서술할 때 사용된다.</p>
+        <p class="ex"><span class="ja"><ruby>彼<rt>かれ</rt></ruby>は<ruby>夢<rt>ゆめ</rt></ruby>を<ruby>乗<rt>の</rt></ruby>せて、<ruby>一人<rt>ひとり</rt></ruby><ruby>外国<rt>がいこく</rt></ruby>へ<ruby>旅立<rt>たびだ</rt></ruby>った。</span><br>그는 꿈을 싣고 혼자 외국으로 떠났다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-comment">
+      <div class="sec-label" id="lb-comment">
+        <span class="tag">解説</span><span class="tag-ko">한국어 해설</span>
+      </div>
+      <div class="prose">
+        <p>이 칼럼은 날짜·선박 이름·인원 수와 같은 구체적 정보로 독자를 시간과 장소 속에 확실히 앉힌 뒤, 경제백서나 은막 스타의 등장 같은 당시의 시대 분위기를 빠르게 스케치한다. 이어서 시인 이름과 하이쿠 한 구를 끌어와, 차가운 겨울바다와 귀환선이라는 사실의 장면 위에 정서적 색채를 입힌다. 천성인어 특유의 짧고 단정한 문장, 그리고 인용을 통한 리듬감이 역사적 사건을 딱딱한 기록이 아니라 한 편의 문학적 장면으로 전환시키는 효과를 낸다. 특히 ‘오늘의 여행’ 같은 말은 전쟁 포로의 귀환을 여행에 비유함으로써, 그 쓸쓸한 아이러니를 독자가 스스로 느끼게 하는 간접적인 작법으로 보인다.</p>
+        <p>이 글이 남기는 의미는 ‘더 이상 전후가 아니다’라고 말하던 성장기의 일본에서 여전히 끝나지 않은 전쟁의 기억을 상기시키는 데 있다. 사회 전체는 새 시대를 향해 나아가지만, 시베리아 억류 경험을 가진 개인들에게 전쟁은 귀환의 그날까지 계속되었다는 점을 부드럽지만 또렷하게 드러낸다. 한국 독자의 입장에서는 일본해의 항구, 귀환선, 억류 경험이라는 소재가 한국전쟁 후 포로·귀환자 문제와 겹쳐 보이는 지점도 흥미롭다. 짧은 분량 속에서 역사·경제·영화·시를 한데 엮어, ‘전후’라는 말의 이면을 생각하게 만드는 구성이 일본 신문 칼럼의 밀도를 잘 보여 준다.</p>
+      </div>
+      <div class="oneline"><b>한 문장으로 —</b> 이번 천성인어는 시베리아 억류자의 마지막 귀환선을 통해 경제 성장기 일본 뒤편의 전쟁 기억을 떠올리게 하는 글이다.</div>
+    </section>
+
+    <section aria-labelledby="lb-bg">
+      <div class="sec-label" id="lb-bg">
+        <span class="tag">背景</span><span class="tag-ko">시대·문화적 배경</span>
+      </div>
+      <div class="prose">
+        <p>시베리아 억류는 제2차 세계대전 종전 후 소련에 의해 일본군과 민간인이 시베리아 등지의 수용소로 보내져 강제노동을 당한 사건으로, 수십만 명이 장기간 귀환하지 못했다. 이들의 귀환은 전후 일본 사회에서 큰 뉴스였고 가족과 지역사회에 깊은 상처를 남겼다.</p>
+        <p>교토부 마이즈루시는 일본해에 면한 항구 도시로, 전후 오랫동안 귀환선이 들어오던 대표적인 ‘귀환의 항구’였다. 현재도 마이즈루에는 기념관과 자료관이 조성되어 전쟁 포로와 억류의 역사를 전시하고 있다.</p>
+        <p>‘도 더 이상 전후가 아니다’라는 경제백서의 문구는 1956년 일본이 고도성장기로 접어들면서 전쟁 폐허에서 벗어나고 있다는 자의식을 상징하는 표현이다. 그러나 사회적 성장과 별개로, 최전선의 병사나 억류자 등 개인들의 전쟁은 훨씬 뒤늦게야 끝났다는 점이 이후 여러 문학·언론 작품에서 반복해 다루어졌다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-wp">
+      <div class="sec-label" id="lb-wp">
+        <span class="tag">作法</span><span class="tag-ko">글쓰기 포인트</span>
+      </div>
+      <div class="wp">
+        <p><span class="n">一</span>구체적인 날짜·장소·인원 수를 제시해 독자가 사건을 실제 역사 속 장면처럼 생생하게 떠올리게 하는 점을 배울 수 있다.</p>
+        <p><span class="n">二</span>경제백서, 영화 스타, 하이쿠 등 서로 다른 분야의 요소를 짧게 인용해 시대의 공기를 입체적으로 재현하는 구성력이 돋보인다.</p>
+        <p><span class="n">三</span>직접적인 비판이나 감상보다, 대비되는 이미지와 어휘 선택으로 아이러니와 여운을 독자가 스스로 느끼게 하는 간접 화법이 인상적이다.</p>
+      </div>
+    </section>
+
+    <section class="today" aria-labelledby="lb-today">
+      <span class="ja" id="lb-today"><ruby>雪<rt>ゆき</rt></ruby>の<ruby>舞鶴<rt>まいづる</rt></ruby>に、<ruby>遅<rt>おそ</rt></ruby>い<ruby>終戦<rt>しゅうせん</rt></ruby>が<ruby>静<rt>しず</rt></ruby>かに<ruby>戻<rt>もど</rt></ruby>ってきた。</span>
+      <span class="ko">눈 내리는 마이즈루에, 늦은 종전이 조용히 돌아왔다.</span>
+    </section>
+
+    <footer>
+      <p class="src">원문: 아사히신문 天声人語 (2026-12-26) — <a href="https://www.asahi.com/articles/DA3S16615290.html?iref=pc_rensai_long_61_article" target="_blank" rel="noopener">기사 보기</a></p>
+      <p>본 페이지의 요약·해설·예문은 학습 목적으로 새로 작성한 것이며, 원문 저작권은 아사히신문사에 있습니다.</p>
+      <p class="nav"><a href="index.html">← 전체 목록</a><a href="https://cafe.naver.com/statepark62" target="_blank" rel="noopener">네이버 카페</a></p>
+    </footer>
+  </main>
+
+</div>
+<script>
+(function(){
+  try {
+    var GAS_URL = "https://script.google.com/macros/s/AKfycbzcXdFIOuEEMrvp34WC31ba2kWz9plgNJKqr4nVINKhva4xPjHkL2rmIxV6JLLWijXI/exec";
+    var uid = localStorage.getItem("tj_uid") || "", isNew = false;
+    if (!uid) {
+      uid = (self.crypto && crypto.randomUUID) ? crypto.randomUUID()
+            : Date.now() + "-" + Math.random().toString(36).slice(2);
+      localStorage.setItem("tj_uid", uid); isNew = true;
+    }
+    var m = location.pathname.match(/(\d{4}-\d{2}-\d{2})\.html/);
+    var page = m ? m[1] : "상세";
+    var key = "tj_logged_" + page;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+    var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "모바일" : "PC";
+    var qs = "action=log&uid=" + encodeURIComponent(uid) + "&page=" + encodeURIComponent(page) + "&dev=" + encodeURIComponent(dev) +
+             "&ref=" + encodeURIComponent((document.referrer||"").slice(0,120));
+    fetch(GAS_URL + "?" + qs, {mode:"no-cors"}).catch(function(){});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
