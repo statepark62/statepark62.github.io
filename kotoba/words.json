@@ -16741,5 +16741,55 @@
   "example": "毎月第三土曜に公民館で句会が開かれている。",
   "exampleReading": "まいつきだいさんどようにこうみんかんでくかいがひらかれている。",
   "exampleMeaning": "매달 셋째 주 토요일에 공민관에서 하이쿠 모임이 열린다."
+ },
+ {
+  "id": "tj825",
+  "word": "希望",
+  "reading": "きぼう",
+  "meaning": "희망",
+  "level": "N3",
+  "example": "彼は新しい仕事に大きな希望を持っている。",
+  "exampleReading": "かれはあたらしいしごとにおおきなきぼうをもっている。",
+  "exampleMeaning": "그는 새로운 일에 큰 희망을 품고 있다."
+ },
+ {
+  "id": "tj826",
+  "word": "響き",
+  "reading": "ひびき",
+  "meaning": "울림, 메아리",
+  "level": "N2",
+  "example": "教会の鐘の響きが町じゅうに広がった。",
+  "exampleReading": "きょうかいのかねのひびきがまちじゅうにひろがった。",
+  "exampleMeaning": "교회의 종소리 울림이 마을 전체에 퍼졌다."
+ },
+ {
+  "id": "tj827",
+  "word": "年末",
+  "reading": "ねんまつ",
+  "meaning": "연말",
+  "level": "N3",
+  "example": "年末は何かと仕ごとが増えてあわただしい。",
+  "exampleReading": "ねんまつはなにかとしごとがふえてあわただしい。",
+  "exampleMeaning": "연말에는 이것저것 일이 늘어나 분주하다."
+ },
+ {
+  "id": "tj828",
+  "word": "演奏会",
+  "reading": "えんそうかい",
+  "meaning": "연주회",
+  "level": "N2",
+  "example": "彼女のピアノ演奏会に友人が大勢来てくれた。",
+  "exampleReading": "かのじょのぴあのえんそうかいにゆうじんがおおぜいきてくれた。",
+  "exampleMeaning": "그녀의 피아노 연주회에 친구들이 많이 와 주었다."
+ },
+ {
+  "id": "tj829",
+  "word": "生放送",
+  "reading": "なまほうそう",
+  "meaning": "생방송",
+  "level": "N2",
+  "example": "試合の様子はテレビで生放送された。",
+  "exampleReading": "しあいのようすはてれびでなまほうそうされた。",
+  "exampleMeaning": "시합 상황은 텔레비전으로 생방송되었다."
  }
 ]

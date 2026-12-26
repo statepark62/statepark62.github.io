@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-27",
+    "no": 173,
+    "topic_ja": "<ruby>年末<rt>ねんまつ</rt></ruby>に<ruby>響<rt>ひび</rt></ruby>く「<ruby>第九<rt>だいく</rt></ruby>」",
+    "topic_ko": "연말에 울려 퍼지는 ‘제9교향곡’",
+    "url": "https://www.asahi.com/articles/DA3S16616044.html?iref=pc_rensai_long_61_article",
+    "memo": "‘연말의 의례’, ‘음악과 역사’ — 이 칼럼은 일본 특유의 연말 관습인 ‘제9’ 연주를 통해, 개인의 계절 감성과 전쟁·방송사라는 거시적 역사를 함께 다룬다. 같은 곡이 시대에 따라 다른 의미를 띠게 되는 과정을 보여 준다는 점에서, 문화와 기억을 다루는 장(章)에 배치하기 좋다.",
+    "pattern": "〜へ<ruby>向<rt>む</rt></ruby>かう"
+  },
+  {
     "date": "2026-12-26",
     "no": 172,
     "topic_ja": "<ruby>引<rt>ひ</rt></ruby>き<ruby>揚<rt>あ</rt></ruby>げ<ruby>船<rt>せん</rt></ruby>と<ruby>冬<rt>ふゆ</rt></ruby>の<ruby>俳<rt>はい</rt></ruby><ruby>句<rt>く</rt></ruby>",
