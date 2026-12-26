@@ -17,7 +17,7 @@ button{background:#3d611f;color:#fff;cursor:pointer;margin:5px 3px}button:disabl
 button.chip{background:#fff;color:#3d611f}button.on{background:#3d611f;color:#fff}
 .box,details{background:#fff;border:1px solid #d8e0cc;border-radius:14px;padding:10px 16px;margin:10px auto;max-width:794px}
 summary{cursor:pointer;font-weight:700}.hide{display:none}
-.sheet{width:210mm;min-height:296mm;margin:12px auto;padding:11mm 12mm;background:#fff;display:flex;flex-direction:column;font-size:12.5pt;line-height:1.5;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.sheet{width:210mm;min-height:296mm;margin:12px auto;padding:11mm 12mm;background:#fff;display:flex;flex-direction:column;font-size:12.5pt;line-height:1.5;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:0 4px 18px rgba(0,0,0,.08)}
 .head{display:flex;align-items:center;justify-content:center;gap:6mm;margin-bottom:3mm;break-inside:avoid}
 .head img{width:52mm;height:32mm;object-fit:cover;border-radius:3mm;box-shadow:0 2px 6px rgba(0,0,0,.15)}
 .head h2{margin:0;font-size:22pt;color:#3d611f}.head p{margin:1mm 0 0}
@@ -27,6 +27,8 @@ h3{margin:2mm 0;font-size:14pt;color:#fff;background:#3d611f;border-radius:3mm;p
 .ing b{display:block;color:#3d611f}
 .step{width:91mm;border:1px solid #cbd6bd;border-radius:3mm;padding:2.5mm;background:#fcfdf9;break-inside:avoid}
 .step p{margin:1mm 0}
+.step img{display:block;width:100%;height:40mm;object-fit:contain;border-radius:2mm;margin-bottom:1.5mm}
+.pic{font-size:15px;padding:3px 10px}
 .num{display:inline-block;width:7mm;height:7mm;line-height:7mm;border-radius:50%;background:#3d611f;color:#fff;font-weight:700;margin-right:2mm}
 .clock{background:#fff5d6;color:#5a4300;border-color:#e3c866;font-size:12pt}
 .note{background:#fff5d6;border-radius:3mm;padding:2mm;break-inside:avoid}
@@ -40,8 +42,12 @@ footer{font-size:15px;color:#55634e}
 .head{flex-direction:column;gap:8px}.head img{width:100%;max-width:360px;height:200px}
 .ing div{width:calc(50% - 6px)}.step{width:100%}
 .clock{font-size:20px}.foot{font-size:13px;overflow-wrap:anywhere}}
+.ponly{display:none}
+.sp-sign{--sp-fg:#55634e;--sp-ink:#1f2a1b;--sp-line:#d8e0cc}
+.foot .sp-sign{margin:0;padding-top:1mm;border-top:0}
+main:has(.sheet)>footer{display:none}
 @page{size:A4;margin:0}
-@media print{body{background:#fff}main{max-width:none;padding:0}.noprint{display:none!important}.sheet{margin:0;box-shadow:none;break-after:page}.sheet:last-child{break-after:auto}}
+@media print{.ponly{display:block}body{background:#fff}main{max-width:none;padding:0}.noprint{display:none!important}.sheet{margin:0;box-shadow:none;break-after:page}.sheet:last-child{break-after:auto}}
 </style>
 </head>
 <body>
@@ -66,12 +72,14 @@ footer{font-size:15px;color:#55634e}
 <input id="q" placeholder="저장한 레시피 검색 (제목·재료)" style="max-width:794px">
 <div id="list"></div>
 <div id="bar" class="box hide">인분 <input id="n" type="number" min="1" style="width:100px">
-<button id="save">저장</button><button id="print">인쇄(A4)</button><button id="del">삭제</button></div>
+<button id="save">저장</button><button id="photo" class="chip">사진 편집</button><button id="print">인쇄(A4)</button><button id="del">삭제</button></div>
 </div>
+<input id="file" type="file" accept="image/*" class="hide">
 <div id="view"></div>
-<footer class="noprint">© 2026 Sangtae PARK ●</footer>
 </main>
+<script src="sp-sign.js"></script>
 <script>
+const SIGN = { accent: '#5a8f2f' };
 const $ = id => document.getElementById(id);
 let all = [], cur = null;
 const el = (tag, cls, parent, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; };
@@ -173,6 +181,53 @@ setInterval(() => {
   timers.forEach(t => { if (!t.done && Date.now() >= t.end) { t.done = true; beep(); } });
   paintTimers();
 }, 500);
+const pics = {};          // 레시피ID → { 위치: 사진 }
+let editPics = false, pickSlot = null;
+function loadPics(id) {
+  if (!id || pics[id]) return;
+  call('listImages', id, p => { pics[id] = p || {}; if (cur && cur.id === id) draw(); });
+}
+function picButtons(parent, slot, has) {
+  if (!editPics || !cur.id || !pics[cur.id]) return;
+  const box = el('div', 'noprint', parent), id = cur.id;
+  const add = el('button', 'pic chip', box, has ? '사진 바꾸기' : '📷 사진 넣기');
+  add.onclick = () => { pickSlot = { id, slot }; $('file').value = ''; $('file').click(); };
+  if (has) el('button', 'pic chip', box, '사진 빼기').onclick = () => {
+    if (!confirm('이 사진을 뺄까요?')) return;
+    say('사진을 지우는 중...');
+    call('deleteImage', { id, slot }, () => { delete pics[id][slot]; say('사진을 뺐습니다.'); draw(); });
+  };
+}
+// 시트에 담을 수 있게 긴 변 1000px 이하의 JPEG로 줄입니다.
+function shrink(file) {
+  return new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 1000 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', .78));
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); no(new Error('사진 파일을 읽지 못했습니다. JPG나 PNG 파일을 골라 주세요.')); };
+    im.src = url;
+  });
+}
+$('file').onchange = async () => {
+  const f = $('file').files[0], p = pickSlot;
+  if (!f || !p) return;
+  try {
+    const data = await shrink(f);
+    say('사진을 구글 시트에 저장하는 중...');
+    call('saveImage', { id: p.id, slot: p.slot, data }, () => { pics[p.id][p.slot] = data; say('사진을 저장했습니다.'); draw(); });
+  } catch (e) { say(e.message); }
+};
+$('photo').onclick = () => {
+  if (!cur.id) { say('레시피를 먼저 저장한 뒤 사진을 넣어 주세요.'); return; }
+  editPics = !editPics;
+  $('photo').textContent = editPics ? '사진 편집 끝내기' : '사진 편집';
+  delete pics[cur.id]; loadPics(cur.id); draw();
+};
 function draw() {
   const view = $('view'); view.textContent = '';
   if (!cur) return;
@@ -186,10 +241,13 @@ function draw() {
   const vid = getVid(cur.url);
   [...dishes].forEach(([name, d], page) => {
     const sh = el('section', 'sheet', view), head = el('div', 'head', sh);
-    if (page === 0 && vid) { const im = el('img', '', head); im.onerror = () => im.remove(); im.src = 'https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg'; }
+    const mine = pics[cur.id] || {}, headSlot = 'head|' + name;
+    if (mine[headSlot]) el('img', '', head).src = mine[headSlot];
+    else if (page === 0 && vid) { const im = el('img', '', head); im.onerror = () => im.remove(); im.src = 'https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg'; }
     const ht = el('div', '', head);
     el('h2', '', ht, name || cur.title);
     el('p', '', ht, want + '인분 기준');
+    picButtons(ht, headSlot, !!mine[headSlot]);
     if (d.ing.length) {
       el('h3', '', sh, '재료'); const g = el('div', 'ing', sh);
       d.ing.forEach(i => {
@@ -200,7 +258,8 @@ function draw() {
     }
     el('h3', '', sh, '만드는 법'); const g = el('div', 'steps', sh);
     d.steps.forEach((s, n) => {
-      const c = el('div', 'step', g);
+      const c = el('div', 'step', g), slot = 'step|' + name + '|' + n;
+      if (mine[slot]) el('img', '', c).src = mine[slot];
       const p = el('p', '', c);
       el('span', 'num', p, n + 1);
       el('span', '', p, s.text);
@@ -210,9 +269,12 @@ function draw() {
         b.dataset.label = label; b.dataset.key = [cur.url, page, n].join('|');
         b.onclick = () => startTimer(b.dataset.key, s.seconds);
       }
+      picButtons(c, slot, !!mine[slot]);
     });
     if (cur.note && page === dishes.size - 1) el('p', 'note', sh, cur.note);
-    el('div', 'foot', sh, '원 영상: ' + cur.url + ' · 정리 © 2026 Sangtae PARK ●' + (dishes.size > 1 ? ' · 요리 ' + (page + 1) + ' / ' + dishes.size : ''));
+    const ft = el('div', 'foot', sh);   // 화면에는 서명만, 인쇄에는 원 영상 주소도 나옵니다.
+    el('div', 'ponly', ft, '원 영상: ' + cur.url + (dishes.size > 1 ? ' · 요리 ' + (page + 1) + ' / ' + dishes.size : ''));
+    ft.insertAdjacentHTML('beforeend', SPSign.html(SIGN));
   });
   paintTimers();
 }
@@ -246,6 +308,7 @@ function show(r) {
   }
   draw();
   chips();
+  if (r) loadPics(r.id);
 }
 function chips() {
   const q = $('q').value.trim().toLowerCase(), box = $('list'); box.textContent = '';
@@ -279,8 +342,9 @@ $('save').onclick = () => {
     show(found || l[0] || null);
   });
 };
-$('del').onclick = () => { if (confirm('"' + cur.title + '" 레시피를 삭제할까요?')) { busy(true); call('deleteRecipe', cur.id, l => { all = l; dirty = false; busy(false); show(l[0] || null); }); } };
+$('del').onclick = () => { if (confirm('"' + cur.title + '" 레시피를 삭제할까요?')) { busy(true); const id = cur.id; call('deleteRecipe', id, l => { all = l; dirty = false; busy(false); delete pics[id]; show(l[0] || null); call('deleteImage', { id }, () => {}); }); } };
 
+SPSign.mount(Object.assign({ target: document.querySelector('main') }, SIGN));
 loadCfg();
 if (localStorage.getItem(K_URL) && localStorage.getItem(K_TOK)) {
   call('listRecipes', null, l => { all = l; show(l[0] || null); });
