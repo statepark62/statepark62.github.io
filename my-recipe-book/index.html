@@ -115,7 +115,9 @@ async function call(action, arg, ok) {
     if (!json.ok) throw new Error(json.error || '요청에 실패했습니다.');
     ok(json.data);
   } catch (e) {
-    say(e.message || '서버 연결에 실패했습니다.');
+    say(e.message === 'Failed to fetch'
+      ? '서버에 연결하지 못했습니다. 웹 앱 URL(/exec)과 배포 설정(액세스: 모든 사용자, 새 버전)을 확인해 주세요.'
+      : e.message || '서버 연결에 실패했습니다.');
     busy(false);
   }
 }
