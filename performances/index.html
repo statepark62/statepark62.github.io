@@ -171,7 +171,8 @@
   .quick { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
   .poster { display: block; width: 100%; max-width: 220px; aspect-ratio: 3/4; object-fit: cover; margin: 14px auto 0; border-radius: 8px; }
   .info { margin-top: 10px; white-space: pre-line; color: var(--text2); }
-  .foot { margin-top: 56px; padding: 24px 20px 44px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: 14.5px; line-height: 1.7; }
+  .foot .sp-sign { margin-top: 14px; }
+  .foot { margin-top: 56px; padding: 24px 20px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: 14.5px; line-height: 1.7; }
 
   /* 상세 */
   dialog { border: 0; padding: 0; background: var(--surface); color: var(--ink); width: min(720px, calc(100vw - 20px)); max-height: calc(100vh - 24px); border-radius: 14px; overflow: auto; margin: auto; }
@@ -281,6 +282,7 @@
   </div>
 </dialog>
 
+<script src="sp-sign.js"></script>
 <script>
 (function () {
   'use strict';
@@ -345,7 +347,7 @@
       loading: '공연 데이터를 불러오는 중입니다…',
       error: '공연 데이터를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도하세요.',
       retry: '다시 시도',
-      source: '출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr). 일정과 가격은 예매처에서 다시 확인하세요. © 2026 Sangtae PARK'
+      source: '출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr). 일정과 가격은 예매처에서 다시 확인하세요.'
     }
   };
 
@@ -882,6 +884,7 @@
     $('q').placeholder = t.search;
     $('q').setAttribute('aria-label', t.search);
     $('foot').textContent = t.source;
+    if (window.SPSign) SPSign.mount({ target: $('foot'), accent: '#cf3a1f' });
     Array.prototype.forEach.call($('langs').children, function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-code') === state.lang ? 'true' : 'false');
     });
