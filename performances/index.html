@@ -124,11 +124,10 @@
   details.listsel summary { display: inline-block; font-size: 15px; color: var(--muted); cursor: pointer; padding: 6px 10px; text-decoration: underline; text-underline-offset: 3px; list-style: none; }
   details.listsel summary::-webkit-details-marker { display: none; }
   details.listsel .regions { margin-top: 8px; }
-  details.catsel { margin-top: 14px; text-align: center; }
-  details.catsel summary { display: inline-block; font-size: 16px; font-weight: 500; color: var(--text2); cursor: pointer; padding: 8px 18px; min-height: 40px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); list-style: none; }
-  details.catsel summary::-webkit-details-marker { display: none; }
-  details.catsel[open] summary { border-color: var(--jade); }
-  details.catsel .regions { margin-top: 12px; }
+  .catsel { margin-top: 14px; text-align: center; }
+  .catsel label { font-size: 16px; font-weight: 500; color: var(--text2); margin-right: 8px; }
+  .catsel select { font: inherit; font-size: 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; min-height: 44px; min-width: 250px; max-width: 100%; text-align: center; text-align-last: center; cursor: pointer; }
+  .catsel select:focus { border-color: var(--jade); }
   .cbadge { display: inline-block; font-size: 13.5px; font-weight: 600; line-height: 1.5; color: var(--text2); background: var(--line-soft); border-radius: 999px; padding: 1px 11px; }
   dialog.sheet { width: min(560px, 100%); max-height: 92vh; margin: auto auto 0; border-radius: 16px 16px 0 0; }
   dialog.sheet::backdrop { background: rgba(14, 26, 20, .55); }
@@ -163,25 +162,6 @@
   .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: auto; padding-top: 6px; }
   .tag { font-size: 14.5px; font-weight: 500; line-height: 1.45; color: var(--jade-deep); background: var(--jade-tint); border-radius: 999px; padding: 3px 12px; max-width: 100%; }
   .more { text-align: center; margin-top: 28px; }
-  /* 장르를 고르면 목록형: 날짜 | 공연명·장소 */
-  .grid.aslist { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-  .grid.aslist:empty { display: none; }
-  .aslist .card { display: grid; grid-template-columns: 230px minmax(0, 1fr); align-items: center; border: 0; border-bottom: 1px solid var(--line-soft); border-left: 4px solid var(--jade); border-radius: 0; }
-  .aslist .card:last-child { border-bottom: 0; }
-  .aslist .card.live { border-left-color: var(--lantern); }
-  .aslist .card:hover { background: var(--jade-tint); }
-  .aslist .card::before, .aslist .poster, .aslist .cbadge { display: none; }
-  .aslist .chead { gap: 2px; padding: 10px 8px; }
-  .aslist .cdate { font-size: 16px; }
-  .aslist .cbody { display: block; padding: 10px 14px; }
-  .aslist .cname { font-size: 18.5px; }
-  .aslist .cloc { display: inline; font-size: 14.5px; }
-  .aslist .cloc + .cloc::before { content: " · "; }
-  @media (max-width: 640px) {
-    .aslist .card { grid-template-columns: minmax(0, 1fr); }
-    .aslist .chead { flex-direction: row; justify-content: center; gap: 8px; padding: 10px 10px 0; }
-    .aslist .cbody { padding-top: 2px; }
-  }
   .status, .empty { text-align: center; color: var(--muted); padding: 40px 10px; font-size: 18px; }
   .btn { display: inline-block; font-size: 16.5px; font-weight: 500; line-height: 1.3; padding: 12px 20px; min-height: 46px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; text-decoration: none; }
   .btn:hover { border-color: var(--jade); }
@@ -254,7 +234,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
       <input id="q" type="search" autocomplete="off">
     </div>
-    <details id="catSel" class="catsel" hidden><summary id="catSum"></summary><div id="cats" class="regions" role="group"></div></details>
+    <div id="catSel" class="catsel" hidden><label id="catLabel" for="cats"></label><select id="cats"></select></div>
     <div class="quick">
       <button id="dh" class="cchip" type="button" aria-pressed="false">대학로</button>
       <button id="fav" class="cchip" type="button" aria-pressed="false">★ 찜한 공연</button>
@@ -577,17 +557,16 @@
       counts[c] = (counts[c] || 0) + 1;
       if (c !== CAT_ALWAYS) total++;
     });
-    $('catSum').textContent = cl.label + ': ' + (state.cat ? catName(state.cat) : cl.all) + ' ▾';
-    var wrap = $('cats');
-    wrap.textContent = '';
-    function chip(key, label, n) {
-      wrap.append(h('button', {
-        type: 'button', class: 'cchip', 'aria-pressed': state.cat === key ? 'true' : 'false',
-        onclick: function () { state.cat = key; box.open = false; buildCatUI(); filtersChanged(); }
-      }, label, h('span', { class: 'n', text: String(n) })));
+    $('catLabel').textContent = cl.label;
+    var sel = $('cats');
+    sel.textContent = '';
+    function opt(key, label, n) {
+      sel.append(h('option', { value: key, text: label + ' (' + n + ')' }));
     }
-    chip('', cl.all, total);
-    CATS.forEach(function (k) { if (counts[k]) chip(k, catName(k), counts[k]); });
+    opt('', cl.all, total);
+    CATS.forEach(function (k) { if (counts[k]) opt(k, catName(k), counts[k]); });
+    sel.value = state.cat;
+    sel.onchange = function () { state.cat = sel.value; filtersChanged(); };
   }
 
   function selectMonth(i) {
@@ -756,7 +735,6 @@
     $('list').setAttribute('aria-labelledby', 'seg' + state.month);
     var grid = $('grid');
     grid.textContent = '';
-    grid.classList.toggle('aslist', !!state.cat);
     list.slice(0, state.limit).forEach(function (f) { grid.append(card(f)); });
     $('empty').hidden = list.length > 0;
     $('empty').textContent = t.empty;
