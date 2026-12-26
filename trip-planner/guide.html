@@ -116,6 +116,8 @@
 
     footer { margin-top: 70px; padding-top: 28px; border-top: 1px solid var(--line); font-size: 16px; color: var(--muted); }
     footer a { color: var(--navy); }
+    :root { --sp-fg: var(--muted); --sp-ink: var(--text); --sp-line: var(--line); }
+    footer.sp-sign { margin-top: 24px; padding-top: 14px; font-size: 14px; }
 
     @media (max-width: 560px) {
       body { font-size: 17.5px; }
@@ -547,7 +549,10 @@
       &nbsp;·&nbsp; <a href="https://statepark62.github.io/trip-planner/">앱 열기</a>
     </p>
   </footer>
+  <div id="spFoot"></div>
 
 </main>
+<script src="./sp-sign.js"></script>
+<script>try{ window.SPSign && SPSign.mount({ target: document.getElementById("spFoot"), accent: "#E1572C" }); }catch(e){ console.error(e); }</script>
 </body>
 </html>
