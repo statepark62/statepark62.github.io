@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90" width="320" height="180"><defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b8c2cc"/><stop offset="30%" stop-color="#eef2f6"/>
+      <stop offset="60%" stop-color="#d2dae2"/><stop offset="100%" stop-color="#8b97a4"/>
+    </linearGradient>
+    <linearGradient id="panGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#525a62"/><stop offset="50%" stop-color="#2e343a"/><stop offset="100%" stop-color="#1a1e22"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e5c18d"/><stop offset="50%" stop-color="#d4a76a"/><stop offset="100%" stop-color="#b58347"/>
+    </linearGradient>
+    <linearGradient id="ceramic" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="70%" stop-color="#edf1f5"/><stop offset="100%" stop-color="#cfd8e2"/>
+    </linearGradient>
+    <linearGradient id="bowlWood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9c6a3b"/><stop offset="35%" stop-color="#d6a16b"/><stop offset="100%" stop-color="#7c5028"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a8dcfa" stop-opacity="0.9"/><stop offset="100%" stop-color="#4e9ed6" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="fireOuter" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#e64a19"/><stop offset="60%" stop-color="#ff9800"/><stop offset="100%" stop-color="#ffeb3b"/>
+    </linearGradient>
+    <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7fafc"/><stop offset="50%" stop-color="#cbd5e0"/><stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="ovenBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="ovenGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffb74d"/><stop offset="50%" stop-color="#ffe082"/><stop offset="100%" stop-color="#ff8f00"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-opacity="0.18"/>
+    </filter>
+  </defs><ellipse cx="80" cy="79" rx="60" ry="6" fill="rgba(0,0,0,0.12)"/><rect x="18" y="60" width="124" height="17" rx="4" fill="url(#wood)" stroke="#9e713c" stroke-width="1.5" filter="url(#sh)"/><path d="M24 66h112M28 71h90" stroke="rgba(130,85,35,0.22)" stroke-width="1.5"/><path d="M30 58q7 5 16 0" fill="none" stroke="#4e7a28" stroke-width="3.6" stroke-linecap="round"/><path d="M42 53q7 -6 16 0" fill="none" stroke="#72a83d" stroke-width="3.6" stroke-linecap="round"/><path d="M56 60q7 5 16 0" fill="none" stroke="#3d611f" stroke-width="3.6" stroke-linecap="round"/><path d="M70 55q7 -6 16 0" fill="none" stroke="#639634" stroke-width="3.6" stroke-linecap="round"/><path d="M38 46q7 5 16 0" fill="none" stroke="#82b84a" stroke-width="3.6" stroke-linecap="round"/><path d="M52 44q7 -6 16 0" fill="none" stroke="#4e7a28" stroke-width="3.6" stroke-linecap="round"/><path d="M64 49q7 5 16 0" fill="none" stroke="#d97736" stroke-width="3.6" stroke-linecap="round"/><path d="M48 38q7 -6 16 0" fill="none" stroke="#639634" stroke-width="3.6" stroke-linecap="round"/><path d="M75 62q7 5 16 0" fill="none" stroke="#72a83d" stroke-width="3.6" stroke-linecap="round"/><g filter="url(#sh)"><path d="M88 12l44 40-11 9-36-38z" fill="url(#blade)" stroke="#64748b" stroke-width="1.5"/><path d="M124 50l18 16c2 2 1 6-2 7l-3 1-19-17z" fill="#4a2e14"/><circle cx="129" cy="58" r="1.5" fill="#cbd5e0"/><circle cx="135" cy="64" r="1.5" fill="#cbd5e0"/></g></svg>

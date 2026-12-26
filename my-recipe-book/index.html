@@ -29,6 +29,8 @@ h3{margin:2mm 0;font-size:14pt;color:#fff;background:#3d611f;border-radius:3mm;p
 .step p{margin:1mm 0}
 .step img{display:block;width:100%;height:40mm;object-fit:contain;border-radius:2mm;margin-bottom:1.5mm}
 .pic{font-size:15px;padding:3px 10px}
+.ing img{display:block;height:15mm;width:15mm;margin:0 auto 1mm}
+.step img[src^="icons"]{height:34mm;background:#f1f4ea}
 .num{display:inline-block;width:7mm;height:7mm;line-height:7mm;border-radius:50%;background:#3d611f;color:#fff;font-weight:700;margin-right:2mm}
 .clock{background:#fff5d6;color:#5a4300;border-color:#e3c866;font-size:12pt}
 .note{background:#fff5d6;border-radius:3mm;padding:2mm;break-inside:avoid}
@@ -140,6 +142,35 @@ $('cfgClear').onclick = () => {
   all = []; dirty = false; show(null);
   say('이 기기에서 연결 정보를 지웠습니다.');
 };
+
+// 아이콘은 icons 폴더의 파일을 씁니다. 위에서부터 먼저 맞는 규칙이 적용됩니다.
+const INGS = [
+  [/깨소금|통깨|참깨|들깨|깨$|깨\s|깨\(/,'sesame'],
+  [/고추장|된장|쌈장|액젓|굴소스|소스|케첩|마요|드레싱/,'sauce'],
+  [/간장/,'soy'],[/식초|맛술|청주|미림/,'vinegar'],[/레몬/,'lemon-juice'],
+  [/꿀|올리고당|알룰로스|매실|물엿|조청|시럽/,'honey'],[/기름|오일|버터/,'oil'],
+  [/고춧|후추|소금|설탕|가루/,'salt'],[/파프리카|피망/,'paprika'],[/고추/,'pepper'],
+  [/파스타|국수|소면|우동|라면|당면|스파게티/,'noodle'],
+  [/양배추|배추|상추|깻잎|시금치/,'cabbage'],[/마늘/,'garlic'],[/양파/,'onion'],
+  [/계란|달걀/,'egg'],[/당근/,'carrot'],[/오이|호박/,'cucumber'],
+  [/(^|\s|대|쪽|실)파($|\s|채|\()|부추/,'scallion'],[/버섯/,'mushroom'],[/감자|고구마/,'potato'],
+  [/토마토/,'tomato'],[/두부/,'tofu'],[/닭/,'chicken'],[/고기|돼지|소고|삼겹|베이컨|햄/,'meat'],
+  [/새우/,'shrimp'],[/(^|\s)(밥|쌀)|현미|잡곡밥/,'rice'],[/(^|\s)(뜨거운|찬|끓는)?\s?물($|\s|\()|생수|육수/,'water']
+];
+const ingIcon = name => (INGS.find(p => p[0].test(name)) || [0, 'etc'])[1];
+// 한국어는 마지막 동사가 그 단계의 핵심이므로, 문장에서 가장 뒤에 나온 동작의 그림을 고릅니다.
+const STEPS = [
+  ['cool', /식히|식힙|식혀/g], ['steam', /찜|쪄|찝|찐/g], ['pour', /뿌려|뿌립|뿌리|붓|부어|끼얹|두릅|두른|둘러/g],
+  ['mix', /무치|무쳐|무칩|무침|버무|섞|비벼|비빕/g], ['fry', /볶|부치|부쳐|부칩|프라이|튀기|튀겨|튀깁|지져/g],
+  ['boil', /끓|삶|데치|데쳐|데칩|졸여|졸입|조려|조립/g], ['bake', /굽|구워|구운|오븐|에어프라이/g],
+  ['cut', /썰|썹|썬|다지|다져|다집|자르|자릅|잘라|채칼/g], ['wash', /씻|헹/g]
+];
+function stepIcon(text) {
+  let best = 'plate', at = -1;
+  STEPS.forEach(([name, re]) => { for (const m of text.matchAll(re)) if (m.index > at) { at = m.index; best = name; } });
+  return best;
+}
+const icon = (file, parent) => { const i = el('img', '', parent); i.src = 'icons/' + file + '.svg'; i.alt = ''; return i; };
 
 const FRAC = { '½': .5, '⅓': 1/3, '⅔': 2/3, '¼': .25, '¾': .75 };
 function parseAmount(t) {
@@ -254,6 +285,7 @@ function draw() {
       el('h3', '', sh, '재료'); const g = el('div', 'ing', sh);
       d.ing.forEach(i => {
         const c = el('div', '', g);
+        icon('food/' + ingIcon(i.name), c);
         el('span', '', c, i.name);
         el('b', '', c, i.amount == null ? (i.unit || '적당량') : (Math.round(i.amount * k * 100) / 100 + ' ' + (i.unit || '')).trim());
       });
@@ -262,6 +294,7 @@ function draw() {
     d.steps.forEach((s, n) => {
       const c = el('div', 'step', g), slot = 'step|' + name + '|' + n;
       if (mine[slot]) el('img', '', c).src = mine[slot];
+      else icon('cook/' + stepIcon(s.text), c);
       const p = el('p', '', c);
       el('span', 'num', p, n + 1);
       el('span', '', p, s.text);
