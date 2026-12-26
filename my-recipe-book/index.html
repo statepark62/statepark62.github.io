@@ -8,29 +8,29 @@
 <link rel="manifest" href="icons/manifest.json"><meta name="theme-color" content="#3d611f">
 <style>
 *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{margin:0;background:#e9ece4;color:#1f2a1b;font:18.5px/1.6 system-ui,"Malgun Gothic",sans-serif;text-align:center;word-break:keep-all}
+body{margin:0;background:#e9ece4;color:#1f2a1b;font:18.5px/1.6 system-ui,"Malgun Gothic",sans-serif;text-align:left;word-break:keep-all}
 main{max-width:1180px;margin:0 auto;padding:16px 8px}
 h1{font-size:clamp(30px,6vw,46px);color:#3d611f;margin:0 0 10px}
-input,textarea,button{font:inherit;border-radius:10px;border:1px solid #c5d1b5;padding:7px 14px;text-align:center;background:#fff}
+input,textarea,button{font:inherit;border-radius:10px;border:1px solid #c5d1b5;padding:7px 14px;text-align:left;background:#fff}
 input,textarea{width:100%}textarea{min-height:170px}
-button{background:#3d611f;color:#fff;cursor:pointer;margin:5px 3px}button:disabled{opacity:.5}
+button{background:#3d611f;color:#fff;cursor:pointer;margin:5px 6px 5px 0;text-align:center}button:disabled{opacity:.5}
 button.chip{background:#fff;color:#3d611f}button.on{background:#3d611f;color:#fff}
 .box,details{background:#fff;border:1px solid #d8e0cc;border-radius:14px;padding:10px 16px;margin:10px auto;max-width:794px}
 summary{cursor:pointer;font-weight:700}.hide{display:none}
 .sheet{width:210mm;min-height:296mm;margin:12px auto;padding:11mm 12mm;background:#fff;display:flex;flex-direction:column;font-size:12.5pt;line-height:1.5;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:0 4px 18px rgba(0,0,0,.08)}
-.head{display:flex;align-items:center;justify-content:center;gap:6mm;margin-bottom:3mm;break-inside:avoid}
+.head{display:flex;align-items:center;justify-content:flex-start;gap:6mm;margin-bottom:3mm;break-inside:avoid}
 .head img{width:52mm;height:32mm;object-fit:cover;border-radius:3mm;box-shadow:0 2px 6px rgba(0,0,0,.15)}
 .head h2{margin:0;font-size:22pt;color:#3d611f}.head p{margin:1mm 0 0}
-h3{margin:2mm 0;font-size:14pt;color:#fff;background:#3d611f;border-radius:3mm;padding:1mm}
-.ing,.steps{display:flex;flex-wrap:wrap;justify-content:center;gap:2.5mm;margin-bottom:2mm}
-.ing div{width:43mm;background:#f4f7ee;border:1px solid #dce5ce;border-radius:3mm;padding:2mm 1.5mm;display:flex;flex-direction:column;align-items:center;break-inside:avoid}
+h3{margin:2mm 0;font-size:14pt;color:#fff;background:#3d611f;border-radius:3mm;padding:1mm 3mm}
+.ing,.steps{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:2.5mm;margin-bottom:2mm}
+.ing div{width:43mm;background:#f4f7ee;border:1px solid #dce5ce;border-radius:3mm;padding:2mm 1.5mm;display:flex;flex-direction:column;align-items:flex-start;break-inside:avoid}
 .ing b{display:block;color:#3d611f}
 .step{width:91mm;border:1px solid #cbd6bd;border-radius:3mm;padding:2.5mm;background:#fcfdf9;break-inside:avoid}
 .step p{margin:1mm 0}
 .step img{display:block;width:100%;height:40mm;object-fit:contain;border-radius:2mm;margin-bottom:1.5mm}
-.ing img{display:block;height:15mm;width:15mm;margin:0 auto 1mm}
+.ing img{display:block;height:15mm;width:15mm;margin:0 0 1mm}
 .step img[src^="icons"]{height:34mm;background:#f1f4ea}
-.num{display:inline-block;width:7mm;height:7mm;line-height:7mm;border-radius:50%;background:#3d611f;color:#fff;font-weight:700;margin-right:2mm}
+.num{display:inline-block;width:7mm;height:7mm;line-height:7mm;border-radius:50%;background:#3d611f;color:#fff;font-weight:700;margin-right:2mm;text-align:center}
 .note{background:#fff5d6;border-radius:3mm;padding:2mm;break-inside:avoid}
 .foot{margin-top:auto;border-top:1px solid #cbd6bd;padding-top:2mm;font-size:9.5pt;color:#55634e}
 footer{font-size:15px;color:#55634e}
@@ -38,13 +38,18 @@ footer{font-size:15px;color:#55634e}
 .cfg-row input{text-align:left;margin-top:3px}
 @media screen and (max-width:830px){
 .sheet{width:auto;min-height:0;padding:14px 10px;font-size:18px}
-.head{flex-direction:column;gap:8px}.head img{width:100%;max-width:360px;height:200px}
+.head{flex-direction:column;align-items:flex-start;gap:8px}.head img{width:100%;max-width:360px;height:200px}
 .ing div{width:calc(50% - 6px)}.step{width:100%}
 .foot{font-size:13px;overflow-wrap:anywhere}}
 .ponly{display:none}
 .sp-sign{--sp-fg:#55634e;--sp-ink:#1f2a1b;--sp-line:#d8e0cc}
 .foot .sp-sign{margin:0;padding-top:1mm;border-top:0}
 main:has(.sheet)>footer{display:none}
+/* PC 화면은 창 너비의 절반을 씁니다. 인쇄 모양 그대로 확대·축소합니다. */
+@media screen and (min-width:831px){
+main{width:50%;min-width:600px;max-width:none}
+main .box,main details,main #q{max-width:100%!important}
+.sheet{zoom:var(--z,1)}}
 @page{size:A4;margin:0}
 @media print{.ponly{display:block}body{background:#fff}main{max-width:none;padding:0}.noprint{display:none!important}.sheet{margin:0;box-shadow:none;break-after:page}.sheet:last-child{break-after:auto}}
 </style>
@@ -260,6 +265,9 @@ $('save').onclick = () => {
 };
 $('del').onclick = () => { if (confirm('"' + cur.title + '" 레시피를 삭제할까요?')) { busy(true); const id = cur.id; call('deleteRecipe', id, l => { all = l; dirty = false; busy(false); show(l[0] || null); }); } };
 
+// A4 용지(210mm = 794px)를 화면 폭에 맞춥니다.
+const fit = () => document.documentElement.style.setProperty('--z', (document.querySelector('main').clientWidth - 16) / 794);
+addEventListener('resize', fit); fit();
 SPSign.mount(Object.assign({ target: document.querySelector('main') }, SIGN));
 loadCfg();
 if (localStorage.getItem(K_URL) && localStorage.getItem(K_TOK)) {
