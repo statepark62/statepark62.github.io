@@ -347,7 +347,7 @@
       error: '공연 데이터를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도하세요.',
       retry: '다시 시도',
       source: '출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr). 일정과 가격은 예매처에서 다시 확인하세요.',
-      dh: '대학로', favOnly: '★ 찜한 공연', book: function (n) { return n + ' 예매'; },
+      review: '관람 후기 검색', dh: '대학로', favOnly: '★ 찜한 공연', book: function (n) { return n + ' 예매'; },
       favOn: '★ 찜 해제', favOff: '☆ 찜하기', time: '공연 시간', price: '가격', info: '관람 정보', cast: '출연'
     },
     ja: {
@@ -374,7 +374,7 @@
       error: '公演データを読み込めませんでした。通信状態を確認して、もう一度お試しください。',
       retry: '再試行',
       source: '出典：(財)芸術経営支援センター 公演芸術統合電算網(www.kopis.or.kr)。公演名・会場名などは韓国語の原文です。日程と料金は予約サイトでご確認ください。',
-      dh: '大学路（テハンノ）', favOnly: '★ お気に入り', book: function (n) { return n + 'で予約'; },
+      review: '観劇の感想を検索（韓国語）', dh: '大学路（テハンノ）', favOnly: '★ お気に入り', book: function (n) { return n + 'で予約'; },
       favOn: '★ お気に入り解除', favOff: '☆ お気に入りに追加', time: '公演時間', price: '料金', info: '観覧案内', cast: '出演'
     },
     en: {
@@ -401,7 +401,7 @@
       error: 'Could not load the show data. Check your connection and try again.',
       retry: 'Try again',
       source: 'Source: KOPIS, Korea Arts Management Service (www.kopis.or.kr). Titles, venues and details are shown in Korean. Please check dates and prices with the ticket seller.',
-      dh: 'Daehangno', favOnly: '★ Saved', book: function (n) { return 'Book: ' + n; },
+      review: 'Search reviews (Korean)', dh: 'Daehangno', favOnly: '★ Saved', book: function (n) { return 'Book: ' + n; },
       favOn: '★ Remove', favOff: '☆ Save', time: 'Showtimes', price: 'Price', info: 'Running time / age', cast: 'Cast'
     }
   };
@@ -841,6 +841,7 @@
     var links = [h('a', { class: 'btn', href: gmap, target: '_blank', rel: 'noopener', text: t.google })];
     links.push(h('a', { class: 'btn', href: 'https://map.naver.com/p/search/' + q, target: '_blank', rel: 'noopener', text: t.naver }));
     if (coords) links.push(h('a', { class: 'btn', href: 'https://map.kakao.com/link/map/' + q + ',' + f.lat + ',' + f.lng, target: '_blank', rel: 'noopener', text: t.kakao }));
+    links.unshift(h('a', { class: 'btn', href: 'https://search.naver.com/search.naver?query=' + encodeURIComponent(f.name + ' 후기'), target: '_blank', rel: 'noopener', text: t.review }));
     f.links.slice().reverse().forEach(function (l) {
       var url = safeUrl(l[1]);
       if (url) links.unshift(h('a', { class: 'btn primary', href: url, target: '_blank', rel: 'noopener', text: t.book(l[0]) }));
