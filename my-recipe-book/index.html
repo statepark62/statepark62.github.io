@@ -10,26 +10,35 @@
 *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;background:#e9ece4;color:#1f2a1b;font:18.5px/1.6 system-ui,"Malgun Gothic",sans-serif;text-align:left;word-break:keep-all}
 main{max-width:1180px;margin:0 auto;padding:16px 8px}
-h1{font-size:clamp(30px,6vw,46px);color:#3d611f;margin:0 0 10px}
+h1{font-size:clamp(26px,4vw,34px);color:#3d611f;margin:0}
+.top,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px}
+.top h1{margin-right:auto}.row input{flex:1;min-width:200px;width:auto}.row button{margin:0}
+#cfg,#saved{background:none;border:0;padding:0;margin:0}#cfg summary{list-style:none}#cfg summary::-webkit-details-marker,#saved summary::-webkit-details-marker{display:none}#cfg{font-size:16px}#cfg[open]{width:100%}
+#saved{position:relative;margin-right:auto}
+#saved summary{background:#fff;border:1px solid #c5d1b5;border-radius:10px;padding:7px 14px;list-style:none}
+.drop{position:absolute;z-index:5;left:0;width:min(420px,86vw);max-height:60vh;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+#list button{display:block;width:100%;text-align:left;margin:4px 0}
+#bar{display:flex;gap:6px;align-items:center}#bar.hide{display:none}
+button.link{background:none;border:0;color:#9b2c1f;font-size:15px;text-decoration:underline;padding:7px 6px}
 input,textarea,button{font:inherit;border-radius:10px;border:1px solid #c5d1b5;padding:7px 14px;text-align:left;background:#fff}
 input,textarea{width:100%}textarea{min-height:170px}
 button{background:#3d611f;color:#fff;cursor:pointer;margin:5px 6px 5px 0;text-align:center}button:disabled{opacity:.5}
 button.chip{background:#fff;color:#3d611f}button.on{background:#3d611f;color:#fff}
 .box,details{background:#fff;border:1px solid #d8e0cc;border-radius:14px;padding:10px 16px;margin:10px auto;max-width:794px}
 summary{cursor:pointer;font-weight:700}.hide{display:none}
-.sheet{width:210mm;min-height:296mm;margin:12px auto;padding:11mm 12mm;background:#fff;display:flex;flex-direction:column;font-size:12.5pt;line-height:1.5;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.sheet{width:210mm;min-height:296mm;margin:12px auto;padding:8mm 10mm;background:#fff;display:flex;flex-direction:column;font-size:12.5pt;line-height:1.5;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:0 4px 18px rgba(0,0,0,.08)}
 .head{display:flex;align-items:center;justify-content:flex-start;gap:6mm;margin-bottom:3mm;break-inside:avoid}
-.head img{width:52mm;height:32mm;object-fit:cover;border-radius:3mm;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.head img{width:40mm;height:25mm;object-fit:cover;border-radius:3mm;box-shadow:0 2px 6px rgba(0,0,0,.15)}
 .head h2{margin:0;font-size:22pt;color:#3d611f}.head p{margin:1mm 0 0}
 h3{margin:2mm 0;font-size:14pt;color:#fff;background:#3d611f;border-radius:3mm;padding:1mm 3mm}
 .ing,.steps{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:2.5mm;margin-bottom:2mm}
-.ing div{width:43mm;background:#f4f7ee;border:1px solid #dce5ce;border-radius:3mm;padding:2mm 1.5mm;display:flex;flex-direction:column;align-items:flex-start;break-inside:avoid}
-.ing b{display:block;color:#3d611f}
-.step{width:91mm;border:1px solid #cbd6bd;border-radius:3mm;padding:2.5mm;background:#fcfdf9;break-inside:avoid}
+.ing div{width:calc(33.333% - 1.7mm);background:#f4f7ee;border:1px solid #dce5ce;border-radius:2mm;padding:1mm 2mm;display:flex;align-items:center;gap:2mm;break-inside:avoid}
+.ing b{margin-left:auto;text-align:right;color:#3d611f}
+.step{width:calc(50% - 1.3mm);border:1px solid #cbd6bd;border-radius:3mm;padding:2.5mm;background:#fcfdf9;break-inside:avoid}
 .step p{margin:1mm 0}
 .step img{display:block;width:100%;height:40mm;object-fit:contain;border-radius:2mm;margin-bottom:1.5mm}
-.ing img{display:block;height:15mm;width:15mm;margin:0 0 1mm}
-.step img[src^="icons"]{height:34mm;background:#f1f4ea}
+.ing img{height:9mm;width:9mm;flex:none}
+.step img[src^="icons"]{height:28mm;background:#f1f4ea}
 .num{display:inline-block;width:7mm;height:7mm;line-height:7mm;border-radius:50%;background:#3d611f;color:#fff;font-weight:700;margin-right:2mm;text-align:center}
 .note{background:#fff5d6;border-radius:3mm;padding:2mm;break-inside:avoid}
 .foot{margin-top:auto;border-top:1px solid #cbd6bd;padding-top:2mm;font-size:9.5pt;color:#55634e}
@@ -39,7 +48,7 @@ footer{font-size:15px;color:#55634e}
 @media screen and (max-width:830px){
 .sheet{width:auto;min-height:0;padding:14px 10px;font-size:18px}
 .head{flex-direction:column;align-items:flex-start;gap:8px}.head img{width:100%;max-width:360px;height:200px}
-.ing div{width:calc(50% - 6px)}.step{width:100%}
+.ing div{width:100%}.step{width:100%}
 .foot{font-size:13px;overflow-wrap:anywhere}}
 .ponly{display:none}
 .sp-sign{--sp-fg:#55634e;--sp-ink:#1f2a1b;--sp-line:#d8e0cc}
@@ -48,7 +57,7 @@ main:has(.sheet)>footer{display:none}
 /* PC 화면은 창 너비의 절반을 씁니다. 인쇄 모양 그대로 확대·축소합니다. */
 @media screen and (min-width:831px){
 main{width:50%;min-width:600px;max-width:none}
-main .box,main details,main #q{max-width:100%!important}
+main .box{max-width:100%}.drop{max-width:420px!important}
 .sheet{zoom:var(--z,1)}}
 @page{size:A4;margin:0}
 @media print{.ponly{display:block}body{background:#fff}main{max-width:none;padding:0}.noprint{display:none!important}.sheet{margin:0;box-shadow:none;break-after:page}.sheet:last-child{break-after:auto}}
@@ -57,20 +66,26 @@ main .box,main details,main #q{max-width:100%!important}
 <body>
 <main>
 <div class="noprint">
+<div class="top">
 <h1>내 레시피북</h1>
-
 <details id="cfg">
-  <summary>🔒 본인 접속 설정 (최초 1회)</summary>
+  <summary>⚙ 설정</summary>
+  <div class="box">
   <div class="cfg-row">GAS 웹 앱 URL<input id="apiUrl" placeholder="https://script.google.com/macros/s/.../exec"></div>
   <div class="cfg-row">비밀번호 (ACCESS_TOKEN)<input id="apiToken" type="password" placeholder="스크립트 속성에 설정한 ACCESS_TOKEN"></div>
   <button id="cfgSave">연결 및 저장</button>
   <button id="cfgClear" class="chip">이 기기에서 지우기</button>
+  </div>
 </details>
-
-<div class="box"><input id="url" placeholder="유튜브 요리 영상 주소를 붙여 넣으세요"><button id="go">레시피 만들기</button><div id="msg"></div></div>
-<input id="q" placeholder="저장한 레시피 검색 (제목·재료)" style="max-width:794px">
-<div id="list"></div>
-<div id="bar" class="box hide"><button id="save">저장(PDF)</button><button id="print">인쇄(A4)</button><button id="del">삭제</button></div>
+</div>
+<div class="row"><input id="url" placeholder="유튜브 요리 영상 주소를 붙여 넣으세요"><button id="go">레시피 만들기</button></div>
+<div id="msg"></div>
+<div class="row">
+  <details id="saved"><summary>저장한 레시피 ▾</summary>
+    <div class="box drop"><input id="q" placeholder="제목·재료로 검색"><div id="list"></div></div>
+  </details>
+  <div id="bar" class="hide"><button id="save">저장(PDF)</button><button id="print" class="chip">인쇄(A4)</button><button id="del" class="link">삭제</button></div>
+</div>
 </div>
 <div id="view"></div>
 </main>
@@ -230,7 +245,7 @@ function show(r) {
 function chips() {
   const q = $('q').value.trim().toLowerCase(), box = $('list'); box.textContent = '';
   all.filter(r => !q || (r.title + ' ' + r.ingredients.map(i => i.name).join(' ') + ' ' + (r.note || '')).toLowerCase().includes(q)).forEach(r => {
-    const b = el('button', 'chip' + (cur && cur.id === r.id ? ' on' : ''), box, r.title); b.onclick = () => { if (leaveOk()) { dirty = false; show(r); } }; });
+    const b = el('button', 'chip' + (cur && cur.id === r.id ? ' on' : ''), box, r.title); b.onclick = () => { if (leaveOk()) { dirty = false; $('saved').open = false; show(r); } }; });
 }
 $('url').onkeydown = e => { if (e.key === 'Enter' && !$('go').disabled) $('go').click(); };
 $('go').onclick = () => {
@@ -267,7 +282,8 @@ $('del').onclick = () => { if (confirm('"' + cur.title + '" 레시피를 삭제�
 
 // A4 용지(210mm = 794px)를 화면 폭에 맞춥니다.
 const fit = () => document.documentElement.style.setProperty('--z', (document.querySelector('main').clientWidth - 16) / 794);
-addEventListener('resize', fit); fit();
+new ResizeObserver(fit).observe(document.querySelector('main'));
+addEventListener('click', e => { if (!$('saved').contains(e.target)) $('saved').open = false; });
 SPSign.mount(Object.assign({ target: document.querySelector('main') }, SIGN));
 loadCfg();
 if (localStorage.getItem(K_URL) && localStorage.getItem(K_TOK)) {
