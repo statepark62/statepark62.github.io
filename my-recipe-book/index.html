@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 레시피북</title>
+<style>
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#e9ece4;color:#1f2a1b;font:18.5px/1.6 system-ui,"Malgun Gothic",sans-serif;text-align:center;word-break:keep-all}
+main{max-width:1180px;margin:0 auto;padding:16px 8px}
+h1{font-size:clamp(30px,6vw,46px);color:#3d611f;margin:0 0 10px}
+input,textarea,button{font:inherit;border-radius:10px;border:1px solid #c5d1b5;padding:7px 14px;text-align:center;background:#fff}
+input,textarea{width:100%}textarea{min-height:170px}
+button{background:#3d611f;color:#fff;cursor:pointer;margin:5px 3px}button:disabled{opacity:.5}
+button.chip{background:#fff;color:#3d611f}button.on{background:#3d611f;color:#fff}
+.box,details{background:#fff;border:1px solid #d8e0cc;border-radius:14px;padding:10px 16px;margin:10px auto;max-width:794px}
+summary{cursor:pointer;font-weight:700}.hide{display:none}
+.sheet{width:210mm;min-height:296mm;margin:12px auto;padding:11mm 12mm;background:#fff;display:flex;flex-direction:column;font-size:12.5pt;line-height:1.5;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.head{display:flex;align-items:center;justify-content:center;gap:6mm;margin-bottom:3mm;break-inside:avoid}
+.head img{width:52mm;height:32mm;object-fit:cover;border-radius:3mm;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.head h2{margin:0;font-size:22pt;color:#3d611f}.head p{margin:1mm 0 0}
+h3{margin:2mm 0;font-size:14pt;color:#fff;background:#3d611f;border-radius:3mm;padding:1mm}
+.ing,.steps{display:flex;flex-wrap:wrap;justify-content:center;gap:2.5mm;margin-bottom:2mm}
+.ing div{width:43mm;background:#f4f7ee;border:1px solid #dce5ce;border-radius:3mm;padding:2mm 1.5mm;display:flex;flex-direction:column;align-items:center;break-inside:avoid}
+.ing svg{display:block;height:14mm;width:14mm;margin:0 auto 1mm;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
+.ing .emoji-badge{display:flex;align-items:center;justify-content:center;width:14mm;height:14mm;margin:0 auto 1mm;border-radius:50%;background:radial-gradient(circle at 35% 30%, #ffffff, #e2ebd3);border:1px solid #cdd9b8;box-shadow:inset 0 -2px 4px rgba(0,0,0,.06), 0 2px 3px rgba(0,0,0,.08);font-style:normal;font-size:20pt;line-height:1}
+.ing b{display:block;color:#3d611f}
+.step{width:91mm;border:1px solid #cbd6bd;border-radius:3mm;padding:2.5mm;background:#fcfdf9;break-inside:avoid}
+.step svg{display:block;width:100%;height:34mm;border-radius:2mm;background:linear-gradient(180deg,#f5f8f0 0%,#eef2e6 100%);margin-bottom:1.5mm}
+.step p{margin:1mm 0}
+.num{display:inline-block;width:7mm;height:7mm;line-height:7mm;border-radius:50%;background:#3d611f;color:#fff;font-weight:700;margin-right:2mm}
+.clock{background:#fff5d6;color:#5a4300;border-color:#e3c866;font-size:12pt}
+.note{background:#fff5d6;border-radius:3mm;padding:2mm;break-inside:avoid}
+.foot{margin-top:auto;border-top:1px solid #cbd6bd;padding-top:2mm;font-size:9.5pt;color:#55634e}
+footer{font-size:15px;color:#55634e}
+.cfg-row{margin:6px 0;text-align:left;font-size:15px}
+.cfg-row input{text-align:left;margin-top:3px}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}main{max-width:none;padding:0}.noprint{display:none!important}.sheet{margin:0;box-shadow:none;zoom:1!important;break-after:page}.sheet:last-child{break-after:auto}}
+</style>
+</head>
+<body>
+<!-- 공용 SVG 그라데이션/필터 (문서에 1번만 정의) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b8c2cc"/><stop offset="30%" stop-color="#eef2f6"/>
+      <stop offset="60%" stop-color="#d2dae2"/><stop offset="100%" stop-color="#8b97a4"/>
+    </linearGradient>
+    <linearGradient id="panGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#525a62"/><stop offset="50%" stop-color="#2e343a"/><stop offset="100%" stop-color="#1a1e22"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e5c18d"/><stop offset="50%" stop-color="#d4a76a"/><stop offset="100%" stop-color="#b58347"/>
+    </linearGradient>
+    <linearGradient id="ceramic" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="70%" stop-color="#edf1f5"/><stop offset="100%" stop-color="#cfd8e2"/>
+    </linearGradient>
+    <linearGradient id="bowlWood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9c6a3b"/><stop offset="35%" stop-color="#d6a16b"/><stop offset="100%" stop-color="#7c5028"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a8dcfa" stop-opacity="0.9"/><stop offset="100%" stop-color="#4e9ed6" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="fireOuter" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#e64a19"/><stop offset="60%" stop-color="#ff9800"/><stop offset="100%" stop-color="#ffeb3b"/>
+    </linearGradient>
+    <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7fafc"/><stop offset="50%" stop-color="#cbd5e0"/><stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="ovenBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="ovenGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffb74d"/><stop offset="50%" stop-color="#ffe082"/><stop offset="100%" stop-color="#ff8f00"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+</svg>
+
+<main>
+<div class="noprint">
+<h1>내 레시피북</h1>
+
+<details id="cfg">
+  <summary>🔒 본인 접속 설정 (최초 1회)</summary>
+  <div class="cfg-row">GAS 웹 앱 URL<input id="apiUrl" placeholder="https://script.google.com/macros/s/.../exec"></div>
+  <div class="cfg-row">비밀번호 (ACCESS_TOKEN)<input id="apiToken" type="password" placeholder="스크립트 속성에 설정한 ACCESS_TOKEN"></div>
+  <button id="cfgSave">연결 및 저장</button>
+  <button id="cfgClear" class="chip">이 기기에서 지우기</button>
+</details>
+
+<div class="box"><input id="url" placeholder="유튜브 요리 영상 주소를 붙여 넣으세요"><button id="go">레시피 만들기</button><div id="msg"></div></div>
+<details id="edit" class="hide"><summary>글자 수정하기</summary>
+<p>제목</p><input id="t"><p>기준 인분</p><input id="sv" type="number" min="1">
+<p>재료: 이름 | 수량 | 단위</p><textarea id="ing"></textarea>
+<p>순서: 설명 | 타이머(초)</p><textarea id="stp"></textarea>
+<p>메모</p><input id="nt"></details>
+<input id="q" placeholder="저장한 레시피 검색 (제목·재료)" style="max-width:794px">
+<div id="list"></div>
+<div id="bar" class="box hide">인분 <input id="n" type="number" min="1" style="width:100px">
+<button id="save">저장</button><button id="print">인쇄(A4)</button><button id="del">삭제</button></div>
+</div>
+<div id="view"></div>
+<footer class="noprint">© 2026 Sangtae PARK ●</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let all = [], cur = null;
+const el = (tag, cls, parent, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; };
+const say = t => $('msg').textContent = t;
+
+const K_URL = 'recipe_gas_url';
+const K_TOK = 'recipe_gas_token';
+
+function loadCfg() {
+  $('apiUrl').value = localStorage.getItem(K_URL) || '';
+  $('apiToken').value = localStorage.getItem(K_TOK) || '';
+}
+
+async function call(action, arg, ok) {
+  const apiUrl = localStorage.getItem(K_URL) || '';
+  const token = localStorage.getItem(K_TOK) || '';
+  if (!apiUrl || !token) {
+    $('cfg').open = true;
+    say('위 "본인 접속 설정"에서 GAS 웹 앱 URL과 비밀번호를 입력해 주세요.');
+    $('go').disabled = $('save').disabled = false;
+    return;
+  }
+  try {
+    const res = await fetch(apiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action, arg, token })
+    });
+    const json = await res.json();
+    if (!json.ok) throw new Error(json.error || '요청에 실패했습니다.');
+    ok(json.data);
+  } catch (e) {
+    say(e.message || '서버 연결에 실패했습니다.');
+    $('go').disabled = $('save').disabled = false;
+  }
+}
+
+$('cfgSave').onclick = () => {
+  const u = $('apiUrl').value.trim();
+  const t = $('apiToken').value.trim();
+  if (!u || !t) { say('URL과 비밀번호를 모두 입력해 주세요.'); return; }
+  localStorage.setItem(K_URL, u);
+  localStorage.setItem(K_TOK, t);
+  $('cfg').open = false;
+  say('연결 정보를 이 기기에 저장했습니다. 목록을 불러오는 중...');
+  call('listRecipes', null, l => { all = l; say(''); show(l[0] || null); });
+};
+
+$('cfgClear').onclick = () => {
+  localStorage.removeItem(K_URL);
+  localStorage.removeItem(K_TOK);
+  $('apiUrl').value = $('apiToken').value = '';
+  all = []; cur = null; show(null);
+  say('이 기기에서 연결 정보를 지웠습니다.');
+};
+
+const art = (body, box) => `<svg viewBox="${box || '0 0 160 90'}" aria-hidden="true">${body}</svg>`;
+const veggies = (x, y) => [
+  [0,0,'#4e7a28'],[12,-5,'#72a83d'],[26,2,'#3d611f'],[40,-3,'#639634'],
+  [8,-12,'#82b84a'],[22,-14,'#4e7a28'],[34,-9,'#d97736'],[18,-20,'#639634'],[45,4,'#72a83d']
+].map((p, i) => `<path d="M${x+p[0]} ${y+p[1]}q7 ${i%2?-6:5} 16 0" fill="none" stroke="${p[2]}" stroke-width="3.6" stroke-linecap="round"/>`).join('');
+const steam = `<g fill="none" stroke="#8aa0b0" stroke-width="2.5" stroke-linecap="round" opacity="0.65"><path d="M55 24q-6-7 0-14t0-8"/><path d="M78 22q-6-7 0-14t0-8"/><path d="M101 24q-6-7 0-14t0-8"/></g>`;
+const flames = [54,74,94].map(x => `<path d="M${x} 86c-6-5-5-11 0-16 5 5 6 11 0 16z" fill="url(#fireOuter)"/><path d="M${x} 85c-3-3-2-6 0-9 2 3 3 6 0 9z" fill="#fff59d"/>`).join('');
+
+const PICS = [
+  [/식히|식힙|식혀/, `<ellipse cx="75" cy="70" rx="58" ry="12" fill="rgba(0,0,0,0.08)"/><ellipse cx="75" cy="64" rx="58" ry="16" fill="url(#ceramic)" stroke="#b0bcc8" stroke-width="1.5" filter="url(#sh)"/><ellipse cx="75" cy="62" rx="46" ry="11" fill="#f1f5f9" stroke="#dce3ea" stroke-width="1"/>${veggies(50,65)}<g fill="none" stroke="#4ea8de" stroke-width="2.5" stroke-linecap="round" opacity="0.8"><path d="M134 22c10 4 10 10 0 14s-10 10 0 14"/><path d="M145 28c7 3 7 8 0 11"/></g><path d="M128 24l-5 2 3 4" fill="none" stroke="#4ea8de" stroke-width="2" stroke-linecap="round"/>`],
+  [/찜|찝|쪄|찌/, `${steam}<ellipse cx="78" cy="82" rx="48" ry="6" fill="rgba(0,0,0,0.1)"/><rect x="34" y="50" width="88" height="32" rx="6" fill="url(#metal)" stroke="#7a8896" stroke-width="1.5" filter="url(#sh)"/><path d="M34 56h88" stroke="#6c7a89" stroke-width="2"/><rect x="20" y="53" width="14" height="6" rx="3" fill="#3b434c"/><rect x="122" y="53" width="14" height="6" rx="3" fill="#3b434c"/>${veggies(52,48)}<rect x="32" y="45" width="92" height="7" rx="3.5" fill="url(#wood)" stroke="#a0723b" stroke-width="1"/>`],
+  [/뿌려|뿌립|뿌리|붓|부어|끼얹/, `<ellipse cx="74" cy="80" rx="44" ry="7" fill="rgba(0,0,0,0.1)"/><path d="M32 52h84c-3 34-81 34-84 0z" fill="url(#ceramic)" stroke="#aeb9c6" stroke-width="1.5" filter="url(#sh)"/><ellipse cx="74" cy="52" rx="42" ry="9" fill="#e2e8f0"/>${veggies(48,53)}<g transform="rotate(-28 118 22)" filter="url(#sh)"><rect x="106" y="8" width="24" height="30" rx="6" fill="#7c4722" stroke="#532d12" stroke-width="1.5"/><rect x="112" y="2" width="12" height="7" rx="2" fill="#3b200d"/><path d="M110 14h6v18h-6z" fill="rgba(255,255,255,0.2)"/></g><path d="M104 20q-10 8-14 22" fill="none" stroke="#8a4f20" stroke-width="3.5" stroke-dasharray="3 4" stroke-linecap="round"/>`],
+  [/무치|무쳐|무칩|버무|섞/, `<ellipse cx="76" cy="81" rx="44" ry="6" fill="rgba(0,0,0,0.12)"/><path d="M32 50h88c-4 36-84 36-88 0z" fill="url(#bowlWood)" stroke="#6e4722" stroke-width="1.5" filter="url(#sh)"/><ellipse cx="76" cy="50" rx="44" ry="10" fill="#b88450" stroke="#6e4722" stroke-width="1"/>${veggies(48,52)}<path d="M118 10L86 48" stroke="#6e4722" stroke-width="6" stroke-linecap="round" filter="url(#sh)"/><path d="M116 11L85 46" stroke="#c9935b" stroke-width="2" stroke-linecap="round"/><path d="M36 30q16-18 36-13" fill="none" stroke="#4f6b2f" stroke-width="2.5" stroke-linecap="round"/><path d="M67 12l6 5-7 4" fill="none" stroke="#4f6b2f" stroke-width="2.5" stroke-linecap="round"/>`],
+  [/볶|부치|부쳐|프라이|튀기|지져/, `${flames}<g filter="url(#sh)"><path d="M106 58h42" stroke="#22272c" stroke-width="8" stroke-linecap="round"/><path d="M106 56h40" stroke="#525a62" stroke-width="2" stroke-linecap="round"/><path d="M28 50h84c-3 22-81 22-84 0z" fill="url(#panGrad)" stroke="#1e2226" stroke-width="1.5"/><ellipse cx="70" cy="50" rx="42" ry="7" fill="#3a4149"/></g>${veggies(44,50)}`],
+  [/끓|삶|데치|데쳐/, `${steam}${flames}<g filter="url(#sh)"><rect x="24" y="42" width="12" height="6" rx="3" fill="#2d343b"/><rect x="114" y="42" width="12" height="6" rx="3" fill="#2d343b"/><rect x="34" y="34" width="82" height="40" rx="8" fill="url(#metal)" stroke="#7a8896" stroke-width="1.5"/><rect x="38" y="42" width="74" height="28" rx="4" fill="url(#water)"/></g><g fill="#fff" opacity="0.85"><circle cx="54" cy="50" r="4"/><circle cx="75" cy="58" r="3.5"/><circle cx="96" cy="48" r="5"/><circle cx="66" cy="46" r="2.5"/><circle cx="88" cy="60" r="3"/></g>`],
+  [/굽|구워|오븐|에어프라이/, `<rect x="28" y="10" width="104" height="72" rx="8" fill="url(#ovenBody)" stroke="#64748b" stroke-width="1.5" filter="url(#sh)"/><rect x="38" y="28" width="84" height="44" rx="5" fill="url(#ovenGlow)" stroke="#475569" stroke-width="2"/><path d="M40 54h80" stroke="#475569" stroke-width="2" stroke-dasharray="4 2"/><rect x="44" y="17" width="44" height="6" rx="3" fill="#334155"/><circle cx="102" cy="20" r="4.5" fill="#475569"/><circle cx="116" cy="20" r="4.5" fill="#475569"/><path d="M42 32l30 36" stroke="rgba(255,255,255,0.28)" stroke-width="10"/>`],
+  [/썰|썹|썬|다지|다져|자르|자릅|잘라|채칼/, `<ellipse cx="80" cy="79" rx="60" ry="6" fill="rgba(0,0,0,0.12)"/><rect x="18" y="60" width="124" height="17" rx="4" fill="url(#wood)" stroke="#9e713c" stroke-width="1.5" filter="url(#sh)"/><path d="M24 66h112M28 71h90" stroke="rgba(130,85,35,0.22)" stroke-width="1.5"/>${veggies(30,58)}<g filter="url(#sh)"><path d="M88 12l44 40-11 9-36-38z" fill="url(#blade)" stroke="#64748b" stroke-width="1.5"/><path d="M124 50l18 16c2 2 1 6-2 7l-3 1-19-17z" fill="#4a2e14"/><circle cx="129" cy="58" r="1.5" fill="#cbd5e0"/><circle cx="135" cy="64" r="1.5" fill="#cbd5e0"/></g>`],
+  [/씻|헹/, `<path d="M48 6h46c4 0 6 4 6 8v6H88v-4H54v6H42v-8c0-4 2-8 6-8z" fill="url(#metal)" stroke="#64748b" stroke-width="1.5" filter="url(#sh)"/><g stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5" opacity="0.85"><path d="M94 26v24"/><path d="M85 28l-6 20"/><path d="M103 28l6 20"/></g><ellipse cx="78" cy="80" rx="42" ry="6" fill="rgba(0,0,0,0.1)"/><path d="M36 52h84c-4 32-80 32-84 0z" fill="url(#ceramic)" stroke="#94a3b8" stroke-width="1.5" filter="url(#sh)"/>${veggies(52,54)}`],
+  [/./, `<ellipse cx="80" cy="70" rx="64" ry="13" fill="rgba(0,0,0,0.1)"/><ellipse cx="80" cy="63" rx="64" ry="19" fill="url(#ceramic)" stroke="#94a3b8" stroke-width="1.5" filter="url(#sh)"/><ellipse cx="80" cy="61" rx="48" ry="13" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>${veggies(52,63)}<rect x="14" y="22" width="4" height="50" rx="2" fill="url(#metal)"/><ellipse cx="16" cy="24" rx="5" ry="9" fill="url(#metal)"/><rect x="142" y="22" width="4" height="50" rx="2" fill="url(#metal)"/><path d="M139 20v14h10V20m-6.5 0v10m3-10v10" stroke="#94a3b8" stroke-width="1.5" fill="none"/>`]
+];
+const LIQUID = [[/간장/,'#5a3118','#3a1e0e'],[/식초|맛술|청주/,'#f2e6b6','#cfc089'],[/레몬/,'#f7d948','#c9ab1e'],[/꿀|올리고당|알룰로스|매실/,'#f0a420','#b8730b'],[/기름|오일/,'#d1941d','#966408'],[/액젓|소스/,'#943c20','#612310']];
+const EMOJI = [[/양배추|배추|상추/,'🥬'],[/마늘/,'🧄'],[/양파/,'🧅'],[/계란|달걀/,'🥚'],[/당근/,'🥕'],[/오이|호박/,'🥒'],[/고추|고춧/,'🌶️'],[/파|부추/,'🌿'],[/버섯/,'🍄'],[/감자/,'🥔'],[/토마토/,'🍅'],[/닭/,'🍗'],[/고기|돼지|소고/,'🥩'],[/새우/,'🦐'],[/밥|쌀/,'🍚'],[/소금|후추|설탕/,'🧂'],[/물/,'💧'],[/./,'🥣']];
+function ingArt(name) {
+  const l = LIQUID.find(p => p[0].test(name));
+  if (l) return art(`<rect x="15" y="2" width="10" height="8" rx="1.5" fill="#475569"/><path d="M14 10h12l4 10v22a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V20z" fill="${l[1]}" stroke="${l[2]}" stroke-width="1.5"/><rect x="13" y="23" width="14" height="12" rx="1.5" fill="#fdf8ec" stroke="#e2d9c2" stroke-width="1"/><path d="M13 18v24" stroke="rgba(255,255,255,0.4)" stroke-width="2.5" stroke-linecap="round"/>`, '0 0 40 48');
+  if (/깨/.test(name)) return art([[10,28],[20,16],[30,29],[16,38],[28,41],[33,19],[9,16],[22,29]].map(p => `<ellipse cx="${p[0]}" cy="${p[1]}" rx="4.2" ry="2.7" fill="#d9ad68" stroke="#855e28" stroke-width="1"/><ellipse cx="${p[0]-1}" cy="${p[1]-0.8}" rx="1.6" ry="0.8" fill="#fff5df" opacity="0.6"/>`).join(''), '0 0 40 52');
+  return `<i class="emoji-badge">${EMOJI.find(p => p[0].test(name))[1]}</i>`;
+}
+
+const getVid = url => (String(url || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/))([\w-]{11})/) || [])[1];
+const split = s => { const m = String(s).match(/^\s*\[([^\]]+)\]\s*(.*)$/); return m ? [m[1], m[2]] : ['', String(s)]; };
+function timer(btn, sec, label) {
+  const end = Date.now() + sec * 1000; btn.disabled = true;
+  const id = setInterval(() => {
+    const left = Math.max(0, Math.round((end - Date.now()) / 1000));
+    btn.textContent = left ? '⏱ ' + left + '초' : '✔ 완료';
+    if (!left) { clearInterval(id); btn.disabled = false; setTimeout(() => btn.textContent = label, 4000); }
+  }, 500);
+}
+function draw() {
+  const view = $('view'); view.textContent = '';
+  if (!cur) return;
+  const k = (Number($('n').value) || cur.servings) / cur.servings;
+  const dishes = new Map();
+  const dish = n => { if (!dishes.has(n)) dishes.set(n, { ing: [], steps: [] }); return dishes.get(n); };
+  cur.ingredients.forEach(i => { const [d, name] = split(i.name); dish(d).ing.push(Object.assign({}, i, { name })); });
+  cur.steps.forEach(s => { const [d, text] = split(s.text); dish(d).steps.push({ text, seconds: s.seconds }); });
+  const vid = getVid(cur.url);
+  [...dishes].forEach(([name, d], page) => {
+    const sh = el('section', 'sheet', view), head = el('div', 'head', sh);
+    if (page === 0 && vid) { const im = el('img', '', head); im.onerror = () => im.remove(); im.src = 'https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg'; }
+    const ht = el('div', '', head);
+    el('h2', '', ht, name || cur.title);
+    el('p', '', ht, Number($('n').value || cur.servings) + '인분 기준');
+    if (d.ing.length) {
+      el('h3', '', sh, '재료'); const g = el('div', 'ing', sh);
+      d.ing.forEach(i => {
+        const c = el('div', '', g);
+        c.innerHTML = ingArt(i.name);
+        el('span', '', c, i.name);
+        el('b', '', c, i.amount == null ? (i.unit || '적당량') : Math.round(i.amount * k * 100) / 100 + ' ' + i.unit);
+      });
+    }
+    el('h3', '', sh, '만드는 법'); const g = el('div', 'steps', sh);
+    d.steps.forEach((s, n) => {
+      const c = el('div', 'step', g);
+      c.innerHTML = art(PICS.find(p => p[0].test(s.text))[1]);
+      const p = el('p', '', c);
+      el('span', 'num', p, n + 1);
+      el('span', '', p, s.text);
+      if (s.seconds) {
+        const label = '⏱ ' + (s.seconds >= 60 ? Math.round(s.seconds / 6) / 10 + '분' : s.seconds + '초');
+        const b = el('button', 'clock', c, label);
+        b.onclick = () => timer(b, s.seconds, label);
+      }
+    });
+    if (cur.note && page === dishes.size - 1) el('p', 'note', sh, cur.note);
+    el('div', 'foot', sh, '원 영상: ' + cur.url + ' · 정리 © 2026 Sangtae PARK ● · ' + (page + 1) + ' / ' + dishes.size);
+  });
+  fit();
+}
+function fit() { const z = Math.min(1, (document.documentElement.clientWidth - 16) / 794); document.querySelectorAll('.sheet').forEach(s => s.style.zoom = z); }
+addEventListener('resize', fit);
+
+const lines = id => $(id).value.split('\n').filter(x => x.trim()).map(x => x.split('|').map(y => y.trim()));
+function fromForm() {
+  return { id: cur.id, url: cur.url, title: $('t').value, servings: Number($('sv').value) || 1, note: $('nt').value,
+    ingredients: lines('ing').map(a => ({ name: a[0], amount: a[1] && !isNaN(a[1]) ? Number(a[1]) : null, unit: a[2] || (a[1] && isNaN(a[1]) ? a[1] : '') })),
+    steps: lines('stp').map(a => ({ text: a[0], seconds: Number(a[1]) || 0 })) };
+}
+function fillForm(r) {
+  $('t').value = r.title || '';
+  $('sv').value = r.servings || 1;
+  $('nt').value = r.note || '';
+  $('ing').value = (r.ingredients || []).map(i => [i.name, i.amount ?? '', i.unit || ''].join(' | ')).join('\n');
+  $('stp').value = (r.steps || []).map(s => s.text + ' | ' + (s.seconds || 0)).join('\n');
+}
+function show(r) {
+  cur = r;
+  $('bar').classList.toggle('hide', !r);
+  $('edit').classList.toggle('hide', !r);
+  $('save').classList.toggle('hide', !r);
+  $('del').classList.toggle('hide', !r || !r.id);
+  if (r) {
+    $('n').value = r.servings;
+    fillForm(r);
+    $('save').textContent = r.id ? '수정 저장' : '저장';
+  }
+  draw();
+  chips();
+}
+function chips() {
+  const q = $('q').value.trim().toLowerCase(), box = $('list'); box.textContent = '';
+  all.filter(r => !q || (r.title + ' ' + r.ingredients.map(i => i.name).join(' ') + ' ' + (r.note || '')).toLowerCase().includes(q)).forEach(r => {
+    const b = el('button', 'chip' + (cur && cur.id === r.id ? ' on' : ''), box, r.title); b.onclick = () => show(r); });
+}
+$('go').onclick = () => {
+  $('go').disabled = true; say('영상을 분석하는 중입니다. 잠시 기다려 주세요.');
+  call('analyze', $('url').value, r => {
+    r.servings = r.servings || 1; r.ingredients = r.ingredients || []; r.steps = r.steps || [];
+    $('go').disabled = false; say('아래 내용을 확인한 뒤 저장하세요.');
+    show(r);
+  });
+};
+$('edit').oninput = () => { cur = fromForm(); $('n').value = cur.servings; draw(); };
+$('n').oninput = draw;
+$('q').oninput = chips;
+$('print').onclick = () => window.print();
+$('save').onclick = () => {
+  $('save').disabled = true;
+  const targetId = cur && cur.id;
+  call('saveRecipe', fromForm(), l => {
+    all = l;
+    $('save').disabled = false;
+    $('url').value = '';
+    say(targetId ? '수정했습니다.' : '저장했습니다.');
+    const found = targetId ? l.find(x => x.id === targetId) : l[0];
+    show(found || l[0] || null);
+  });
+};
+$('del').onclick = () => { if (confirm('"' + cur.title + '" 레시피를 삭제할까요?')) call('deleteRecipe', cur.id, l => { all = l; show(l[0] || null); }); };
+
+loadCfg();
+if (localStorage.getItem(K_URL) && localStorage.getItem(K_TOK)) {
+  call('listRecipes', null, l => { all = l; show(l[0] || null); });
+} else {
+  $('cfg').open = true;
+}
+</script>
+</body>
+</html>
