@@ -163,6 +163,25 @@
   .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: auto; padding-top: 6px; }
   .tag { font-size: 14.5px; font-weight: 500; line-height: 1.45; color: var(--jade-deep); background: var(--jade-tint); border-radius: 999px; padding: 3px 12px; max-width: 100%; }
   .more { text-align: center; margin-top: 28px; }
+  /* 장르를 고르면 목록형: 날짜 | 공연명·장소 */
+  .grid.aslist { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .grid.aslist:empty { display: none; }
+  .aslist .card { display: grid; grid-template-columns: 230px minmax(0, 1fr); align-items: center; border: 0; border-bottom: 1px solid var(--line-soft); border-left: 4px solid var(--jade); border-radius: 0; }
+  .aslist .card:last-child { border-bottom: 0; }
+  .aslist .card.live { border-left-color: var(--lantern); }
+  .aslist .card:hover { background: var(--jade-tint); }
+  .aslist .card::before, .aslist .poster, .aslist .cbadge { display: none; }
+  .aslist .chead { gap: 2px; padding: 10px 8px; }
+  .aslist .cdate { font-size: 16px; }
+  .aslist .cbody { display: block; padding: 10px 14px; }
+  .aslist .cname { font-size: 18.5px; }
+  .aslist .cloc { display: inline; font-size: 14.5px; }
+  .aslist .cloc + .cloc::before { content: " · "; }
+  @media (max-width: 640px) {
+    .aslist .card { grid-template-columns: minmax(0, 1fr); }
+    .aslist .chead { flex-direction: row; justify-content: center; gap: 8px; padding: 10px 10px 0; }
+    .aslist .cbody { padding-top: 2px; }
+  }
   .status, .empty { text-align: center; color: var(--muted); padding: 40px 10px; font-size: 18px; }
   .btn { display: inline-block; font-size: 16.5px; font-weight: 500; line-height: 1.3; padding: 12px 20px; min-height: 46px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; text-decoration: none; }
   .btn:hover { border-color: var(--jade); }
@@ -737,6 +756,7 @@
     $('list').setAttribute('aria-labelledby', 'seg' + state.month);
     var grid = $('grid');
     grid.textContent = '';
+    grid.classList.toggle('aslist', !!state.cat);
     list.slice(0, state.limit).forEach(function (f) { grid.append(card(f)); });
     $('empty').hidden = list.length > 0;
     $('empty').textContent = t.empty;
