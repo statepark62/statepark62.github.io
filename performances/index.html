@@ -193,6 +193,37 @@
   .dsec .tag { font-size: 16px; padding: 5px 14px; }
   .map { height: 280px; margin-top: 28px; border: 1px solid var(--line); border-radius: 10px; }
   .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+  .dhead { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .dhead .cdate { flex-basis: 100%; }
+  .dposter { display: block; width: min(220px, 60%); margin: 8px auto 18px; border-radius: 12px; box-shadow: 0 10px 28px rgba(14, 26, 20, .18); }
+  .actions { display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .bookbtn { min-width: 220px; justify-content: center; text-align: center; }
+  details.book { text-align: center; }
+  details.book summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; }
+  details.book summary::-webkit-details-marker { display: none; }
+  details.book summary .n { font-size: 13.5px; opacity: .75; }
+  details.book summary::after { content: "▾"; }
+  details.book[open] summary::after { content: "▴"; }
+  details.book[open] { flex-basis: 100%; }
+  .booklist { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1px; margin-top: 12px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .booklist a { background: var(--surface); padding: 12px 8px; font-size: 15px; color: var(--ink); text-decoration: none; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 1px var(--line); }
+  .booklist a:hover { background: var(--jade-tint); }
+  .favbtn { font: inherit; font-size: 15.5px; min-height: 44px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text2); cursor: pointer; }
+  .facts { margin: 26px 0 0; border-top: 1px solid var(--line); }
+  .facts .row { padding: 14px 0; border-bottom: 1px solid var(--line); text-align: center; }
+  .facts dt { font-size: 13.5px; font-weight: 700; letter-spacing: .04em; color: var(--muted); margin-bottom: 4px; }
+  .facts dd { margin: 0; font-size: 16.5px; line-height: 1.65; }
+  .times { display: inline-grid; grid-template-columns: auto auto; gap: 2px 18px; text-align: left; font-variant-numeric: tabular-nums; }
+  .times .day { font-weight: 700; text-align: right; }
+  .facts + .map { margin-top: 22px; }
+  .map + .dsub { margin-top: 10px; }
+  .maplinks { display: flex; justify-content: center; margin-top: 12px; }
+  .maplinks a { padding: 8px 16px; font-size: 14.5px; color: var(--text2); text-decoration: none; border: 1px solid var(--line); border-left-width: 0; }
+  .maplinks a:first-child { border-left-width: 1px; border-radius: 999px 0 0 999px; }
+  .maplinks a:last-child { border-radius: 0 999px 999px 0; }
+  .maplinks a:hover { background: var(--jade-tint); }
+  .reviewline { text-align: center; margin-top: 18px; }
+  .textlink { font-size: 15.5px; color: var(--jade); text-underline-offset: 3px; }
 
   @media (max-width: 640px) {
     .wrap { padding: 0 14px; }
@@ -347,7 +378,7 @@
       error: '공연 데이터를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도하세요.',
       retry: '다시 시도',
       source: '출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr). 일정과 가격은 예매처에서 다시 확인하세요.',
-      review: '관람 후기 검색', dh: '대학로', favOnly: '★ 찜한 공연', book: function (n) { return n + ' 예매'; },
+      review: '관람 후기 검색', bookNow: '예매하기', sites: function (n) { return '예매처 ' + n + '곳'; }, dh: '대학로', favOnly: '★ 찜한 공연', book: function (n) { return n + ' 예매'; },
       favOn: '★ 찜 해제', favOff: '☆ 찜하기', time: '공연 시간', price: '가격', info: '관람 정보', cast: '출연'
     },
     ja: {
@@ -374,7 +405,7 @@
       error: '公演データを読み込めませんでした。通信状態を確認して、もう一度お試しください。',
       retry: '再試行',
       source: '出典：(財)芸術経営支援センター 公演芸術統合電算網(www.kopis.or.kr)。公演名・会場名などは韓国語の原文です。日程と料金は予約サイトでご確認ください。',
-      review: '観劇の感想を検索（韓国語）', dh: '大学路（テハンノ）', favOnly: '★ お気に入り', book: function (n) { return n + 'で予約'; },
+      review: '観劇の感想を検索（韓国語）', bookNow: '予約する', sites: function (n) { return '予約サイト' + n + '件'; }, dh: '大学路（テハンノ）', favOnly: '★ お気に入り', book: function (n) { return n + 'で予約'; },
       favOn: '★ お気に入り解除', favOff: '☆ お気に入りに追加', time: '公演時間', price: '料金', info: '観覧案内', cast: '出演'
     },
     en: {
@@ -401,7 +432,7 @@
       error: 'Could not load the show data. Check your connection and try again.',
       retry: 'Try again',
       source: 'Source: KOPIS, Korea Arts Management Service (www.kopis.or.kr). Titles, venues and details are shown in Korean. Please check dates and prices with the ticket seller.',
-      review: 'Search reviews (Korean)', dh: 'Daehangno', favOnly: '★ Saved', book: function (n) { return 'Book: ' + n; },
+      review: 'Search reviews (Korean)', bookNow: 'Book tickets', sites: function (n) { return n + ' sellers'; }, dh: 'Daehangno', favOnly: '★ Saved', book: function (n) { return 'Book: ' + n; },
       favOn: '★ Remove', favOff: '☆ Save', time: 'Showtimes', price: 'Price', info: 'Running time / age', cast: 'Cast'
     }
   };
@@ -838,14 +869,23 @@
     var gmap = coords
       ? 'https://www.google.com/maps/search/?api=1&query=' + f.lat + ',' + f.lng
       : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(f.address || f.place || f.name);
-    var links = [h('a', { class: 'btn', href: gmap, target: '_blank', rel: 'noopener', text: t.google })];
-    links.push(h('a', { class: 'btn', href: 'https://map.naver.com/p/search/' + q, target: '_blank', rel: 'noopener', text: t.naver }));
-    if (coords) links.push(h('a', { class: 'btn', href: 'https://map.kakao.com/link/map/' + q + ',' + f.lat + ',' + f.lng, target: '_blank', rel: 'noopener', text: t.kakao }));
-    links.unshift(h('a', { class: 'btn', href: 'https://search.naver.com/search.naver?query=' + encodeURIComponent(f.name + ' 후기'), target: '_blank', rel: 'noopener', text: t.review }));
-    f.links.slice().reverse().forEach(function (l) {
+    function ext(cls, href, text) { return h('a', { class: cls, href: href, target: '_blank', rel: 'noopener', text: text }); }
+    var maps = [ext('', gmap, t.google), ext('', 'https://map.naver.com/p/search/' + q, t.naver)];
+    if (coords) maps.push(ext('', 'https://map.kakao.com/link/map/' + q + ',' + f.lat + ',' + f.lng, t.kakao));
+    var review = ext('textlink', 'https://search.naver.com/search.naver?query=' + encodeURIComponent(f.name + ' 후기'), t.review + ' ↗');
+    // 같은 예매처 이름은 한 번만
+    var seen = {}, sellers = [];
+    f.links.forEach(function (l) {
       var url = safeUrl(l[1]);
-      if (url) links.unshift(h('a', { class: 'btn primary', href: url, target: '_blank', rel: 'noopener', text: t.book(l[0]) }));
+      if (url && !seen[l[0]]) { seen[l[0]] = 1; sellers.push([l[0], url]); }
     });
+    var book = null;
+    if (sellers.length === 1) book = ext('btn primary bookbtn', sellers[0][1], t.book(sellers[0][0]));
+    else if (sellers.length) {
+      book = h('details', { class: 'book' },
+        h('summary', { class: 'btn primary bookbtn' }, t.bookNow, h('span', { class: 'n', text: t.sites(sellers.length) })),
+        h('div', { class: 'booklist' }, sellers.map(function (x) { return ext('', x[1], x[0]); })));
+    }
     var isFav = favs.indexOf(f.id) >= 0;
     var favBtn = h('button', { class: 'btn', type: 'button', text: isFav ? t.favOn : t.favOff, onclick: function () {
       var i = favs.indexOf(f.id);
@@ -854,25 +894,39 @@
       favBtn.textContent = i < 0 ? t.favOn : t.favOff;
       filtersChanged();
     } });
-    function sec(title, text) {
-      return text ? h('div', { class: 'dsec' }, h('h3', { text: title }), h('p', { class: 'info', text: text })) : null;
+    favBtn.className = 'favbtn';
+    function row(title, node) {
+      return node ? h('div', { class: 'row' }, h('dt', { text: title }), h('dd', null, node)) : null;
     }
+    // "월요일 ~ 목요일(15:00,17:30), 금요일(...)" 형태면 요일별 줄로 나눔
+    function timeTable(text) {
+      if (!text) return null;
+      var re = /\s*([^(),]+?)\s*\(([^()]*)\)\s*,?/y, out = [], m, end = 0;
+      while ((m = re.exec(text))) { out.push([m[1], m[2]]); end = re.lastIndex; }
+      if (!out.length || end < text.trim().length) return text;
+      var cells = [];
+      out.forEach(function (p) {
+        cells.push(
+        h('span', { class: 'day', text: p[0] === 'HOL' ? (state.lang === 'ko' ? '공휴일' : state.lang === 'ja' ? '祝日' : 'Holidays') : p[0] }), h('span', { text: p[1].split(/\s*,\s*/).join(' · ') }));
+      });
+      return h('div', { class: 'times' }, cells);
+    }
+    var info = [f.runtime, f.age].filter(Boolean).join(' · ');
 
     var body = $('dlgBody');
     body.textContent = '';
     body.append(
       h('div', { class: 'dhead' + (live ? ' live' : '') }, h('span', { class: 'cdate', text: rangeText(f.start, f.end) }), live ? h('span', { class: 'flag', text: t.ongoing }) : null, h('span', { class: 'cbadge', text: catName(catOf(f)) })),
       h('div', { class: 'dbody' },
+        f.poster ? h('img', { class: 'dposter', src: f.poster, alt: '' }) : null,
         h('h2', { class: 'dname', id: 'dlgName', text: x.name }),
-        loc ? h('p', { class: 'dloc', text: loc }) : null,
-        x.place ? h('p', { class: 'dsub', text: x.place }) : null,
-        f.address ? h('p', { class: 'dsub', text: t.address + ': ' + f.address }) : null,
-        h('div', { class: 'links' }, favBtn),
-        f.poster ? h('img', { class: 'poster', src: f.poster, alt: '' }) : null,
-        sec(t.time, f.time), sec(t.price, f.price),
-        sec(t.info, [f.runtime, f.age].filter(Boolean).join(' · ')), sec(t.cast, f.cast),
+        h('p', { class: 'dloc', text: [x.place, loc].filter(Boolean).join(' · ') }),
+        h('div', { class: 'actions' }, book, favBtn),
+        h('dl', { class: 'facts' }, row(t.time, timeTable(f.time)), row(t.price, f.price), row(t.info, info), row(t.cast, f.cast)),
         coords ? h('div', { class: 'map', id: 'map', role: 'img', 'aria-label': x.name }) : null,
-        h('div', { class: 'links' }, links)));
+        f.address ? h('p', { class: 'dsub', text: f.address }) : null,
+        h('nav', { class: 'maplinks' }, maps),
+        h('p', { class: 'reviewline' }, review)));
 
     $('dlgClose').setAttribute('aria-label', t.close);
     var dlg = $('dlg');
