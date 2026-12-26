@@ -183,10 +183,11 @@
   .toast.show{opacity:1;}
 
   /* print export */
+  :root{--sp-fg:var(--ink-soft);--sp-ink:var(--ink);--sp-line:var(--border);}
   .print-sheet{display:none;}
   @media print{
     body{background:#fff;}
-    #app,.toast,.overlay{display:none !important;}
+    #app,#spFoot,.toast,.overlay{display:none !important;}
     .print-sheet{display:block;color:#111;font-family:'Noto Sans KR',sans-serif;}
     .print-sheet h1{font-size:20px;margin:0 0 2px;}
     .print-sheet .print-dates{font-size:12px;color:#555;margin-bottom:18px;}
@@ -204,6 +205,7 @@
 </head>
 <body>
 <div id="app"></div>
+<div id="spFoot" style="max-width:1180px;margin:-30px auto 0;padding:0 18px 36px;"></div>
 <div class="print-sheet" id="printSheet"></div>
 <div class="toast" id="toast"></div>
 
@@ -219,7 +221,7 @@
 const GOOGLE_CLIENT_ID = '736342204348-eq3c7urugs2i2117h3dqh7n6tdacb4t4.apps.googleusercontent.com';
 // 실시간 공유 보기(로그인 없이 읽기 전용)를 위한 공개 API 키. Google Cloud Console > 사용자 인증 정보 > + 만들기 > API 키 에서 발급.
 // 반드시 "API 제한"을 Google Sheets API로, "애플리케이션 제한"을 HTTP 리퍼러(예: https://statepark62.github.io/*)로 제한해서 사용하세요.
-const GOOGLE_API_KEY = 'AIzaSyCakriSzneS1BOAQVNCf6cUVaM6j7rzRdo';
+const GOOGLE_API_KEY = 'AIzaSyAs8FV5Sxf4D07kWHgidh2KS0OJLDiV4PI';
 const GOOGLE_ENABLED = GOOGLE_CLIENT_ID.indexOf('REPLACE_WITH') === -1;
 const SPREADSHEET_TITLE = '지금여기_여행일정_데이터';
 let tokenClient = null, googleAccessToken = null, googleSignedIn = false, spreadsheetId = null;
@@ -2766,5 +2768,7 @@ function openShareLinkModal2_(url, tripId){
 
 init();
 </script>
+<script src="./sp-sign.js"></script>
+<script>try{ window.SPSign && SPSign.mount({ target: document.getElementById("spFoot"), accent: "#E1572C" }); }catch(e){ console.error(e); }</script>
 </body>
 </html>
