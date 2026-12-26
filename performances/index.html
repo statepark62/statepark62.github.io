@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전국 공연 캘린더</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,'Noto Sans KR',sans-serif;font-size:18.5px;background:#faf8f5;color:#222;text-align:center}
+  main{max-width:1180px;margin:0 auto;padding:16px}
+  h1{font-size:clamp(30px,6vw,50px);margin:18px 0 4px}
+  .sub{font-size:19.5px;color:#666}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+  input,select,button{font:inherit;padding:9px 13px;border:1px solid #ccc;border-radius:10px;background:#fff;color:inherit;text-align:center}
+  button{cursor:pointer}
+  button.on{background:#8b1e3f;color:#fff;border-color:#8b1e3f}
+  #days{display:flex;align-items:flex-end;gap:2px;height:78px;max-width:760px;margin:0 auto}
+  #days button{flex:1;min-width:0;padding:0;border:0;border-radius:3px 3px 0 0;background:#d9a6b3}
+  #days button.on{background:#8b1e3f}
+  summary{cursor:pointer;margin:10px 0}
+  #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+  .card{background:#fff;border:1px solid #e5e0d8;border-radius:14px;padding:14px}
+  .card img{width:100%;max-width:220px;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+  .card h3{font-size:21px;margin:10px 0 6px}
+  .meta{font-size:17px;color:#555;margin:2px 0}
+  .detail{font-size:17px;margin-top:10px;overflow-wrap:anywhere}
+  .detail a{display:inline-block;margin:4px 6px}
+  .map{height:200px;border-radius:8px;margin:8px 0}
+  footer{font-size:15px;color:#777;margin:28px 0 8px}
+</style>
+</head>
+<body>
+<main>
+  <h1>🎭 전국 공연 캘린더</h1>
+  <div class="sub" id="status">불러오는 중…</div>
+  <div class="bar" id="months"></div>
+  <div id="days"></div>
+  <div class="bar">
+    <input id="q" placeholder="공연명·공연장·출연 검색">
+    <select id="genre"></select>
+    <button id="dh">대학로</button>
+    <button id="fav">★ 찜</button>
+  </div>
+  <details><summary>지역 선택 (여러 곳 가능)</summary><div class="bar" id="areas"></div></details>
+  <div id="list"></div>
+  <div class="bar"><button id="more">더 보기</button></div>
+  <footer>출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr)<br>일정·가격은 예매처에서 다시 확인하세요.<br>© 2026 Sangtae PARK</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const HYEHWA = [37.5822, 127.0019];   // 혜화역 반경 800m를 '대학로'로 봄
+let shows = [], venues = {}, month = '', day = '', limit = 24, dhOn = false, favOn = false, favs = [];
+const areas = new Set();
+try { favs = JSON.parse(localStorage.getItem('perfFavs') || '[]'); } catch (e) {}
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text) n.textContent = text;
+  return n;
+}
+function btn(text, on, click) {
+  const b = el('button', on ? 'on' : '', text);
+  b.onclick = click;
+  return b;
+}
+const iso = d => new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+function isDaehakro(s) {
+  const v = venues[s.venue];
+  if (!v || !v.lat) return (s.name + s.place).includes('대학로') && s.area.startsWith('서울');
+  const dy = (v.lat - HYEHWA[0]) * 111000, dx = (v.lng - HYEHWA[1]) * 88000;
+  return Math.hypot(dx, dy) <= 800;
+}
+function base() {
+  const q = $('q').value.trim().toLowerCase(), g = $('genre').value;
+  return shows.filter(s =>
+    (!q || (s.name + ' ' + s.place + ' ' + s.cast).toLowerCase().includes(q)) &&
+    (!g || s.genre === g) && (!areas.size || areas.has(s.area)) &&
+    (!dhOn || isDaehakro(s)) && (!favOn || favs.includes(s.id)));
+}
+function render() {
+  const pool = base(), today = iso(new Date());
+  const [y, m] = month.split('-').map(Number);
+  const last = new Date(y, m, 0).getDate();
+  const dates = Array.from({ length: last }, (_, i) => month + '-' + String(i + 1).padStart(2, '0'));
+  const counts = dates.map(d => d < today ? 0 : pool.filter(s => s.start <= d && d <= s.end).length);
+  const max = Math.max(1, ...counts);
+  $('days').replaceChildren(...dates.map((d, i) => {
+    const b = btn('', day === d, () => { day = day === d ? '' : d; limit = 24; render(); });
+    b.style.height = Math.max(4, counts[i] / max * 100) + '%';
+    b.title = (i + 1) + '일 ' + counts[i] + '건';
+    b.setAttribute('aria-label', b.title);
+    return b;
+  }));
+  const from = day || (dates[0] < today ? today : dates[0]);
+  const to = day || dates[last - 1];
+  const found = pool.filter(s => s.start <= to && s.end >= from);
+  $('status').textContent = (day || month) + ' · ' + found.length.toLocaleString() + '건';
+  $('list').replaceChildren(...found.slice(0, limit).map(card));
+  $('more').hidden = found.length <= limit;
+  [...$('months').children].forEach(b => b.className = b.dataset.m === month ? 'on' : '');
+}
+function link(text, href) {
+  const a = el('a', '', text + ' ↗');
+  a.href = href; a.target = '_blank'; a.rel = 'noopener';
+  return a;
+}
+function card(s) {
+  const c = el('div', 'card');
+  if (s.poster) { const i = el('img'); i.src = s.poster; i.loading = 'lazy'; i.alt = ''; c.append(i); }
+  c.append(el('h3', '', s.name), el('div', 'meta', s.start + ' ~ ' + s.end),
+    el('div', 'meta', s.place), el('div', 'meta', [s.area, s.genre, s.state].filter(Boolean).join(' · ')));
+  const star = btn(favs.includes(s.id) ? '★' : '☆', false, () => {
+    favs = favs.includes(s.id) ? favs.filter(x => x !== s.id) : favs.concat(s.id);
+    try { localStorage.setItem('perfFavs', JSON.stringify(favs)); } catch (e) {}
+    render();
+  });
+  const box = el('div', 'detail'); box.hidden = true;
+  const more = btn('자세히 ▼', false, () => {
+    box.hidden = !box.hidden;
+    if (box.hidden || box.childNodes.length) return;
+    [['공연시간', s.time], ['가격', s.price], ['러닝타임', s.runtime], ['관람연령', s.age], ['출연', s.cast]]
+      .filter(x => x[1]).forEach(x => box.append(el('p', '', x[0] + ': ' + x[1])));
+    s.links.filter(l => /^https?:\/\//.test(l[1])).forEach(l => box.append(link(l[0], l[1])));
+    const v = venues[s.venue];
+    if (!v) { if (!box.childNodes.length) box.textContent = '상세 정보 준비 중입니다.'; return; }
+    box.append(el('p', '', v.address));
+    const q = encodeURIComponent(v.name);
+    box.append(link('구글 지도', 'https://www.google.com/maps/search/?api=1&query=' + q),
+      link('네이버 지도', 'https://map.naver.com/p/search/' + q),
+      link('카카오 지도', 'https://map.kakao.com/link/search/' + q));
+    if (v.lat && window.L) {
+      const map = el('div', 'map'); box.append(map);
+      const m = L.map(map).setView([v.lat, v.lng], 15);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(m);
+      L.marker([v.lat, v.lng]).addTo(m);
+      setTimeout(() => m.invalidateSize(), 50);
+    }
+  });
+  c.append(star, ' ', more, box);
+  return c;
+}
+function reset() { limit = 24; render(); }
+$('q').oninput = reset;
+$('genre').onchange = reset;
+$('dh').onclick = () => { dhOn = !dhOn; $('dh').classList.toggle('on', dhOn); reset(); };
+$('fav').onclick = () => { favOn = !favOn; $('fav').classList.toggle('on', favOn); reset(); };
+$('more').onclick = () => { limit += 24; render(); };
+
+fetch('data/performances.json', { cache: 'no-cache' })
+  .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+  .then(d => {
+    shows = d.performances; venues = d.venues;
+    const uniq = k => [...new Set(shows.map(s => s[k]).filter(Boolean))].sort();
+    $('genre').append(new Option('전체 장르', ''), ...uniq('genre').map(g => new Option(g, g)));
+    uniq('area').forEach(a => {
+      const b = btn(a, false, () => {
+        areas.has(a) ? areas.delete(a) : areas.add(a);
+        b.classList.toggle('on', areas.has(a)); reset();
+      });
+      $('areas').append(b);
+    });
+    const now = new Date();
+    for (let i = 0; i < 4; i++) {
+      const key = iso(new Date(now.getFullYear(), now.getMonth() + i, 1)).slice(0, 7);
+      const b = btn(Number(key.slice(5)) + '월', false, () => { month = key; day = ''; reset(); });
+      b.dataset.m = key; $('months').append(b);
+    }
+    month = iso(now).slice(0, 7);
+    render();
+  })
+  .catch(() => $('status').textContent = '데이터를 불러오지 못했습니다. 외부 배포를 먼저 실행하세요.');
+</script>
+</body>
+</html>
