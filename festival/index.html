@@ -169,6 +169,15 @@
   .btn { display: inline-block; font-size: 16.5px; font-weight: 500; line-height: 1.3; padding: 12px 20px; min-height: 46px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; text-decoration: none; }
   .btn:hover { border-color: var(--jade); }
   .btn.primary { background: var(--jade); border-color: var(--jade); color: #fff; }
+  .segbtn { display: inline-flex; max-width: 100%; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); overflow: hidden; }
+  .segbtn a { display: inline-flex; align-items: center; justify-content: center; font-size: 16.5px; font-weight: 500; line-height: 1.3; padding: 12px 20px; min-height: 46px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .segbtn a + a { border-left: 1px solid var(--line); }
+  .segbtn a:hover { background: var(--jade-tint); }
+  .segbtn a:focus-visible { outline: 2px solid var(--jade); outline-offset: -3px; }
+  @media (max-width: 480px) {
+    .segbtn { display: flex; width: 100%; border-radius: 26px; }
+    .segbtn a { flex: 1 1 0; min-width: 0; padding: 10px 4px; font-size: 15px; line-height: 1.25; text-align: center; white-space: normal; overflow-wrap: anywhere; }
+  }
 
   .foot { margin-top: 56px; padding: 24px 20px 44px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: 14.5px; line-height: 1.7; }
 
@@ -875,11 +884,13 @@
     var gmap = coords
       ? 'https://www.google.com/maps/search/?api=1&query=' + f.lat + ',' + f.lng
       : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(f.address || f.name);
-    var links = [h('a', { class: 'btn', href: gmap, target: '_blank', rel: 'noopener', text: t.google })];
-    links.push(h('a', { class: 'btn', href: 'https://map.naver.com/p/search/' + q, target: '_blank', rel: 'noopener', text: t.naver }));
-    if (coords) links.push(h('a', { class: 'btn', href: 'https://map.kakao.com/link/map/' + q + ',' + f.lat + ',' + f.lng, target: '_blank', rel: 'noopener', text: t.kakao }));
+    var maps = [h('a', { href: gmap, target: '_blank', rel: 'noopener', text: t.google })];
+    maps.push(h('a', { href: 'https://map.naver.com/p/search/' + q, target: '_blank', rel: 'noopener', text: t.naver }));
+    if (coords) maps.push(h('a', { href: 'https://map.kakao.com/link/map/' + q + ',' + f.lat + ',' + f.lng, target: '_blank', rel: 'noopener', text: t.kakao }));
+    var links = [];
     var home = safeUrl(f.homepage);
-    if (home) links.unshift(h('a', { class: 'btn primary', href: home, target: '_blank', rel: 'noopener', text: t.homepage }));
+    if (home) links.push(h('a', { class: 'btn primary', href: home, target: '_blank', rel: 'noopener', text: t.homepage }));
+    links.push(h('div', { class: 'segbtn' }, maps));   // 지도 이동: 한 덩어리 버튼
     var phone = firstPhone(f.tel);
     if (phone) links.push(h('a', { class: 'btn', href: 'tel:' + phone.replace(/[^\d+]/g, ''), text: t.call + ' ' + phone }));
 
