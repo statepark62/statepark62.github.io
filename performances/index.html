@@ -303,24 +303,24 @@
   var SIDO_FULL = {
     '서울특별시': { en: 'Seoul', ja: 'ソウル特別市', cn: '首尔特别市' },
     '부산광역시': { en: 'Busan', ja: '釜山広域市', cn: '釜山广域市' },
-    '대구광역시': { en: 'Daegu', ja: 'テグ広域市', cn: '大邱广域市' },
-    '인천광역시': { en: 'Incheon', ja: 'インチョン広域市', cn: '仁川广域市' },
-    '광주광역시': { en: 'Gwangju', ja: 'クァンジュ広域市', cn: '光州广域市' },
-    '대전광역시': { en: 'Daejeon', ja: 'テジョン広域市', cn: '大田广域市' },
-    '울산광역시': { en: 'Ulsan', ja: 'ウルサン広域市', cn: '蔚山广域市' },
-    '세종특별자치시': { en: 'Sejong', ja: 'セジョン特別自治市', cn: '世宗特别自治市' },
+    '대구광역시': { en: 'Daegu', ja: '大邱広域市', cn: '大邱广域市' },
+    '인천광역시': { en: 'Incheon', ja: '仁川広域市', cn: '仁川广域市' },
+    '광주광역시': { en: 'Gwangju', ja: '光州広域市', cn: '光州广域市' },
+    '대전광역시': { en: 'Daejeon', ja: '大田広域市', cn: '大田广域市' },
+    '울산광역시': { en: 'Ulsan', ja: '蔚山広域市', cn: '蔚山广域市' },
+    '세종특별자치시': { en: 'Sejong', ja: '世宗特別自治市', cn: '世宗特别自治市' },
     '경기도': { en: 'Gyeonggi-do', ja: '京畿道', cn: '京畿道' },
     '강원특별자치도': { en: 'Gangwon-do', ja: '江原特別自治道', cn: '江原特别自治道' },
-    '충청북도': { en: 'Chungcheongbuk-do', ja: 'チュンチョンブクド', cn: '忠清北道' },
-    '충청남도': { en: 'Chungcheongnam-do', ja: 'チュンチョンナムド', cn: '忠清南道' },
-    '전북특별자치도': { en: 'Jeonbuk-do', ja: 'チョンブク特別自治道', cn: '全北特别自治道' },
-    '전라남도': { en: 'Jeollanam-do', ja: 'チョルラナムド', cn: '全罗南道' },
-    '경상북도': { en: 'Gyeongsangbuk-do', ja: 'キョンサンブクド', cn: '庆尚北道' },
-    '경상남도': { en: 'Gyeongsangnam-do', ja: 'キョンサンナムド', cn: '庆尚南道' },
-    '제주특별자치도': { en: 'Jeju-do', ja: 'チェジュ特別自治道', cn: '济州特别自治道' }
+    '충청북도': { en: 'Chungcheongbuk-do', ja: '忠清北道', cn: '忠清北道' },
+    '충청남도': { en: 'Chungcheongnam-do', ja: '忠清南道', cn: '忠清南道' },
+    '전북특별자치도': { en: 'Jeonbuk-do', ja: '全北特別自治道', cn: '全北特别自治道' },
+    '전라남도': { en: 'Jeollanam-do', ja: '全羅南道', cn: '全罗南道' },
+    '경상북도': { en: 'Gyeongsangbuk-do', ja: '慶尚北道', cn: '庆尚北道' },
+    '경상남도': { en: 'Gyeongsangnam-do', ja: '慶尚南道', cn: '庆尚南道' },
+    '제주특별자치도': { en: 'Jeju-do', ja: '済州特別自治道', cn: '济州特别自治道' }
   };
 
-  var LANGS = [{ code: 'ko', label: '한국어', loc: 'ko-KR', html: 'ko' }];
+  var LANGS = [{ code: 'ko', label: '한국어', loc: 'ko-KR', html: 'ko' }, { code: 'ja', label: '日本語', loc: 'ja-JP', html: 'ja' }, { code: 'en', label: 'English', loc: 'en-US', html: 'en' }];
 
   var T = {
     ko: {
@@ -346,14 +346,74 @@
       loading: '공연 데이터를 불러오는 중입니다…',
       error: '공연 데이터를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도하세요.',
       retry: '다시 시도',
-      source: '출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr). 일정과 가격은 예매처에서 다시 확인하세요.'
+      source: '출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr). 일정과 가격은 예매처에서 다시 확인하세요.',
+      dh: '대학로', favOnly: '★ 찜한 공연', book: function (n) { return n + ' 예매'; },
+      favOn: '★ 찜 해제', favOff: '☆ 찜하기', time: '공연 시간', price: '가격', info: '관람 정보', cast: '출연'
+    },
+    ja: {
+      title: '韓国公演カレンダー',
+      tagline: '今後3か月間に韓国各地で開かれる公演',
+      meta: function (n, t) { return t + ' 現在 公演' + n + '件'; },
+      stripCap: '棒が高いほど、その日の公演が多いことを示します。月を押すと一覧が切り替わります。',
+      stripLabel: '今後3か月の公演分布',
+      search: '公演名・地域で検索',
+      clearRegions: '地域の選択を解除',
+      regionTitle: '地域を選ぶ', mapOpen: '地図で地域を選ぶ', mapOpenN: function (n) { return '地域を選ぶ (' + n + ')'; },
+      done: '完了', listSel: '一覧から選ぶ', legendLess: '少ない', legendMore: '多い',
+      mapLabel: '韓国の地域選択地図', removeRegion: function (n) { return n + 'の選択を解除'; },
+      ongoing: '上演中',
+      monthTitle: function (m) { return m + 'の公演'; },
+      count: function (n) { return n + '件'; },
+      cnt: function (n) { return n + '件'; },
+      empty: '条件に合う公演がありません。検索語を消すか、別の月・地域を選んでください。',
+      more: function (n) { return 'さらに' + n + '件を表示'; },
+      overview: '紹介', activities: 'おすすめ', address: '住所',
+      google: 'Googleマップ', naver: 'NAVERマップ', kakao: 'カカオマップ', homepage: '公式サイト', call: '電話で問い合わせ',
+      close: '閉じる', untranslated: '',
+      loading: '公演データを読み込んでいます…',
+      error: '公演データを読み込めませんでした。通信状態を確認して、もう一度お試しください。',
+      retry: '再試行',
+      source: '出典：(財)芸術経営支援センター 公演芸術統合電算網(www.kopis.or.kr)。公演名・会場名などは韓国語の原文です。日程と料金は予約サイトでご確認ください。',
+      dh: '大学路（テハンノ）', favOnly: '★ お気に入り', book: function (n) { return n + 'で予約'; },
+      favOn: '★ お気に入り解除', favOff: '☆ お気に入りに追加', time: '公演時間', price: '料金', info: '観覧案内', cast: '出演'
+    },
+    en: {
+      title: 'Korea Performance Calendar',
+      tagline: 'Shows across Korea over the next three months',
+      meta: function (n, t) { return n + ' shows, as of ' + t; },
+      stripCap: 'Taller bars mean more shows on that day. Select a month to change the list.',
+      stripLabel: 'Shows over the next three months',
+      search: 'Search by title or region',
+      clearRegions: 'Clear regions',
+      regionTitle: 'Regions', mapOpen: 'Choose on a map', mapOpenN: function (n) { return 'Regions (' + n + ')'; },
+      done: 'Done', listSel: 'Choose from a list', legendLess: 'Fewer', legendMore: 'More',
+      mapLabel: 'Map for choosing regions in Korea', removeRegion: function (n) { return 'Remove ' + n; },
+      ongoing: 'Now showing',
+      monthTitle: function (m) { return 'Shows in ' + m; },
+      count: function (n) { return n + (n === 1 ? ' show' : ' shows'); },
+      cnt: function (n) { return String(n); },
+      empty: 'No shows match. Clear the search or try another month or region.',
+      more: function (n) { return 'Show ' + n + ' more'; },
+      overview: 'Overview', activities: 'Things to do', address: 'Address',
+      google: 'Google Maps', naver: 'Naver Map', kakao: 'Kakao Map', homepage: 'Official site', call: 'Call',
+      close: 'Close', untranslated: '',
+      loading: 'Loading shows…',
+      error: 'Could not load the show data. Check your connection and try again.',
+      retry: 'Try again',
+      source: 'Source: KOPIS, Korea Arts Management Service (www.kopis.or.kr). Titles, venues and details are shown in Korean. Please check dates and prices with the ticket seller.',
+      dh: 'Daehangno', favOnly: '★ Saved', book: function (n) { return 'Book: ' + n; },
+      favOn: '★ Remove', favOff: '☆ Save', time: 'Showtimes', price: 'Price', info: 'Running time / age', cast: 'Cast'
     }
   };
 
   /* 구분(장르)은 데이터에서 읽어 옴 */
   var CATS = [];
   var CAT_ALWAYS = '';
-  var CATL = { ko: { label: '장르', all: '전체', names: {} } };
+  var CATL = {
+    ko: { label: '장르', all: '전체', names: {} },
+    ja: { label: 'ジャンル', all: 'すべて', names: { '연극': '演劇', '뮤지컬': 'ミュージカル', '서양음악(클래식)': 'クラシック', '한국음악(국악)': '韓国伝統音楽（国楽）', '대중음악': 'ポピュラー音楽', '무용(서양/한국무용)': '舞踊（西洋・韓国）', '대중무용': '大衆舞踊', '서커스/마술': 'サーカス・マジック', '복합': '複合', '기타': 'その他' } },
+    en: { label: 'Genre', all: 'All', names: { '연극': 'Theater', '뮤지컬': 'Musical', '서양음악(클래식)': 'Classical music', '한국음악(국악)': 'Korean traditional music', '대중음악': 'Popular music', '무용(서양/한국무용)': 'Dance (Western / Korean)', '대중무용': 'Popular dance', '서커스/마술': 'Circus / Magic', '복합': 'Mixed', '기타': 'Other' } }
+  };
   var HYEHWA = [37.5822, 127.0019];   // 혜화역 반경 800m를 '대학로'로 봄
   var favs = [];
   try { favs = JSON.parse(localStorage.getItem('perfFavs') || '[]'); } catch (e) { /* 무시 */ }
@@ -447,7 +507,7 @@
     return {
       translated: !!t,
       name: (t && t.name) || f.name,
-      sido: (t && t.sido) || f.sido,
+      sido: (t && t.sido) || sidoLabel(f.sido),
       sigungu: (t && t.sigungu) || f.sigungu,
       place: (t && t.place) || f.place,
       overview: (t && t.overview) || f.overview,
@@ -749,7 +809,7 @@
     var live = f.start <= state.today && f.end >= state.today;
     var loc = [x.sido, x.sigungu].filter(Boolean).join(' ');
     var el = h('article', { class: 'card' + (live ? ' live' : ''), role: 'button', tabindex: '0', 'aria-haspopup': 'dialog' },
-      h('div', { class: 'chead' }, h('span', { class: 'cdate', text: rangeText(f.start, f.end) }), live ? h('span', { class: 'flag', text: t.ongoing }) : null, h('span', { class: 'cbadge', text: catOf(f) })),
+      h('div', { class: 'chead' }, h('span', { class: 'cdate', text: rangeText(f.start, f.end) }), live ? h('span', { class: 'flag', text: t.ongoing }) : null, h('span', { class: 'cbadge', text: catName(catOf(f)) })),
       f.poster ? h('img', { class: 'poster', src: f.poster, alt: '', loading: 'lazy' }) : null,
       h('div', { class: 'cbody' },
         h('h3', { class: 'cname', text: (favs.indexOf(f.id) >= 0 ? '★ ' : '') + x.name }),
@@ -783,14 +843,14 @@
     if (coords) links.push(h('a', { class: 'btn', href: 'https://map.kakao.com/link/map/' + q + ',' + f.lat + ',' + f.lng, target: '_blank', rel: 'noopener', text: t.kakao }));
     f.links.slice().reverse().forEach(function (l) {
       var url = safeUrl(l[1]);
-      if (url) links.unshift(h('a', { class: 'btn primary', href: url, target: '_blank', rel: 'noopener', text: l[0] + ' 예매' }));
+      if (url) links.unshift(h('a', { class: 'btn primary', href: url, target: '_blank', rel: 'noopener', text: t.book(l[0]) }));
     });
     var isFav = favs.indexOf(f.id) >= 0;
-    var favBtn = h('button', { class: 'btn', type: 'button', text: isFav ? '★ 찜 해제' : '☆ 찜하기', onclick: function () {
+    var favBtn = h('button', { class: 'btn', type: 'button', text: isFav ? t.favOn : t.favOff, onclick: function () {
       var i = favs.indexOf(f.id);
       if (i < 0) favs.push(f.id); else favs.splice(i, 1);
       try { localStorage.setItem('perfFavs', JSON.stringify(favs)); } catch (e) { /* 무시 */ }
-      favBtn.textContent = i < 0 ? '★ 찜 해제' : '☆ 찜하기';
+      favBtn.textContent = i < 0 ? t.favOn : t.favOff;
       filtersChanged();
     } });
     function sec(title, text) {
@@ -800,7 +860,7 @@
     var body = $('dlgBody');
     body.textContent = '';
     body.append(
-      h('div', { class: 'dhead' + (live ? ' live' : '') }, h('span', { class: 'cdate', text: rangeText(f.start, f.end) }), live ? h('span', { class: 'flag', text: t.ongoing }) : null, h('span', { class: 'cbadge', text: catOf(f) })),
+      h('div', { class: 'dhead' + (live ? ' live' : '') }, h('span', { class: 'cdate', text: rangeText(f.start, f.end) }), live ? h('span', { class: 'flag', text: t.ongoing }) : null, h('span', { class: 'cbadge', text: catName(catOf(f)) })),
       h('div', { class: 'dbody' },
         h('h2', { class: 'dname', id: 'dlgName', text: x.name }),
         loc ? h('p', { class: 'dloc', text: loc }) : null,
@@ -808,8 +868,8 @@
         f.address ? h('p', { class: 'dsub', text: t.address + ': ' + f.address }) : null,
         h('div', { class: 'links' }, favBtn),
         f.poster ? h('img', { class: 'poster', src: f.poster, alt: '' }) : null,
-        sec('공연 시간', f.time), sec('가격', f.price),
-        sec('관람 정보', [f.runtime, f.age].filter(Boolean).join(' · ')), sec('출연', f.cast),
+        sec(t.time, f.time), sec(t.price, f.price),
+        sec(t.info, [f.runtime, f.age].filter(Boolean).join(' · ')), sec(t.cast, f.cast),
         coords ? h('div', { class: 'map', id: 'map', role: 'img', 'aria-label': x.name }) : null,
         h('div', { class: 'links' }, links)));
 
@@ -866,7 +926,8 @@
   /* ---------- 언어 ---------- */
   function initialLang() {
     try { var s = localStorage.getItem('perf_lang'); if (s && T[s]) return s; } catch (e) { /* 저장소 사용 불가 */ }
-    return 'ko';
+    var n = String(navigator.language || 'ko').toLowerCase();
+    return n.indexOf('ko') === 0 ? 'ko' : n.indexOf('ja') === 0 ? 'ja' : 'en';
   }
   function setLang(code) {
     state.lang = code;
@@ -880,6 +941,8 @@
     $('title').textContent = t.title;
     $('tagline').textContent = t.tagline;
     $('q').placeholder = t.search;
+    $('dh').textContent = t.dh;
+    $('fav').textContent = t.favOnly;
     $('q').setAttribute('aria-label', t.search);
     $('foot').textContent = t.source;
     if (window.SPSign) SPSign.mount({ target: $('foot'), accent: '#cf3a1f' });
@@ -998,7 +1061,6 @@
       clearTimeout(searchTimer);
       searchTimer = setTimeout(function () { state.q = v; filtersChanged(); }, 150);
     });
-    $('langs').hidden = true;
     ['dh', 'fav'].forEach(function (k) {
       $(k).addEventListener('click', function () {
         state[k] = !state[k];
