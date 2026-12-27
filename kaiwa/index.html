@@ -43,6 +43,14 @@ button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .bar button{padding:4px;font-size:15px}
 footer{font-size:12px;color:var(--sub);padding:8px}
 footer b{color:var(--ac)}
+#list{background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:720px;margin:6px auto;padding:2px 8px 2px 12px;overflow:hidden}
+#list .line,#list .line.A,#list .line.B{display:flex;align-items:flex-start;gap:6px;width:auto;left:0;margin:0;padding:10px 0;background:none;border:0;border-radius:0;text-align:left}
+#list .line + .line{border-top:1px solid var(--line)}
+#list .line.now{outline:0;background:var(--b);box-shadow:-12px 0 0 var(--b),8px 0 0 var(--b)}
+#list .who{font-size:19px;font-weight:700;color:var(--ac);line-height:33px;flex-shrink:0;width:1.6em}
+#list .B .who{color:#c0561f}
+#list .ja{font-size:21px;line-height:1.55;margin:0}
+.hint{font-size:15px;color:var(--sub)}
 </style>
 </head>
 <body>
@@ -122,12 +130,12 @@ function draw(){
   $('ra').className=role==='A'?'on':'';$('rb').className=role==='B'?'on':'';
   $('list').replaceChildren(...D[cur][2].map(([who,ja,kana,ko,mean])=>{
     const el=document.createElement('div');el.className='line '+who+(role===who?' blank':'');
-    el.innerHTML=`<div class="txt"><div class="who">${who}${role===who?' · 내 차례: '+mean:''}</div><div class="ja" lang="ja">${ja}</div><div class="more" hidden><div lang="ja">${kana}</div><div>${ko}</div><div>${mean}</div></div></div><div class="acts"></div>`;
+    el.innerHTML=`<div class="who">${who}:</div><div class="txt">${role===who?'<div class="hint">내 차례: '+mean+'</div>':''}<div class="ja" lang="ja">${ja}</div><div class="more" hidden><div lang="ja">${kana}</div><div>${ko}</div><div>${mean}</div></div></div><div class="acts"></div>`;
     const acts=el.querySelector('.acts'),more=el.querySelector('.more');
     const play=icon('듣기',SPK,()=>{stop();say(ja);});
     const info=icon('뜻·발음 보기',EYE,()=>{more.hidden=!more.hidden;info.setAttribute('aria-expanded',!more.hidden);});
     info.classList.add('info');info.setAttribute('aria-expanded','false');
-    if(role===who)acts.append(icon('정답 확인',CHK,e=>{el.classList.remove('blank');e.currentTarget.remove();say(ja);}));
+    if(role===who)acts.append(icon('정답 확인',CHK,e=>{el.classList.remove('blank');el.querySelector('.hint').remove();e.currentTarget.remove();say(ja);}));
     acts.append(play,info);return el;
   }));
 }
