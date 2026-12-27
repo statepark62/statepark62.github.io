@@ -27,7 +27,8 @@ h2{font-size:16px;font-weight:500;color:var(--sub);margin:12px 0 4px}
 button{font:inherit;font-size:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-height:44px;padding:6px 16px;cursor:pointer;white-space:nowrap}
 button.on,#all{background:var(--ac);color:var(--bg);border-color:var(--ac)}
 button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-#tabs{display:flex;gap:8px;overflow-x:auto;justify-content:safe center;margin-top:8px;padding:3px;scrollbar-width:none}
+.pick{display:flex;gap:8px;max-width:720px;margin:8px auto 0}
+.pick select{flex:1;min-width:0;min-height:44px;font:inherit;font-weight:700;text-align:center;text-align-last:center;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:0 12px}
 .line{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 14px;margin:10px auto;width:min(92%,720px);position:relative}
 .line.A{left:-3%;border-bottom-left-radius:4px}
 .line.B{left:3%;background:var(--b);border-bottom-right-radius:4px}
@@ -73,7 +74,7 @@ rt{font-size:11.5px;font-weight:400;color:var(--sub)}
 </head>
 <body>
 <main>
-<header><h1>일본어 상황회화</h1><div id="tabs"></div>
+<header><h1>일본어 상황회화</h1><div class="pick"><select id="sel" aria-label="상황 선택"></select></div>
 <div class="bar" role="group" aria-label="재생과 연습">
 <button id="all">▶ 전체</button>
 <button id="slow">천천히</button>
@@ -123,8 +124,10 @@ const D=[
 ["B","いいえ、三番線の電車です。","いいえ、さんばんせんの でんしゃです","이-에, 삼반센노 덴샤데스","아니요, 3번 홈 전철입니다."],
 ["A","乗り換えはありますか。","のりかえは ありますか","노리카에와 아리마스카","갈아타야 하나요?"],
 ["B","いいえ、ありません。","いいえ、ありません","이-에, 아리마셍","아니요, 안 갈아탑니다."],
-["A","ありがとうございます。","ありがとうございます","아리가토- 고자이마스","감사합니다."]]]];
-const F={'駅': 'えき', '信号': 'しんごう', '右': 'みぎ', '曲': 'ま', '遠': 'とお', '歩': 'ある', '五分': 'ごふん', '注文': 'ちゅうもん', '一': 'ひと', '千二百円': 'せんにひゃくえん', '小': 'ちい', '何名様': 'なんめいさま', '二人': 'ふたり', '何時': 'なんじ', '何': 'なん', '天': 'てん', '定食': 'ていしょく', '二': 'ふた', '名前': 'なまえ', '朝': 'あさ', '飯': 'はん', '七時': 'しちじ', '電車': 'でんしゃ', '奈良': 'なら', '行': 'い', '三番線': 'さんばんせん', '乗': 'の', '換': 'か', '願': 'ねが'};
+["A","ありがとうございます。","ありがとうございます","아리가토- 고자이마스","감사합니다."]]],
+["공항 입국 심사", "심사관 A · 여행객 B", [["A", "パスポートを見せてください。", "パスポートを みせて ください", "파스포-토오 미세테 쿠다사이", "여권을 보여 주세요."], ["B", "はい、どうぞ。", "はい、どうぞ", "하이, 도-조", "네, 여기요."], ["A", "旅行の目的は何ですか。", "りょこうの もくてきは なんですか", "료코-노 모쿠테키와 난데스카", "여행 목적이 뭐예요?"], ["B", "観光です。", "かんこうです", "캉코-데스", "관광입니다."], ["A", "何日滞在しますか。", "なんにち たいざいしますか", "난니치 타이자이시마스카", "며칠 머무르세요?"], ["B", "五日間です。", "いつかかんです", "이츠카칸데스", "5일간입니다."], ["A", "どこに泊まりますか。", "どこに とまりますか", "도코니 토마리마스카", "어디에서 묵으세요?"], ["B", "奈良のホテルです。", "ならの ホテルです", "나라노 호테루데스", "나라의 호텔입니다."]]],
+["일본어 수업", "선생님 A · 학생 B", [["A", "皆さん、おはようございます。", "みなさん、おはようございます", "미나상, 오하요- 고자이마스", "여러분, 안녕하세요(아침 인사)."], ["B", "先生、おはようございます。", "せんせい、おはようございます", "센세-, 오하요- 고자이마스", "선생님, 안녕하세요."], ["A", "では、始めましょう。", "では、はじめましょう", "데와, 하지메마쇼-", "그럼 시작합시다."], ["B", "すみません、もう一度お願いします。", "すみません、もう いちど おねがいします", "스미마셍, 모- 이치도 오네가이시마스", "죄송한데, 한 번 더 부탁합니다."], ["A", "はい、ゆっくり言いますね。", "はい、ゆっくり いいますね", "하이, 육쿠리 이이마스네", "네, 천천히 말할게요."], ["B", "この漢字は何と読みますか。", "この かんじは なんと よみますか", "코노 칸지와 난토 요미마스카", "이 한자는 뭐라고 읽어요?"], ["A", "「勉強」は「べんきょう」と読みます。", "「べんきょう」は「べんきょう」と よみます", "「벵쿄-」와 「벵쿄-」토 요미마스", "'勉強'은 '벵쿄'라고 읽어요."], ["B", "ありがとうございます。", "ありがとうございます", "아리가토- 고자이마스", "감사합니다."]]]];
+const F={'駅': 'えき', '信号': 'しんごう', '右': 'みぎ', '曲': 'ま', '遠': 'とお', '歩': 'ある', '五分': 'ごふん', '注文': 'ちゅうもん', '一': 'ひと', '千二百円': 'せんにひゃくえん', '小': 'ちい', '何名様': 'なんめいさま', '二人': 'ふたり', '何時': 'なんじ', '何': 'なん', '天': 'てん', '定食': 'ていしょく', '二': 'ふた', '名前': 'なまえ', '朝': 'あさ', '飯': 'はん', '七時': 'しちじ', '電車': 'でんしゃ', '奈良': 'なら', '行': 'い', '三番線': 'さんばんせん', '乗': 'の', '換': 'か', '願': 'ねが', '見': 'み', '旅行': 'りょこう', '目的': 'もくてき', '観光': 'かんこう', '何日': 'なんにち', '滞在': 'たいざい', '五日間': 'いつかかん', '泊': 'と', '皆': 'みな', '先生': 'せんせい', '始': 'はじ', '一度': 'いちど', '言': 'い', '漢字': 'かんじ', '読': 'よ', '勉強': 'べんきょう'};
 const RX=new RegExp(Object.keys(F).sort((a,b)=>b.length-a.length).join('|'),'g');
 const ruby=t=>t.replace(RX,k=>`<ruby>${k}<rt>${F[k]}</rt></ruby>`);
 const $=id=>document.getElementById(id);
@@ -147,8 +150,7 @@ CHK='<path d="M5 13l4 4L19 7"/>';
 function icon(label,path,fn){const b=btn('',fn);b.className='ico';b.title=label;b.setAttribute('aria-label',label);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>';return b;}
 function draw(){
   stop();
-  $('tabs').replaceChildren(...D.map((d,i)=>{const b=btn(d[0],()=>{cur=i;draw();});if(i===cur)b.className='on';return b;}));
-  $('tabs').children[cur].scrollIntoView({inline:'center',block:'nearest'});
+  $('sel').value=cur;
   $('title').textContent=D[cur][0]+' ('+D[cur][1]+')';
   $('ra').className=role==='A'?'on':'';$('rb').className=role==='B'?'on':'';
   $('list').replaceChildren(...D[cur][2].map(([who,ja,,ko,mean])=>{
@@ -176,6 +178,9 @@ $('all').onclick=()=>{
 $('slow').onclick=e=>{rate=rate<.8?.9:.6;e.target.className=rate<.8?'on':'';};
 $('ra').onclick=()=>{role=role==='A'?null:'A';draw();};
 $('rb').onclick=()=>{role=role==='B'?null:'B';draw();};
+D.forEach((d,i)=>$('sel').add(new Option((i+1)+'. '+d[0],i)));
+function go(i){cur=(i+D.length)%D.length;draw();window.scrollTo(0,0);}
+$('sel').onchange=e=>go(+e.target.value);
 draw();
 if(window.SPSign)SPSign.mount({accent:'#c0561f',target:document.querySelector('main')});
 </script>
