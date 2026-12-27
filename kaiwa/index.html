@@ -11,11 +11,15 @@
 <link rel="manifest" href="icons/manifest.webmanifest">
 <meta name="theme-color" content="#2456a6">
 <meta name="apple-mobile-web-app-title" content="일본어회화">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 :root{--bg:#f4f5f7;--card:#fff;--ink:#1c2128;--sub:#667080;--ac:#2456a6;--line:#e2e5ea;--b:#eaf1fc}
 @media(prefers-color-scheme:dark){:root{--bg:#121417;--card:#1c2025;--ink:#eceef1;--sub:#9aa3b0;--ac:#8ab4f8;--line:#2e343c;--b:#1f2a3d}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:18.5px/1.5 system-ui,sans-serif;text-align:center}
+body{margin:0;background:var(--bg);color:var(--ink);font:18.5px/1.55 "Noto Sans KR",system-ui,sans-serif;text-align:center}
 main{max-width:1180px;margin:0 auto;padding:0 14px 12px}
 header{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
 h1{font-size:clamp(22px,6vw,34px);margin:0}
@@ -39,8 +43,11 @@ button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .line .ico[aria-expanded=true]{background:var(--ac);color:var(--bg);border-color:var(--ac)}
 .blank .ja,.blank .more,.blank .acts .info{display:none}
-.bar{position:sticky;bottom:0;z-index:2;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
-.bar button{padding:4px;font-size:15px}
+.bar{display:grid;grid-template-columns:repeat(4,1fr);gap:0;max-width:720px;margin:8px auto 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.bar button{min-height:40px;padding:2px;font-size:15px;border:0;border-radius:0;background:transparent;color:var(--ink)}
+.bar button+button{border-left:1px solid var(--line)}
+.bar #all{background:transparent;color:var(--ac);font-weight:700}
+.bar button.on,.bar #all.on{background:var(--ac);color:var(--bg)}
 .sp-sign{--sp-fg:var(--sub);padding-bottom:4px}
 #list{background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:720px;margin:6px auto;padding:2px 8px 2px 12px;overflow:hidden}
 #list .line,#list .line.A,#list .line.B{display:flex;align-items:flex-start;gap:6px;width:auto;left:0;margin:0;padding:10px 0;background:none;border:0;border-radius:0;text-align:left}
@@ -50,21 +57,34 @@ button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 #list .B .who{color:#c0561f}
 #list .ja{font-size:21px;line-height:1.55;margin:0}
 .hint{font-size:15px;color:var(--sub)}
+body,button{font-family:"Noto Sans KR",system-ui,sans-serif}
+body{-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+:lang(ja){font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;word-break:normal;line-break:strict}
+#list .ja{font-weight:500;font-size:20px;line-height:1.65}
+#list .who{font-family:"Noto Sans KR",sans-serif}
+h1{font-weight:700;letter-spacing:-.02em}
+.more{font-size:16px;line-height:1.6}
+[lang=ja]{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif}
+#list .ja{font-weight:500;line-height:2;word-break:normal;line-break:strict}
+rt{font-size:11.5px;font-weight:400;color:var(--sub)}
+#list .who{line-height:2;margin-top:4px}
+#list .hint + .ja{margin-top:2px}
 </style>
 </head>
 <body>
 <main>
-<header><h1>일본어 상황회화</h1><div id="tabs"></div></header>
-<h2 id="title"></h2>
-<div id="list"></div>
-<div id="msg" class="more" role="status"></div>
-</main>
-<nav class="bar" aria-label="재생과 연습">
+<header><h1>일본어 상황회화</h1><div id="tabs"></div>
+<div class="bar" role="group" aria-label="재생과 연습">
 <button id="all">▶ 전체</button>
 <button id="slow">천천히</button>
 <button id="ra">A 연습</button>
 <button id="rb">B 연습</button>
-</nav>
+</div>
+</header>
+<h2 id="title"></h2>
+<div id="list"></div>
+<div id="msg" class="more" role="status"></div>
+</main>
 <script src="sp-sign.js"></script>
 <script>
 /* 한 줄: [화자, 일본어, 읽기(가나), 한글 발음, 뜻] */
@@ -104,10 +124,14 @@ const D=[
 ["A","乗り換えはありますか。","のりかえは ありますか","노리카에와 아리마스카","갈아타야 하나요?"],
 ["B","いいえ、ありません。","いいえ、ありません","이-에, 아리마셍","아니요, 안 갈아탑니다."],
 ["A","ありがとうございます。","ありがとうございます","아리가토- 고자이마스","감사합니다."]]]];
+const F={'駅': 'えき', '信号': 'しんごう', '右': 'みぎ', '曲': 'ま', '遠': 'とお', '歩': 'ある', '五分': 'ごふん', '注文': 'ちゅうもん', '一': 'ひと', '千二百円': 'せんにひゃくえん', '小': 'ちい', '何名様': 'なんめいさま', '二人': 'ふたり', '何時': 'なんじ', '何': 'なん', '天': 'てん', '定食': 'ていしょく', '二': 'ふた', '名前': 'なまえ', '朝': 'あさ', '飯': 'はん', '七時': 'しちじ', '電車': 'でんしゃ', '奈良': 'なら', '行': 'い', '三番線': 'さんばんせん', '乗': 'の', '換': 'か', '願': 'ねが'};
+const RX=new RegExp(Object.keys(F).sort((a,b)=>b.length-a.length).join('|'),'g');
+const ruby=t=>t.replace(RX,k=>`<ruby>${k}<rt>${F[k]}</rt></ruby>`);
 const $=id=>document.getElementById(id);
 let cur=0,role=null,rate=.9,run=0;
+function playing(on){const b=$('all');b.textContent=on?'■ 정지':'▶ 전체';b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);}
 const tts='speechSynthesis' in window;
-function stop(){run++;if(tts)speechSynthesis.cancel();document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));}
+function stop(){run++;playing(false);if(tts)speechSynthesis.cancel();document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));}
 function say(text,done){
   if(!tts){$('msg').textContent='이 브라우저는 음성 재생을 지원하지 않습니다.';return;}
   const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=rate;
@@ -127,9 +151,9 @@ function draw(){
   $('tabs').children[cur].scrollIntoView({inline:'center',block:'nearest'});
   $('title').textContent=D[cur][0]+' ('+D[cur][1]+')';
   $('ra').className=role==='A'?'on':'';$('rb').className=role==='B'?'on':'';
-  $('list').replaceChildren(...D[cur][2].map(([who,ja,kana,ko,mean])=>{
+  $('list').replaceChildren(...D[cur][2].map(([who,ja,,ko,mean])=>{
     const el=document.createElement('div');el.className='line '+who+(role===who?' blank':'');
-    el.innerHTML=`<div class="who">${who}:</div><div class="txt">${role===who?'<div class="hint">내 차례: '+mean+'</div>':''}<div class="ja" lang="ja">${ja}</div><div class="more" hidden><div lang="ja">${kana}</div><div>${ko}</div><div>${mean}</div></div></div><div class="acts"></div>`;
+    el.innerHTML=`<div class="who">${who}:</div><div class="txt">${role===who?'<div class="hint">내 차례: '+mean+'</div>':''}<div class="ja" lang="ja">${ruby(ja)}</div><div class="more" hidden><div>${ko}</div><div>${mean}</div></div></div><div class="acts"></div>`;
     const acts=el.querySelector('.acts'),more=el.querySelector('.more');
     const play=icon('듣기',SPK,()=>{stop();say(ja);});
     const info=icon('뜻·발음 보기',EYE,()=>{more.hidden=!more.hidden;info.setAttribute('aria-expanded',!more.hidden);});
@@ -139,11 +163,11 @@ function draw(){
   }));
 }
 $('all').onclick=()=>{
-  stop();const my=run,lines=D[cur][2],els=$('list').children;
+  const was=$('all').classList.contains('on');stop();if(was)return;if(tts)playing(true);const my=run,lines=D[cur][2],els=$('list').children;
   (function next(i){
     if(my!==run)return;
     [...els].forEach(e=>e.classList.remove('now'));
-    if(i>=lines.length)return;
+    if(i>=lines.length){playing(false);return;}
     els[i].classList.add('now');els[i].scrollIntoView({block:'center',behavior:'smooth'});
     if(lines[i][0]===role)setTimeout(()=>next(i+1),4000);
     else say(lines[i][1],()=>setTimeout(()=>next(i+1),400));
