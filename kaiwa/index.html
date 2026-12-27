@@ -70,11 +70,15 @@ h1{font-weight:700;letter-spacing:-.02em}
 rt{font-size:11.5px;font-weight:400;color:var(--sub)}
 #list .who{line-height:2;margin-top:4px}
 #list .hint + .ja{margin-top:2px}
+#vars{display:flex;gap:6px;overflow-x:auto;justify-content:safe center;max-width:720px;margin:6px auto 0;padding:3px;scrollbar-width:none}
+#vars[hidden]{display:none}
+#vars button{min-height:34px;padding:2px 14px;font-size:14px}
 </style>
 </head>
 <body>
 <main>
 <header><h1>일본어 상황회화</h1><div class="pick"><select id="sel" aria-label="상황 선택"></select></div>
+<div id="vars" role="group" aria-label="대화 선택" hidden></div>
 <div class="bar" role="group" aria-label="재생과 연습">
 <button id="all">▶ 전체</button>
 <button id="slow">천천히</button>
@@ -155,7 +159,10 @@ CHK='<path d="M5 13l4 4L19 7"/>';
 function icon(label,path,fn){const b=btn('',fn);b.className='ico';b.title=label;b.setAttribute('aria-label',label);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>';return b;}
 function draw(){
   stop();
-  $('sel').value=cur;
+  const g=G.findIndex(x=>x.items.includes(cur)),items=G[g].items;
+  $('sel').value=g;
+  $('vars').hidden=items.length<2;
+  $('vars').replaceChildren(...items.map((d,n)=>{const b=btn(LABEL[D[d][0]]||'대화 '+(n+1),()=>go(d));if(d===cur)b.className='on';b.setAttribute('aria-pressed',d===cur);return b;}));
   $('title').textContent=D[cur][0]+' ('+D[cur][1]+')';
   $('ra').className=role==='A'?'on':'';$('rb').className=role==='B'?'on':'';
   $('list').replaceChildren(...D[cur][2].map(([who,ja,,ko,mean])=>{
@@ -183,9 +190,13 @@ $('all').onclick=()=>{
 $('slow').onclick=e=>{rate=rate<.8?.9:.6;e.target.className=rate<.8?'on':'';};
 $('ra').onclick=()=>{role=role==='A'?null:'A';draw();};
 $('rb').onclick=()=>{role=role==='B'?null:'B';draw();};
-D.forEach((d,i)=>$('sel').add(new Option((i+1)+'. '+d[0],i)));
+/* 같은 상황의 대화는 이름 뒤 번호로 묶음: '카페', '카페 2', '카페 3' … */
+const LABEL={'카페':'매장 주문','카페 2':'포장·케이크'};
+const G=[];
+D.forEach((d,i)=>{const name=d[0].replace(/ \d+$/,'');let x=G.find(y=>y.name===name);if(!x)G.push(x={name,items:[]});x.items.push(i);});
+G.forEach((x,i)=>$('sel').add(new Option((i+1)+'. '+x.name+(x.items.length>1?' ('+x.items.length+')':''),i)));
 function go(i){cur=(i+D.length)%D.length;draw();window.scrollTo(0,0);}
-$('sel').onchange=e=>go(+e.target.value);
+$('sel').onchange=e=>go(G[+e.target.value].items[0]);
 draw();
 if(window.SPSign)SPSign.mount({accent:'#c0561f',target:document.querySelector('main')});
 </script>
