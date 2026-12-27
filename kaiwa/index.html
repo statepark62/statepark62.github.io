@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>일본어 상황회화</title>
 <meta name="claude:search" content="일본어 초보자를 위한 상황별 2인 회화 연습 앱. 길 묻기, 카페, 쇼핑 등의 대화를 듣고 발음과 뜻을 펼쳐 보며 역할을 맡아 말해 본다. Japanese conversation practice.">
+<link rel="icon" href="icons/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="icons/manifest.webmanifest">
+<meta name="theme-color" content="#2456a6">
+<meta name="apple-mobile-web-app-title" content="일본어회화">
 <style>
 :root{--bg:#f4f5f7;--card:#fff;--ink:#1c2128;--sub:#667080;--ac:#2456a6;--line:#e2e5ea;--b:#eaf1fc}
 @media(prefers-color-scheme:dark){:root{--bg:#121417;--card:#1c2025;--ink:#eceef1;--sub:#9aa3b0;--ac:#8ab4f8;--line:#2e343c;--b:#1f2a3d}}
@@ -26,8 +32,13 @@ button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .ja{font-size:22px;font-weight:600;margin:2px 0}
 .more{color:var(--sub);font-size:17px}
 .row{display:flex;justify-content:center;gap:8px;margin-top:8px}
-.line button{min-height:38px;font-size:14px;background:transparent}
-.blank .ja,.blank .more{display:none}
+.line{display:flex;align-items:center;gap:6px;padding:8px 8px 8px 12px}
+.txt{flex:1;min-width:0}
+.acts{display:flex;gap:4px;flex-shrink:0}
+.line .ico{width:40px;height:40px;min-height:0;padding:0;display:grid;place-items:center;background:transparent;color:var(--ac)}
+.ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.line .ico[aria-expanded=true]{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.blank .ja,.blank .more,.blank .acts .info{display:none}
 .bar{position:sticky;bottom:0;z-index:2;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
 .bar button{padding:4px;font-size:15px}
 footer{font-size:12px;color:var(--sub);padding:8px}
@@ -99,6 +110,10 @@ function say(text,done){
   speechSynthesis.speak(u);
 }
 function btn(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;return b;}
+const SPK='<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',
+EYE='<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+CHK='<path d="M5 13l4 4L19 7"/>';
+function icon(label,path,fn){const b=btn('',fn);b.className='ico';b.title=label;b.setAttribute('aria-label',label);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>';return b;}
 function draw(){
   stop();
   $('tabs').replaceChildren(...D.map((d,i)=>{const b=btn(d[0],()=>{cur=i;draw();});if(i===cur)b.className='on';return b;}));
@@ -107,13 +122,13 @@ function draw(){
   $('ra').className=role==='A'?'on':'';$('rb').className=role==='B'?'on':'';
   $('list').replaceChildren(...D[cur][2].map(([who,ja,kana,ko,mean])=>{
     const el=document.createElement('div');el.className='line '+who+(role===who?' blank':'');
-    el.innerHTML=`<div class="who">${who}${role===who?' · 내 차례: '+mean:''}</div><div class="ja" lang="ja">${ja}</div><div class="more" hidden><div lang="ja">${kana}</div><div>${ko}</div><div>${mean}</div></div>`;
-    const row=document.createElement('div');row.className='row';
-    const more=el.querySelector('.more');
-    const t=btn('뜻·발음 보기',()=>{more.hidden=!more.hidden;t.textContent=more.hidden?'뜻·발음 보기':'접기';});
-    if(role===who)row.append(btn('정답 확인',()=>{el.classList.remove('blank');say(ja);}));
-    row.append(btn('🔊 듣기',()=>{stop();say(ja);}),t);
-    el.append(row);return el;
+    el.innerHTML=`<div class="txt"><div class="who">${who}${role===who?' · 내 차례: '+mean:''}</div><div class="ja" lang="ja">${ja}</div><div class="more" hidden><div lang="ja">${kana}</div><div>${ko}</div><div>${mean}</div></div></div><div class="acts"></div>`;
+    const acts=el.querySelector('.acts'),more=el.querySelector('.more');
+    const play=icon('듣기',SPK,()=>{stop();say(ja);});
+    const info=icon('뜻·발음 보기',EYE,()=>{more.hidden=!more.hidden;info.setAttribute('aria-expanded',!more.hidden);});
+    info.classList.add('info');info.setAttribute('aria-expanded','false');
+    if(role===who)acts.append(icon('정답 확인',CHK,e=>{el.classList.remove('blank');e.currentTarget.remove();say(ja);}));
+    acts.append(play,info);return el;
   }));
 }
 $('all').onclick=()=>{
