@@ -1,1 +1,136 @@
-
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>일본어 상황회화</title>
+<meta name="claude:search" content="일본어 초보자를 위한 상황별 2인 회화 연습 앱. 길 묻기, 카페, 쇼핑 등의 대화를 듣고 발음과 뜻을 펼쳐 보며 역할을 맡아 말해 본다. Japanese conversation practice.">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#1c2128;--sub:#667080;--ac:#2456a6;--line:#e2e5ea;--b:#eaf1fc}
+@media(prefers-color-scheme:dark){:root{--bg:#121417;--card:#1c2025;--ink:#eceef1;--sub:#9aa3b0;--ac:#8ab4f8;--line:#2e343c;--b:#1f2a3d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18.5px/1.5 system-ui,sans-serif;text-align:center}
+main{max-width:1180px;margin:0 auto;padding:0 14px 12px}
+header{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(22px,6vw,34px);margin:0}
+h2{font-size:16px;font-weight:500;color:var(--sub);margin:12px 0 4px}
+button{font:inherit;font-size:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-height:44px;padding:6px 16px;cursor:pointer;white-space:nowrap}
+button.on,#all{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#tabs{display:flex;gap:8px;overflow-x:auto;justify-content:safe center;margin-top:8px;padding:3px;scrollbar-width:none}
+.line{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 14px;margin:10px auto;width:min(92%,720px);position:relative}
+.line.A{left:-3%;border-bottom-left-radius:4px}
+.line.B{left:3%;background:var(--b);border-bottom-right-radius:4px}
+.line.now{outline:3px solid var(--ac)}
+.who{font-size:13px;color:var(--sub)}
+.ja{font-size:22px;font-weight:600;margin:2px 0}
+.more{color:var(--sub);font-size:17px}
+.row{display:flex;justify-content:center;gap:8px;margin-top:8px}
+.line button{min-height:38px;font-size:14px;background:transparent}
+.blank .ja,.blank .more{display:none}
+.bar{position:sticky;bottom:0;z-index:2;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+.bar button{padding:4px;font-size:15px}
+footer{font-size:12px;color:var(--sub);padding:8px}
+footer b{color:var(--ac)}
+</style>
+</head>
+<body>
+<main>
+<header><h1>일본어 상황회화</h1><div id="tabs"></div></header>
+<h2 id="title"></h2>
+<div id="list"></div>
+<div id="msg" class="more" role="status"></div>
+<footer><b>●</b> © 2026 Sangtae PARK</footer>
+</main>
+<nav class="bar" aria-label="재생과 연습">
+<button id="all">▶ 전체</button>
+<button id="slow">천천히</button>
+<button id="ra">A 연습</button>
+<button id="rb">B 연습</button>
+</nav>
+<script>
+/* 한 줄: [화자, 일본어, 읽기(가나), 한글 발음, 뜻] */
+const D=[
+["길 묻기","행인 A · 주민 B",[
+["A","すみません、駅はどこですか。","すみません、えきは どこですか","스미마셍, 에키와 도코데스카","실례합니다, 역은 어디예요?"],
+["B","あの信号を右に曲がってください。","あの しんごうを みぎに まがってください","아노 신고-오 미기니 마갓테 쿠다사이","저 신호등에서 오른쪽으로 도세요."],
+["A","ここから遠いですか。","ここから とおいですか","코코카라 토-이데스카","여기서 먼가요?"],
+["B","いいえ、歩いて五分ぐらいです。","いいえ、あるいて ごふんぐらいです","이-에, 아루이테 고훙 구라이데스","아니요, 걸어서 5분 정도예요."]]],
+["카페","점원 A · 손님 B",[
+["A","いらっしゃいませ。ご注文は？","いらっしゃいませ。ごちゅうもんは","이랏샤이마세. 고츄-몽와","어서 오세요. 주문하시겠어요?"],
+["B","コーヒーを一つください。","コーヒーを ひとつ ください","코-히-오 히토츠 쿠다사이","커피 한 잔 주세요."],
+["A","ホットとアイス、どちらになさいますか。","ホットと アイス、どちらに なさいますか","홋토토 아이스, 도치라니 나사이마스카","따뜻한 것과 아이스 중 어느 것으로 하시겠어요?"],
+["B","ホットでお願いします。","ホットで おねがいします","홋토데 오네가이시마스","따뜻한 걸로 부탁합니다."]]],
+["쇼핑","손님 A · 점원 B",[
+["A","これはいくらですか。","これは いくらですか","코레와 이쿠라데스카","이거 얼마예요?"],
+["B","千二百円です。","せんにひゃくえんです","센 니햐쿠엔데스","1,200엔입니다."],
+["A","小さいサイズはありますか。","ちいさい サイズは ありますか","치-사이 사이즈와 아리마스카","작은 사이즈 있어요?"],
+["B","はい、こちらです。","はい、こちらです","하이, 코치라데스","네, 여기 있습니다."],
+["A","じゃ、これをください。","じゃ、これを ください","쟈, 코레오 쿠다사이","그럼 이걸로 주세요."]]],
+["식당","점원 A · 손님 B",[
+["A","何名様ですか。","なんめいさまですか","난메-사마데스카","몇 분이세요?"],
+["B","二人です。","ふたりです","후타리데스","두 명입니다."],
+["B","おすすめは何ですか。","おすすめは なんですか","오스스메와 난데스카","추천 메뉴는 뭐예요?"],
+["A","天ぷら定食です。","てんぷらていしょくです","템푸라 테-쇼쿠데스","튀김 정식입니다."],
+["B","じゃ、それを二つお願いします。","じゃ、それを ふたつ おねがいします","쟈, 소레오 후타츠 오네가이시마스","그럼 그걸 2개 부탁합니다."]]],
+["호텔","직원 A · 손님 B",[
+["A","いらっしゃいませ。","いらっしゃいませ","이랏샤이마세","어서 오세요."],
+["B","チェックインをお願いします。","チェックインを おねがいします","첵쿠잉오 오네가이시마스","체크인 부탁합니다."],
+["A","お名前をお願いします。","おなまえを おねがいします","오나마에오 오네가이시마스","성함을 말씀해 주세요."],
+["B","パクです。","パクです","파쿠데스","박입니다."],
+["B","朝ご飯は何時からですか。","あさごはんは なんじからですか","아사고항와 난지카라데스카","아침 식사는 몇 시부터예요?"],
+["A","七時からです。","しちじからです","시치지카라데스","7시부터입니다."]]],
+["전철","승객 A · 역무원 B",[
+["A","この電車は奈良に行きますか。","この でんしゃは ならに いきますか","코노 덴샤와 나라니 이키마스카","이 전철은 나라에 가나요?"],
+["B","いいえ、三番線の電車です。","いいえ、さんばんせんの でんしゃです","이-에, 삼반센노 덴샤데스","아니요, 3번 홈 전철입니다."],
+["A","乗り換えはありますか。","のりかえは ありますか","노리카에와 아리마스카","갈아타야 하나요?"],
+["B","いいえ、ありません。","いいえ、ありません","이-에, 아리마셍","아니요, 안 갈아탑니다."],
+["A","ありがとうございます。","ありがとうございます","아리가토- 고자이마스","감사합니다."]]]];
+const $=id=>document.getElementById(id);
+let cur=0,role=null,rate=.9,run=0;
+const tts='speechSynthesis' in window;
+function stop(){run++;if(tts)speechSynthesis.cancel();document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));}
+function say(text,done){
+  if(!tts){$('msg').textContent='이 브라우저는 음성 재생을 지원하지 않습니다.';return;}
+  const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=rate;
+  const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ja'));if(v)u.voice=v;
+  u.onend=done||null;
+  u.onerror=e=>{if(e.error!=='canceled'&&e.error!=='interrupted')$('msg').textContent='음성을 재생하지 못했습니다. 기기의 일본어 음성 설정을 확인하세요.';};
+  speechSynthesis.speak(u);
+}
+function btn(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;return b;}
+function draw(){
+  stop();
+  $('tabs').replaceChildren(...D.map((d,i)=>{const b=btn(d[0],()=>{cur=i;draw();});if(i===cur)b.className='on';return b;}));
+  $('tabs').children[cur].scrollIntoView({inline:'center',block:'nearest'});
+  $('title').textContent=D[cur][0]+' ('+D[cur][1]+')';
+  $('ra').className=role==='A'?'on':'';$('rb').className=role==='B'?'on':'';
+  $('list').replaceChildren(...D[cur][2].map(([who,ja,kana,ko,mean])=>{
+    const el=document.createElement('div');el.className='line '+who+(role===who?' blank':'');
+    el.innerHTML=`<div class="who">${who}${role===who?' · 내 차례: '+mean:''}</div><div class="ja" lang="ja">${ja}</div><div class="more" hidden><div lang="ja">${kana}</div><div>${ko}</div><div>${mean}</div></div>`;
+    const row=document.createElement('div');row.className='row';
+    const more=el.querySelector('.more');
+    const t=btn('뜻·발음 보기',()=>{more.hidden=!more.hidden;t.textContent=more.hidden?'뜻·발음 보기':'접기';});
+    if(role===who)row.append(btn('정답 확인',()=>{el.classList.remove('blank');say(ja);}));
+    row.append(btn('🔊 듣기',()=>{stop();say(ja);}),t);
+    el.append(row);return el;
+  }));
+}
+$('all').onclick=()=>{
+  stop();const my=run,lines=D[cur][2],els=$('list').children;
+  (function next(i){
+    if(my!==run)return;
+    [...els].forEach(e=>e.classList.remove('now'));
+    if(i>=lines.length)return;
+    els[i].classList.add('now');els[i].scrollIntoView({block:'center',behavior:'smooth'});
+    if(lines[i][0]===role)setTimeout(()=>next(i+1),4000);
+    else say(lines[i][1],()=>setTimeout(()=>next(i+1),400));
+  })(0);
+};
+$('slow').onclick=e=>{rate=rate<.8?.9:.6;e.target.className=rate<.8?'on':'';};
+$('ra').onclick=()=>{role=role==='A'?null:'A';draw();};
+$('rb').onclick=()=>{role=role==='B'?null:'B';draw();};
+draw();
+</script>
+</body>
+</html>
