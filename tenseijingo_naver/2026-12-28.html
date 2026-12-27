@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-28 天声人語로 배우는 일본어 — 창작 사자성어로 돌아보는 한 해</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Noto+Serif+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* fs-v2 */
+  :root{
+    --paper:#F6F2E9;
+    --ink:#26221C;
+    --ink-soft:#6E6558;
+    --shu:#BE3A34;      /* 朱色 — 낙관 도장의 붉은색 */
+    --ai:#33547A;       /* 藍色 — 보조 색 */
+    --line:#DCD3C2;
+    --card:#FCFAF4;
+    --ja:'Shippori Mincho','Noto Serif KR',serif;
+    --ko:'Noto Serif KR',serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  /* 후리가나(ruby) 공통 스타일 — AI가 삽입한 <ruby><rt> 태그 전체에 적용 */
+  ruby{ruby-position:over}
+  rt{font-family:var(--ko);font-size:0.5em;font-weight:500;color:var(--ink-soft);
+     letter-spacing:0;user-select:none}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--ko);
+    line-height:1.75;
+    background-image:radial-gradient(rgba(38,34,28,0.035) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  a{color:var(--ai)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
+
+  .frame{
+    max-width:1180px;margin:0 auto;padding:48px 24px 64px;
+    display:grid;grid-template-columns:96px 1fr;gap:36px;
+  }
+
+  /* ── 세로쓰기 제호 ── */
+  .mast{
+    display:flex;flex-direction:column;align-items:center;gap:20px;
+    border-right:1px solid var(--line);padding-right:28px;
+  }
+  .seal{
+    width:64px;height:64px;border:2.5px solid var(--shu);color:var(--shu);
+    display:grid;place-items:center;
+    font-family:var(--ja);font-weight:800;font-size:20px;line-height:1.15;
+    writing-mode:vertical-rl;letter-spacing:2px;
+    border-radius:4px;
+  }
+  .mast-title{
+    writing-mode:vertical-rl;
+    font-family:var(--ja);font-weight:600;font-size:26px;letter-spacing:10px;
+    color:var(--ink);
+  }
+  .mast-sub{
+    writing-mode:vertical-rl;
+    font-family:var(--mono);font-size:11px;letter-spacing:4px;color:var(--ink-soft);
+  }
+
+  /* ── 본문 열 ── */
+  .meta{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:13px;color:var(--ink-soft);
+    border-bottom:2px solid var(--ink);padding-bottom:12px;
+  }
+  .meta .no{color:var(--shu);font-weight:600}
+  h1{
+    font-family:var(--ja);font-weight:800;font-size:clamp(28px,4.2vw,40px);
+    line-height:1.6;margin:34px 0 6px;letter-spacing:1px;
+  }
+  .topic-ko{font-size:19.5px;color:var(--ink-soft);margin-bottom:22px}
+
+  /* 핵심 구절 인용 */
+  .keyquote{
+    margin-bottom:40px;padding:22px 20px 14px;
+    border-left:3px solid var(--shu);background:var(--card);
+  }
+  .keyquote .ja{font-family:var(--ja);font-weight:600;font-size:22px;line-height:2}
+  .keyquote .ko{font-size:16px;color:var(--ink-soft);margin-top:2px}
+  .keyquote .src{font-size:14px;color:var(--ink-soft)}
+
+  section{margin-bottom:44px}
+  .sec-label{
+    display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .sec-label .tag{
+    font-family:var(--ja);font-weight:600;font-size:15px;color:var(--paper);
+    background:var(--ink);padding:3px 12px;letter-spacing:3px;
+  }
+  .sec-label .tag-ko{font-size:15px;color:var(--ink-soft)}
+
+  /* 요약 (일한 병기) */
+  .summary .s-item{
+    padding:10px 0 10px 18px;border-left:3px solid var(--line);
+  }
+  .summary .s-item+.s-item{margin-top:8px}
+  .summary .s-item:first-child{border-left-color:var(--shu)}
+  .summary .ja{font-family:var(--ja);font-size:20px;line-height:1.85}
+  .summary .ko{font-size:17px;color:var(--ink-soft);margin-top:2px}
+
+  /* 단어장 */
+  .vocab{display:flex;flex-direction:column}
+  .vocab-item{
+    display:grid;grid-template-columns:180px 1fr;gap:20px;
+    padding:20px 4px;border-bottom:1px dashed var(--line);align-items:start;
+  }
+  .vocab-item:last-child{border-bottom:none}
+  .vocab-word{font-family:var(--ja);font-weight:600;font-size:27px;line-height:1.25}
+  .vocab-word rt{font-size:12px;font-weight:500;color:var(--shu);letter-spacing:1px}
+  .vocab-body .mean{font-size:19px;font-weight:600}
+  .vocab-body .level{
+    display:inline-block;font-family:var(--mono);font-size:11px;
+    color:var(--ai);border:1px solid var(--ai);border-radius:3px;
+    padding:0 6px;margin-left:8px;vertical-align:2px;
+  }
+  .vocab-body .ex{margin-top:6px;font-size:17px;color:var(--ink-soft)}
+  .vocab-body .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 문법 */
+  .grammar{
+    background:var(--card);border:1px solid var(--line);padding:26px 28px;
+  }
+  .grammar .pattern{
+    font-family:var(--ja);font-weight:800;font-size:24px;color:var(--shu);
+    line-height:1.9;padding-top:6px;
+  }
+  .grammar .pattern-ko{font-size:17.5px;color:var(--ink-soft);margin-bottom:12px}
+  .grammar .explain{font-size:18px;margin-bottom:12px}
+  .grammar .ex{font-size:17px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:12px}
+  .grammar .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 해설·배경 산문 */
+  .prose p{font-size:18.5px;margin-bottom:14px}
+  .prose p:last-child{margin-bottom:0}
+  .oneline{
+    margin-top:18px;padding:14px 18px;background:var(--card);
+    border:1px solid var(--line);font-size:18px;
+  }
+  .oneline b{color:var(--shu);font-weight:700}
+
+  /* 글쓰기 포인트 */
+  .wp p{
+    font-size:18px;padding:8px 0 8px 34px;position:relative;
+  }
+  .wp p .n{
+    position:absolute;left:0;top:8px;
+    font-family:var(--ja);color:var(--shu);font-weight:800;font-size:17px;
+  }
+
+  /* 오늘의 한 문장 */
+  .today{
+    text-align:center;padding:34px 20px;
+    border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  }
+  .today .ja{
+    font-family:var(--ja);font-weight:600;font-size:clamp(19px,3vw,24px);
+    line-height:1.7;display:block;margin-bottom:10px;
+  }
+  .today .ko{font-size:17px;color:var(--ink-soft)}
+
+  /* 푸터 */
+  footer{
+    font-size:14.5px;color:var(--ink-soft);line-height:1.9;
+    border-top:1px solid var(--line);padding-top:18px;
+  }
+  footer .src{font-family:var(--mono);font-size:12.5px}
+  .nav{margin-top:10px;font-family:var(--mono);font-size:12.5px}
+  .nav a{margin-right:16px}
+
+  /* ── 모바일 ── */
+  @media (max-width:680px){
+    .frame{grid-template-columns:1fr;padding:28px 18px 48px;gap:22px}
+    .mast{
+      flex-direction:row;justify-content:flex-start;
+      border-right:none;border-bottom:1px solid var(--line);
+      padding:0 0 18px;
+    }
+    .mast-title,.mast-sub{writing-mode:horizontal-tb;letter-spacing:6px}
+    .mast-title{font-size:22px}
+    .seal{width:52px;height:52px;font-size:16px}
+    .vocab-item{grid-template-columns:1fr;gap:8px}
+  }
+</style>
+  <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="tj-apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="tj-icon-192.png">
+</head>
+<body>
+<div class="frame">
+
+  <aside class="masthead" aria-label="제호">
+    <div class="seal" aria-hidden="true">天声<br>人語</div>
+    <div class="masthead-title">天声人語</div>
+    <div class="masthead-sub">で学ぶ日本語</div>
+  </aside>
+
+  <main>
+    <div class="meta">
+      <span>2026-12-28</span>
+      <span>2026년 12월 28일 (월)</span>
+    </div>
+
+    <h1><ruby>創作<rt>そうさく</rt></ruby><ruby>四字熟語<rt>よじじゅくご</rt></ruby>でふりかえる<ruby>一年<rt>いちねん</rt></ruby></h1>
+    <p class="topic-ko">창작 사자성어로 돌아보는 한 해</p>
+
+    <div class="keyquote">
+      <div class="ja">「創作<ruby>四字熟語<rt>よじじゅくご</rt></ruby>」</div>
+      <div class="ko">창작 사자성어 <span class="src">— 오늘의 핵심 구절</span></div>
+    </div>
+
+    <section class="summary" aria-labelledby="lb-summary">
+      <div class="sec-label" id="lb-summary">
+        <span class="tag">要約</span><span class="tag-ko">오늘의 칼럼, 세 문장으로</span>
+      </div>
+      <div class="s-item"><p class="ja">このコラムは、<ruby>保険<rt>ほけん</rt></ruby><ruby>会社<rt>がいしゃ</rt></ruby>が<ruby>公募<rt>こうぼ</rt></ruby>した<ruby>創作<rt>そうさく</rt></ruby><ruby>四字熟語<rt>よじじゅくご</rt></ruby>を<ruby>手<rt>て</rt></ruby>がかりに、<ruby>日本<rt>にほん</rt></ruby>のこの<ruby>一年<rt>いちねん</rt></ruby>をふりかえっている。</p><p class="ko">칼럼은 보험회사가 공모한 창작 사자성어를 통해 한 해 일본 사회를 되돌아보는 모습을 소개한다.</p></div>
+      <div class="s-item"><p class="ja">ホルムズ<ruby>海峡<rt>かいきょう</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>や<ruby>物価<rt>ぶっか</rt></ruby><ruby>上昇<rt>じょうしょう</rt></ruby>、<ruby>災害<rt>さいがい</rt></ruby>などの<ruby>出来事<rt>できごと</rt></ruby>とくらしの<ruby>実感<rt>じっかん</rt></ruby>が、<ruby>機知<rt>きち</rt></ruby>にとんだ<ruby>四字<rt>よじ</rt></ruby>のことばあそびとして<ruby>切<rt>き</rt></ruby>り<ruby>取<rt>と</rt></ruby>られていると<ruby>指摘<rt>してき</rt></ruby>する。</p><p class="ko">호르무즈 해협 문제, 물가 상승, 재해 등 굵직한 사건과 생활 속 체감이 재치 있는 네 글자 말장난으로 압축된다는 점을 짚는다.</p></div>
+      <div class="s-item"><p class="ja">そして<ruby>筆者<rt>ひっしゃ</rt></ruby>はユーモアと<ruby>風刺<rt>ふうし</rt></ruby>をまじえながら、<ruby>厳<rt>きび</rt></ruby>しい<ruby>一年<rt>いちねん</rt></ruby>でも<ruby>言葉<rt>ことば</rt></ruby>のユーモアを<ruby>通<rt>つう</rt></ruby>じて<ruby>共感<rt>きょうかん</rt></ruby>しあい、なんとか<ruby>乗<rt>の</rt></ruby>り<ruby>切<rt>き</rt></ruby>ってきた<ruby>日本人<rt>にほんじん</rt></ruby>の<ruby>感覚<rt>かんかく</rt></ruby>をすくい<ruby>上<rt>あ</rt></ruby>げている。</p><p class="ko">필자는 유머와 풍자를 섞어 쓰며 힘든 한 해였지만 언어유희를 통해 서로 공감하고 버텨 온 일본인의 감각을 포착한다.</p></div>
+    </section>
+
+    <section aria-labelledby="lb-vocab">
+      <div class="sec-label" id="lb-vocab">
+        <span class="tag">語彙</span><span class="tag-ko">중요 표현 5</span>
+      </div>
+      <div class="vocab">
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>封鎖<rt>ふうさ</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">봉쇄, 차단</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>港<rt>みなと</rt></ruby>が<ruby>封鎖<rt>ふうさ</rt></ruby>されて、<ruby>物資<rt>ぶっし</rt></ruby>が<ruby>届<rt>とど</rt></ruby>かなくなった。</span><br>항구가 봉쇄되어 물자가 도착하지 않게 되었다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>不足<rt>ふそく</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">부족, 모자람</span><span class="level">N3</span>
+            <p class="ex"><span class="ja"><ruby>今年<rt>ことし</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby>が<ruby>少<rt>すく</rt></ruby>なく、<ruby>水<rt>みず</rt></ruby><ruby>不足<rt>ぶそく</rt></ruby>が<ruby>心配<rt>しんぱい</rt></ruby>されている。</span><br>올해는 비가 적어 물 부족이 우려되고 있다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>物価高<rt>ぶっかだか</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">물가 상승, 고물가</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>物価高<rt>ぶっかだか</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>き、<ruby>家計<rt>かけい</rt></ruby>を<ruby>見直<rt>みなお</rt></ruby>す<ruby>人<rt>ひと</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えている。</span><br>고물가가 이어지면서 가계를 재검토하는 사람이 늘고 있다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>震度<rt>しんど</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">진도(지진의 세기 단계)</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>昨夜<rt>さくや</rt></ruby>の<ruby>地震<rt>じしん</rt></ruby>は<ruby>震度<rt>しんど</rt></ruby>５<ruby>弱<rt>じゃく</rt></ruby>だった。</span><br>어젯밤 지진은 진도 5약이었다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>仕事納め<rt>しごとおさめ</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">한 해를 마무리하는 마지막 근무일</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>今日<rt>きょう</rt></ruby>は<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>仕事納<rt>しごとおさ</rt></ruby>めで、みんなで<ruby>大掃除<rt>おおそうじ</rt></ruby>をした。</span><br>오늘은 회사의 시고토오사메라 모두 함께 대청소를 했다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-grammar">
+      <div class="sec-label" id="lb-grammar">
+        <span class="tag">文型</span><span class="tag-ko">오늘의 문형</span>
+      </div>
+      <div class="grammar">
+        <div class="pattern">〜だった。</div>
+        <div class="pattern-ko">~한 해였다 / ~했다.</div>
+        <p class="explain">과거 단정형으로, 서술을 담백하게 마무리할 때 쓰는 기본적인 문장 끝 표현이다. 신문 칼럼에서는 한 시기의 성격이나 상황을 간결하게 규정할 때 자주 사용된다.</p>
+        <p class="ex"><span class="ja"><ruby>今年<rt>ことし</rt></ruby>は<ruby>変化<rt>へんか</rt></ruby>の<ruby>多<rt>おお</rt></ruby>い<ruby>一年<rt>いちねん</rt></ruby>だった。</span><br>올해는 변화가 많은 한 해였다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-comment">
+      <div class="sec-label" id="lb-comment">
+        <span class="tag">解説</span><span class="tag-ko">한국어 해설</span>
+      </div>
+      <div class="prose">
+        <p>이 칼럼은 한 해의 정치·경제·재해를 직접 나열하기보다, 독자 공모 형식의 창작 사자성어를 중심에 두고 사건들을 비춘다. 이렇게 간접적으로 접근함으로써 무거운 주제도 가볍게 웃으며 돌아볼 수 있는 거리감을 확보한다. 일상의 사소한 풍경(과자 봉지 색, 직장의 업무 마무리 등)을 끌어와 거대한 국제 정세와 교차시키는 점도 천성인어다운 구성이다. 제목 대신 말장난이 가득한 사자성어를 앞세워 독자의 호기심을 자극하는 효과도 크다.</p>
+        <p>또한 유머러스한 네 글자 속에는 생활고, 불안, 재난이라는 어두운 정서가 겹겹이 숨어 있어, 웃음과 한숨이 동시에 느껴지는 것이 특징이다. 일본어의 한자 문화와 언어유희 전통을 적극 활용하기 때문에, 한국 독자 입장에서는 한자 조합만으로 시대 분위기를 읽어내는 방식이 흥미롭게 다가온다. 연말에 &#x27;올해의 사자성어&#x27;를 뽑는 한국의 관행과도 비슷해 비교해 읽는 재미가 있다. 힘든 한 해를 정리할 때 날카로운 비판 대신 위트와 공감의 언어를 고르는 일본 신문의 톤을 이해하는 데도 유용한 칼럼이다.</p>
+      </div>
+      <div class="oneline"><b>한 문장으로 —</b> 이번 천성인어는 창작 사자성어를 통해 사건으로 가득했던 한 해의 무게를 유머와 함께 되짚는 글이다.</div>
+    </section>
+
+    <section aria-labelledby="lb-bg">
+      <div class="sec-label" id="lb-bg">
+        <span class="tag">背景</span><span class="tag-ko">시대·문화적 배경</span>
+      </div>
+      <div class="prose">
+        <p>일본에서는 보험회사나 사설 기관이 해마다 &#x27;창작 사자성어&#x27;를 공모해 그 해의 사회상을 네 글자에 담는 행사를 이어오고 있다. 이는 독자의 언어 감각과 시대 인식을 동시에 드러내는 연말 문화를 형성한다.</p>
+        <p>연말의 &#x27;일을 마무리하는 날&#x27;인 시고토오사메(仕事納め)는 회사나 관청에서 한 해 업무를 정리하는 중요한 관례이다. 이때 한 해를 돌아보는 칼럼이나 특집 기사도 많이 실린다.</p>
+        <p>호르무즈 해협 문제처럼 해외 정세와 에너지 수급은 일본 경제에 민감한 영향을 미쳐 왔다. 따라서 연말 정리 기사에서 국제 정세와 생활물가, 재해를 함께 엮어 서술하는 방식이 자주 보인다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-wp">
+      <div class="sec-label" id="lb-wp">
+        <span class="tag">作法</span><span class="tag-ko">글쓰기 포인트</span>
+      </div>
+      <div class="wp">
+        <p><span class="n">一</span>무거운 사회 문제도 언어유희나 공모 작품 같은 간접 소재를 매개로 풀어내면 독자의 부담을 줄이면서도 메시지를 전달할 수 있다.</p>
+        <p><span class="n">二</span>크고 작은 사건을 한데 묶어 정리할 때는 상징적인 단어(사자성어 등)를 중심축으로 삼으면 글의 통일감이 생긴다.</p>
+        <p><span class="n">三</span>연말 회고글에서는 사실 나열을 넘어, 그해 사람들의 감정과 공기를 포착하는 &#x27;말맛&#x27;을 살리는 표현이 중요하다.</p>
+      </div>
+    </section>
+
+    <section class="today" aria-labelledby="lb-today">
+      <span class="ja" id="lb-today"><ruby>苦<rt>くる</rt></ruby>しいときこそ、ことばのユーモアが<ruby>心<rt>こころ</rt></ruby>を<ruby>支<rt>ささ</rt></ruby>えてくれる。</span>
+      <span class="ko">괴로울 때일수록 말의 유머가 마음을 지탱해 준다.</span>
+    </section>
+
+    <footer>
+      <p class="src">원문: 아사히신문 天声人語 (2026-12-28) — <a href="https://www.asahi.com/articles/DA3S16616214.html?iref=pc_rensai_long_61_article" target="_blank" rel="noopener">기사 보기</a></p>
+      <p>본 페이지의 요약·해설·예문은 학습 목적으로 새로 작성한 것이며, 원문 저작권은 아사히신문사에 있습니다.</p>
+      <p class="nav"><a href="index.html">← 전체 목록</a><a href="https://cafe.naver.com/statepark62" target="_blank" rel="noopener">네이버 카페</a></p>
+    </footer>
+  </main>
+
+</div>
+<script>
+(function(){
+  try {
+    var GAS_URL = "https://script.google.com/macros/s/AKfycbzcXdFIOuEEMrvp34WC31ba2kWz9plgNJKqr4nVINKhva4xPjHkL2rmIxV6JLLWijXI/exec";
+    var uid = localStorage.getItem("tj_uid") || "", isNew = false;
+    if (!uid) {
+      uid = (self.crypto && crypto.randomUUID) ? crypto.randomUUID()
+            : Date.now() + "-" + Math.random().toString(36).slice(2);
+      localStorage.setItem("tj_uid", uid); isNew = true;
+    }
+    var m = location.pathname.match(/(\d{4}-\d{2}-\d{2})\.html/);
+    var page = m ? m[1] : "상세";
+    var key = "tj_logged_" + page;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+    var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "모바일" : "PC";
+    var qs = "action=log&uid=" + encodeURIComponent(uid) + "&page=" + encodeURIComponent(page) + "&dev=" + encodeURIComponent(dev) +
+             "&ref=" + encodeURIComponent((document.referrer||"").slice(0,120));
+    fetch(GAS_URL + "?" + qs, {mode:"no-cors"}).catch(function(){});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

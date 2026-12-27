@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-28",
+    "no": 174,
+    "topic_ja": "<ruby>創作<rt>そうさく</rt></ruby><ruby>四字熟語<rt>よじじゅくご</rt></ruby>でふりかえる<ruby>一年<rt>いちねん</rt></ruby>",
+    "topic_ko": "창작 사자성어로 돌아보는 한 해",
+    "url": "https://www.asahi.com/articles/DA3S16616214.html?iref=pc_rensai_long_61_article",
+    "memo": "주제어 후보: '한 해의 언어', '유머와 풍자', '시대 감각'. 독자의 창작 사자성어를 통해 시대상을 비추므로, 단순 시사 해설이 아니라 언어로 포착한 연말 정리라는 점이 중요하다. 일본과 한국의 '올해의 사자성어' 문화를 비교 소개하는 장의 도입 글로도 적합하다.",
+    "pattern": "〜だった。"
+  },
+  {
     "date": "2026-12-27",
     "no": 173,
     "topic_ja": "<ruby>年末<rt>ねんまつ</rt></ruby>に<ruby>響<rt>ひび</rt></ruby>く「<ruby>第九<rt>だいく</rt></ruby>」",
