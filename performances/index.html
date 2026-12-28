@@ -250,6 +250,15 @@
   .apps { display: inline-flex; margin-top: 14px; border: 1px solid var(--jade); border-radius: 999px; overflow: hidden; }
   .apps a { padding: 7px 22px; font-size: 16px; font-weight: 700; text-decoration: none; color: var(--jade); background: var(--surface); }
   .apps a[aria-current="page"] { background: var(--jade); color: #fff; }
+  /* 카드 위 찜하기 별표 */
+  .card { position: relative; }
+  .chead { padding-left: 52px; padding-right: 52px; }
+  .favstar { position: absolute; top: 14px; right: 10px; z-index: 1; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; font-size: 23px; line-height: 1; color: #9a948f; border: 0; border-radius: 50%; cursor: pointer; }
+  .favstar[aria-pressed="false"] { border: 1.5px solid var(--line); background: var(--surface); }
+  .favstar[aria-pressed="true"], .favstar[aria-pressed="true"]:hover { color: #fff; background: #e0a22a; }
+  .card.faved, .card.faved:hover { border-color: #e0a22a; box-shadow: 0 0 0 2px #e0a22a, 0 6px 18px rgba(224, 162, 42, .25); background: #fff7e0; }
+  /* 작은 별표 */
+  .favstar { top: 10px; right: 8px; width: 30px; height: 30px; font-size: 17px; }
 </style>
 </head>
 <body>
@@ -698,6 +707,11 @@
     if (state.regions.has(ko)) state.regions.delete(ko); else state.regions.add(ko);
     filtersChanged();
   }
+  // 찜 단추에 개수 표시 (끝난 일정은 세지 않음)
+  function paintFavCount() {
+    var n = state.festivals.filter(function (f) { return favs.indexOf(f.id) >= 0 && f.end >= state.today; }).length;
+    $('fav').textContent = tx().favOnly + (n ? ' (' + n + ')' : '');
+  }
   function filtersChanged() {
     state.limit = PAGE_SIZE;
     renderStrip(false);
@@ -859,9 +873,31 @@
       h('div', { class: 'chead' }, h('span', { class: 'cdate', text: rangeText(f.start, f.end) }), live ? h('span', { class: 'flag', text: t.ongoing }) : null, h('span', { class: 'cbadge', text: catName(catOf(f)) })),
       f.poster ? h('img', { class: 'poster', src: f.poster, alt: '', loading: 'lazy' }) : null,
       h('div', { class: 'cbody' },
-        h('h3', { class: 'cname', text: (favs.indexOf(f.id) >= 0 ? '★ ' : '') + x.name }),
+        h('h3', { class: 'cname', text: x.name }),
         x.place ? h('p', { class: 'cloc', text: x.place }) : null,
         loc ? h('p', { class: 'cloc', text: loc }) : null));
+    var star = h('button', { class: 'favstar', type: 'button' });
+    function paintStar() {
+      var on = favs.indexOf(f.id) >= 0;
+      var label = (on ? t.favOn : t.favOff).slice(2);
+      star.textContent = on ? '★' : '☆';
+      star.setAttribute('aria-pressed', on ? 'true' : 'false');
+      star.setAttribute('aria-label', label);
+      star.setAttribute('title', label);
+      el.classList.toggle('faved', on);
+    }
+    star.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var i = favs.indexOf(f.id);
+      if (i < 0) favs.push(f.id); else favs.splice(i, 1);
+      try { localStorage.setItem('perfFavs', JSON.stringify(favs)); } catch (err) { /* 무시 */ }
+      paintStar();
+      paintFavCount();
+      if (state.fav) filtersChanged();
+    });
+    star.addEventListener('keydown', function (e) { e.stopPropagation(); });
+    el.append(star);
+    paintStar();
     el.addEventListener('click', function () { openDetail(f); });
     el.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(f); }
@@ -908,6 +944,7 @@
       if (i < 0) favs.push(f.id); else favs.splice(i, 1);
       try { localStorage.setItem('perfFavs', JSON.stringify(favs)); } catch (e) { /* 무시 */ }
       favBtn.textContent = i < 0 ? t.favOn : t.favOff;
+      paintFavCount();
       filtersChanged();
     } });
     favBtn.className = 'favbtn';
@@ -1019,7 +1056,7 @@
     $('sort').textContent = '';
     t.sorts.forEach(function (name, i) { $('sort').append(h('option', { value: String(i), text: name })); });
     $('sort').value = String(state.sort);
-    $('fav').textContent = t.favOnly;
+    paintFavCount();
     $('q').setAttribute('aria-label', t.search);
     $('foot').textContent = t.source;
     if (window.SPSign) SPSign.mount({ target: $('foot'), accent: '#cf3a1f' });
