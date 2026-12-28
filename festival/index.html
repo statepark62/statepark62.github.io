@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>전국 축제 캘린더</title>
 <meta name="description" content="앞으로 3개월 동안 전국에서 열리는 축제를 월별·지역별로 찾아보세요.">
-<meta name="theme-color" content="#4b3f99">
+<meta name="theme-color" content="#8e2f6b">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -17,16 +17,16 @@
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>
   :root {
-    --paper: #f2f0fa;
+    --paper: #f9f2f6;
     --surface: #ffffff;
-    --ink: #1c1a33;
-    --text2: #3b3856;
-    --muted: #66627f;
-    --line: #dcd8ee;
-    --line-soft: #e8e5f4;
-    --jade: #4b3f99;
-    --jade-deep: #3a2f80;
-    --jade-tint: #e9e5f7;
+    --ink: #2a1522;
+    --text2: #4a2f40;
+    --muted: #77606d;
+    --line: #e6d6df;
+    --line-soft: #f0e4ea;
+    --jade: #8e2f6b;
+    --jade-deep: #6f2254;
+    --jade-tint: #f5e5ee;
     --lantern: #cf3a1f;
     --lantern-tint: #fcebe6;
     --display: "Hahmlet", "Noto Serif KR", "Yu Mincho", "Hiragino Mincho ProN", "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
@@ -41,7 +41,7 @@
   button { font-family: inherit; }
 
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
-  .ribbon { height: 6px; background: repeating-linear-gradient(90deg, #2457a6 0 36px, #cf3a1f 36px 72px, #e0a22a 72px 108px, #ffffff 108px 144px, #1c1a33 144px 180px); }
+  .ribbon { height: 6px; background: repeating-linear-gradient(90deg, #2457a6 0 36px, #cf3a1f 36px 72px, #e0a22a 72px 108px, #ffffff 108px 144px, #2a1522 144px 180px); }
 
   /* 앱 전환 스위치 (축제 | 공연 | 전시) */
   .appnav { display: inline-flex; border: 1.5px solid var(--jade); border-radius: 999px; background: var(--surface); overflow: hidden; margin-top: 18px; }
@@ -58,7 +58,7 @@
   h1 { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 6.4vw, 50px); line-height: 1.18; letter-spacing: -.02em; margin-top: 10px; }
   .tagline { font-size: 19.5px; font-weight: 500; color: var(--text2); margin-top: 12px; }
   .metaline { font-size: 16px; color: var(--muted); margin-top: 4px; }
-  .langs { display: inline-flex; gap: 2px; margin-top: 22px; padding: 4px; background: #e6e2f3; border-radius: 999px; }
+  .langs { display: inline-flex; gap: 2px; margin-top: 22px; padding: 4px; background: #efe0e9; border-radius: 999px; }
   .langs button { font-size: 15.5px; font-weight: 500; padding: 7px 17px; min-height: 40px; background: transparent; color: var(--text2); border: 0; border-radius: 999px; cursor: pointer; }
   .langs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
   @media (min-width: 1000px) { .langs { position: absolute; top: 26px; right: 20px; margin-top: 0; } }
@@ -86,8 +86,8 @@
   .searchbox { position: relative; width: min(100%, 520px); margin: 0 auto; }
   .searchbox svg { position: absolute; left: 20px; top: 50%; width: 20px; height: 20px; margin-top: -10px; color: var(--muted); pointer-events: none; }
   #q { width: 100%; height: 52px; font: inherit; font-size: 17.5px; padding: 0 48px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); text-align: center; }
-  #q::placeholder { color: #8b87a3; }
-  #q:focus-visible { outline: none; border-color: var(--jade); box-shadow: 0 0 0 4px rgba(75, 63, 153, .18); }
+  #q::placeholder { color: #9a8591; }
+  #q:focus-visible { outline: none; border-color: var(--jade); box-shadow: 0 0 0 4px rgba(142, 47, 107, .18); }
   .regions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
   .rchip { font-size: 15.5px; font-weight: 500; line-height: 1.4; padding: 7px 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text2); cursor: pointer; }
   .rchip[aria-pressed="true"] { background: var(--jade); border-color: var(--jade); color: #fff; }
@@ -137,7 +137,7 @@
   .catsel select {
     -webkit-appearance: none; appearance: none; font: inherit; font-size: 16.5px; font-weight: 500; color: var(--ink); text-align: center; text-align-last: center;
     min-height: 44px; width: 190px; max-width: 44vw; padding: 8px 30px 8px 14px; border: 1px solid var(--line); border-radius: 12px;
-    background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23625f78' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center;
+    background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2377606d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center;
     cursor: pointer; text-overflow: ellipsis;
   }
   .catsel select:hover { border-color: var(--jade); }
@@ -751,7 +751,7 @@
 
   /* ---------- 지역 선택: 지도 + 도시 배지 (목록 칩은 대체 수단) ---------- */
   var SVGNS = 'http://www.w3.org/2000/svg';
-  var SCALE = ['#e0dcf3', '#c4bce8', '#a89cdc', '#8a7bcd', '#6c5bbd'], SCALE0 = '#ebe9f3', SELECTED = '#4b3f99';
+  var SCALE = ['#f3dce8', '#e6bcd2', '#d79abb', '#c577a3', '#b05489'], SCALE0 = '#f1e8ed', SELECTED = '#8e2f6b';
 
   function sv(tag, attrs) {
     var el = document.createElementNS(SVGNS, tag);
