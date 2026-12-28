@@ -124,9 +124,10 @@
   details.listsel summary { display: inline-block; font-size: 15px; color: var(--muted); cursor: pointer; padding: 6px 10px; text-decoration: underline; text-underline-offset: 3px; list-style: none; }
   details.listsel summary::-webkit-details-marker { display: none; }
   details.listsel .regions { margin-top: 8px; }
+  .selects { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; }
   .catsel { margin-top: 14px; text-align: center; }
   .catsel label { font-size: 16px; font-weight: 500; color: var(--text2); margin-right: 8px; }
-  .catsel select { font: inherit; font-size: 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; min-height: 44px; min-width: 250px; max-width: 100%; text-align: center; text-align-last: center; cursor: pointer; }
+  .catsel select { font: inherit; font-size: 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; min-height: 44px; min-width: 220px; max-width: 100%; text-align: center; text-align-last: center; cursor: pointer; }
   .catsel select:focus { border-color: var(--jade); }
   .cbadge { display: inline-block; font-size: 13.5px; font-weight: 600; line-height: 1.5; color: var(--text2); background: var(--line-soft); border-radius: 999px; padding: 1px 11px; }
   dialog.sheet { width: min(560px, 100%); max-height: 92vh; margin: auto auto 0; border-radius: 16px 16px 0 0; }
@@ -265,7 +266,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
       <input id="q" type="search" autocomplete="off">
     </div>
-    <div id="catSel" class="catsel" hidden><label id="catLabel" for="cats"></label><select id="cats"></select></div>
+    <div class="selects">
+      <div id="catSel" class="catsel" hidden><label id="catLabel" for="cats"></label><select id="cats"></select></div>
+      <div class="catsel"><label id="sortLabel" for="sort"></label><select id="sort"></select></div>
+    </div>
     <div class="quick">
       <button id="dh" class="cchip" type="button" aria-pressed="false">대학로</button>
       <button id="fav" class="cchip" type="button" aria-pressed="false">★ 찜한 공연</button>
@@ -378,7 +382,7 @@
       error: '공연 데이터를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도하세요.',
       retry: '다시 시도',
       source: '출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr). 일정과 가격은 예매처에서 다시 확인하세요.',
-      review: '관람 후기 검색', bookNow: '예매하기', sites: function (n) { return '예매처 ' + n + '곳'; }, dh: '대학로', favOnly: '★ 찜한 공연', book: function (n) { return n + ' 예매'; },
+      review: '관람 후기 검색', sortLabel: '정렬', sorts: ['시작일 빠른 순', '시작일 늦은 순', '마감 임박 순'], bookNow: '예매하기', sites: function (n) { return '예매처 ' + n + '곳'; }, dh: '대학로', favOnly: '★ 찜한 공연', book: function (n) { return n + ' 예매'; },
       favOn: '★ 찜 해제', favOff: '☆ 찜하기', time: '공연 시간', price: '가격', info: '관람 정보', cast: '출연'
     },
     ja: {
@@ -405,7 +409,7 @@
       error: '公演データを読み込めませんでした。通信状態を確認して、もう一度お試しください。',
       retry: '再試行',
       source: '出典：(財)芸術経営支援センター 公演芸術統合電算網(www.kopis.or.kr)。公演名・会場名などは韓国語の原文です。日程と料金は予約サイトでご確認ください。',
-      review: '観劇の感想を検索（韓国語）', bookNow: '予約する', sites: function (n) { return '予約サイト' + n + '件'; }, dh: '大学路（テハンノ）', favOnly: '★ お気に入り', book: function (n) { return n + 'で予約'; },
+      review: '観劇の感想を検索（韓国語）', sortLabel: '並び順', sorts: ['開始日が早い順', '開始日が遅い順', '終了が近い順'], bookNow: '予約する', sites: function (n) { return '予約サイト' + n + '件'; }, dh: '大学路（テハンノ）', favOnly: '★ お気に入り', book: function (n) { return n + 'で予約'; },
       favOn: '★ お気に入り解除', favOff: '☆ お気に入りに追加', time: '公演時間', price: '料金', info: '観覧案内', cast: '出演'
     },
     en: {
@@ -432,7 +436,7 @@
       error: 'Could not load the show data. Check your connection and try again.',
       retry: 'Try again',
       source: 'Source: KOPIS, Korea Arts Management Service (www.kopis.or.kr). Titles, venues and details are shown in Korean. Please check dates and prices with the ticket seller.',
-      review: 'Search reviews (Korean)', bookNow: 'Book tickets', sites: function (n) { return n + ' sellers'; }, dh: 'Daehangno', favOnly: '★ Saved', book: function (n) { return 'Book: ' + n; },
+      review: 'Search reviews (Korean)', sortLabel: 'Sort', sorts: ['Earliest start', 'Latest start', 'Ending soon'], bookNow: 'Book tickets', sites: function (n) { return n + ' sellers'; }, dh: 'Daehangno', favOnly: '★ Saved', book: function (n) { return 'Book: ' + n; },
       favOn: '★ Remove', favOff: '☆ Save', time: 'Showtimes', price: 'Price', info: 'Running time / age', cast: 'Cast'
     }
   };
@@ -453,7 +457,7 @@
     lang: 'ko', today: '', windowEnd: '', months: [], month: 0,
     festivals: [], generatedAt: '', sidoMap: { en: {}, ja: {}, cn: {} },
     regions: new Set(), q: '', limit: PAGE_SIZE, ready: false, segEls: [],
-    cat: '', hasCats: false, dh: false, fav: false
+    cat: '', sort: 0, hasCats: false, dh: false, fav: false
   };
   var leafletPromise = null, mapInstance = null, searchTimer = null;
   var dlgPushed = false;
@@ -578,7 +582,12 @@
   function currentList() {
     var mo = state.months[state.month];
     return state.festivals.filter(function (f) { return matches(f) && overlaps(f, mo); })
-      .sort(function (a, b) { return a.start < b.start ? -1 : a.start > b.start ? 1 : (a.name < b.name ? -1 : a.name > b.name ? 1 : 0); });
+      .sort(function (a, b) {
+        // 0: 시작일 빠른 순, 1: 시작일 늦은 순, 2: 마감 임박 순 (날짜가 같으면 이름순)
+        var k = state.sort === 2 ? 'end' : 'start', d = state.sort === 1 ? -1 : 1;
+        if (a[k] !== b[k]) return a[k] < b[k] ? -d : d;
+        return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
+      });
   }
 
   /* ---------- 6개월 분포 띠 ---------- */
@@ -997,6 +1006,10 @@
     $('tagline').textContent = t.tagline;
     $('q').placeholder = t.search;
     $('dh').textContent = t.dh;
+    $('sortLabel').textContent = t.sortLabel;
+    $('sort').textContent = '';
+    t.sorts.forEach(function (name, i) { $('sort').append(h('option', { value: String(i), text: name })); });
+    $('sort').value = String(state.sort);
     $('fav').textContent = t.favOnly;
     $('q').setAttribute('aria-label', t.search);
     $('foot').textContent = t.source;
@@ -1116,6 +1129,7 @@
       clearTimeout(searchTimer);
       searchTimer = setTimeout(function () { state.q = v; filtersChanged(); }, 150);
     });
+    $('sort').addEventListener('change', function (e) { state.sort = Number(e.target.value); state.limit = PAGE_SIZE; renderList(); });
     ['dh', 'fav'].forEach(function (k) {
       $(k).addEventListener('click', function () {
         state[k] = !state[k];
