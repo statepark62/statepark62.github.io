@@ -126,6 +126,14 @@
   details.listsel .regions { margin-top: 8px; }
   .selects { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; }
   .catsel { margin-top: 14px; text-align: center; }
+  .sortrow { display: flex; align-items: center; justify-content: center; max-width: 100%; }
+  .sortrow .cchip { margin-left: 10px; min-height: 44px; white-space: nowrap; flex: none; }
+  .sortrow label { white-space: nowrap; }
+  @media (max-width: 640px) {
+    .catsel.sortrow select { min-width: 0; flex: 0 1 auto; padding-left: 6px; padding-right: 6px; }
+    .sortrow label { margin-right: 6px; }
+    .sortrow .cchip { margin-left: 6px; padding-left: 10px; padding-right: 10px; }
+  }
   .catsel label { font-size: 16px; font-weight: 500; color: var(--text2); margin-right: 8px; }
   .catsel select { font: inherit; font-size: 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; min-height: 44px; min-width: 220px; max-width: 100%; text-align: center; text-align-last: center; cursor: pointer; }
   .catsel select:focus { border-color: var(--jade); }
@@ -268,11 +276,7 @@
     </div>
     <div class="selects">
       <div id="catSel" class="catsel" hidden><label id="catLabel" for="cats"></label><select id="cats"></select></div>
-      <div class="catsel"><label id="sortLabel" for="sort"></label><select id="sort"></select></div>
-    </div>
-    <div class="quick">
-      <button id="dh" class="cchip" type="button" aria-pressed="false">대학로</button>
-      <button id="fav" class="cchip" type="button" aria-pressed="false">★ 찜한 공연</button>
+      <div class="catsel sortrow"><label id="sortLabel" for="sort"></label><select id="sort"></select><button id="fav" class="cchip" type="button" aria-pressed="false">★ 찜한 공연</button></div>
     </div>
     <div class="mobsel">
       <button id="mapOpen" class="btn mapbtn" type="button">
@@ -565,7 +569,6 @@
   function catName(k) { return (CATL[state.lang] || CATL.ko).names[k] || k; }
   // 구분 선택이 없으면 '상시·캠페인'만 빼고 모두 보임. 데이터에 구분이 없으면(예전 파일) 이 필터는 꺼짐
   function catOk(f) {
-    if (state.dh && !f._dh) return false;
     if (state.fav && favs.indexOf(f.id) < 0) return false;
     if (!state.hasCats) return true;
     var c = catOf(f);
@@ -1005,7 +1008,6 @@
     $('title').textContent = t.title;
     $('tagline').textContent = t.tagline;
     $('q').placeholder = t.search;
-    $('dh').textContent = t.dh;
     $('sortLabel').textContent = t.sortLabel;
     $('sort').textContent = '';
     t.sorts.forEach(function (name, i) { $('sort').append(h('option', { value: String(i), text: name })); });
@@ -1130,7 +1132,7 @@
       searchTimer = setTimeout(function () { state.q = v; filtersChanged(); }, 150);
     });
     $('sort').addEventListener('change', function (e) { state.sort = Number(e.target.value); state.limit = PAGE_SIZE; renderList(); });
-    ['dh', 'fav'].forEach(function (k) {
+    ['fav'].forEach(function (k) {
       $(k).addEventListener('click', function () {
         state[k] = !state[k];
         $(k).setAttribute('aria-pressed', state[k] ? 'true' : 'false');
