@@ -247,6 +247,9 @@
     .dbody { padding: 12px 18px 28px; }
     .dname { font-size: 25px; }
   }
+  .apps { display: inline-flex; margin-top: 14px; border: 1px solid var(--jade); border-radius: 999px; overflow: hidden; }
+  .apps a { padding: 7px 26px; font-size: 16px; font-weight: 700; text-decoration: none; color: var(--jade); background: var(--surface); }
+  .apps a[aria-current="page"] { background: var(--jade); color: #fff; }
 </style>
 </head>
 <body>
@@ -255,6 +258,7 @@
 <header class="top wrap">
   <div class="lantern" aria-hidden="true"><img src="icons/icon-192.png" alt="" width="84" height="84" style="border-radius:20px"></div>
   <h1 id="title">전국 공연 캘린더</h1>
+  <nav id="apps" class="apps" hidden><a id="appShow" href="./" aria-current="page"></a><a id="appEx" href="../exhibitions/"></a></nav>
   <p id="tagline" class="tagline"></p>
   <p id="metaline" class="metaline"></p>
   <div id="langs" class="langs" role="group" aria-label="Language"></div>
@@ -1005,6 +1009,8 @@
     var t = tx();
     document.documentElement.lang = langCfg().html;
     document.title = t.title;
+    var an = { ko: ['공연', '전시'], ja: ['公演', '展示'], en: ['Shows', 'Exhibitions'] }[state.lang];
+    $('appShow').textContent = an[0]; $('appEx').textContent = an[1];
     $('title').textContent = t.title;
     $('tagline').textContent = t.tagline;
     $('q').placeholder = t.search;
@@ -1162,6 +1168,7 @@
     window.addEventListener('popstate', function () { dlgPushed = false; if ($('dlg').open) closeDetail(); });
 
     applyLang();
+    fetch('../exhibitions/data/exhibitions.json', { method: 'HEAD' }).then(function (r) { if (r.ok) $('apps').hidden = false; }).catch(function () {});
     boot();
   }
 
