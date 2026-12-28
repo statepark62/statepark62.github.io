@@ -249,10 +249,13 @@
   .apps a { padding: 7px 22px; font-size: 16px; font-weight: 700; text-decoration: none; color: var(--jade); background: var(--surface); }
   .apps a[aria-current="page"] { background: var(--jade); color: #fff; }
   .dbody .ov { margin-top: 26px; text-align: center; font-size: 17px; }
-  /* 찜한 카드 표시 */
+  /* 카드 위 찜하기 별표 */
   .card { position: relative; }
+  .chead { padding-left: 52px; padding-right: 52px; }
+  .favstar { position: absolute; top: 14px; right: 10px; z-index: 1; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; font-size: 23px; line-height: 1; color: #9a948f; border: 0; border-radius: 50%; cursor: pointer; }
+  .favstar[aria-pressed="false"] { border: 1.5px solid var(--line); background: var(--surface); }
+  .favstar[aria-pressed="true"], .favstar[aria-pressed="true"]:hover { color: #fff; background: #e0a22a; }
   .card.faved, .card.faved:hover { border-color: #e0a22a; box-shadow: 0 0 0 2px #e0a22a, 0 6px 18px rgba(224, 162, 42, .25); background: #fff7e0; }
-  .favmark { position: absolute; top: 14px; right: 10px; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; font-size: 22px; line-height: 1; color: #fff; background: #e0a22a; border-radius: 50%; box-shadow: 0 2px 6px rgba(0, 0, 0, .2); }
 </style>
 </head>
 <body>
@@ -866,14 +869,34 @@
     var x = L(f, state.lang), t = tx();
     var live = f.start <= state.today && f.end >= state.today;
     var loc = [x.sido, x.sigungu].filter(Boolean).join(' ');
-    var el = h('article', { class: 'card' + (live ? ' live' : '') + (favs.indexOf(f.id) >= 0 ? ' faved' : ''), role: 'button', tabindex: '0', 'aria-haspopup': 'dialog' },
+    var el = h('article', { class: 'card' + (live ? ' live' : ''), role: 'button', tabindex: '0', 'aria-haspopup': 'dialog' },
       h('div', { class: 'chead' }, h('span', { class: 'cdate', text: when(f) }), live ? h('span', { class: 'flag', text: t.ongoing }) : null, h('span', { class: 'cbadge', text: catName(catOf(f)) })),
       f.poster ? h('img', { class: 'poster', src: f.poster, alt: '', loading: 'lazy', onerror: function (e) { e.target.remove(); } }) : null,
       h('div', { class: 'cbody' },
         h('h3', { class: 'cname', text: x.name }),
         x.place ? h('p', { class: 'cloc', text: x.place }) : null,
         loc ? h('p', { class: 'cloc', text: loc }) : null));
-    if (favs.indexOf(f.id) >= 0) el.append(h('span', { class: 'favmark', role: 'img', 'aria-label': t.favOnly, title: t.favOnly, text: '★' }));
+    var star = h('button', { class: 'favstar', type: 'button' });
+    function paintStar() {
+      var on = favs.indexOf(f.id) >= 0;
+      var label = (on ? t.favOn : t.favOff).slice(2);
+      star.textContent = on ? '★' : '☆';
+      star.setAttribute('aria-pressed', on ? 'true' : 'false');
+      star.setAttribute('aria-label', label);
+      star.setAttribute('title', label);
+      el.classList.toggle('faved', on);
+    }
+    star.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var i = favs.indexOf(f.id);
+      if (i < 0) favs.push(f.id); else favs.splice(i, 1);
+      try { localStorage.setItem('exhFavs', JSON.stringify(favs)); } catch (err) { /* 무시 */ }
+      paintStar();
+      if (state.fav) filtersChanged();
+    });
+    star.addEventListener('keydown', function (e) { e.stopPropagation(); });
+    el.append(star);
+    paintStar();
     el.addEventListener('click', function () { openDetail(f); });
     el.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(f); }
