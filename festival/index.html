@@ -44,7 +44,7 @@
   .ribbon { height: 6px; background: repeating-linear-gradient(90deg, #2457a6 0 36px, #cf3a1f 36px 72px, #e0a22a 72px 108px, #ffffff 108px 144px, #1c1a33 144px 180px); }
 
   /* 앱 전환 스위치 (축제 | 공연 | 전시) */
-  .appnav { display: inline-flex; border: 1.5px solid var(--jade); border-radius: 999px; background: var(--surface); overflow: hidden; margin-bottom: 22px; }
+  .appnav { display: inline-flex; border: 1.5px solid var(--jade); border-radius: 999px; background: var(--surface); overflow: hidden; margin-top: 18px; }
   .appnav a { display: inline-flex; align-items: center; justify-content: center; min-width: 92px; min-height: 44px; padding: 8px 22px; font-size: 16.5px; font-weight: 700; color: var(--jade); text-decoration: none; white-space: nowrap; }
   .appnav a + a { border-left: 0; }
   .appnav a:hover { background: var(--jade-tint); }
@@ -238,7 +238,6 @@
 <div class="ribbon" aria-hidden="true"></div>
 
 <header class="top wrap">
-  <nav id="appnav" class="appnav" aria-label="앱 전환"></nav>
   <div class="lantern" aria-hidden="true">
     <svg viewBox="0 0 64 84" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -260,6 +259,7 @@
     </svg>
   </div>
   <h1 id="title">전국 축제 캘린더</h1>
+  <nav id="appnav" class="appnav" aria-label="앱 전환"></nav>
   <p id="tagline" class="tagline"></p>
   <p id="metaline" class="metaline"></p>
   <div id="langs" class="langs" role="group" aria-label="Language"></div>
