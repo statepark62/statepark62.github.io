@@ -143,11 +143,21 @@
   .catsel select:hover { border-color: var(--jade); }
   .catsel select:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
   @media (max-width: 480px) {
-    .fsels { flex-wrap: nowrap; gap: 6px; padding: 0 4px; }
+    .fsels { gap: 6px; padding: 0 4px; }
+    .fsels { flex-wrap: wrap; row-gap: 8px; }
     .catsel { gap: 5px; }
     .catsel label { font-size: 14.5px; }
     .catsel select { width: calc(50vw - 56px); max-width: none; font-size: 15px; padding: 6px 20px 6px 6px; background-position: right 6px center; }
   }
+  .favbtn { font: inherit; font-size: 16px; font-weight: 600; color: var(--text2); min-height: 44px; padding: 8px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  .favbtn:hover { border-color: var(--jade); }
+  .favbtn[aria-pressed="true"] { background: var(--jade); border-color: var(--jade); color: #fff; }
+  .card { position: relative; }
+  .favstar { position: absolute; top: 10px; right: 10px; z-index: 1; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; font-size: 23px; line-height: 1; color: #b3a3ad; background: transparent; border: 0; border-radius: 50%; cursor: pointer; }
+  .favstar:hover { background: var(--jade-tint); }
+  .favstar[aria-pressed="true"], .favtoggle[aria-pressed="true"] .fs { color: #e0a22a; }
+  .favstar[aria-pressed="true"] { color: #e0a22a; }
+  .favtoggle .fs { margin-right: 6px; }
   .cbadge { display: inline-block; font-size: 13.5px; font-weight: 600; line-height: 1.5; color: var(--text2); background: var(--line-soft); border-radius: 999px; padding: 1px 11px; }
   dialog.sheet { width: min(560px, 100%); max-height: 92vh; margin: auto auto 0; border-radius: 16px 16px 0 0; }
   dialog.sheet::backdrop { background: rgba(14, 26, 20, .55); }
@@ -170,7 +180,7 @@
   .card::before { content: ""; display: block; height: 4px; background: var(--jade); }
   .card.live::before { background: var(--lantern); }
   .card:hover { border-color: var(--jade); }
-  .chead { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 20px 0; }
+  .chead { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 48px 0; }
   .cdate { font-family: var(--display); font-weight: 700; font-size: 19px; line-height: 1.3; color: var(--jade); letter-spacing: -.01em; }
   .card.live .cdate, .dhead.live .cdate { color: var(--lantern); }
   .flag { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; line-height: 1.5; color: var(--lantern); background: var(--lantern-tint); border-radius: 999px; padding: 1px 11px; }
@@ -282,6 +292,7 @@
     <div class="fsels">
       <div id="catSel" class="catsel" hidden><label for="catSelect" id="catLabel"></label><select id="catSelect"></select></div>
       <div id="sortSel" class="catsel"><label for="sortSelect" id="sortLabel"></label><select id="sortSelect"></select></div>
+      <button id="favBtn" class="favbtn" type="button" aria-pressed="false"></button>
     </div>
     <div class="mobsel">
       <button id="mapOpen" class="btn mapbtn" type="button">
@@ -487,7 +498,7 @@
     lang: 'ko', today: '', windowEnd: '', months: [], month: 0,
     festivals: [], generatedAt: '', sidoMap: { en: {}, ja: {}, cn: {} },
     regions: new Set(), q: '', limit: PAGE_SIZE, ready: false, segEls: [],
-    cat: '', hasCats: false, sort: 'start'
+    cat: '', hasCats: false, sort: 'start', favs: {}, favOnly: false
   };
   // 세 앱 연결 (같은 저장소의 폴더라서 상대 경로 사용) — 폴더 이름이 다르면 여기만 고치면 됩니다
   var APP_LINKS = { festival: './', performance: '../performances/', exhibition: '../exhibitions/' };
@@ -617,6 +628,37 @@
     ja: { label: '並び替え', start: '開始日が早い順', startDesc: '開始日が遅い順', end: '終了日が近い順', name: '名前順' },
     cn: { label: '排序', start: '开始日期最早', startDesc: '开始日期最晚', end: '即将结束', name: '名称顺序' }
   };
+  var FAVL = {
+    ko: { btn: '★ 찜한 축제', title: '찜한 축제', add: '찜하기', on: '찜함', addAria: '찜하기', delAria: '찜 해제', empty: '찜한 축제가 없습니다. 카드 오른쪽 위의 ☆를 눌러 보세요.' },
+    en: { btn: '★ Saved', title: 'Saved festivals', add: 'Save', on: 'Saved', addAria: 'Save', delAria: 'Remove from saved', empty: 'No saved festivals yet. Tap the ☆ at the top right of a card.' },
+    ja: { btn: '★ お気に入り', title: 'お気に入りのお祭り', add: 'お気に入り', on: '登録済み', addAria: 'お気に入りに追加', delAria: 'お気に入りを解除', empty: 'お気に入りはまだありません。カード右上の☆を押してください。' },
+    cn: { btn: '★ 收藏', title: '收藏的节庆', add: '收藏', on: '已收藏', addAria: '收藏', delAria: '取消收藏', empty: '还没有收藏。请点击卡片右上角的☆。' }
+  };
+  function fl() { return FAVL[state.lang] || FAVL.ko; }
+  function loadFavs() {
+    try { (JSON.parse(localStorage.getItem('festival_favs') || '[]') || []).forEach(function (id) { state.favs[id] = 1; }); } catch (e) { /* 저장소 사용 불가 */ }
+  }
+  function saveFavs() { try { localStorage.setItem('festival_favs', JSON.stringify(Object.keys(state.favs))); } catch (e) { /* 무시 */ } }
+  function isFav(f) { return !!state.favs[f.id]; }
+  function favCount() { return state.festivals.filter(function (f) { return isFav(f) && f.end >= state.today; }).length; }
+  function refreshFavUI() {
+    var l = fl(), n = favCount(), b = $('favBtn');
+    b.textContent = l.btn + (n ? ' (' + n + ')' : '');
+    b.setAttribute('aria-pressed', state.favOnly ? 'true' : 'false');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-fav]'), refreshFavOne);
+  }
+  function refreshFavOne(el) {
+    var l = fl(), on = !!state.favs[el.getAttribute('data-fav')];
+    el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (el.classList.contains('favstar')) { el.textContent = on ? '★' : '☆'; el.setAttribute('aria-label', on ? l.delAria : l.addAria); }
+    else { el.textContent = ''; el.append(h('span', { class: 'fs', text: on ? '★' : '☆' }), document.createTextNode(on ? l.on : l.add)); }
+  }
+  function toggleFav(f) {
+    if (state.favs[f.id]) delete state.favs[f.id]; else state.favs[f.id] = 1;
+    saveFavs();
+    refreshFavUI();
+    if (state.favOnly) renderList();
+  }
   var SORT_KEYS = ['start', 'startDesc', 'end', 'name'];
   function cmpStr(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
   function sortFn(key) {
@@ -656,6 +698,7 @@
   function overlaps(f, mo) { return f.start <= mo.to && f.end >= mo.from; }
   function currentList() {
     var mo = state.months[state.month];
+    if (state.favOnly) return state.festivals.filter(function (f) { return isFav(f) && f.end >= state.today; }).sort(sortFn(state.sort));
     return state.festivals.filter(function (f) { return matches(f) && overlaps(f, mo); })
       .sort(sortFn(state.sort));
   }
@@ -743,7 +786,7 @@
   }
 
   function selectMonth(i) {
-    state.month = i; state.limit = PAGE_SIZE;
+    state.month = i; state.limit = PAGE_SIZE; state.favOnly = false; refreshFavUI();
     state.segEls.forEach(function (el, j) { el.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
     renderList();
     updateRegionUI();
@@ -904,13 +947,13 @@
     var list = currentList();
     var title = $('listTitle');
     title.textContent = '';
-    title.append(t.monthTitle(headingMonth(mo)), h('span', { class: 'hc', text: t.count(list.length) }));
+    title.append(state.favOnly ? fl().title : t.monthTitle(headingMonth(mo)), h('span', { class: 'hc', text: t.count(list.length) }));
     $('list').setAttribute('aria-labelledby', 'seg' + state.month);
     var grid = $('grid');
     grid.textContent = '';
     list.slice(0, state.limit).forEach(function (f) { grid.append(card(f)); });
     $('empty').hidden = list.length > 0;
-    $('empty').textContent = t.empty;
+    $('empty').textContent = state.favOnly ? fl().empty : t.empty;
     var remain = list.length - state.limit;
     var more = $('more');
     more.hidden = remain <= 0;
@@ -929,6 +972,11 @@
         loc ? h('p', { class: 'cloc', text: loc }) : null,
         summary ? h('p', { class: 'csum', text: summary }) : null,
         x.activities.length ? h('div', { class: 'tags' }, x.activities.slice(0, 2).map(function (a) { return h('span', { class: 'tag', text: a }); })) : null));
+    var star = h('button', { class: 'favstar', type: 'button', 'data-fav': f.id });
+    star.addEventListener('click', function (e) { e.stopPropagation(); toggleFav(f); });
+    star.addEventListener('keydown', function (e) { e.stopPropagation(); });
+    el.append(star);
+    refreshFavOne(star);
     el.addEventListener('click', function () { openDetail(f); });
     el.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(f); }
@@ -959,6 +1007,10 @@
     var home = safeUrl(f.homepage);
     if (home) links.push(h('a', { class: 'btn primary', href: home, target: '_blank', rel: 'noopener', text: t.homepage }));
     links.push(h('div', { class: 'segbtn' }, maps));   // 지도 이동: 한 덩어리 버튼
+    var favT = h('button', { class: 'btn favtoggle', type: 'button', 'data-fav': f.id });
+    favT.addEventListener('click', function () { toggleFav(f); });
+    refreshFavOne(favT);
+    links.push(favT);
     var phone = firstPhone(f.tel);
     if (phone) links.push(h('a', { class: 'btn', href: 'tel:' + phone.replace(/[^\d+]/g, ''), text: t.call + ' ' + phone }));
 
@@ -1061,6 +1113,7 @@
     buildRegionUI();
     buildCatUI();
     buildSortUI();
+    refreshFavUI();
     renderStrip(false);
     renderList();
     updateRegionUI();
@@ -1180,6 +1233,8 @@
     $('dlg').addEventListener('click', function (e) { if (e.target === $('dlg')) closeDetail(); });
     $('dlg').addEventListener('close', onDialogClosed);
     $('catSelect').addEventListener('change', function () { state.cat = this.value; filtersChanged(); });
+    loadFavs();
+    $('favBtn').addEventListener('click', function () { state.favOnly = !state.favOnly; state.limit = PAGE_SIZE; refreshFavUI(); renderList(); });
     $('sortSelect').addEventListener('change', function () { state.sort = this.value; renderList(); });
     window.addEventListener('popstate', function () { dlgPushed = false; if ($('dlg').open) closeDetail(); });
 
