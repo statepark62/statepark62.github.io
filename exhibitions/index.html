@@ -256,6 +256,8 @@
   .favstar[aria-pressed="false"] { border: 1.5px solid var(--line); background: var(--surface); }
   .favstar[aria-pressed="true"], .favstar[aria-pressed="true"]:hover { color: #fff; background: #e0a22a; }
   .card.faved, .card.faved:hover { border-color: #e0a22a; box-shadow: 0 0 0 2px #e0a22a, 0 6px 18px rgba(224, 162, 42, .25); background: #fff7e0; }
+  /* 작은 별표 */
+  .favstar { top: 10px; right: 8px; width: 30px; height: 30px; font-size: 17px; }
 </style>
 </head>
 <body>
@@ -707,6 +709,11 @@
     if (state.regions.has(ko)) state.regions.delete(ko); else state.regions.add(ko);
     filtersChanged();
   }
+  // 찜 단추에 개수 표시 (끝난 일정은 세지 않음)
+  function paintFavCount() {
+    var n = state.festivals.filter(function (f) { return favs.indexOf(f.id) >= 0 && f.end >= state.today; }).length;
+    $('fav').textContent = tx().favOnly + (n ? ' (' + n + ')' : '');
+  }
   function filtersChanged() {
     state.limit = PAGE_SIZE;
     renderStrip(false);
@@ -892,6 +899,7 @@
       if (i < 0) favs.push(f.id); else favs.splice(i, 1);
       try { localStorage.setItem('exhFavs', JSON.stringify(favs)); } catch (err) { /* 무시 */ }
       paintStar();
+      paintFavCount();
       if (state.fav) filtersChanged();
     });
     star.addEventListener('keydown', function (e) { e.stopPropagation(); });
@@ -923,6 +931,7 @@
       if (i < 0) favs.push(f.id); else favs.splice(i, 1);
       try { localStorage.setItem('exhFavs', JSON.stringify(favs)); } catch (e) { /* 무시 */ }
       favBtn.textContent = i < 0 ? t.favOn : t.favOff;
+      paintFavCount();
       filtersChanged();
     } });
     function row(title, node) {
@@ -988,7 +997,7 @@
     $('sort').textContent = '';
     t.sorts.forEach(function (name, i) { $('sort').append(h('option', { value: String(i), text: name })); });
     $('sort').value = String(state.sort);
-    $('fav').textContent = t.favOnly;
+    paintFavCount();
     $('q').setAttribute('aria-label', t.search);
     $('foot').textContent = t.source;
     if (window.SPSign) SPSign.mount({ target: $('foot'), accent: '#7a2f8f' });
