@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-29",
+    "no": 175,
+    "topic_ja": "<ruby>法<rt>ほう</rt></ruby>の<ruby>下<rt>もと</rt></ruby>の<ruby>平等<rt>びょうどう</rt></ruby>と<ruby>政治<rt>せいじ</rt></ruby>",
+    "topic_ko": "법 앞의 평등과 정치",
+    "url": "https://www.asahi.com/articles/DA3S16617083.html?iref=pc_rensai_long_61_article",
+    "memo": "‘정치와 윤리’, ‘헌법과 일상’ — 정치자금 스캔들을 단순한 사건 비판에 그치지 않고, 헌법 14조와 교육 책임자의 윤리 의식이라는 보편적 주제로 확장시키는 글이므로 이 두 축으로 묶는 편이 적절하다.",
+    "pattern": "〜こそ…（だ／である）"
+  },
+  {
     "date": "2026-12-28",
     "no": 174,
     "topic_ja": "<ruby>創作<rt>そうさく</rt></ruby><ruby>四字熟語<rt>よじじゅくご</rt></ruby>でふりかえる<ruby>一年<rt>いちねん</rt></ruby>",

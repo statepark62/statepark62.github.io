@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-29 天声人語로 배우는 일본어 — 법 앞의 평등과 정치</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Noto+Serif+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* fs-v2 */
+  :root{
+    --paper:#F6F2E9;
+    --ink:#26221C;
+    --ink-soft:#6E6558;
+    --shu:#BE3A34;      /* 朱色 — 낙관 도장의 붉은색 */
+    --ai:#33547A;       /* 藍色 — 보조 색 */
+    --line:#DCD3C2;
+    --card:#FCFAF4;
+    --ja:'Shippori Mincho','Noto Serif KR',serif;
+    --ko:'Noto Serif KR',serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  /* 후리가나(ruby) 공통 스타일 — AI가 삽입한 <ruby><rt> 태그 전체에 적용 */
+  ruby{ruby-position:over}
+  rt{font-family:var(--ko);font-size:0.5em;font-weight:500;color:var(--ink-soft);
+     letter-spacing:0;user-select:none}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--ko);
+    line-height:1.75;
+    background-image:radial-gradient(rgba(38,34,28,0.035) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  a{color:var(--ai)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
+
+  .frame{
+    max-width:1180px;margin:0 auto;padding:48px 24px 64px;
+    display:grid;grid-template-columns:96px 1fr;gap:36px;
+  }
+
+  /* ── 세로쓰기 제호 ── */
+  .mast{
+    display:flex;flex-direction:column;align-items:center;gap:20px;
+    border-right:1px solid var(--line);padding-right:28px;
+  }
+  .seal{
+    width:64px;height:64px;border:2.5px solid var(--shu);color:var(--shu);
+    display:grid;place-items:center;
+    font-family:var(--ja);font-weight:800;font-size:20px;line-height:1.15;
+    writing-mode:vertical-rl;letter-spacing:2px;
+    border-radius:4px;
+  }
+  .mast-title{
+    writing-mode:vertical-rl;
+    font-family:var(--ja);font-weight:600;font-size:26px;letter-spacing:10px;
+    color:var(--ink);
+  }
+  .mast-sub{
+    writing-mode:vertical-rl;
+    font-family:var(--mono);font-size:11px;letter-spacing:4px;color:var(--ink-soft);
+  }
+
+  /* ── 본문 열 ── */
+  .meta{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:13px;color:var(--ink-soft);
+    border-bottom:2px solid var(--ink);padding-bottom:12px;
+  }
+  .meta .no{color:var(--shu);font-weight:600}
+  h1{
+    font-family:var(--ja);font-weight:800;font-size:clamp(28px,4.2vw,40px);
+    line-height:1.6;margin:34px 0 6px;letter-spacing:1px;
+  }
+  .topic-ko{font-size:19.5px;color:var(--ink-soft);margin-bottom:22px}
+
+  /* 핵심 구절 인용 */
+  .keyquote{
+    margin-bottom:40px;padding:22px 20px 14px;
+    border-left:3px solid var(--shu);background:var(--card);
+  }
+  .keyquote .ja{font-family:var(--ja);font-weight:600;font-size:22px;line-height:2}
+  .keyquote .ko{font-size:16px;color:var(--ink-soft);margin-top:2px}
+  .keyquote .src{font-size:14px;color:var(--ink-soft)}
+
+  section{margin-bottom:44px}
+  .sec-label{
+    display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .sec-label .tag{
+    font-family:var(--ja);font-weight:600;font-size:15px;color:var(--paper);
+    background:var(--ink);padding:3px 12px;letter-spacing:3px;
+  }
+  .sec-label .tag-ko{font-size:15px;color:var(--ink-soft)}
+
+  /* 요약 (일한 병기) */
+  .summary .s-item{
+    padding:10px 0 10px 18px;border-left:3px solid var(--line);
+  }
+  .summary .s-item+.s-item{margin-top:8px}
+  .summary .s-item:first-child{border-left-color:var(--shu)}
+  .summary .ja{font-family:var(--ja);font-size:20px;line-height:1.85}
+  .summary .ko{font-size:17px;color:var(--ink-soft);margin-top:2px}
+
+  /* 단어장 */
+  .vocab{display:flex;flex-direction:column}
+  .vocab-item{
+    display:grid;grid-template-columns:180px 1fr;gap:20px;
+    padding:20px 4px;border-bottom:1px dashed var(--line);align-items:start;
+  }
+  .vocab-item:last-child{border-bottom:none}
+  .vocab-word{font-family:var(--ja);font-weight:600;font-size:27px;line-height:1.25}
+  .vocab-word rt{font-size:12px;font-weight:500;color:var(--shu);letter-spacing:1px}
+  .vocab-body .mean{font-size:19px;font-weight:600}
+  .vocab-body .level{
+    display:inline-block;font-family:var(--mono);font-size:11px;
+    color:var(--ai);border:1px solid var(--ai);border-radius:3px;
+    padding:0 6px;margin-left:8px;vertical-align:2px;
+  }
+  .vocab-body .ex{margin-top:6px;font-size:17px;color:var(--ink-soft)}
+  .vocab-body .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 문법 */
+  .grammar{
+    background:var(--card);border:1px solid var(--line);padding:26px 28px;
+  }
+  .grammar .pattern{
+    font-family:var(--ja);font-weight:800;font-size:24px;color:var(--shu);
+    line-height:1.9;padding-top:6px;
+  }
+  .grammar .pattern-ko{font-size:17.5px;color:var(--ink-soft);margin-bottom:12px}
+  .grammar .explain{font-size:18px;margin-bottom:12px}
+  .grammar .ex{font-size:17px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:12px}
+  .grammar .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 해설·배경 산문 */
+  .prose p{font-size:18.5px;margin-bottom:14px}
+  .prose p:last-child{margin-bottom:0}
+  .oneline{
+    margin-top:18px;padding:14px 18px;background:var(--card);
+    border:1px solid var(--line);font-size:18px;
+  }
+  .oneline b{color:var(--shu);font-weight:700}
+
+  /* 글쓰기 포인트 */
+  .wp p{
+    font-size:18px;padding:8px 0 8px 34px;position:relative;
+  }
+  .wp p .n{
+    position:absolute;left:0;top:8px;
+    font-family:var(--ja);color:var(--shu);font-weight:800;font-size:17px;
+  }
+
+  /* 오늘의 한 문장 */
+  .today{
+    text-align:center;padding:34px 20px;
+    border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  }
+  .today .ja{
+    font-family:var(--ja);font-weight:600;font-size:clamp(19px,3vw,24px);
+    line-height:1.7;display:block;margin-bottom:10px;
+  }
+  .today .ko{font-size:17px;color:var(--ink-soft)}
+
+  /* 푸터 */
+  footer{
+    font-size:14.5px;color:var(--ink-soft);line-height:1.9;
+    border-top:1px solid var(--line);padding-top:18px;
+  }
+  footer .src{font-family:var(--mono);font-size:12.5px}
+  .nav{margin-top:10px;font-family:var(--mono);font-size:12.5px}
+  .nav a{margin-right:16px}
+
+  /* ── 모바일 ── */
+  @media (max-width:680px){
+    .frame{grid-template-columns:1fr;padding:28px 18px 48px;gap:22px}
+    .mast{
+      flex-direction:row;justify-content:flex-start;
+      border-right:none;border-bottom:1px solid var(--line);
+      padding:0 0 18px;
+    }
+    .mast-title,.mast-sub{writing-mode:horizontal-tb;letter-spacing:6px}
+    .mast-title{font-size:22px}
+    .seal{width:52px;height:52px;font-size:16px}
+    .vocab-item{grid-template-columns:1fr;gap:8px}
+  }
+</style>
+  <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="tj-apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="tj-icon-192.png">
+</head>
+<body>
+<div class="frame">
+
+  <aside class="masthead" aria-label="제호">
+    <div class="seal" aria-hidden="true">天声<br>人語</div>
+    <div class="masthead-title">天声人語</div>
+    <div class="masthead-sub">で学ぶ日本語</div>
+  </aside>
+
+  <main>
+    <div class="meta">
+      <span>2026-12-29</span>
+      <span>2026년 12월 29일 (화)</span>
+    </div>
+
+    <h1><ruby>法<rt>ほう</rt></ruby>の<ruby>下<rt>もと</rt></ruby>の<ruby>平等<rt>びょうどう</rt></ruby>と<ruby>政治<rt>せいじ</rt></ruby></h1>
+    <p class="topic-ko">법 앞의 평등과 정치</p>
+
+    <div class="keyquote">
+      <div class="ja">「<ruby>法<rt>ほう</rt></ruby>の<ruby>下<rt>もと</rt></ruby>の<ruby>平等<rt>びょうどう</rt></ruby>」</div>
+      <div class="ko">법 앞의 평등 <span class="src">— 오늘의 핵심 구절</span></div>
+    </div>
+
+    <section class="summary" aria-labelledby="lb-summary">
+      <div class="sec-label" id="lb-summary">
+        <span class="tag">要約</span><span class="tag-ko">오늘의 칼럼, 세 문장으로</span>
+      </div>
+      <div class="s-item"><p class="ja"><ruby>政治資金<rt>せいじしきん</rt></ruby>パーティーの<ruby>問題<rt>もんだい</rt></ruby>で<ruby>辞任<rt>じにん</rt></ruby>した<ruby>文科相<rt>もんかしょう</rt></ruby>の<ruby>事例<rt>じれい</rt></ruby>から、<ruby>教育<rt>きょういく</rt></ruby>を<ruby>担<rt>にな</rt></ruby>う<ruby>閣僚<rt>かくりょう</rt></ruby>には<ruby>高<rt>たか</rt></ruby>い<ruby>倫理観<rt>りんりかん</rt></ruby>と<ruby>透明性<rt>とうめいせい</rt></ruby>が<ruby>求<rt>もと</rt></ruby>められると<ruby>筆者<rt>ひっしゃ</rt></ruby>は<ruby>指摘<rt>してき</rt></ruby>している。</p><p class="ko">칼럼은 정치자금 파티 논란 끝에 사임한 문부과학상의 사례를 통해, 교육을 담당하는 장관에게 요구되는 도덕성과 투명성을 상기시킨다.</p></div>
+      <div class="s-item"><p class="ja">つづいて、<ruby>日本国憲法<rt>にほんこくけんぽう</rt></ruby>１４<ruby>条<rt>じょう</rt></ruby>が<ruby>印刷<rt>いんさつ</rt></ruby>された<ruby>小<rt>ちい</rt></ruby>さなカードと<ruby>出会<rt>であ</rt></ruby>った<ruby>体験<rt>たいけん</rt></ruby>を<ruby>紹介<rt>しょうかい</rt></ruby>し、<ruby>法<rt>ほう</rt></ruby>の<ruby>下<rt>もと</rt></ruby>の<ruby>平等<rt>びょうどう</rt></ruby>という<ruby>言葉<rt>ことば</rt></ruby>がいまの<ruby>政治<rt>せいじ</rt></ruby>の<ruby>現実<rt>げんじつ</rt></ruby>とかけはなれているのではないかと<ruby>問<rt>と</rt></ruby>いかける。</p><p class="ko">이어 필자는 일본국헌법 14조가 적힌 작은 카드와 마주한 경험을 소개하며, 법 앞의 평등이라는 문구가 현재의 정치 현실과 얼마나 어긋나 있는지 묻는다.</p></div>
+      <div class="s-item"><p class="ja"><ruby>短<rt>みじか</rt></ruby>い<ruby>憲法<rt>けんぽう</rt></ruby>の<ruby>条文<rt>じょうぶん</rt></ruby>こそが<ruby>市民<rt>しみん</rt></ruby>と<ruby>政治家<rt>せいじか</rt></ruby>の<ruby>両方<rt>りょうほう</rt></ruby>を<ruby>拘束<rt>こうそく</rt></ruby>すべきだと<ruby>強調<rt>きょうちょう</rt></ruby>し、その<ruby>原則<rt>げんそく</rt></ruby>を<ruby>率先<rt>そっせん</rt></ruby>して<ruby>体現<rt>たいげん</rt></ruby>すべきなのが<ruby>教育行政<rt>きょういくぎょうせい</rt></ruby>のトップだという<ruby>思<rt>おも</rt></ruby>いをにじませて<ruby>結<rt>むす</rt></ruby>んでいる。</p><p class="ko">마지막으로 헌법 조문의 짧은 문장이 시민과 정치인을 함께 구속해야 한다는 점을 강조하며, 교육 행정의 책임자야말로 이 원칙을 몸소 실천해야 한다는 여운을 남긴다.</p></div>
+    </section>
+
+    <section aria-labelledby="lb-vocab">
+      <div class="sec-label" id="lb-vocab">
+        <span class="tag">語彙</span><span class="tag-ko">중요 표현 5</span>
+      </div>
+      <div class="vocab">
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>追及<rt>ついきゅう</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">파헤쳐 캐묻기, 추궁</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>記者<rt>きしゃ</rt></ruby>たちは<ruby>疑惑<rt>ぎわく</rt></ruby>の<ruby>真相<rt>しんそう</rt></ruby>を<ruby>徹底的<rt>てっていてき</rt></ruby>に<ruby>追及<rt>ついきゅう</rt></ruby>した。</span><br>기자들은 의혹의 진상을 철저하게 추궁했다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>清廉<rt>せいれん</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">청렴함, 결백하고 깨끗함</span><span class="level">N1</span>
+            <p class="ex"><span class="ja"><ruby>彼<rt>かれ</rt></ruby>は<ruby>長年<rt>ながねん</rt></ruby><ruby>清廉<rt>せいれん</rt></ruby>な<ruby>政治家<rt>せいじか</rt></ruby>として<ruby>信頼<rt>しんらい</rt></ruby>されてきた。</span><br>그는 오랫동안 청렴한 정치인으로 신뢰받아 왔다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>目に余る<rt>めにあまる</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">도저히 눈 뜨고 볼 수 없다, 도가 지나치다</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>彼<rt>かれ</rt></ruby>の<ruby>無責任<rt>むせきにん</rt></ruby>な<ruby>発言<rt>はつげん</rt></ruby>は<ruby>最近<rt>さいきん</rt></ruby><ruby>目<rt>め</rt></ruby>に<ruby>余<rt>あま</rt></ruby>る。</span><br>그의 무책임한 발언은 요즘 도가 지나치다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>定める<rt>さだめる</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">정하다, 규정하다</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>会社<rt>かいしゃ</rt></ruby>は<ruby>新<rt>あたら</rt></ruby>しい<ruby>就業規則<rt>しゅうぎょうきそく</rt></ruby>を<ruby>定<rt>さだ</rt></ruby>めた。</span><br>회사는 새로운 취업 규칙을 정했다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>記す<rt>しるす</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">적다, 기록하다</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>申込書<rt>もうしこみしょ</rt></ruby>には<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>事項<rt>じこう</rt></ruby>を<ruby>漏<rt>も</rt></ruby>れなく<ruby>記<rt>しる</rt></ruby>してください。</span><br>신청서에는 필요한 사항을 빠짐없이 적어 주십시오.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-grammar">
+      <div class="sec-label" id="lb-grammar">
+        <span class="tag">文型</span><span class="tag-ko">오늘의 문형</span>
+      </div>
+      <div class="grammar">
+        <div class="pattern">〜こそ…（だ／である）</div>
+        <div class="pattern-ko">바로 ~야말로 …이다</div>
+        <p class="explain">앞에 오는 말이야말로 뒤에 오는 내용에 가장 잘 어울리거나, 특히 강조하고 싶은 대상임을 나타낼 때 쓰는 표현이다. 기대나 상식에 부합하는 ‘정답’ 같은 대상을 힘주어 지적할 때 자주 사용하며, 비판이나 역설의 뉘앙스로 쓰이기도 한다.</p>
+        <p class="ex"><span class="ja"><ruby>弱<rt>よわ</rt></ruby>い<ruby>立場<rt>たちば</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>の<ruby>声<rt>こえ</rt></ruby>こそ<ruby>政治<rt>せいじ</rt></ruby>が<ruby>耳<rt>みみ</rt></ruby>を<ruby>傾<rt>かたむ</rt></ruby>けるべきだ。</span><br>약한 처지에 있는 사람들의 목소리야말로 정치가 귀를 기울여야 한다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-comment">
+      <div class="sec-label" id="lb-comment">
+        <span class="tag">解説</span><span class="tag-ko">한국어 해설</span>
+      </div>
+      <div class="prose">
+        <p>이 칼럼은 장관의 사임이라는 시사적 사건을 출발점으로 삼되, 단순 비난에 머물지 않고 교육 행정을 맡은 자리에 요구되는 윤리 기준을 차분히 짚어 나간다. 감정적 어휘 대신 ‘청렴’과 같은 가치 단어를 배치해 독자 스스로 기대 수준을 떠올리게 하는 것이 특징이다. 중간에 ‘법의 아래 평등’이 인쇄된 작은 카드를 끼워 넣음으로써, 거대 담론을 손에 잡히는 구체물로 전환하는 천성인어 특유의 수법도 드러난다. 이처럼 사건·사람·헌법 조문이 짧은 지면 안에서 자연스럽게 연결되면서, 비판이 설교가 아니라 성찰의 촉구로 읽히게 된다.</p>
+        <p>또한 칼럼은 헌법 14조라는 매우 교과서적인 문장을 현재 정치 현실과 대비시키며, 일본 시민 사회가 공유해야 할 최소한의 규범을 다시 묻는다. 특히 교육을 담당하는 장관이 그 규범에서 어긋났을 때 느끼는 불편함을 짚는 부분은, 한국 독자에게도 ‘교육과 정치의 거리는 어떠해야 하는가’라는 질문을 던져 준다. 헌법 조항이 추상적 문구가 아니라, 명함 크기의 카드처럼 언제든 꺼내 확인해야 할 일상의 기준이라는 메시지가 인상적이다. 한국의 입시 중심 교육 논의와 달리, 일본 칼럼이 헌법 가치와 교육 책임을 직접 연결하는 방식은 비교해서 읽어 볼 만한 지점이다.</p>
+      </div>
+      <div class="oneline"><b>한 문장으로 —</b> 이번 천성인어는 문부과학상의 사임을 계기로 헌법이 보장하는 법 앞의 평등과 교육 책임자의 도덕성을 다시 묻는 글이다.</div>
+    </section>
+
+    <section aria-labelledby="lb-bg">
+      <div class="sec-label" id="lb-bg">
+        <span class="tag">背景</span><span class="tag-ko">시대·문화적 배경</span>
+      </div>
+      <div class="prose">
+        <p>일본의 문부과학성(문과성)은 초중등 교육부터 대학, 과학기술 정책까지 폭넓게 관장하기 때문에, 그 수장은 상징적으로 ‘아이들의 미래’를 책임지는 자리로 인식된다.</p>
+        <p>일본에서도 정치자금 파티를 통한 모금 관행이 오래 이어져 왔지만, 최근에는 정치와 돈의 거리를 어떻게 둘 것인지에 대한 비판 여론이 강해지는 추세이다.</p>
+        <p>일본국헌법 14조는 신분, 인종, 성별 등 다양한 이유에 따른 차별을 금지하는 조항으로, 학교 시민교육과 헌법 교육에서도 기본 중의 기본으로 반복해 다루는 내용이다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-wp">
+      <div class="sec-label" id="lb-wp">
+        <span class="tag">作法</span><span class="tag-ko">글쓰기 포인트</span>
+      </div>
+      <div class="wp">
+        <p><span class="n">一</span>구체적인 시사 사건에서 출발해 헌법 가치라는 추상적 논점으로 자연스럽게 확대하는 구조를 참고할 만하다.</p>
+        <p><span class="n">二</span>비판 대상을 직접적으로 몰아세우기보다, 헌법 조문이나 보편적 원칙을 제시해 독자가 스스로 비교·판단하게 만드는 서술 방식이 인상적이다.</p>
+        <p><span class="n">三</span>작은 카드라는 시각적 이미지를 중심에 두어, 무거운 주제에도 불구하고 독자의 기억에 남는 장면을 만드는 점을 배울 수 있다.</p>
+      </div>
+    </section>
+
+    <section class="today" aria-labelledby="lb-today">
+      <span class="ja" id="lb-today"><ruby>小<rt>ちい</rt></ruby>さなカードでも、そこに<ruby>記<rt>しる</rt></ruby>された<ruby>言葉<rt>ことば</rt></ruby>が<ruby>社会<rt>しゃかい</rt></ruby>を<ruby>動<rt>うご</rt></ruby>かすことがある。</span>
+      <span class="ko">작은 카드라도, 그 위에 적힌 말이 사회를 움직일 때가 있다.</span>
+    </section>
+
+    <footer>
+      <p class="src">원문: 아사히신문 天声人語 (2026-12-29) — <a href="https://www.asahi.com/articles/DA3S16617083.html?iref=pc_rensai_long_61_article" target="_blank" rel="noopener">기사 보기</a></p>
+      <p>본 페이지의 요약·해설·예문은 학습 목적으로 새로 작성한 것이며, 원문 저작권은 아사히신문사에 있습니다.</p>
+      <p class="nav"><a href="index.html">← 전체 목록</a><a href="https://cafe.naver.com/statepark62" target="_blank" rel="noopener">네이버 카페</a></p>
+    </footer>
+  </main>
+
+</div>
+<script>
+(function(){
+  try {
+    var GAS_URL = "https://script.google.com/macros/s/AKfycbzcXdFIOuEEMrvp34WC31ba2kWz9plgNJKqr4nVINKhva4xPjHkL2rmIxV6JLLWijXI/exec";
+    var uid = localStorage.getItem("tj_uid") || "", isNew = false;
+    if (!uid) {
+      uid = (self.crypto && crypto.randomUUID) ? crypto.randomUUID()
+            : Date.now() + "-" + Math.random().toString(36).slice(2);
+      localStorage.setItem("tj_uid", uid); isNew = true;
+    }
+    var m = location.pathname.match(/(\d{4}-\d{2}-\d{2})\.html/);
+    var page = m ? m[1] : "상세";
+    var key = "tj_logged_" + page;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+    var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "모바일" : "PC";
+    var qs = "action=log&uid=" + encodeURIComponent(uid) + "&page=" + encodeURIComponent(page) + "&dev=" + encodeURIComponent(dev) +
+             "&ref=" + encodeURIComponent((document.referrer||"").slice(0,120));
+    fetch(GAS_URL + "?" + qs, {mode:"no-cors"}).catch(function(){});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
