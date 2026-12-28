@@ -179,6 +179,9 @@
     .segbtn a { flex: 1 1 0; min-width: 0; padding: 10px 4px; font-size: 15px; line-height: 1.25; text-align: center; white-space: normal; overflow-wrap: anywhere; }
   }
 
+  .apps { display: inline-flex; margin-top: 14px; border: 1px solid var(--jade); border-radius: 999px; overflow: hidden; }
+  .apps a { padding: 7px 22px; font-size: 16px; font-weight: 700; text-decoration: none; color: var(--jade); background: var(--surface); }
+  .apps a[aria-current="page"] { background: var(--jade); color: #fff; }
   .foot { margin-top: 56px; padding: 24px 20px 44px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: 14.5px; line-height: 1.7; }
 
   /* 상세 */
@@ -242,6 +245,7 @@
     </svg>
   </div>
   <h1 id="title">전국 축제 캘린더</h1>
+  <nav id="apps" class="apps"><a id="appFest" href="./" aria-current="page">축제</a><a id="appShow" href="../performances/">공연</a><a id="appEx" href="../exhibitions/">전시</a></nav>
   <p id="tagline" class="tagline"></p>
   <p id="metaline" class="metaline"></p>
   <div id="langs" class="langs" role="group" aria-label="Language"></div>
@@ -971,7 +975,7 @@
   }
   function setLang(code) {
     state.lang = code;
-    try { localStorage.setItem('festival_lang', code); } catch (e) { /* 무시 */ }
+    try { localStorage.setItem('festival_lang', code); if (code !== 'cn') localStorage.setItem('perf_lang', code); } catch (e) { /* 무시 */ }
     applyLang();
   }
   function applyLang() {
@@ -980,6 +984,8 @@
     document.title = t.title;
     $('title').textContent = t.title;
     $('tagline').textContent = t.tagline;
+    var an = { ko: ['축제', '공연', '전시'], ja: ['祭り', '公演', '展示'], en: ['Festivals', 'Shows', 'Exhibitions'], cn: ['庆典', '演出', '展览'] }[state.lang] || ['축제', '공연', '전시'];
+    $('appFest').textContent = an[0]; $('appShow').textContent = an[1]; $('appEx').textContent = an[2];
     $('q').placeholder = t.search;
     $('q').setAttribute('aria-label', t.search);
     $('foot').textContent = t.source;
