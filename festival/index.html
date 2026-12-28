@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>전국 축제 캘린더</title>
-<meta name="description" content="앞으로 6개월 동안 전국에서 열리는 축제를 월별·지역별로 찾아보세요.">
-<meta name="theme-color" content="#256049">
+<meta name="description" content="앞으로 3개월 동안 전국에서 열리는 축제를 월별·지역별로 찾아보세요.">
+<meta name="theme-color" content="#2f3f8f">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -17,16 +17,16 @@
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>
   :root {
-    --paper: #f4f6f3;
+    --paper: #f5f3ee;
     --surface: #ffffff;
-    --ink: #14211b;
-    --text2: #34443c;
-    --muted: #5b6b63;
-    --line: #d8dfda;
-    --line-soft: #e6ebe7;
-    --jade: #256049;
-    --jade-deep: #1b4a38;
-    --jade-tint: #e8f0eb;
+    --ink: #16152a;
+    --text2: #38364d;
+    --muted: #625f78;
+    --line: #dcd7cc;
+    --line-soft: #e9e5dc;
+    --jade: #2f3f8f;
+    --jade-deep: #222f70;
+    --jade-tint: #e8ebf7;
     --lantern: #cf3a1f;
     --lantern-tint: #fcebe6;
     --display: "Hahmlet", "Noto Serif KR", "Yu Mincho", "Hiragino Mincho ProN", "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
@@ -41,7 +41,7 @@
   button { font-family: inherit; }
 
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
-  .ribbon { height: 6px; background: repeating-linear-gradient(90deg, #2457a6 0 36px, #cf3a1f 36px 72px, #e0a22a 72px 108px, #ffffff 108px 144px, #14211b 144px 180px); }
+  .ribbon { height: 6px; background: repeating-linear-gradient(90deg, #2457a6 0 36px, #cf3a1f 36px 72px, #e0a22a 72px 108px, #ffffff 108px 144px, #16152a 144px 180px); }
 
   /* 머리글 */
   .top { position: relative; text-align: center; padding: 40px 20px 0; }
@@ -49,12 +49,12 @@
   h1 { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 6.4vw, 50px); line-height: 1.18; letter-spacing: -.02em; margin-top: 10px; }
   .tagline { font-size: 19.5px; font-weight: 500; color: var(--text2); margin-top: 12px; }
   .metaline { font-size: 16px; color: var(--muted); margin-top: 4px; }
-  .langs { display: inline-flex; gap: 2px; margin-top: 22px; padding: 4px; background: #e6ebe7; border-radius: 999px; }
+  .langs { display: inline-flex; gap: 2px; margin-top: 22px; padding: 4px; background: #e9e5dc; border-radius: 999px; }
   .langs button { font-size: 15.5px; font-weight: 500; padding: 7px 17px; min-height: 40px; background: transparent; color: var(--text2); border: 0; border-radius: 999px; cursor: pointer; }
   .langs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
   @media (min-width: 1000px) { .langs { position: absolute; top: 26px; right: 20px; margin-top: 0; } }
 
-  /* 6개월 분포 띠 */
+  /* 3개월 분포 띠 */
   .strip { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin-top: 30px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
   .seg { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 14px 8px 12px; background: transparent; border: 0; border-right: 1px solid var(--line-soft); color: inherit; cursor: pointer; }
   .seg:last-child { border-right: 0; }
@@ -77,8 +77,8 @@
   .searchbox { position: relative; width: min(100%, 520px); margin: 0 auto; }
   .searchbox svg { position: absolute; left: 20px; top: 50%; width: 20px; height: 20px; margin-top: -10px; color: var(--muted); pointer-events: none; }
   #q { width: 100%; height: 52px; font: inherit; font-size: 17.5px; padding: 0 48px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); text-align: center; }
-  #q::placeholder { color: #7d8b84; }
-  #q:focus-visible { outline: none; border-color: var(--jade); box-shadow: 0 0 0 4px rgba(37, 96, 73, .18); }
+  #q::placeholder { color: #8a879b; }
+  #q:focus-visible { outline: none; border-color: var(--jade); box-shadow: 0 0 0 4px rgba(47, 63, 143, .18); }
   .regions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
   .rchip { font-size: 15.5px; font-weight: 500; line-height: 1.4; padding: 7px 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text2); cursor: pointer; }
   .rchip[aria-pressed="true"] { background: var(--jade); border-color: var(--jade); color: #fff; }
@@ -121,16 +121,24 @@
   details.listsel summary { display: inline-block; font-size: 15px; color: var(--muted); cursor: pointer; padding: 6px 10px; text-decoration: underline; text-underline-offset: 3px; list-style: none; }
   details.listsel summary::-webkit-details-marker { display: none; }
   details.listsel .regions { margin-top: 8px; }
-  .catsel { margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 12px; }
-  .catsel label { font-size: 16.5px; font-weight: 600; color: var(--text2); }
+  .fsels { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 18px; }
+  .catsel { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; }
+  .catsel[hidden] { display: none; }
+  .catsel label { font-size: 15.5px; font-weight: 500; color: var(--text2); white-space: nowrap; }
   .catsel select {
-    -webkit-appearance: none; appearance: none; font: inherit; font-size: 17px; font-weight: 500; color: var(--ink);
-    min-height: 46px; max-width: min(78vw, 360px); padding: 8px 44px 8px 20px; border: 1px solid var(--line); border-radius: 999px;
-    background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235b6b63' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 18px center / 12px 8px;
+    -webkit-appearance: none; appearance: none; font: inherit; font-size: 16.5px; font-weight: 500; color: var(--ink); text-align: center; text-align-last: center;
+    min-height: 44px; width: 190px; max-width: 44vw; padding: 8px 30px 8px 14px; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23625f78' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center;
     cursor: pointer; text-overflow: ellipsis;
   }
   .catsel select:hover { border-color: var(--jade); }
   .catsel select:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+  @media (max-width: 480px) {
+    .fsels { flex-wrap: nowrap; gap: 6px; padding: 0 4px; }
+    .catsel { gap: 5px; }
+    .catsel label { font-size: 14.5px; }
+    .catsel select { width: calc(50vw - 56px); max-width: none; font-size: 15px; padding: 6px 20px 6px 6px; background-position: right 6px center; }
+  }
   .cbadge { display: inline-block; font-size: 13.5px; font-weight: 600; line-height: 1.5; color: var(--text2); background: var(--line-soft); border-radius: 999px; padding: 1px 11px; }
   dialog.sheet { width: min(560px, 100%); max-height: 92vh; margin: auto auto 0; border-radius: 16px 16px 0 0; }
   dialog.sheet::backdrop { background: rgba(14, 26, 20, .55); }
@@ -179,9 +187,6 @@
     .segbtn a { flex: 1 1 0; min-width: 0; padding: 10px 4px; font-size: 15px; line-height: 1.25; text-align: center; white-space: normal; overflow-wrap: anywhere; }
   }
 
-  .apps { display: inline-flex; margin-top: 14px; border: 1px solid var(--jade); border-radius: 999px; overflow: hidden; }
-  .apps a { padding: 7px 22px; font-size: 16px; font-weight: 700; text-decoration: none; color: var(--jade); background: var(--surface); }
-  .apps a[aria-current="page"] { background: var(--jade); color: #fff; }
   .foot { margin-top: 56px; padding: 24px 20px 44px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: 14.5px; line-height: 1.7; }
 
   /* 상세 */
@@ -245,7 +250,6 @@
     </svg>
   </div>
   <h1 id="title">전국 축제 캘린더</h1>
-  <nav id="apps" class="apps"><a id="appFest" href="./" aria-current="page">축제</a><a id="appShow" href="../performances/">공연</a><a id="appEx" href="../exhibitions/">전시</a></nav>
   <p id="tagline" class="tagline"></p>
   <p id="metaline" class="metaline"></p>
   <div id="langs" class="langs" role="group" aria-label="Language"></div>
@@ -265,7 +269,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
       <input id="q" type="search" autocomplete="off">
     </div>
-    <div id="catSel" class="catsel" hidden><label for="catSelect" id="catLabel"></label><select id="catSelect"></select></div>
+    <div class="fsels">
+      <div id="catSel" class="catsel" hidden><label for="catSelect" id="catLabel"></label><select id="catSelect"></select></div>
+      <div id="sortSel" class="catsel"><label for="sortSelect" id="sortLabel"></label><select id="sortSelect"></select></div>
+    </div>
     <div class="mobsel">
       <button id="mapOpen" class="btn mapbtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
@@ -356,10 +363,10 @@
   var T = {
     ko: {
       title: '전국 축제 캘린더',
-      tagline: '앞으로 6개월 동안 전국에서 열리는 축제와 행사',
+      tagline: '앞으로 3개월 동안 전국에서 열리는 축제와 행사',
       meta: function (n, t) { return t + ' 기준 ' + n + '건의 축제·행사'; },
       stripCap: '막대가 높을수록 그날 열리는 축제가 많습니다. 월을 누르면 목록이 바뀝니다.',
-      stripLabel: '앞으로 6개월 축제 분포',
+      stripLabel: '앞으로 3개월 축제 분포',
       search: '축제·행사 이름·지역 검색',
       clearRegions: '지역 선택 해제',
       regionTitle: '지역 선택', mapOpen: '지도로 지역 선택', mapOpenN: function (n) { return '지역 선택 (' + n + ')'; },
@@ -381,10 +388,10 @@
     },
     en: {
       title: 'Korea Festival Calendar',
-      tagline: 'Festivals and events across Korea in the next six months',
+      tagline: 'Festivals and events across Korea in the next three months',
       meta: function (n, t) { return n + ' festivals and events, updated ' + t; },
       stripCap: 'Taller bars mean more festivals on that day. Tap a month to change the list.',
-      stripLabel: 'Festival density over the next six months',
+      stripLabel: 'Festival density over the next three months',
       search: 'Search by name or region',
       clearRegions: 'Clear regions',
       regionTitle: 'Select region', mapOpen: 'Select on map', mapOpenN: function (n) { return 'Regions (' + n + ')'; },
@@ -406,10 +413,10 @@
     },
     ja: {
       title: '全国お祭りカレンダー',
-      tagline: '今後6か月に韓国各地で開催されるお祭りとイベント',
+      tagline: '今後3か月に韓国各地で開催されるお祭りとイベント',
       meta: function (n, t) { return t + ' 時点 ' + n + '件のお祭り・イベント'; },
       stripCap: '棒が高いほど、その日に開催されるお祭りが多くなります。月を選ぶと一覧が切り替わります。',
-      stripLabel: '今後6か月の開催分布',
+      stripLabel: '今後3か月の開催分布',
       search: 'お祭り名・地域で検索',
       clearRegions: '地域の選択を解除',
       regionTitle: '地域を選ぶ', mapOpen: '地図で地域を選ぶ', mapOpenN: function (n) { return '地域 (' + n + ')'; },
@@ -431,10 +438,10 @@
     },
     cn: {
       title: '韩国节庆日历',
-      tagline: '未来六个月内韩国各地的节庆和活动',
+      tagline: '未来三个月内韩国各地的节庆和活动',
       meta: function (n, t) { return '截至 ' + t + '，共 ' + n + ' 项节庆和活动'; },
       stripCap: '柱子越高，当天举办的节庆越多。点击月份可切换列表。',
-      stripLabel: '未来六个月节庆分布',
+      stripLabel: '未来三个月节庆分布',
       search: '按名称或地区搜索',
       clearRegions: '清除地区选择',
       regionTitle: '选择地区', mapOpen: '在地图上选择地区', mapOpenN: function (n) { return '地区 (' + n + ')'; },
@@ -470,8 +477,9 @@
     lang: 'ko', today: '', windowEnd: '', months: [], month: 0,
     festivals: [], generatedAt: '', sidoMap: { en: {}, ja: {}, cn: {} },
     regions: new Set(), q: '', limit: PAGE_SIZE, ready: false, segEls: [],
-    cat: '', hasCats: false
+    cat: '', hasCats: false, sort: 'start'
   };
+  var WINDOW_MONTHS = 3;   // 오늘부터 보여 줄 개월 수
   var leafletPromise = null, mapInstance = null, searchTimer = null;
   var dlgPushed = false;
 
@@ -575,6 +583,34 @@
 
   /* ---------- 필터 ---------- */
   function catOf(f) { return CATS.indexOf(f.cat) >= 0 ? f.cat : '기타'; }
+  var SORTL = {
+    ko: { label: '정렬', start: '시작일 빠른 순', startDesc: '시작일 늦은 순', end: '종료일 임박 순', name: '이름 순' },
+    en: { label: 'Sort', start: 'Start date (earliest)', startDesc: 'Start date (latest)', end: 'Ending soonest', name: 'Name (A–Z)' },
+    ja: { label: '並び替え', start: '開始日が早い順', startDesc: '開始日が遅い順', end: '終了日が近い順', name: '名前順' },
+    cn: { label: '排序', start: '开始日期最早', startDesc: '开始日期最晚', end: '即将结束', name: '名称顺序' }
+  };
+  var SORT_KEYS = ['start', 'startDesc', 'end', 'name'];
+  function cmpStr(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
+  function sortFn(key) {
+    if (key === 'startDesc') return function (a, b) { return cmpStr(b.start, a.start) || cmpStr(a.name, b.name); };
+    if (key === 'end') return function (a, b) { return cmpStr(a.end, b.end) || cmpStr(a.start, b.start) || cmpStr(a.name, b.name); };
+    if (key === 'name') {
+      var loc = (langCfg() && langCfg().html) || state.lang;
+      return function (a, b) { return L(a, state.lang).name.localeCompare(L(b, state.lang).name, loc) || cmpStr(a.start, b.start); };
+    }
+    return function (a, b) { return cmpStr(a.start, b.start) || cmpStr(a.name, b.name); };
+  }
+  function buildSortUI() {
+    var sl = SORTL[state.lang] || SORTL.ko, sel = $('sortSelect');
+    $('sortLabel').textContent = sl.label;
+    sel.textContent = '';
+    SORT_KEYS.forEach(function (k) {
+      var o = document.createElement('option');
+      o.value = k; o.textContent = sl[k];
+      sel.appendChild(o);
+    });
+    sel.value = state.sort;
+  }
   function catName(k) { return (CATL[state.lang] || CATL.ko).names[k] || k; }
   // 구분 선택이 없으면 '상시·캠페인'만 빼고 모두 보임. 데이터에 구분이 없으면(예전 파일) 이 필터는 꺼짐
   function catOk(f) {
@@ -593,7 +629,7 @@
   function currentList() {
     var mo = state.months[state.month];
     return state.festivals.filter(function (f) { return matches(f) && overlaps(f, mo); })
-      .sort(function (a, b) { return a.start < b.start ? -1 : a.start > b.start ? 1 : (a.name < b.name ? -1 : a.name > b.name ? 1 : 0); });
+      .sort(sortFn(state.sort));
   }
 
   /* ---------- 6개월 분포 띠 ---------- */
@@ -687,7 +723,7 @@
 
   /* ---------- 지역 선택: 지도 + 도시 배지 (목록 칩은 대체 수단) ---------- */
   var SVGNS = 'http://www.w3.org/2000/svg';
-  var SCALE = ['#d3e5da', '#b5d1c1', '#97bba7', '#78a48e', '#5c917a'], SCALE0 = '#e7ece9', SELECTED = '#256049';
+  var SCALE = ['#dde2f3', '#bcc6e8', '#9aa9dc', '#788cd0', '#5a72c2'], SCALE0 = '#ecebf0', SELECTED = '#2f3f8f';
 
   function sv(tag, attrs) {
     var el = document.createElementNS(SVGNS, tag);
@@ -975,7 +1011,7 @@
   }
   function setLang(code) {
     state.lang = code;
-    try { localStorage.setItem('festival_lang', code); if (code !== 'cn') localStorage.setItem('perf_lang', code); } catch (e) { /* 무시 */ }
+    try { localStorage.setItem('festival_lang', code); } catch (e) { /* 무시 */ }
     applyLang();
   }
   function applyLang() {
@@ -984,8 +1020,6 @@
     document.title = t.title;
     $('title').textContent = t.title;
     $('tagline').textContent = t.tagline;
-    var an = { ko: ['축제', '공연', '전시'], ja: ['祭り', '公演', '展示'], en: ['Festivals', 'Shows', 'Exhibitions'], cn: ['庆典', '演出', '展览'] }[state.lang] || ['축제', '공연', '전시'];
-    $('appFest').textContent = an[0]; $('appShow').textContent = an[1]; $('appEx').textContent = an[2];
     $('q').placeholder = t.search;
     $('q').setAttribute('aria-label', t.search);
     $('foot').textContent = t.source;
@@ -997,6 +1031,7 @@
     $('stripCap').textContent = t.stripCap;
     buildRegionUI();
     buildCatUI();
+    buildSortUI();
     renderStrip(false);
     renderList();
     updateRegionUI();
@@ -1051,7 +1086,7 @@
   /* ---------- 날짜가 바뀌었을 때: 오늘 기준으로 월 범위와 마감된 축제를 다시 계산 ---------- */
   function recomputeWindow(keep) {
     state.today = isoLocal(new Date());
-    state.windowEnd = addMonthsISO(state.today, 6);
+    state.windowEnd = addMonthsISO(state.today, WINDOW_MONTHS);
     state.months = buildMonths();
     var idx = 0;
     if (keep) state.months.forEach(function (mo, i) { if (mo.y === keep.y && mo.m === keep.m) idx = i; });
@@ -1083,7 +1118,7 @@
 
   function start() {
     state.today = isoLocal(new Date());
-    state.windowEnd = addMonthsISO(state.today, 6);
+    state.windowEnd = addMonthsISO(state.today, WINDOW_MONTHS);
     state.lang = initialLang();
 
     var langs = $('langs');
@@ -1116,6 +1151,7 @@
     $('dlg').addEventListener('click', function (e) { if (e.target === $('dlg')) closeDetail(); });
     $('dlg').addEventListener('close', onDialogClosed);
     $('catSelect').addEventListener('change', function () { state.cat = this.value; filtersChanged(); });
+    $('sortSelect').addEventListener('change', function () { state.sort = this.value; renderList(); });
     window.addEventListener('popstate', function () { dlgPushed = false; if ($('dlg').open) closeDetail(); });
 
     applyLang();
