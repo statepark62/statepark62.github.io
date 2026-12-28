@@ -242,6 +242,12 @@
     .dbody { padding: 12px 18px 28px; }
     .dname { font-size: 25px; }
   }
+  /* 찜한 카드 표시 */
+  .favstar[aria-pressed="false"] { border: 1.5px solid var(--line); background: var(--surface); }
+  .favstar[aria-pressed="true"], .favstar[aria-pressed="true"]:hover { color: #fff; background: #e0a22a; }
+  .card:has(.favstar[aria-pressed="true"]) { border-color: #e0a22a; box-shadow: 0 0 0 2px #e0a22a, 0 6px 18px rgba(224, 162, 42, .25); background: #fff7e0; }
+  /* 작은 별표 */
+  .favstar { top: 10px; right: 8px; width: 30px; height: 30px; font-size: 17px; }
 </style>
 </head>
 <body>
