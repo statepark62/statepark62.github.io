@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-29T05:35:21.748Z",
- "count": 14,
+ "generatedAt": "2026-12-29T07:00:02.827Z",
+ "count": 72,
  "coverage": {
-  "ko": 11
+  "ko": 69
  },
  "festivals": [
   {
@@ -344,6 +344,1420 @@
    "homepage": "https://www.city.kishiwada.lg.jp/site/shizenshi/8tokubetsutenchinunoumi.html",
    "sources": [
     "https://data.bodik.jp/dataset/272027_event_info"
+   ]
+  },
+  {
+   "id": "P000042",
+   "name": "아이들의 중얼거림 전(子どものつぶやき展)",
+   "nameJa": "子どものつぶやき展",
+   "category": "전시",
+   "place": "市役所第二庁舎",
+   "sido": "오사카부",
+   "whenText": "2027-01-07 ~ 2027-01-15",
+   "dateStatus": "확정",
+   "start": "2027-01-07",
+   "end": "2027-01-15",
+   "month": 1,
+   "korea": false,
+   "nara": false,
+   "overview": "시내 어린이집 등에 다니는 아이들의 생각과 말을 표현한 패널 등",
+   "overviewJa": "市内のこども園などに通う子どもの思いや言葉を表現したパネルほか",
+   "activities": [
+    "어린이집 아이들의 생각과 말을 표현한 패널 관람"
+   ],
+   "homepage": "https://www.city.toyonaka.osaka.jp/kosodate/kosodatetorikumi/jinkenhoikutubuyaki.html",
+   "sources": [
+    "https://data.bodik.jp/dataset/272035_event"
+   ]
+  },
+  {
+   "id": "P000043",
+   "name": "향토자료관 기획전 생활과 도구의 변천(郷土資料館 企画展 くらしと道具のうつりかわり)",
+   "nameJa": "郷土資料館 企画展 くらしと道具のうつりかわり",
+   "category": "전시",
+   "place": "郷土資料館",
+   "sido": "오사카부",
+   "whenText": "2027-01-19 ~ 2027-03-31",
+   "dateStatus": "확정",
+   "start": "2027-01-19",
+   "end": "2027-03-31",
+   "month": 1,
+   "korea": false,
+   "nara": false,
+   "overview": "메이지~쇼와 시대에 사용되던 도구 등",
+   "overviewJa": "明治～昭和に使われていた道具ほか",
+   "activities": [
+    "메이지~쇼와 시대 도구 관람"
+   ],
+   "homepage": "https://www.city.toyonaka.osaka.jp/shisetsu/hall/kyodosiryokan/kurasitodougu.html",
+   "sources": [
+    "https://data.bodik.jp/dataset/272035_event"
+   ]
+  },
+  {
+   "id": "P000044",
+   "name": "기획전 「이후라이의 어머니 지구 정령전」 ～모든 생명을 품은 대지의 화신들～(企画展「猪風来の母なる地球精霊展」 ～すべての命を抱く大地の化身たち～)",
+   "nameJa": "企画展「猪風来の母なる地球精霊展」 ～すべての命を抱く大地の化身たち～",
+   "category": "전시",
+   "place": "猪風来美術館（新見市法曽陶芸館）",
+   "sido": "오카야마현",
+   "city": "新見市",
+   "whenText": "2026-12-06 ~ 2027-03-28",
+   "dateStatus": "확정",
+   "start": "2026-12-06",
+   "end": "2027-03-28",
+   "month": 12,
+   "lat": 34.881434,
+   "lng": 133.521062,
+   "korea": false,
+   "nara": false,
+   "overview": "“대자연과 함께 살아가는 미래, 조몬 1만 년의 창조”。",
+   "overviewJa": "“大自然と共に生きる未来縄文一万年の創造”。",
+   "activities": [],
+   "homepage": "https://www.city.niimi.okayama.jp/kanko/cider_image_thumbnail/show?file_id=14402",
+   "sources": [
+    "https://www.city.niimi.okayama.jp/kanko/event/event_search/index.html"
+   ]
+  },
+  {
+   "id": "P000045",
+   "name": "경영·영업·마케팅용 AI 전시회 【이프로스 AI 2027 겨울】(経営・営業・マーケティング向けAI展示会【イプロスAI 2027 冬】)",
+   "nameJa": "経営・営業・マーケティング向けAI展示会【イプロスAI 2027 冬】",
+   "category": "전시",
+   "place": "有明GYM-EX",
+   "sido": "도쿄도",
+   "whenText": "2027-01-27 ~ 2027-01-29",
+   "dateStatus": "확정",
+   "start": "2027-01-27",
+   "end": "2027-01-29",
+   "month": 1,
+   "korea": false,
+   "nara": false,
+   "overview": "경영·영업·마케팅 과제를 해결하는 AI·DX 솔루션과 화려한 강연이 모이는 전시회",
+   "overviewJa": "経営・営業・マーケ課題を解決するAI・DXソリューションと豪華講演が集まる展示会",
+   "activities": [
+    "AI·DX 솔루션 전시 관람",
+    "강연 참석"
+   ],
+   "homepage": "https://ex.ipros.jp/expo/iprosai-2027-01/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000046",
+   "name": "제41회 인터네프콘 재팬 -일렉트로닉스 제조·실장전-(第41回 インターネプコン ジャパン -エレクトロニクス 製造・実装展-)",
+   "nameJa": "第41回 インターネプコン ジャパン -エレクトロニクス 製造・実装展-",
+   "category": "전시",
+   "place": "東1-8、南1-4",
+   "sido": "도쿄도",
+   "whenText": "2027-02-17 ~ 2027-02-19",
+   "dateStatus": "확정",
+   "start": "2027-02-17",
+   "end": "2027-02-19",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "전자기기의 다기능화·고성능화를 뒷받침하는 최신 제조 기술·실장 기술이 출품됨",
+   "overviewJa": "エレクトロニクス機器の多機能化・高性能化を支える、最新の製造技術・実装技術が出展",
+   "activities": [
+    "최신 제조·실장 기술 출품물 관람"
+   ],
+   "homepage": "https://www.nepconjapan.jp/tokyo/ja-jp/about/inj.html",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000047",
+   "name": "제28회 반도체·센서 패키징전 -반도체 후공정 전문전(ISP)-(第28回 半導体・センサ パッケージング展 -半導体後工程の専門展(ISP)-)",
+   "nameJa": "第28回 半導体・センサ パッケージング展 -半導体後工程の専門展(ISP)-",
+   "category": "전시",
+   "place": "東1-8、南1-4",
+   "sido": "도쿄도",
+   "whenText": "2027-02-17 ~ 2027-02-19",
+   "dateStatus": "확정",
+   "start": "2027-02-17",
+   "end": "2027-02-19",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "2.5D/3D, 칩렛 등 기술 혁신이 진행 중인 반도체 후공정에 특화된 전문 전시회",
+   "overviewJa": "2.5D/3D、チップレットなど技術革新が進む半導体後工程に特化した専門展",
+   "activities": [
+    "반도체 후공정 기술 전시 관람"
+   ],
+   "homepage": "https://www.nepconjapan.jp/tokyo/ja-jp/about/isp.html",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000048",
+   "name": "제28회 프린트 배선판 EXPO -PWB2027-(第28回 プリント配線板 EXPO -PWB2027-)",
+   "nameJa": "第28回 プリント配線板 EXPO -PWB2027-",
+   "category": "축제·행사",
+   "place": "東1-8、南1-4",
+   "sido": "도쿄도",
+   "whenText": "2027-02-17 ~ 2027-02-19",
+   "dateStatus": "확정",
+   "start": "2027-02-17",
+   "end": "2027-02-19",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "세계 최첨단 프린트 배선판이 한자리에 출품되는 전문전",
+   "overviewJa": "世界最先端のプリント配線板が 一堂に出展する専門展",
+   "activities": [
+    "세계 최첨단 프린트 배선판 전시 관람"
+   ],
+   "homepage": "https://www.nepconjapan.jp/tokyo/ja-jp/about/pwb.html",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000049",
+   "name": "제28회 전자부품·재료 EXPO(第28回 電子部品・材料 EXPO)",
+   "nameJa": "第28回 電子部品・材料 EXPO",
+   "category": "축제·행사",
+   "place": "東1-8、南1-4",
+   "sido": "도쿄도",
+   "whenText": "2027-02-17 ~ 2027-02-19",
+   "dateStatus": "확정",
+   "start": "2027-02-17",
+   "end": "2027-02-19",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "세계 최첨단 전자부품·재료가 한자리에 출품되는 전문전",
+   "overviewJa": "世界最先端の電子部品・材料が 一堂に出展する専門展",
+   "activities": [
+    "세계 최첨단 전자부품·재료 전시 관람"
+   ],
+   "homepage": "https://www.nepconjapan.jp/tokyo/ja-jp/about/ele.html",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000050",
+   "name": "제17회 미세가공 EXPO(第17回 微細加工 EXPO)",
+   "nameJa": "第17回 微細加工 EXPO",
+   "category": "축제·행사",
+   "place": "東1-8、南1-4",
+   "sido": "도쿄도",
+   "whenText": "2027-02-17 ~ 2027-02-19",
+   "dateStatus": "확정",
+   "start": "2027-02-17",
+   "end": "2027-02-19",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "미세·정밀 가공 기술이 한자리에 출품하는 전문 전시회",
+   "overviewJa": "微細・精密加工技術が一堂に出展する専門展",
+   "activities": [
+    "미세·정밀 가공 기술 출품작 관람"
+   ],
+   "homepage": "https://www.nepconjapan.jp/tokyo/ja-jp/about/fp.html",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000051",
+   "name": "제4회 파워디바이스&모듈 EXPO(第4回 パワーデバイス＆モジュール EXPO)",
+   "nameJa": "第4回 パワーデバイス＆モジュール EXPO",
+   "category": "축제·행사",
+   "place": "東1-8、南1-4",
+   "sido": "도쿄도",
+   "whenText": "2027-02-17 ~ 2027-02-19",
+   "dateStatus": "확정",
+   "start": "2027-02-17",
+   "end": "2027-02-19",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "시장이 점점 확대되고 있는 파워디바이스·파워모듈 전문 전시회입니다.",
+   "overviewJa": "市場が益々拡大するパワーデバイス・パワーモジュールの専門展です。",
+   "activities": [
+    "파워디바이스·파워모듈 출품작 관람"
+   ],
+   "homepage": "https://www.nepconjapan.jp/tokyo/ja-jp/about/pdm.html",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000052",
+   "name": "제1회 EMS/설계수탁 EXPO(第1回 EMS/設計受託 EXPO)",
+   "nameJa": "第1回 EMS/設計受託 EXPO",
+   "category": "축제·행사",
+   "place": "東1-8、南1-4",
+   "sido": "도쿄도",
+   "whenText": "2027-02-17 ~ 2027-02-19",
+   "dateStatus": "확정",
+   "start": "2027-02-17",
+   "end": "2027-02-19",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "전자기기의 설계부터 실장·제조까지 '수탁'에 특화된 전문 전시회입니다.",
+   "overviewJa": "電子機器における、設計〜実装・製造の「受託」に特化した専門展です。",
+   "activities": [
+    "전자기기 설계·실장·제조 수탁 관련 전시 관람"
+   ],
+   "homepage": "https://www.nepconjapan.jp/tokyo/ja-jp/about/ems.html",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000053",
+   "name": "제17회 화장품개발전 [도쿄](第17回 化粧品開発展 [東京])",
+   "nameJa": "第17回 化粧品開発展 [東京]",
+   "category": "전시",
+   "place": "西1-4",
+   "sido": "도쿄도",
+   "whenText": "2027-02-17 ~ 2027-02-19",
+   "dateStatus": "확정",
+   "start": "2027-02-17",
+   "end": "2027-02-19",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "화장품의 연구·기획개발에 필요한 모든 제품이 한자리에 출품하는 전문 전시회",
+   "overviewJa": "化粧品の研究・企画開発に必要なあらゆる製品が一堂に出展する専門展",
+   "activities": [
+    "화장품 연구·기획개발 제품 관람"
+   ],
+   "homepage": "https://www.cosme-week.jp/tokyo/ja-jp/about/ci.html",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000054",
+   "name": "제15회 국제화장품전 [도쿄](第15回 国際化粧品展 [東京])",
+   "nameJa": "第15回 国際化粧品展 [東京]",
+   "category": "전시",
+   "place": "西1-4",
+   "sido": "도쿄도",
+   "whenText": "2027-02-17 ~ 2027-02-19",
+   "dateStatus": "확정",
+   "start": "2027-02-17",
+   "end": "2027-02-19",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "국내뿐만 아니라 세계 각국의 화장품이 한자리에 출품하는, 일본 최대의 화장품 전문 전시회",
+   "overviewJa": "国内だけでなく世界各国の化粧品が一堂に出展する、日本最大の化粧品専門展",
+   "activities": [
+    "국내외 화장품 제품 관람"
+   ],
+   "homepage": "https://www.cosme-week.jp/tokyo/ja-jp/about/ct.html",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000055",
+   "name": "제6회 화장품 마케팅 EXPO [도쿄](第6回 化粧品マーケティング EXPO [東京])",
+   "nameJa": "第6回 化粧品マーケティング EXPO [東京]",
+   "category": "축제·행사",
+   "place": "西1-4",
+   "sido": "도쿄도",
+   "whenText": "2027-02-17 ~ 2027-02-19",
+   "dateStatus": "확정",
+   "start": "2027-02-17",
+   "end": "2027-02-19",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "일본 유일! 화장품·미용업계에 특화된 마케팅 전시회",
+   "overviewJa": "日本唯一！化粧品・美容業界に特化したマーケティングの展示会",
+   "activities": [
+    "화장품·미용업계 마케팅 관련 전시 관람"
+   ],
+   "homepage": "https://www.cosme-week.jp/tokyo/ja-jp/about/cm.html",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000056",
+   "name": "제5회 헤어케어 EXPO [도쿄](第5回 ヘアケア EXPO [東京])",
+   "nameJa": "第5回 ヘアケア EXPO [東京]",
+   "category": "축제·행사",
+   "place": "西1-4",
+   "sido": "도쿄도",
+   "whenText": "2027-02-17 ~ 2027-02-19",
+   "dateStatus": "확정",
+   "start": "2027-02-17",
+   "end": "2027-02-19",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "미용실 전문 판매 제품부터 홈케어 제품까지 출품! 헤어케어 제품에 특화된 전시회입니다.",
+   "overviewJa": "美容室専売品からホームケア製品まで出展！ヘアケア製品に特化した展示会です。",
+   "activities": [
+    "미용실 전문 판매 제품 관람",
+    "홈케어 제품 관람",
+    "헤어케어 제품 관람"
+   ],
+   "homepage": "https://www.cosme-week.jp/tokyo/ja-jp/about/hc.html",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000057",
+   "name": "러블리냥 페스타 in 도쿄 2027(ラブリーにゃんフェスタin東京２０２７)",
+   "nameJa": "ラブリーにゃんフェスタin東京２０２７",
+   "category": "축제·행사",
+   "place": "有明GYM-EX",
+   "sido": "도쿄도",
+   "whenText": "2027-02-20 ~ 2027-02-21",
+   "dateStatus": "확정",
+   "start": "2027-02-20",
+   "end": "2027-02-21",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "\"고양이 애호가 여러분, 모두 모이세요!\"를 콘셉트로 한 구매·놀이·배움의 종합 체험 이벤트",
+   "overviewJa": "「猫好きさん、全員集合！」をコンセプトにした買う・遊ぶ・学ぶの総合体験イベント",
+   "activities": [
+    "구매",
+    "놀이 체험",
+    "배움 체험"
+   ],
+   "homepage": "https://lovelynyanfesta.jp/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000058",
+   "name": "제103회 도쿄 인터내셔널 기프트 쇼 2027 봄(第103回東京インターナショナル・ギフト・ショー春2027)",
+   "nameJa": "第103回東京インターナショナル・ギフト・ショー春2027",
+   "category": "축제·행사",
+   "place": "東1-8、西1-4",
+   "sido": "도쿄도",
+   "whenText": "2027-02-24 ~ 2027-02-26",
+   "dateStatus": "확정",
+   "start": "2027-02-24",
+   "end": "2027-02-26",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "일본 최대의 개인용 선물 및 생활잡화 국제 전시회",
+   "overviewJa": "日本最大のパーソナルギフトと生活雑貨の国際見本市",
+   "activities": [
+    "전시 관람",
+    "선물·생활잡화 둘러보기"
+   ],
+   "homepage": "https://www.giftshow.co.jp/tigs/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000059",
+   "name": "도쿄 인터내셔널 기프트 쇼 2027 봄 제21회 LIFE×DESIGN(東京インターナショナル・ギフト・ショー春2027 第21回LIFE×DESIGN)",
+   "nameJa": "東京インターナショナル・ギフト・ショー春2027 第21回LIFE×DESIGN",
+   "category": "축제·행사",
+   "place": "西1・2・4",
+   "sido": "도쿄도",
+   "whenText": "2027-02-24 ~ 2027-02-26",
+   "dateStatus": "확정",
+   "start": "2027-02-24",
+   "end": "2027-02-26",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "생활 방식에서 출발해 주거를 디자인하는, 리노베이션을 위한 전시회",
+   "overviewJa": "暮らし方から住まいをデザインする、リノベーションのための見本市",
+   "activities": [
+    "전시 관람"
+   ],
+   "homepage": "https://www.giftshow.co.jp/tigs/life21/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000060",
+   "name": "제41회 그루메 쇼 2027 봄(第41回グルメショー春2027)",
+   "nameJa": "第41回グルメショー春2027",
+   "category": "축제·행사",
+   "place": "東3",
+   "sido": "도쿄도",
+   "whenText": "2027-02-24 ~ 2027-02-26",
+   "dateStatus": "확정",
+   "start": "2027-02-24",
+   "end": "2027-02-26",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "새로운 식품 시장을 개척하는 프리미엄 식품 전시회",
+   "overviewJa": "新しいフードマーケットを切り拓く、プレミアムフードの見本市",
+   "activities": [
+    "전시 관람"
+   ],
+   "homepage": "https://www.gourmetshow.jp/41gs/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000061",
+   "name": "제103회 도쿄 인터내셔널 기프트 쇼 2027 봄 영 패션&키즈 스태프 페어(第103東京インターナショナル・ギフト・ショー春2027 ヤングファッション&キッズスタッフフェア)",
+   "nameJa": "第103東京インターナショナル・ギフト・ショー春2027 ヤングファッション&キッズスタッフフェア",
+   "category": "축제·행사",
+   "place": "東1-3",
+   "sido": "도쿄도",
+   "whenText": "2027-02-24 ~ 2027-02-26",
+   "dateStatus": "확정",
+   "start": "2027-02-24",
+   "end": "2027-02-26",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "일본 최대의 개인용 선물 및 생활잡화 국제 전시회",
+   "overviewJa": "日本最大のパーソナルギフトと生活雑貨の国際見本市",
+   "activities": [
+    "전시 관람",
+    "선물·생활잡화 둘러보기"
+   ],
+   "homepage": "https://www.giftshow.co.jp/tigs/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000062",
+   "name": "제103회 도쿄 인터내셔널 기프트 쇼 2027 봄 베이비&키즈 페어(第103回東京インターナショナル・ギフト・ショー春2027 ベビー＆キッズフェア)",
+   "nameJa": "第103回東京インターナショナル・ギフト・ショー春2027 ベビー＆キッズフェア",
+   "category": "축제·행사",
+   "place": "東2",
+   "sido": "도쿄도",
+   "whenText": "2027-02-24 ~ 2027-02-26",
+   "dateStatus": "확정",
+   "start": "2027-02-24",
+   "end": "2027-02-26",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "일본 최대의 개인용 선물 및 생활잡화 국제 전시회",
+   "overviewJa": "日本最大のパーソナルギフトと生活雑貨の国際見本市",
+   "activities": [
+    "전시 관람",
+    "선물·생활잡화 둘러보기"
+   ],
+   "homepage": "https://www.giftshow.co.jp/tigs/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000063",
+   "name": "제103회 도쿄 인터내셔널 기프트 쇼 2027 봄 스테이셔너리&페이퍼 굿즈 페어(第103回東京インターナショナル・ギフト・ショー春2027 ステーショナリー＆ペーパーグッズフェア)",
+   "nameJa": "第103回東京インターナショナル・ギフト・ショー春2027 ステーショナリー＆ペーパーグッズフェア",
+   "category": "축제·행사",
+   "place": "東1・2",
+   "sido": "도쿄도",
+   "whenText": "2027-02-24 ~ 2027-02-26",
+   "dateStatus": "확정",
+   "start": "2027-02-24",
+   "end": "2027-02-26",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "일본 최대의 개인용 선물 및 생활잡화 국제 전시회",
+   "overviewJa": "日本最大のパーソナルギフトと生活雑貨の国際見本市",
+   "activities": [
+    "전시 관람",
+    "선물·생활잡화 둘러보기"
+   ],
+   "homepage": "https://www.giftshow.co.jp/tigs/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000064",
+   "name": "제103회 도쿄 인터내셔널 기프트 쇼 2027 봄 애니메·코믹&캐릭터 라이선스 페어(第103回東京インターナショナル・ギフト・ショー春2027 アニメ・コミック＆キャラクターライセンスフェア)",
+   "nameJa": "第103回東京インターナショナル・ギフト・ショー春2027 アニメ・コミック＆キャラクターライセンスフェア",
+   "category": "축제·행사",
+   "place": "東2",
+   "sido": "도쿄도",
+   "whenText": "2027-02-23T15:00:00.000Z",
+   "dateStatus": "확정",
+   "start": "2027-02-24",
+   "end": "2027-02-24",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "일본 최대의 개인용 선물 및 생활잡화 국제 전시회",
+   "overviewJa": "日本最大のパーソナルギフトと生活雑貨の国際見本市",
+   "activities": [
+    "전시 관람",
+    "선물·생활잡화 둘러보기"
+   ],
+   "homepage": "https://www.giftshow.co.jp/tigs/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000065",
+   "name": "제103회 도쿄 인터내셔널 기프트 쇼 2027 봄 생활잡화 페어(第103回東京インターナショナル・ギフト・ショー春2027 生活雑貨フェア)",
+   "nameJa": "第103回東京インターナショナル・ギフト・ショー春2027 生活雑貨フェア",
+   "category": "축제·행사",
+   "place": "東6・7",
+   "sido": "도쿄도",
+   "whenText": "2027-02-24 ~ 2027-02-26",
+   "dateStatus": "확정",
+   "start": "2027-02-24",
+   "end": "2027-02-26",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "일본 최대의 개인용 선물 및 생활잡화 국제 전시회",
+   "overviewJa": "日本最大のパーソナルギフトと生活雑貨の国際見本市",
+   "activities": [
+    "전시 관람",
+    "선물·생활잡화 둘러보기"
+   ],
+   "homepage": "https://www.giftshow.co.jp/tigs/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000066",
+   "name": "제103회 도쿄 인터내셔널 기프트 쇼 봄 2027 패션 잡화 & 레더 굿즈 페어(第103回東京インターナショナル・ギフト・ショー春2027 おしゃれ雑貨＆レザーグッズフェア)",
+   "nameJa": "第103回東京インターナショナル・ギフト・ショー春2027 おしゃれ雑貨＆レザーグッズフェア",
+   "category": "축제·행사",
+   "place": "東5・6",
+   "sido": "도쿄도",
+   "whenText": "2027-02-24 ~ 2027-02-26",
+   "dateStatus": "확정",
+   "start": "2027-02-24",
+   "end": "2027-02-26",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "일본 최대의 개인 선물 및 생활잡화 국제 견본시",
+   "overviewJa": "日本最大のパーソナルギフトと生活雑貨の国際見本市",
+   "activities": [
+    "선물 및 생활잡화 전시 관람"
+   ],
+   "homepage": "https://www.giftshow.co.jp/tigs/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000067",
+   "name": "제103회 도쿄 인터내셔널 기프트 쇼 봄 2027 뷰티 & 코스메틱 페어(第103回東京インターナショナル・ギフト・ショー春2027 ビューティー＆コスメティックフェア)",
+   "nameJa": "第103回東京インターナショナル・ギフト・ショー春2027 ビューティー＆コスメティックフェア",
+   "category": "축제·행사",
+   "place": "東5",
+   "sido": "도쿄도",
+   "whenText": "2027-02-24 ~ 2027-02-26",
+   "dateStatus": "확정",
+   "start": "2027-02-24",
+   "end": "2027-02-26",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "일본 최대의 개인 선물 및 생활잡화 국제 견본시",
+   "overviewJa": "日本最大のパーソナルギフトと生活雑貨の国際見本市",
+   "activities": [
+    "선물 및 생활잡화 전시 관람"
+   ],
+   "homepage": "https://www.giftshow.co.jp/tigs/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000068",
+   "name": "제103회 도쿄 인터내셔널 기프트 쇼 봄 2027 아파렐 패션 페어(第103回東京インターナショナル・ギフト・ショー春2027 アパレルファッションフェア)",
+   "nameJa": "第103回東京インターナショナル・ギフト・ショー春2027 アパレルファッションフェア",
+   "category": "축제·행사",
+   "place": "東5",
+   "sido": "도쿄도",
+   "whenText": "2027-02-24 ~ 2027-02-26",
+   "dateStatus": "확정",
+   "start": "2027-02-24",
+   "end": "2027-02-26",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "일본 최대의 개인 선물 및 생활잡화 국제 견본시",
+   "overviewJa": "日本最大のパーソナルギフトと生活雑貨の国際見本市",
+   "activities": [
+    "선물 및 생활잡화 전시 관람"
+   ],
+   "homepage": "https://www.giftshow.co.jp/tigs/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000069",
+   "name": "제103회 도쿄 인터내셔널 기프트 쇼 봄 2027 패션 액세서리 페어(第103回東京インターナショナル・ギフト・ショー春2027 ファッションアクセサリーフェア)",
+   "nameJa": "第103回東京インターナショナル・ギフト・ショー春2027 ファッションアクセサリーフェア",
+   "category": "축제·행사",
+   "place": "東5",
+   "sido": "도쿄도",
+   "whenText": "2027-02-24 ~ 2027-02-26",
+   "dateStatus": "확정",
+   "start": "2027-02-24",
+   "end": "2027-02-26",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "일본 최대의 개인 선물 및 생활잡화 국제 견본시",
+   "overviewJa": "日本最大のパーソナルギフトと生活雑貨の国際見本市",
+   "activities": [
+    "선물 및 생활잡화 전시 관람"
+   ],
+   "homepage": "https://www.giftshow.co.jp/tigs/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000070",
+   "name": "제103회 도쿄 인터내셔널 기프트 쇼 봄 2027 홈 퍼니싱 & 데코레이티브 페어(第103回東京インターナショナル・ギフト・ショー春2027 ホームファニシング＆デコラティブフェア)",
+   "nameJa": "第103回東京インターナショナル・ギフト・ショー春2027 ホームファニシング＆デコラティブフェア",
+   "category": "축제·행사",
+   "place": "東4・5、西3",
+   "sido": "도쿄도",
+   "whenText": "2027-02-24 ~ 2027-02-26",
+   "dateStatus": "확정",
+   "start": "2027-02-24",
+   "end": "2027-02-26",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "일본 최대의 개인 선물 및 생활잡화 국제 견본시",
+   "overviewJa": "日本最大のパーソナルギフトと生活雑貨の国際見本市",
+   "activities": [
+    "선물 및 생활잡화 전시 관람"
+   ],
+   "homepage": "https://www.giftshow.co.jp/tigs/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000071",
+   "name": "제103회 도쿄 인터내셔널 기프트 쇼 봄 2027 플라워·그린 & 가든 굿즈 페어(第103回東京インターナショナル・ギフト・ショー春2027 フラワー・グリーン＆ガーデングッズフェア)",
+   "nameJa": "第103回東京インターナショナル・ギフト・ショー春2027 フラワー・グリーン＆ガーデングッズフェア",
+   "category": "축제·행사",
+   "place": "東4",
+   "sido": "도쿄도",
+   "whenText": "2027-02-24 ~ 2027-02-26",
+   "dateStatus": "확정",
+   "start": "2027-02-24",
+   "end": "2027-02-26",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "일본 최대의 개인 선물 및 생활잡화 국제 견본시",
+   "overviewJa": "日本最大のパーソナルギフトと生活雑貨の国際見本市",
+   "activities": [
+    "선물 및 생활잡화 전시 관람"
+   ],
+   "homepage": "https://www.giftshow.co.jp/tigs/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000072",
+   "name": "제103회 도쿄 인터내셔널 기프트 쇼 봄 2027 향 상품 페어(第103回東京インターナショナル・ギフト・ショー春2027 香りの商品フェア)",
+   "nameJa": "第103回東京インターナショナル・ギフト・ショー春2027 香りの商品フェア",
+   "category": "축제·행사",
+   "place": "東4",
+   "sido": "도쿄도",
+   "whenText": "2027-02-24 ~ 2027-02-26",
+   "dateStatus": "확정",
+   "start": "2027-02-24",
+   "end": "2027-02-26",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "일본 최대의 개인 선물 및 생활잡화 국제 견본시",
+   "overviewJa": "日本最大のパーソナルギフトと生活雑貨の国際見本市",
+   "activities": [
+    "선물 및 생활잡화 전시 관람"
+   ],
+   "homepage": "https://www.giftshow.co.jp/tigs/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000073",
+   "name": "제103회 도쿄 인터내셔널 기프트 쇼 봄 2027 Ethical Style 페어(第103回東京インターナショナル・ギフト・ショー春2027 Ethical Styleフェア)",
+   "nameJa": "第103回東京インターナショナル・ギフト・ショー春2027 Ethical Styleフェア",
+   "category": "축제·행사",
+   "place": "東4",
+   "sido": "도쿄도",
+   "whenText": "2027-02-24 ~ 2027-02-26",
+   "dateStatus": "확정",
+   "start": "2027-02-24",
+   "end": "2027-02-26",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "일본 최대의 개인 선물 및 생활잡화 국제 견본시",
+   "overviewJa": "日本最大のパーソナルギフトと生活雑貨の国際見本市",
+   "activities": [
+    "선물 및 생활잡화 전시 관람"
+   ],
+   "homepage": "https://www.giftshow.co.jp/tigs/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000074",
+   "name": "제103회 도쿄 인터내셔널 기프트쇼 봄 2027 수입 기프트 페어(第103回東京インターナショナル・ギフト・ショー春2027 インポートギフトフェア)",
+   "nameJa": "第103回東京インターナショナル・ギフト・ショー春2027 インポートギフトフェア",
+   "category": "축제·행사",
+   "place": "東3・7・8",
+   "sido": "도쿄도",
+   "whenText": "2027-02-24 ~ 2027-02-26",
+   "dateStatus": "확정",
+   "start": "2027-02-24",
+   "end": "2027-02-26",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "일본 최대의 개인용 기프트 및 생활잡화 국제 견본시",
+   "overviewJa": "日本最大のパーソナルギフトと生活雑貨の国際見本市",
+   "activities": [
+    "기프트 및 생활잡화 제품 둘러보기",
+    "국제 견본시 관람"
+   ],
+   "homepage": "https://www.giftshow.co.jp/tigs/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000075",
+   "name": "도쿄 인터내셔널 기프트쇼 봄 2027 제21회 LIFEXDESIGN 액티브 디자인&크래프트 페어(東京インターナショナル・ギフト・ショー春2027 第21回LIFEXDESIGN アクティブデザイン＆クラフトフェア)",
+   "nameJa": "東京インターナショナル・ギフト・ショー春2027 第21回LIFEXDESIGN アクティブデザイン＆クラフトフェア",
+   "category": "축제·행사",
+   "place": "西1",
+   "sido": "도쿄도",
+   "whenText": "2027-02-24 ~ 2027-02-26",
+   "dateStatus": "확정",
+   "start": "2027-02-24",
+   "end": "2027-02-26",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "생활 방식에서 주거를 디자인하는, 리노베이션을 위한 견본시",
+   "overviewJa": "暮らし方から住まいをデザインする、リノベーションのための見本市",
+   "activities": [
+    "리노베이션 관련 제품 둘러보기",
+    "주거 디자인 견본 관람"
+   ],
+   "homepage": "https://www.giftshow.co.jp/tigs/life17/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000076",
+   "name": "도쿄 인터내셔널 기프트쇼 봄 2027 제21회 LIFEXDESIGN 전통과 모던 일본 브랜드 페어(東京インターナショナル・ギフト・ショー春2027 第21回LIFEXDESIGN 伝統とmodernの日本ブランドフェア)",
+   "nameJa": "東京インターナショナル・ギフト・ショー春2027 第21回LIFEXDESIGN 伝統とmodernの日本ブランドフェア",
+   "category": "축제·행사",
+   "place": "西2",
+   "sido": "도쿄도",
+   "whenText": "2027-02-24 ~ 2027-02-26",
+   "dateStatus": "확정",
+   "start": "2027-02-24",
+   "end": "2027-02-26",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "생활 방식에서 주거를 디자인하는, 리노베이션을 위한 견본시",
+   "overviewJa": "暮らし方から住まいをデザインする、リノベーションのための見本市",
+   "activities": [
+    "리노베이션 관련 제품 둘러보기",
+    "주거 디자인 견본 관람"
+   ],
+   "homepage": "https://www.giftshow.co.jp/tigs/life13/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000077",
+   "name": "도쿄 인터내셔널 기프트쇼 봄 2027 제21회 LIFEXDESIGN 리노베이션 존(東京インターナショナル・ギフト・ショー春2027 第21回LIFEXDESIGN リノベーションゾーン)",
+   "nameJa": "東京インターナショナル・ギフト・ショー春2027 第21回LIFEXDESIGN リノベーションゾーン",
+   "category": "축제·행사",
+   "place": "西2",
+   "sido": "도쿄도",
+   "whenText": "2027-02-24 ~ 2027-02-26",
+   "dateStatus": "확정",
+   "start": "2027-02-24",
+   "end": "2027-02-26",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "생활 방식에서 주거를 디자인하는, 리노베이션을 위한 견본시",
+   "overviewJa": "暮らし方から住まいをデザインする、リノベーションのための見本市",
+   "activities": [
+    "리노베이션 관련 제품 둘러보기",
+    "주거 디자인 견본 관람"
+   ],
+   "homepage": "https://www.giftshow.co.jp/tigs/life17/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000078",
+   "name": "제10회 자산운용 EXPO 【봄】(第10回 資産運用EXPO【春】)",
+   "nameJa": "第10回 資産運用EXPO【春】",
+   "category": "축제·행사",
+   "place": "南1・2",
+   "sido": "도쿄도",
+   "whenText": "2027-02-26 ~ 2027-02-28",
+   "dateStatus": "확정",
+   "start": "2027-02-26",
+   "end": "2027-02-28",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "일본 최대급 / 주식, 부동산, 보험에서 현물 자산까지 투자 상품이 한자리에 모입니다.",
+   "overviewJa": "日本最大級／株式・不動産・保険から現物資産まで、投資商品が一堂に集結。",
+   "activities": [
+    "주식, 부동산, 보험 등 투자 상품 살펴보기",
+    "현물 자산 관련 상품 둘러보기"
+   ],
+   "homepage": "https://www.am-expo.jp/tokyo-1/ja-jp.html",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000079",
+   "name": "카부페스 - 제1회 IR·주식투자 페스 [도쿄] -(株フェス - 第1回 IR・株式投資フェス [東京] -)",
+   "nameJa": "株フェス - 第1回 IR・株式投資フェス [東京] -",
+   "category": "축제·행사",
+   "place": "南3",
+   "sido": "도쿄도",
+   "whenText": "2027-02-26 ~ 2027-02-27",
+   "dateStatus": "확정",
+   "start": "2027-02-26",
+   "end": "2027-02-27",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "투자자와 기업을 잇는 일본 최대급 IR 축제",
+   "overviewJa": "投資家と企業をつなぐ日本最大級のIRの祭典",
+   "activities": [
+    "기업 IR 관람",
+    "투자자와 기업 간 교류"
+   ],
+   "homepage": "https://www.am-expo.jp/kabufes/ja-jp.html",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000080",
+   "name": "취업 직전 EXPO(就活直前EXPO)",
+   "nameJa": "就活直前EXPO",
+   "category": "축제·행사",
+   "place": "西1-4",
+   "sido": "도쿄도",
+   "whenText": "2027-02-27 ~ 2027-02-28",
+   "dateStatus": "확정",
+   "start": "2027-02-27",
+   "end": "2027-02-28",
+   "month": 2,
+   "korea": false,
+   "nara": false,
+   "overview": "대학, 대학원, 고등전문학교, 단기대학, 전문학교 재학생을 대상으로 한 취업 활동 직전 행사",
+   "overviewJa": "大学・大学院・高専・短大・専門学校生対象の就職活動直前イベント",
+   "activities": [
+    "취업 활동 직전 행사 참여"
+   ],
+   "homepage": "https://job.mynavi.jp/conts/event/2028/11130/index.html",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000081",
+   "name": "닛케이 메세 2027 거리 조성·점포 조성 종합전(日経メッセ2027　街づくり・店づくり総合展)",
+   "nameJa": "日経メッセ2027　街づくり・店づくり総合展",
+   "category": "전시",
+   "place": "東1-8、西1-4",
+   "sido": "도쿄도",
+   "whenText": "2027-03-02 ~ 2027-03-05",
+   "dateStatus": "확정",
+   "start": "2027-03-02",
+   "end": "2027-03-05",
+   "month": 3,
+   "korea": false,
+   "nara": false,
+   "overview": "상업 공간 디자인, 건축 자재, 유통 DX, FC 가맹점 모집 등에 관한 국내 최대 전시회",
+   "overviewJa": "商空間デザイン、建材、流通DX、FC加盟店募集などに関する国内最大の展示会",
+   "activities": [
+    "상업 공간 디자인 전시 관람",
+    "건축 자재 둘러보기",
+    "유통 DX 관련 전시 관람",
+    "FC 가맹점 모집 정보 살펴보기"
+   ],
+   "homepage": "https://messe.nikkei.co.jp/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000082",
+   "name": "HCJ2027 제55회 국제 호텔·레스토랑 쇼(HCJ2027 第55回国際ホテル・レストラン・ショー)",
+   "nameJa": "HCJ2027 第55回国際ホテル・レストラン・ショー",
+   "category": "축제·행사",
+   "place": "東1-6",
+   "sido": "도쿄도",
+   "whenText": "2027-03-16 ~ 2027-03-19",
+   "dateStatus": "확정",
+   "start": "2027-03-16",
+   "end": "2027-03-19",
+   "month": 3,
+   "korea": false,
+   "nara": false,
+   "overview": "외식·숙박·레저 업계를 대상으로 한 상담 전문 전시회",
+   "overviewJa": "外食・宿泊・レジャー業界に向けた 商談専門展",
+   "activities": [
+    "외식·숙박·레저 업계 상담 참여"
+   ],
+   "homepage": "https://hcj.jma.or.jp/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000083",
+   "name": "HCJ2027 제48회 푸드·케이터링 쇼(HCJ2027　第48回フード・ケータリングショー)",
+   "nameJa": "HCJ2027　第48回フード・ケータリングショー",
+   "category": "축제·행사",
+   "place": "東1-6",
+   "sido": "도쿄도",
+   "whenText": "2027-03-16 ~ 2027-03-19",
+   "dateStatus": "확정",
+   "start": "2027-03-16",
+   "end": "2027-03-19",
+   "month": 3,
+   "korea": false,
+   "nara": false,
+   "overview": "급식·택배 서비스 업계를 대상으로 한 상담 전문 전시회",
+   "overviewJa": "給食・宅配サービス業界に向けた 商談専門展",
+   "activities": [
+    "급식·택배 서비스 업계 상담 참여"
+   ],
+   "homepage": "https://hcj.jma.or.jp/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000084",
+   "name": "HCJ2027 제27회 주방설비기기전(HCJ2027　第27回厨房設備機器展)",
+   "nameJa": "HCJ2027　第27回厨房設備機器展",
+   "category": "전시",
+   "place": "東1-6",
+   "sido": "도쿄도",
+   "whenText": "2027-03-16 ~ 2027-03-19",
+   "dateStatus": "확정",
+   "start": "2027-03-16",
+   "end": "2027-03-19",
+   "month": 3,
+   "korea": false,
+   "nara": false,
+   "overview": "센트럴 키친을 포함한 종합 주방·푸드서비스 기기 상담 전문 전시회",
+   "overviewJa": "セントラルキッチンを含む総合厨房・ フードサービス機器の商談専門展",
+   "activities": [
+    "센트럴 키친 등 주방·푸드서비스 기기 상담"
+   ],
+   "homepage": "https://hcj.jma.or.jp/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000085",
+   "name": "오가닉&내추럴 EXPO(オーガニック&ナチュラルEXPO)",
+   "nameJa": "オーガニック&ナチュラルEXPO",
+   "category": "축제·행사",
+   "place": "西1・2",
+   "sido": "도쿄도",
+   "whenText": "2027-03-17 ~ 2027-03-19",
+   "dateStatus": "확정",
+   "start": "2027-03-17",
+   "end": "2027-03-19",
+   "month": 3,
+   "korea": false,
+   "nara": false,
+   "overview": "오가닉&내추럴 상품이 한자리에 모이는 상담 전시회",
+   "overviewJa": "オーガニック&ナチュラル商材が一堂に集う商談展示会",
+   "activities": [
+    "오가닉·내추럴 상품 상담"
+   ],
+   "homepage": "https://www.this.ne.jp/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000086",
+   "name": "바디&마인드 리커버리 EXPO(ボディ＆マインドリカバリーEXPO)",
+   "nameJa": "ボディ＆マインドリカバリーEXPO",
+   "category": "축제·행사",
+   "place": "西1・2",
+   "sido": "도쿄도",
+   "whenText": "2027-03-17 ~ 2027-03-19",
+   "dateStatus": "확정",
+   "start": "2027-03-17",
+   "end": "2027-03-19",
+   "month": 3,
+   "korea": false,
+   "nara": false,
+   "overview": "심신 리커버리 상품이 한자리에 모이는 상담 전시회",
+   "overviewJa": "心と身体のリカバリー商材が一堂に集う商談展示会",
+   "activities": [
+    "심신 리커버리 상품 상담"
+   ],
+   "homepage": "https://www.this.ne.jp/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000087",
+   "name": "뷰티&웰니스 EXPO(ビューティー&ウェルネスEXPO)",
+   "nameJa": "ビューティー&ウェルネスEXPO",
+   "category": "축제·행사",
+   "place": "西1・2",
+   "sido": "도쿄도",
+   "whenText": "2027-03-17 ~ 2027-03-19",
+   "dateStatus": "확정",
+   "start": "2027-03-17",
+   "end": "2027-03-19",
+   "month": 3,
+   "korea": false,
+   "nara": false,
+   "overview": "건강·미용 상품 OEM 상담 전시회",
+   "overviewJa": "健康＆美容商材OEMの商談展示会",
+   "activities": [],
+   "homepage": "https://www.this.ne.jp/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000088",
+   "name": "케어 쇼 재팬 2027(Care Show Japan2027)",
+   "nameJa": "Care Show Japan2027",
+   "category": "축제·행사",
+   "place": "西2",
+   "sido": "도쿄도",
+   "whenText": "2027-03-17 ~ 2027-03-19",
+   "dateStatus": "확정",
+   "start": "2027-03-17",
+   "end": "2027-03-19",
+   "month": 3,
+   "korea": false,
+   "nara": false,
+   "overview": "개호, 의료, 헬스케어와 관련된 4개의 전시회로 구성된 B2B 전시회입니다.",
+   "overviewJa": "介護や医療、ヘルスケアに関連する4つの展示会で構成されるBtoB展示会です。",
+   "activities": [
+    "전시 관람"
+   ],
+   "homepage": "https://www.care-show.com/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000089",
+   "name": "메디케어 푸즈전 2027(メディケアフーズ展2027)",
+   "nameJa": "メディケアフーズ展2027",
+   "category": "전시",
+   "place": "西2",
+   "sido": "도쿄도",
+   "whenText": "2027-03-17 ~ 2027-03-19",
+   "dateStatus": "확정",
+   "start": "2027-03-17",
+   "end": "2027-03-19",
+   "month": 3,
+   "korea": false,
+   "nara": false,
+   "overview": "메디케어 푸즈전은 국내 최대 규모의 고령자 식품·개호식 전시회입니다.",
+   "overviewJa": "メディケアフーズ展は、国内最大規模の高齢者食・介護食の展示会です。",
+   "activities": [
+    "고령자 식품·개호식 전시 관람"
+   ],
+   "homepage": "https://www.care-show.com/medicarefoods/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000090",
+   "name": "마케팅 테크놀로지 페어 도쿄 2027(マーケティング・テクノロジーフェア 東京 2027)",
+   "nameJa": "マーケティング・テクノロジーフェア 東京 2027",
+   "category": "축제·행사",
+   "place": "西3・4",
+   "sido": "도쿄도",
+   "whenText": "2027-03-18 ~ 2027-03-19",
+   "dateStatus": "확정",
+   "start": "2027-03-18",
+   "end": "2027-03-19",
+   "month": 3,
+   "korea": false,
+   "nara": false,
+   "overview": "개최 20주년을 맞은 일본 최대의 EC·통신판매 업계 대상 행사",
+   "overviewJa": "開催20周年を迎える日本最大のEC・通販業界向けイベント",
+   "activities": [],
+   "homepage": "https://www.tfm-japan.com/",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000091",
+   "name": "H2 & FC EXPO [봄] 〜제27회 [국제] 수소·연료전지 전시회〜(H2 & FC EXPO【春】〜第27回 [国際] 水素・燃料電池展〜)",
+   "nameJa": "H2 & FC EXPO【春】〜第27回 [国際] 水素・燃料電池展〜",
+   "category": "전시",
+   "place": "東1-8、南1-4",
+   "sido": "도쿄도",
+   "whenText": "2027-03-24 ~ 2027-03-26",
+   "dateStatus": "확정",
+   "start": "2027-03-24",
+   "end": "2027-03-26",
+   "month": 3,
+   "korea": false,
+   "nara": false,
+   "overview": "수소·연료전지의 개발과 제조에 필요한 기술, 부재, 장치 및 연료전지 시스템이 출품",
+   "overviewJa": "水素・燃料電池の開発、製造に必要な技術、部材、装置、および燃料電池システムが出展",
+   "activities": [
+    "수소·연료전지 기술과 부재 관람",
+    "연료전지 장치 및 시스템 살펴보기"
+   ],
+   "homepage": "https://www.wsew.jp/hub/ja-jp/about/fc.html",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000092",
+   "name": "PV EXPO [봄] 〜제24회 [국제] 태양광 발전 전시회〜(PV EXPO【春】〜第24回 [国際] 太陽光発電展〜)",
+   "nameJa": "PV EXPO【春】〜第24回 [国際] 太陽光発電展〜",
+   "category": "전시",
+   "place": "東1-8、南1-4",
+   "sido": "도쿄도",
+   "whenText": "2027-03-24 ~ 2027-03-26",
+   "dateStatus": "확정",
+   "start": "2027-03-24",
+   "end": "2027-03-26",
+   "month": 3,
+   "korea": false,
+   "nara": false,
+   "overview": "자가소비형 태양광 시스템, 유지보수 기술 등이 한자리에 출품되는 국제 상담 전시회",
+   "overviewJa": "自家消費型 太陽光システム・メンテナンス技術などが一堂に出展する国際商談展",
+   "activities": [
+    "자가소비형 태양광 시스템 관람",
+    "유유지보수 기술 살펴보기",
+    "국제 상담 참여"
+   ],
+   "homepage": "https://www.wsew.jp/hub/ja-jp/about/pv.html",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000093",
+   "name": "BATTERY JAPAN [봄] 〜제22회 [국제] 이차전지 전시회〜(BATTERY JAPAN【春】〜第22回 [国際] 二次電池展〜)",
+   "nameJa": "BATTERY JAPAN【春】〜第22回 [国際] 二次電池展〜",
+   "category": "전시",
+   "place": "東1-8、南1-4",
+   "sido": "도쿄도",
+   "whenText": "2027-03-24 ~ 2027-03-26",
+   "dateStatus": "확정",
+   "start": "2027-03-24",
+   "end": "2027-03-26",
+   "month": 3,
+   "korea": false,
+   "nara": false,
+   "overview": "이차전지의 개발·제조에 필요한 부재, 장치와 최신 축전지가 갖춰진 기술 전시회",
+   "overviewJa": "二次電池の開発・製造に必要な部材、装置、および最新の蓄電池が揃う技術展",
+   "activities": [
+    "최신 축전지 관람",
+    "이차전지 부재와 장치 살펴보기"
+   ],
+   "homepage": "https://www.wsew.jp/hub/ja-jp/about/bj.html",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000094",
+   "name": "SMART GRID EXPO [봄] 〜제21회 [국제] 스마트그리드 전시회〜(SMART GRID EXPO【春】〜第21回 [国際] スマートグリッド展〜)",
+   "nameJa": "SMART GRID EXPO【春】〜第21回 [国際] スマートグリッド展〜",
+   "category": "전시",
+   "place": "東1-8、南1-4",
+   "sido": "도쿄도",
+   "whenText": "2027-03-24 ~ 2027-03-26",
+   "dateStatus": "확정",
+   "start": "2027-03-24",
+   "end": "2027-03-26",
+   "month": 3,
+   "korea": false,
+   "nara": false,
+   "overview": "차세대 전력 시스템에 필요한 IT 기술과 제품이 다수 출품!",
+   "overviewJa": "次世代電力システムに必要なIT技術、製品が多数出展！",
+   "activities": [
+    "차세대 전력 시스템용 IT 기술 관람",
+    "관련 제품 살펴보기"
+   ],
+   "homepage": "https://www.wsew.jp/hub/ja-jp/about/sg.html",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000095",
+   "name": "WIND EXPO [봄] 〜제19회 [국제] 풍력 발전 전시회〜(WIND EXPO【春】〜第19回 [国際] 風力発電展〜)",
+   "nameJa": "WIND EXPO【春】〜第19回 [国際] 風力発電展〜",
+   "category": "전시",
+   "place": "東1-8、南1-4",
+   "sido": "도쿄도",
+   "whenText": "2027-03-24 ~ 2027-03-26",
+   "dateStatus": "확정",
+   "start": "2027-03-24",
+   "end": "2027-03-26",
+   "month": 3,
+   "korea": false,
+   "nara": false,
+   "overview": "풍차, 부재, 장치, 관련 서비스까지 풍력 발전 제품과 기술이 출품되는 국제 상담 전시회",
+   "overviewJa": "風車、部材、装置、関連サービスまで、風力発電の製品・技術が出展する国際商談展",
+   "activities": [
+    "풍력 발전 제품과 기술 관람",
+    "관련 서비스 살펴보기",
+    "국제 상담 참여"
+   ],
+   "homepage": "https://www.wsew.jp/hub/ja-jp/about/wd.html",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000096",
+   "name": "BIOMASS EXPO 〜제12회 [국제] 바이오매스 전시회〜(BIOMASS EXPO〜第12回 [国際] バイオマス展〜)",
+   "nameJa": "BIOMASS EXPO〜第12回 [国際] バイオマス展〜",
+   "category": "전시",
+   "place": "東1-8、南1-4",
+   "sido": "도쿄도",
+   "whenText": "2027-03-24 ~ 2027-03-26",
+   "dateStatus": "확정",
+   "start": "2027-03-24",
+   "end": "2027-03-26",
+   "month": 3,
+   "korea": false,
+   "nara": false,
+   "overview": "바이오매스 발전에 필요한 연료, 제조 장치, 계측기기, 열 이용 기술 등이 출품되는 전시회",
+   "overviewJa": "バイオマス発電に必要な燃料や製造装置、計測機器、熱利用技術などが出展する展示会",
+   "activities": [
+    "바이오매스 연료와 제조 장치 관람",
+    "계측기기 살펴보기",
+    "열 이용 기술 관람"
+   ],
+   "homepage": "https://www.wsew.jp/hub/ja-jp/about/bm.html",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000097",
+   "name": "ZERO-E THERMAL EXPO 〜제11회 제로에미션 화력발전 EXPO〜(ZERO-E THERMAL EXPO〜第11回 ゼロエミッション火力発電 EXPO〜)",
+   "nameJa": "ZERO-E THERMAL EXPO〜第11回 ゼロエミッション火力発電 EXPO〜",
+   "category": "축제·행사",
+   "place": "東1-8、南1-4",
+   "sido": "도쿄도",
+   "whenText": "2027-03-24 ~ 2027-03-26",
+   "dateStatus": "확정",
+   "start": "2027-03-24",
+   "end": "2027-03-26",
+   "month": 3,
+   "korea": false,
+   "nara": false,
+   "overview": "CO2를 배출하지 않는 화력발전 실현을 위한 전문 전시회",
+   "overviewJa": "CO2を出さない火力発電 実現のための専門展",
+   "activities": [
+    "CO2를 배출하지 않는 화력발전 관련 전문 정보 관람"
+   ],
+   "homepage": "https://www.wsew.jp/hub/ja-jp/about/zet.html",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000098",
+   "name": "제10회 탈탄소 경영 EXPO【봄】(第10回 脱炭素経営 EXPO【春】)",
+   "nameJa": "第10回 脱炭素経営 EXPO【春】",
+   "category": "축제·행사",
+   "place": "東1-8、南1-4",
+   "sido": "도쿄도",
+   "whenText": "2027-03-24 ~ 2027-03-26",
+   "dateStatus": "확정",
+   "start": "2027-03-24",
+   "end": "2027-03-26",
+   "month": 3,
+   "korea": false,
+   "nara": false,
+   "overview": "탈탄소 경영 실현을 위한 전시회",
+   "overviewJa": "脱炭素経営 実現のための展示会",
+   "activities": [],
+   "homepage": "https://www.decarbonization-expo.jp/hub/ja-jp/about/dcm.html",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
+   ]
+  },
+  {
+   "id": "P000099",
+   "name": "제7회 서큘러 이코노미 EXPO【봄】 [CE JAPAN](第7回 サーキュラー・エコノミー EXPO【春】  [CE JAPAN])",
+   "nameJa": "第7回 サーキュラー・エコノミー EXPO【春】  [CE JAPAN]",
+   "category": "축제·행사",
+   "place": "東1-8、南1-4",
+   "sido": "도쿄도",
+   "whenText": "2027-03-24 ~ 2027-03-26",
+   "dateStatus": "확정",
+   "start": "2027-03-24",
+   "end": "2027-03-26",
+   "month": 3,
+   "korea": false,
+   "nara": false,
+   "overview": "순환형 경제·지속 가능한 사회 실현을 위한 전시회",
+   "overviewJa": "循環型経済・サスティナブル社会実現のための展示会",
+   "activities": [],
+   "homepage": "https://www.decarbonization-expo.jp/hub/ja-jp/about/ce.html",
+   "sources": [
+    "https://catalog.data.metro.tokyo.lg.jp/dataset/t001001d0000000001"
    ]
   }
  ]
