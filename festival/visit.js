@@ -3,9 +3,9 @@
   'use strict';
   // 각 시트에서 배포한 웹 앱 주소 (…/exec 로 끝남)
   var API_URLS = {
-    '축제': '축제_웹앱_주소',
-    '공연': '공연_웹앱_주소',
-    '전시': '전시_웹앱_주소'
+    '축제': 'https://script.google.com/macros/s/AKfycby8qOHwGi_vIbuudnk4pavbdMLsK7un8uzZQEn07TQwe9g_ce0Ytsx_NZipEN-Bn0sGIg/exec',
+    '공연': 'https://script.google.com/macros/s/AKfycby2iBwdfnMlaD9wUCkXWmq9VDKtT7gl5HLvrOynP4I-66jHFmRrPvTyK1UCM-E3nSw8Uw/exec',
+    '전시': 'https://script.google.com/macros/s/AKfycbwBoUKLIRc57kGX4-OLbgmrG24I1rDhSHsb2v1rmCIOR73MCX6Q4GX-FUrtoRb1vKGs1w/exec'
   };
 
   var me = document.currentScript;
