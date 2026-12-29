@@ -76,6 +76,8 @@ dialog::backdrop{background:rgba(14,26,40,.6)}
 .db h4{margin:14px 0 4px;font-size:19px}
 .db .ovl{text-align:left;font-size:18px;line-height:1.85;white-space:pre-line}
 .db ul{list-style:none;padding:0;margin:4px 0}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px}
+.links a{font-size:17px;color:var(--accent);text-underline-offset:3px}
 .fbtn{font:inherit;font-size:16.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 20px;cursor:pointer;align-self:center}
 .fbtn[aria-pressed=true]{background:#e0a22a;border-color:#e0a22a;color:#fff}
 .ja{font-size:16.5px;color:var(--sub);margin-top:-4px}
@@ -342,7 +344,7 @@ function openDetail(f){
   if(f.overviewJa){ d.appendChild(el('h4','','일본어 원문')); d.appendChild(el('div','ovl',f.overviewJa)); }
   var links=[]; if(safeUrl(f.homepage)) links.push(['공식 안내',safeUrl(f.homepage)]);
   (f.sources||[]).forEach(function(u,i){ if(safeUrl(u)) links.push(['출처 '+(i+1),safeUrl(u)]); });
-  if(links.length){ d.appendChild(el('h4','','링크')); var l=el('ul'); links.forEach(function(x){var li=el('li'); var a=el('a','',x[0]); a.href=x[1]; a.target='_blank'; a.rel='noopener noreferrer'; li.appendChild(a); l.appendChild(li)}); d.appendChild(l); }
+  if(links.length){ d.appendChild(el('h4','','링크')); var l=el('div','links'); links.forEach(function(x){var a=el('a','',x[0]); a.href=x[1]; a.target='_blank'; a.rel='noopener noreferrer'; l.appendChild(a)}); d.appendChild(l); }
   b.appendChild(d);
   var dlg=$('dlg'); if(typeof dlg.showModal==='function') dlg.showModal(); else dlg.setAttribute('open',''); dlg.scrollTop=0; document.body.style.overflow='hidden';
 }
