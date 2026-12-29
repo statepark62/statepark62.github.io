@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-30",
+    "no": 176,
+    "topic_ja": "<ruby>老人<rt>ろうじん</rt></ruby>と<ruby>海<rt>うみ</rt></ruby>とキューバ",
+    "topic_ko": "노인과 바다와 쿠바",
+    "url": "https://www.asahi.com/articles/DA3S16617675.html?iref=pc_rensai_long_61_article",
+    "memo": "주제어 제안: '문학의 현장', '가깝고도 먼 이웃'. 한 어촌 마을과 『노인과 바다』를 연결해 문학 작품이 태어난 장소를 찾아가는 재미를 주며, 동시에 쿠바·미국 관계처럼 이웃 나라 사이의 미묘한 거리를 사색하게 만드는 글이기 때문이다.",
+    "pattern": "〜を<ruby>舞台<rt>ぶたい</rt></ruby>に"
+  },
+  {
     "date": "2026-12-29",
     "no": 175,
     "topic_ja": "<ruby>法<rt>ほう</rt></ruby>の<ruby>下<rt>もと</rt></ruby>の<ruby>平等<rt>びょうどう</rt></ruby>と<ruby>政治<rt>せいじ</rt></ruby>",
