@@ -30,7 +30,20 @@ input[type=search]{width:min(420px,100%)}
 .chip.on small{color:#dbe7f5}
 .chip.k{border-color:#e6b0aa;color:var(--red)}
 .chip.k.on{background:var(--red);border-color:var(--red);color:#fff}
-.months{margin-top:14px}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg{display:flex;flex-direction:column;align-items:center;min-width:0;padding:14px 8px 0;background:transparent;border:0;border-right:1px solid var(--line);color:inherit;font:inherit;cursor:pointer;position:relative}
+.seg:last-child{border-right:0}
+.seg .mn{font-weight:800;font-size:22px;line-height:1.2}
+.seg .mc{font-size:15px;color:var(--sub);margin:2px 0 10px}
+.seg .bars{display:flex;align-items:flex-end;gap:1px;width:100%;height:64px}
+.seg .bar{display:block;flex:1 1 0;min-width:0;opacity:.62;border-radius:1px 1px 0 0}
+.seg .pad{display:block;flex-basis:0}
+.seg[aria-selected=true]{background:#e9eff8}
+.seg[aria-selected=true] .mn{color:var(--accent)}
+.seg[aria-selected=true] .bar{opacity:1}
+.seg[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--accent)}
+.cap{font-size:15px;color:var(--sub);margin:10px 0 0}
+@media(max-width:640px){.seg .mn{font-size:18px}.seg .mc{font-size:13px}.seg .bars{height:48px}}
 .map{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;max-width:1040px;margin:14px auto 0}
 .tile{font:inherit;font-size:15px;line-height:1.25;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:7px 2px;cursor:pointer;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;word-break:keep-all}
 .tile b{font-size:14px;font-weight:600}
@@ -77,10 +90,10 @@ a{color:var(--accent);word-break:break-all}
       <input type="search" id="q" placeholder="행사·지역·키워드 검색 (예: 통신사, 나라, 불꽃)" aria-label="검색">
       <select id="cat" aria-label="분류"><option value="">분류 전체</option></select>
       <button class="chip k" id="korea" type="button">★ 한국 관련만</button>
-      <button class="chip" id="nara" type="button">나라 지역만</button>
       <button class="chip" id="reset" type="button">초기화</button>
     </div>
-    <div class="row months" id="months" role="group" aria-label="월 선택"></div>
+    <div class="strip" id="months" role="tablist" aria-label="월 선택"></div>
+    <p class="cap">막대가 높을수록 그날 열리는 행사가 많습니다. 월을 누르면 목록이 바뀌고, 같은 월을 다시 누르면 전체로 돌아갑니다.</p>
     <div class="map" id="map" role="group" aria-label="지역 선택"></div>
     <div class="legend">칸의 진하기는 행사 수, 아래 붉은 줄은 한국 관련 행사가 있는 곳입니다. 칸을 누르면 그 지역만 보입니다.</div>
     <div class="row" id="extra" style="margin-top:10px"></div>
@@ -111,13 +124,14 @@ var TILES = [
 ];
 var EXTRA = ['전국','복수','한국(참고)'];
 
-var all = [], st = {m:0, cat:'', k:false, nara:false, pref:'', q:''};
+var all = [], st = {m:0, cat:'', k:false, pref:'', q:''};
 // 표시 기간: 오늘부터 3개월 뒤까지 (이미 끝난 행사는 제외)
 var WIN_MONTHS = 3;
 function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 var NOW = new Date(), TODAY = iso(NOW);
-var LIMIT_D = new Date(NOW.getFullYear(), NOW.getMonth()+WIN_MONTHS, NOW.getDate()); var LIMIT = iso(LIMIT_D);
+var LIMIT_D = new Date(NOW.getFullYear(), NOW.getMonth()+WIN_MONTHS, Math.min(NOW.getDate(), new Date(NOW.getFullYear(), NOW.getMonth()+WIN_MONTHS+1, 0).getDate())); var LIMIT = iso(LIMIT_D);
 var WIN_LIST = []; (function(){ var y=NOW.getFullYear(), m=NOW.getMonth(); for(var i=0;i<=WIN_MONTHS;i++){ WIN_LIST.push(((m+i)%12)+1); } })();
+st.m=WIN_LIST[0];
 function p2(n){return ('0'+n).slice(-2)}
 function dstr(y,m,d){return y+'-'+p2(m)+'-'+p2(d)}
 function eom(y,m){return new Date(y,m,0).getDate()}
@@ -195,20 +209,40 @@ function pass(f, skip){
   if(skip!=='m' && st.m && f._m.indexOf(st.m)<0) return false;
   if(skip!=='cat' && st.cat && f.category!==st.cat) return false;
   if(st.k && !isK(f)) return false;
-  if(st.nara && !f.nara && f.nara!=='Y') return false;
   if(skip!=='pref' && st.pref && f.sido!==st.pref) return false;
   if(st.q){ var ts=st.q.toLowerCase().split(/\s+/); for(var i=0;i<ts.length;i++){ if(ts[i] && f._text.indexOf(ts[i])<0) return false; } }
   return true;
 }
 
+function barColor(t){var a=[232,184,120],b=[207,58,31];return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
+function dayNum(s){var p=s.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2])/864e5}
 function renderMonths(){
   var box=$('months'); box.textContent='';
-  var cnt=new Array(13).fill(0), und=0, tot=0;
-  all.forEach(function(f){ if(!pass(f,'m')) return; tot++; if(!f._m.length) und++; f._m.forEach(function(m){cnt[m]++}); });
-  function chip(label,m,n){ var b=el('button','chip'+(st.m===m?' on':'')); b.type='button'; b.appendChild(document.createTextNode(label)); var s=el('small','',String(n)); b.appendChild(s); b.onclick=function(){st.m=(st.m===m?0:m);render()}; box.appendChild(b); }
-  chip('전체',0,tot);
-  WIN_LIST.forEach(function(m){ chip(m+'월',m,cnt[m]); });
-  if(und) { var b=el('button','chip','시기 미정'); b.disabled=true; b.appendChild(el('small','',String(und))); box.appendChild(b); }
+  var t0=dayNum(TODAY), total=dayNum(LIMIT)-t0+1, days=new Array(total).fill(0), mc={};
+  all.forEach(function(f){
+    if(!pass(f,'m')) return;
+    f._m.forEach(function(m){mc[m]=(mc[m]||0)+1});
+    var a=Math.max(dayNum(f._occ.s)-t0,0), z=Math.min(dayNum(f._occ.e)-t0,total-1);
+    for(var d=a;d<=z;d++) days[d]++;
+  });
+  var max=1; days.forEach(function(c){if(c>max)max=c});
+  var y=NOW.getFullYear(), mo=NOW.getMonth();
+  WIN_LIST.forEach(function(m,idx){
+    var yy=y+Math.floor((mo+idx)/12), dim=eom(yy,m);
+    var from=(idx===0)?NOW.getDate():1, to=(idx===WIN_LIST.length-1)?LIMIT_D.getDate():dim;
+    var bars=el('div','bars'); bars.setAttribute('aria-hidden','true');
+    if(from>1){var p=el('span','pad'); p.style.flex=String(from-1); bars.appendChild(p)}
+    for(var d=from; d<=to; d++){
+      var c=days[dayNum(dstr(yy,m,d))-t0]||0, b=el('span','bar');
+      b.style.height=(c===0?3:10+90*c/max)+'%'; b.style.background=c===0?'var(--line)':barColor(c/max);
+      b.title=m+'월 '+d+'일: '+c+'건'; bars.appendChild(b);
+    }
+    if(to<dim){var q=el('span','pad'); q.style.flex=String(dim-to); bars.appendChild(q)}
+    var seg=el('button','seg'); seg.type='button'; seg.setAttribute('role','tab'); seg.setAttribute('aria-selected',st.m===m?'true':'false');
+    seg.appendChild(el('span','mn',m+'월')); seg.appendChild(el('span','mc',(mc[m]||0)+'건')); seg.appendChild(bars);
+    seg.onclick=function(){st.m=(st.m===m?0:m);render()};
+    box.appendChild(seg);
+  });
 }
 function renderMap(){
   var box=$('map'); box.textContent='';
@@ -269,7 +303,7 @@ function renderList(){
   rows.forEach(function(f){box.appendChild(card(f))});
 }
 function render(){
-  $('korea').classList.toggle('on',st.k); $('nara').classList.toggle('on',st.nara);
+  $('korea').classList.toggle('on',st.k);
   renderMonths(); renderMap(); renderList();
 }
 function init(payload, isFallback){
@@ -284,8 +318,7 @@ function init(payload, isFallback){
 $('q').addEventListener('input',function(){st.q=this.value.trim();render()});
 $('cat').addEventListener('change',function(){st.cat=this.value;render()});
 $('korea').onclick=function(){st.k=!st.k;render()};
-$('nara').onclick=function(){st.nara=!st.nara;render()};
-$('reset').onclick=function(){st={m:0,cat:'',k:false,nara:false,pref:'',q:''};$('q').value='';$('cat').value='';render()};
+$('reset').onclick=function(){st={m:WIN_LIST[0],cat:'',k:false,pref:'',q:''};$('q').value='';$('cat').value='';render()};
 
 fetch(DATA_URL+'?t='+Date.now()).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
   .then(function(j){ if(!j||!j.festivals||!j.festivals.length) throw new Error('empty'); init(j,false); })
