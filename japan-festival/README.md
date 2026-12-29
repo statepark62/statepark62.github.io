@@ -29,12 +29,12 @@
 
 ## 어떻게 만들어지나요
 
-서버 없이 구글 시트, Apps Script, GitHub Pages만 사용합니다. 기본 자료는 한국 관련 행사를 직접 고른 목록(66건)이고, 여기에 지자체 공공데이터(BODIK, 오카야마현 오픈데이터)에서 모은 행사를 더합니다.
+서버 없이 구글 시트, Apps Script, GitHub Pages만 사용합니다. 기본 자료는 한국 관련 행사를 직접 고른 목록(66건)이고, 여기에 지자체 공공데이터(BODIK, 오카야마현·도쿄도 오픈데이터)에서 모은 행사를 더합니다.
 
 ```mermaid
 flowchart LR
   S["큐레이션 목록 (66건)"] --> C
-  A["BODIK·오카야마현 오픈데이터 (CSV)"] --> B["① 불러오기"]
+  A["BODIK·오카야마현·도쿄도 오픈데이터 (CSV)"] --> B["① 불러오기"]
   B --> C["② 데이터 정리"]
   C --> R["③ 추천활동 (Claude)"]
   R --> T["④ 한국어 번역 (Claude)"]
@@ -81,7 +81,7 @@ japan-festival/
 
 키와 토큰은 스크립트 속성에만 두고 저장소·시트·화면 캡처에 남기지 않습니다.
 
-수집처는 BODIK과 오카야마현 오픈데이터입니다. 오카야마현 수집을 끄려면 `EXTRA_OKAYAMA`를 `N`으로 둡니다.
+수집처는 BODIK, 오카야마현, 도쿄도 오픈데이터입니다(이 순서로 한 번에 한 곳씩). 도쿄도는 구·시 행사 목록과 도쿄 빅사이트 전시회 일정을 가져오고, 시설·대관 목록은 제외합니다. 오카야마현 수집을 끄려면 `EXTRA_OKAYAMA`를, 도쿄도 수집을 끄려면 `EXTRA_TOKYO`를 `N`으로 둡니다.
 
 수집량을 조절하는 선택 속성: `BODIK_MONTHS`(기본 3), `BODIK_MAX_FETCH`(40), `BODIK_PER_DATASET`(3), `BODIK_MAX_AGE_DAYS`(400), `PAST_KEEP_DAYS`(30)
 </details>
@@ -160,6 +160,6 @@ japan-festival/
 
 ## 출처
 
-지자체 오픈데이터(BODIK [data.bodik.jp](https://data.bodik.jp), [오카야마현](https://www.okayama-opendata.jp))와 각 행사 공식 안내를 바탕으로 직접 고른 목록입니다. 일정은 해마다 바뀔 수 있으니 방문 전 공식 안내를 확인하세요. 자동 번역·자동 표시는 틀릴 수 있습니다.
+지자체 오픈데이터(BODIK [data.bodik.jp](https://data.bodik.jp), [오카야마현](https://www.okayama-opendata.jp), [도쿄도](https://catalog.data.metro.tokyo.lg.jp))와 각 행사 공식 안내를 바탕으로 직접 고른 목록입니다. 일정은 해마다 바뀔 수 있으니 방문 전 공식 안내를 확인하세요. 자동 번역·자동 표시는 틀릴 수 있습니다.
 
 <p align="center">© 2026 Sangtae PARK</p>
