@@ -207,6 +207,7 @@
   }
 
   .sigwrap { padding: 0 20px 40px; text-align: center; --sp-fg: var(--muted); --sp-ink: var(--ink); --sp-line: var(--line); }
+  .visits { margin: 0 0 14px; font-size: 14.5px; color: var(--muted); }
   .sigwrap .sp-sign { border-top: 0; margin-top: 0; padding-top: 0; }
   .foot { margin-top: 56px; padding: 24px 20px 14px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: 14.5px; line-height: 1.7; }
 
@@ -323,7 +324,7 @@
 </main>
 
 <footer id="foot" class="foot wrap"></footer>
-<div id="sig" class="sigwrap wrap"></div>
+<div id="sig" class="sigwrap wrap"><p id="visits" class="visits" hidden></p></div>
 
 <dialog id="dlg" aria-labelledby="dlgName">
   <div class="dlg-bar"><button id="dlgClose" class="dlg-close" type="button" aria-label="Close">&times;</button></div>
@@ -501,7 +502,7 @@
     lang: 'ko', today: '', windowEnd: '', months: [], month: 0,
     festivals: [], generatedAt: '', sidoMap: { en: {}, ja: {}, cn: {} },
     regions: new Set(), q: '', limit: PAGE_SIZE, ready: false, segEls: [],
-    cat: '', hasCats: false, sort: 'start', favs: {}, favOnly: false
+    cat: '', hasCats: false, sort: 'start', favs: {}, favOnly: false, visits: null
   };
   // 세 앱 연결 (같은 저장소의 폴더라서 상대 경로 사용) — 폴더 이름이 다르면 여기만 고치면 됩니다
   var APP_LINKS = { festival: './', performance: '../performances/', exhibition: '../exhibitions/' };
@@ -520,6 +521,73 @@
       if (k === 'festival') a.setAttribute('aria-current', 'page');
       nav.append(a);
     });
+  }
+  // 접속 기록: Apps Script 웹 앱 주소(…/exec)를 넣으면 켜지고, 비워 두면 아무것도 보내지 않습니다
+  var LOG_URL = '';
+  var LOG_REGION = true;   // true: 접속 지역(시·도)을 IP 위치 조회로 함께 기록. IP 주소 자체는 저장하지 않음
+  var VISL = {
+    ko: function (a, b) { return '총 방문 ' + a + '회 · 오늘 ' + b + '회'; },
+    en: function (a, b) { return 'Total visits ' + a + ' · Today ' + b; },
+    ja: function (a, b) { return '累計訪問 ' + a + '回・本日 ' + b + '回'; },
+    cn: function (a, b) { return '累计访问 ' + a + ' 次 · 今日 ' + b + ' 次'; }
+  };
+  function renderVisits() {
+    var el = $('visits'), v = state.visits;
+    if (!v) { el.hidden = true; return; }
+    el.textContent = (VISL[state.lang] || VISL.ko)(Number(v.total).toLocaleString(), Number(v.today).toLocaleString());
+    el.hidden = false;
+  }
+  function deviceInfo() {
+    var ua = navigator.userAgent || '';
+    var os = /Windows/.test(ua) ? 'Windows' : /Android/.test(ua) ? 'Android' : /iPhone|iPad|iPod/.test(ua) ? 'iOS' : /Mac OS X/.test(ua) ? 'macOS' : /Linux/.test(ua) ? 'Linux' : '기타';
+    var br = /Edg\//.test(ua) ? 'Edge' : /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /OPR\/|Opera/.test(ua) ? 'Opera' : /Firefox|FxiOS/.test(ua) ? 'Firefox' : /Chrome|CriOS/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : '기타';
+    var kind = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows PC' : /Mac OS X/.test(ua) ? 'Mac' : /Linux/.test(ua) ? 'Linux PC' : '기기';
+    return { os: os, browser: br, kind: kind, device: /Mobi|Android|iPhone/.test(ua) ? '모바일' : '데스크톱' };
+  }
+  function deviceNo() {   // 브라우저마다 처음 한 번 만드는 익명 번호
+    var id = '';
+    try { id = localStorage.getItem('festival_did') || ''; } catch (e) { /* 무시 */ }
+    if (!id) {
+      id = (Math.random().toString(16) + '00000000').slice(2, 6).toUpperCase();
+      try { localStorage.setItem('festival_did', id); } catch (e) { /* 무시 */ }
+    }
+    return id;
+  }
+  function deviceModel(kind) {   // 안드로이드 크롬 등에서만 모델명(예: SM-S918N)을 알려 줌
+    var uad = navigator.userAgentData;
+    if (uad && uad.getHighEntropyValues) {
+      return uad.getHighEntropyValues(['model']).then(function (v) { return (v && v.model) || kind; }, function () { return kind; });
+    }
+    return Promise.resolve(kind);
+  }
+  function timeoutFetch(url, ms, opt) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, ms);
+    opt = opt || {}; if (ctl) opt.signal = ctl.signal;
+    return fetch(url, opt).then(function (r) { clearTimeout(timer); return r; }, function (e) { clearTimeout(timer); throw e; });
+  }
+  // 접속 기록 + 방문 수: visit 스크립트의 doPost 에 보내고, 돌려받은 total / today 를 화면 아래에 표시 (같은 기기는 서버가 하루 한 번만 셈)
+  function trackVisit() {
+    if (!LOG_URL) return;
+    var d = deviceInfo();
+    var getArea = !LOG_REGION ? Promise.resolve('') :
+      timeoutFetch('https://ipwho.is/?fields=success,country,region,city', 3500)
+        .then(function (r) { return r.json(); })
+        .then(function (j) { return j && j.success ? [j.country, j.region, j.city].filter(Boolean).join(' ') : ''; })
+        .catch(function () { return ''; });
+    Promise.all([deviceModel(d.kind), getArea]).then(function (r) {
+      var tz = '';
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* 무시 */ }
+      var body = JSON.stringify({
+        name: r[0] + ' · 기기-' + deviceNo(), device: d.device, os: d.os, browser: d.browser, tz: tz,
+        lang: navigator.language || '', screen: (screen.width || 0) + 'x' + (screen.height || 0),
+        ref: document.referrer ? document.referrer.slice(0, 80) : '', area: r[1]
+      });
+      // 본문을 문자열로 보내면 text/plain 이라서 Apps Script 가 막지 않음
+      return timeoutFetch(LOG_URL, 10000, { method: 'POST', body: body });
+    }).then(function (res) { return res.json(); })
+      .then(function (j) { if (j && typeof j.total === 'number') { state.visits = j; renderVisits(); } })
+      .catch(function () { /* 기록이나 숫자 표시에 실패해도 화면은 그대로 */ });
   }
   var WINDOW_MONTHS = 3;   // 오늘부터 보여 줄 개월 수
   var leafletPromise = null, mapInstance = null, searchTimer = null;
@@ -1107,6 +1175,7 @@
     $('q').setAttribute('aria-label', t.search);
     $('foot').textContent = t.source;
     buildAppNav();
+    renderVisits();
     Array.prototype.forEach.call($('langs').children, function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-code') === state.lang ? 'true' : 'false');
     });
@@ -1205,6 +1274,7 @@
     state.today = isoLocal(new Date());
     state.windowEnd = addMonthsISO(state.today, WINDOW_MONTHS);
     state.lang = initialLang();
+    trackVisit();
 
     var langs = $('langs');
     LANGS.forEach(function (l) {
