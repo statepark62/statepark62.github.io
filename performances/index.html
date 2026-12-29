@@ -167,6 +167,7 @@
   .cbody { display: flex; flex-direction: column; gap: 8px; flex: 1; padding: 12px 22px 22px; text-align: center; }
   .cname { font-size: 21px; font-weight: 700; line-height: 1.38; letter-spacing: -.01em; }
   .cloc { font-size: 15.5px; color: var(--muted); }
+  .corig { font-size: 15px; color: var(--muted); text-align: center; line-height: 1.45; }
   .csum { font-size: 16.5px; line-height: 1.65; color: var(--text2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: auto; padding-top: 6px; }
   .tag { font-size: 14.5px; font-weight: 500; line-height: 1.45; color: var(--jade-deep); background: var(--jade-tint); border-radius: 999px; padding: 3px 12px; max-width: 100%; }
@@ -425,7 +426,7 @@
       loading: '公演データを読み込んでいます…',
       error: '公演データを読み込めませんでした。通信状態を確認して、もう一度お試しください。',
       retry: '再試行',
-      source: '出典：(財)芸術経営支援センター 公演芸術統合電算網(www.kopis.or.kr)。公演名・会場名などは韓国語の原文です。日程と料金は予約サイトでご確認ください。',
+      source: '出典：(財)芸術経営支援センター 公演芸術統合電算網(www.kopis.or.kr)。公演名・会場名は機械翻訳で、原題（韓国語）を併記しています。日程と料金は予約サイトでご確認ください。',
       review: '観劇の感想を検索（韓国語）', sortLabel: '並び順', sorts: ['開始日が早い順', '開始日が遅い順', '終了が近い順'], bookNow: '予約する', sites: function (n) { return '予約サイト' + n + '件'; }, dh: '大学路（テハンノ）', favOnly: '★ お気に入り', book: function (n) { return n + 'で予約'; },
       favOn: '★ お気に入り解除', favOff: '☆ お気に入りに追加', time: '公演時間', price: '料金', info: '観覧案内', cast: '出演'
     },
@@ -452,7 +453,7 @@
       loading: 'Loading shows…',
       error: 'Could not load the show data. Check your connection and try again.',
       retry: 'Try again',
-      source: 'Source: KOPIS, Korea Arts Management Service (www.kopis.or.kr). Titles, venues and details are shown in Korean. Please check dates and prices with the ticket seller.',
+      source: 'Source: KOPIS, Korea Arts Management Service (www.kopis.or.kr). Titles and venues are machine-translated, with the Korean original shown below. Details are in Korean. Please check dates and prices with the ticket seller.',
       review: 'Search reviews (Korean)', sortLabel: 'Sort', sorts: ['Earliest start', 'Latest start', 'Ending soon'], bookNow: 'Book tickets', sites: function (n) { return n + ' sellers'; }, dh: 'Daehangno', favOnly: '★ Saved', book: function (n) { return 'Book: ' + n; },
       favOn: '★ Remove', favOff: '☆ Save', time: 'Showtimes', price: 'Price', info: 'Running time / age', cast: 'Cast'
     }
@@ -874,6 +875,7 @@
       f.poster ? h('img', { class: 'poster', src: f.poster, alt: '', loading: 'lazy' }) : null,
       h('div', { class: 'cbody' },
         h('h3', { class: 'cname', text: x.name }),
+        x.name !== f.name ? h('p', { class: 'corig', lang: 'ko', text: f.name }) : null,
         x.place ? h('p', { class: 'cloc', text: x.place }) : null,
         loc ? h('p', { class: 'cloc', text: loc }) : null));
     var star = h('button', { class: 'favstar', type: 'button' });
@@ -973,6 +975,7 @@
       h('div', { class: 'dbody' },
         f.poster ? h('img', { class: 'dposter', src: f.poster, alt: '' }) : null,
         h('h2', { class: 'dname', id: 'dlgName', text: x.name }),
+        x.name !== f.name ? h('p', { class: 'corig', lang: 'ko', text: f.name }) : null,
         h('p', { class: 'dloc', text: [x.place, loc].filter(Boolean).join(' · ') }),
         h('div', { class: 'actions' }, book, favBtn),
         h('dl', { class: 'facts' }, row(t.time, timeTable(f.time)), row(t.price, f.price), row(t.info, info), row(t.cast, f.cast)),
@@ -1096,6 +1099,29 @@
     if (!v.lat || !v.lng) return (p.name + p.place).indexOf('대학로') >= 0;
     return Math.hypot((v.lat - HYEHWA[0]) * 111000, (v.lng - HYEHWA[1]) * 88000) <= 800;
   }
+  // 번역 사전 { en: {원문: 번역}, ja: {...} }. 파일이 없으면 한국어 그대로 보여 줌
+  var DICT = {};
+  function fetchDict() {
+    return fetch('data/i18n.json', { cache: 'no-cache' }).then(function (res) {
+      return res.ok ? res.json() : {};
+    }).catch(function () { return {}; });
+  }
+  function tr(lang, text) {
+    var m = DICT[lang];
+    return (m && text && Object.prototype.hasOwnProperty.call(m, text)) ? m[text] : '';
+  }
+  function addTranslations(f) {
+    var words = [];
+    f.i18n = {};
+    ['en', 'ja'].forEach(function (lang) {
+      var name = tr(lang, f.name), place = tr(lang, f.place);
+      if (name || place) f.i18n[lang] = { name: name, place: place };
+      words.push(name, place);
+    });
+    // 번역된 제목·장소로도 검색
+    f._search += ' ' + words.filter(Boolean).join(' ').toLowerCase();
+  }
+
   function prepare(d) {
     var venues = d.venues || {};
     state.generatedAt = d.generatedAt || '';
@@ -1113,6 +1139,7 @@
         _search: [p.name, p.place, p.cast, sido].filter(Boolean).join(' ').toLowerCase()
       };
     });
+    state.festivals.forEach(addTranslations);
     CATS = state.festivals.map(catOf).filter(function (c, i, a) { return a.indexOf(c) === i; }).sort();
     state.hasCats = CATS.length > 0;
   }
@@ -1144,7 +1171,9 @@
   }
   function boot() {
     setStatus(tx().loading, false);
-    fetchData().then(function (d) {
+    Promise.all([fetchData(), fetchDict()]).then(function (r) {
+      var d = r[0];
+      DICT = r[1] || {};
       prepare(d);
       state.months = buildMonths();
       state.month = 0;
@@ -1213,5 +1242,6 @@
   start();
 })();
 </script>
+<script src="../visit.js" data-app="공연" defer></script>
 </body>
 </html>
