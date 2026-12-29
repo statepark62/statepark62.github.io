@@ -90,7 +90,7 @@ a{color:var(--accent);word-break:break-all}
   <div class="grid" id="list"></div>
 
   <footer class="foot">
-    <p>오늘부터 6개월 뒤까지의 행사만 보여 주며, 이미 끝난 행사는 자동으로 빠집니다. 시기를 알 수 없는 행사도 보이지 않습니다.</p>
+    <p>오늘부터 3개월 뒤까지의 행사만 보여 주며, 이미 끝난 행사는 자동으로 빠집니다. 시기를 알 수 없는 행사도 보이지 않습니다.</p>
     <p>날짜가 <b>예년 기준</b>으로 표시된 행사는 해마다 바뀔 수 있으니 방문 전 공식 안내를 확인하십시오.</p>
     <p><b>한국 관련 후보</b> 표시는 행사 설명에 한국·조선 관련 말이 있어 자동으로 붙인 것이며, 사람이 확인하기 전까지는 확정이 아닙니다.</p>
   </footer>
@@ -112,8 +112,8 @@ var TILES = [
 var EXTRA = ['전국','복수','한국(참고)'];
 
 var all = [], st = {m:0, cat:'', k:false, nara:false, pref:'', q:''};
-// 표시 기간: 오늘부터 6개월 뒤까지 (이미 끝난 행사는 제외)
-var WIN_MONTHS = 6;
+// 표시 기간: 오늘부터 3개월 뒤까지 (이미 끝난 행사는 제외)
+var WIN_MONTHS = 3;
 function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 var NOW = new Date(), TODAY = iso(NOW);
 var LIMIT_D = new Date(NOW.getFullYear(), NOW.getMonth()+WIN_MONTHS, NOW.getDate()); var LIMIT = iso(LIMIT_D);
