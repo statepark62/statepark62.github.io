@@ -50,6 +50,7 @@ flowchart LR
 ```text
 japan-festival/
 ├─ index.html
+├─ sp-sign.js            # 저작권 서명 (공용 파일)
 ├─ README.md
 ├─ icons/
 │  ├─ icon.svg
@@ -61,7 +62,7 @@ japan-festival/
    └─ festivals.json     # ⑤ 외부 배포가 만드는 파일 (직접 고치지 않음)
 ```
 
-저작권 서명(`sp-sign.js`)과 접속 기록(`visit.js`)은 저장소 맨 위에 있는 공용 파일을 불러옵니다.
+접속 기록 파일 `visit.js`는 저장소 맨 위(`japan-festival`의 한 단계 위)에 있는 공용 파일을 불러옵니다.
 
 <details>
 <summary><b>처음 설정하기</b></summary>

@@ -61,6 +61,7 @@ a{color:var(--accent);word-break:break-all}
 .empty{padding:40px 10px;color:var(--sub)}
 .foot{margin-top:46px;font-size:16.5px;color:var(--sub)}
 .foot p{max-width:900px;margin:8px auto}
+.foot .sp-sign{margin-top:18px}
 @media (max-width:720px){body{font-size:17.5px}.map{gap:3px}.tile{font-size:11.5px;min-height:50px}.tile b{font-size:11px}.grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -290,8 +291,8 @@ fetch(DATA_URL+'?t='+Date.now()).then(function(r){ if(!r.ok) throw new Error(r.s
   .then(function(j){ if(!j||!j.festivals||!j.festivals.length) throw new Error('empty'); init(j,false); })
   .catch(function(){ init(FALLBACK,true); });
 </script>
-<script src="/sp-sign.js"></script>
-<script>if(window.SPSign)SPSign.mount({accent:'#D6402E'});</script>
-<script src="/visit.js" data-app="일본축제"></script>
+<script src="sp-sign.js"></script>
+<script>if(window.SPSign)SPSign.mount({target:document.querySelector('footer.foot'),accent:'#D6402E'});</script>
+<script src="../visit.js" data-app="일본축제" defer></script>
 </body>
 </html>
