@@ -300,6 +300,7 @@
   <header class="top">
     <h1 class="serif">잉크메모</h1>
     <div class="top-actions">
+      <button class="icon-btn" id="xlsxBtn" title="전체 메모를 엑셀 파일로 백업">엑셀 백업</button>
       <button class="icon-btn" id="exportBtn">내보내기</button>
       <button class="icon-btn" id="importBtn">불러오기</button>
       <input type="file" id="importFile" accept="application/json,.json" style="display:none;">
@@ -1344,6 +1345,113 @@
     a.click();
     URL.revokeObjectURL(url);
     showToast("내보내기 완료 (평문 파일이니 보관에 주의하세요)");
+  });
+
+  // ---------- Excel backup (.xlsx, 외부 라이브러리 없이 직접 생성) ----------
+  // 규칙: 항상 전체 메모를 저장 / 고정 메모 먼저, 그다음 최신순 / 사진은 장수만 기록 / 셀 한도(32,767자) 초과 시 행을 이어 씀
+  const XLSX_CELL_MAX = 32000;
+  const crcTable = (() => { const t = new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c = c&1 ? 0xEDB88320 ^ (c>>>1) : c>>>1; t[n]=c>>>0; } return t; })();
+  function crc32(u8){ let c = 0xFFFFFFFF; for(let i=0;i<u8.length;i++) c = crcTable[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function zipStore(files){ // files: [{name, data(Uint8Array)}] — 무압축 zip
+    const enc = new TextEncoder(), parts = [], central = []; let offset = 0;
+    const now = new Date();
+    const dosTime = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
+    const dosDate = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+    files.forEach(f => {
+      const name = enc.encode(f.name), crc = crc32(f.data), size = f.data.length;
+      const lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
+      lh.setUint16(10, dosTime, true); lh.setUint16(12, dosDate, true); lh.setUint32(14, crc, true);
+      lh.setUint32(18, size, true); lh.setUint32(22, size, true); lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+      parts.push(new Uint8Array(lh.buffer), name, f.data);
+      const ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true);
+      ch.setUint16(12, dosTime, true); ch.setUint16(14, dosDate, true); ch.setUint32(16, crc, true);
+      ch.setUint32(20, size, true); ch.setUint32(24, size, true); ch.setUint16(28, name.length, true);
+      ch.setUint32(42, offset, true);
+      central.push(new Uint8Array(ch.buffer), name);
+      offset += 30 + name.length + size;
+    });
+    let cdSize = 0; central.forEach(c => cdSize += c.length);
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+    end.setUint32(12, cdSize, true); end.setUint32(16, offset, true);
+    return new Blob([...parts, ...central, new Uint8Array(end.buffer)], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+  }
+  function xmlEsc(s){ return String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function colLetter(i){ return String.fromCharCode(65 + i); }
+  function xlDate(iso){ const d = new Date(iso); if(isNaN(d)) return null; return (d.getTime() - d.getTimezoneOffset()*60000) / 86400000 + 25569; }
+  // 셀: {v, t:'s'|'n', s:styleIdx}
+  function sheetXml(rows, widths){
+    let x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
+    x += '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>';
+    x += '<cols>' + widths.map((w,i) => `<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("") + '</cols><sheetData>';
+    rows.forEach((r, ri) => {
+      x += `<row r="${ri+1}">`;
+      r.forEach((c, ci) => {
+        if(c === null || c === undefined || c === "") return;
+        const ref = colLetter(ci) + (ri+1), st = c.s || 0;
+        if(c.t === "n") x += `<c r="${ref}" s="${st}"><v>${c.v}</v></c>`;
+        else x += `<c r="${ref}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${xmlEsc(c.v)}</t></is></c>`;
+      });
+      x += '</row>';
+    });
+    return x + `</sheetData><autoFilter ref="A1:${colLetter(widths.length-1)}${rows.length}"/></worksheet>`;
+  }
+  function buildMemoXlsx(list){
+    const enc = new TextEncoder();
+    const sorted = list.slice().sort((a,b) => (b.pinned?1:0) - (a.pinned?1:0) || String(b.createdAt).localeCompare(String(a.createdAt)));
+    const H = t => ({ v: t, s: 1 });
+    const rows = [[H("번호"),H("작성일시"),H("수정일시"),H("고정"),H("태그"),H("삭제예정"),H("제목"),H("본문"),H("사진"),H("ID")]];
+    sorted.forEach((m, i) => {
+      const text = String(m.text || "");
+      const title = (text.split("\n").find(l => l.trim()) || "").trim().slice(0, 30);
+      const chunks = []; for(let p = 0; p < text.length || p === 0; p += XLSX_CELL_MAX) chunks.push(text.slice(p, p + XLSX_CELL_MAX));
+      const cd = xlDate(m.createdAt), ed = m.editedAt ? xlDate(m.editedAt) : null, xd = m.expiresAt ? xlDate(m.expiresAt) : null;
+      chunks.forEach((chunk, k) => {
+        rows.push([
+          k === 0 ? { v: i+1, t: "n" } : { v: i+1 + " (이어짐)", s: 3 },
+          k === 0 && cd !== null ? { v: cd, t: "n", s: 2 } : null,
+          k === 0 && ed !== null ? { v: ed, t: "n", s: 2 } : null,
+          k === 0 && m.pinned ? { v: "★", s: 3 } : null,
+          k === 0 && (m.tags||[]).length ? { v: (m.tags||[]).map(t => "#" + t).join(" "), s: 3 } : null,
+          k === 0 && xd !== null ? { v: xd, t: "n", s: 2 } : null,
+          k === 0 ? { v: title, s: 3 } : null,
+          { v: chunk, s: 3 },
+          k === 0 && (m.images||[]).length ? { v: (m.images||[]).length, t: "n" } : null,
+          k === 0 ? { v: m.id || "", s: 3 } : null
+        ]);
+      });
+    });
+    const sheet1 = sheetXml(rows, [7, 17, 17, 6, 22, 17, 30, 80, 6, 18]);
+    const info = [[H("항목"),H("값")], [{v:"백업 일시"},{v:xlDate(new Date().toISOString()),t:"n",s:2}], [{v:"메모 수"},{v:list.length,t:"n"}],
+                  [{v:"정렬"},{v:"고정 메모 먼저, 그다음 최신순"}], [{v:"주의"},{v:"이 파일은 암호화되어 있지 않습니다. 사진은 포함되지 않고 장수만 기록됩니다."}]];
+    const sheet2 = sheetXml(info, [14, 70]).replace(/<autoFilter[^>]*\/>/, "");
+    const X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+    const files = [
+      ["[Content_Types].xml", X + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+      ["_rels/.rels", X + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ["xl/workbook.xml", X + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="전체 메모" sheetId="1" r:id="rId1"/><sheet name="백업 정보" sheetId="2" r:id="rId2"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">\'전체 메모\'!$A$1:$J$' + rows.length + '</definedName></definedNames></workbook>'],
+      ["xl/_rels/workbook.xml.rels", X + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+      ["xl/styles.xml", X + '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd\\ hh:mm"/></numFmts><fonts count="2"><font><sz val="11"/><name val="맑은 고딕"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="맑은 고딕"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF2F6F6B"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment vertical="top"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs></styleSheet>'],
+      ["xl/worksheets/sheet1.xml", sheet1],
+      ["xl/worksheets/sheet2.xml", sheet2]
+    ];
+    return zipStore(files.map(([name, str]) => ({ name, data: enc.encode(str) })));
+  }
+  el("xlsxBtn").addEventListener("click", () => {
+    if(!memos.length){ showToast("저장할 메모가 없습니다"); return; }
+    try {
+      const blob = buildMemoXlsx(memos);
+      const d = new Date(), p2 = n => String(n).padStart(2, "0");
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "잉크메모_" + d.getFullYear() + p2(d.getMonth()+1) + p2(d.getDate()) + "_" + p2(d.getHours()) + p2(d.getMinutes()) + ".xlsx";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      showToast("엑셀 백업 완료 (" + memos.length + "개) · 암호화되지 않은 파일이니 보관에 주의하세요");
+    } catch(e){ console.error(e); showToast("엑셀 저장 실패: " + (e.message || e)); }
   });
 
   // ---------- Import ----------
