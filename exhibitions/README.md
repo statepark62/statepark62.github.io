@@ -90,7 +90,7 @@ exhibitions/
 
 ## 접속 기록
 
-웹페이지는 저장소 맨 위의 `visit.js`를 불러옵니다. 웹 앱 주소는 `visit.js`의 `API_URLS`에 있습니다.
+웹페이지는 같은 폴더의 `visit.js`를 불러옵니다. 웹 앱 주소는 `visit.js`의 `API_URLS`에 있습니다.
 
 <details>
 <summary><b>접속 기록 설정</b></summary>
