@@ -523,8 +523,8 @@
     });
   }
   // 접속 기록: Apps Script 웹 앱 주소(…/exec)를 넣으면 켜지고, 비워 두면 아무것도 보내지 않습니다
-  var LOG_URL = '';
-  var LOG_REGION = true;   // true: 접속 지역(시·도)을 IP 위치 조회로 함께 기록. IP 주소 자체는 저장하지 않음
+  var LOG_URL = 'https://script.google.com/macros/s/AKfycby8qOHwGi_vIbuudnk4pavbdMLsK7un8uzZQEn07TQwe9g_ce0Ytsx_NZipEN-Bn0sGIg/exec';
+  var LOG_REGION = false;  // true: 접속 지역(시·도)을 IP 위치 조회로 함께 기록. IP 주소 자체는 저장하지 않음
   var VISL = {
     ko: function (a, b) { return '총 방문 ' + a + '회 · 오늘 ' + b + '회'; },
     en: function (a, b) { return 'Total visits ' + a + ' · Today ' + b; },
