@@ -5,7 +5,8 @@
   var API_URLS = {
     '축제': 'https://script.google.com/macros/s/AKfycby8qOHwGi_vIbuudnk4pavbdMLsK7un8uzZQEn07TQwe9g_ce0Ytsx_NZipEN-Bn0sGIg/exec',
     '공연': 'https://script.google.com/macros/s/AKfycby2iBwdfnMlaD9wUCkXWmq9VDKtT7gl5HLvrOynP4I-66jHFmRrPvTyK1UCM-E3nSw8Uw/exec',
-    '전시': 'https://script.google.com/macros/s/AKfycbwBoUKLIRc57kGX4-OLbgmrG24I1rDhSHsb2v1rmCIOR73MCX6Q4GX-FUrtoRb1vKGs1w/exec'
+    '전시': 'https://script.google.com/macros/s/AKfycbwBoUKLIRc57kGX4-OLbgmrG24I1rDhSHsb2v1rmCIOR73MCX6Q4GX-FUrtoRb1vKGs1w/exec',
+    '일본축제': '일본축제_웹앱_주소'
   };
 
   var me = document.currentScript;
