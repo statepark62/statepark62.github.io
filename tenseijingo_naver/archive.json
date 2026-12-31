@@ -1,5 +1,14 @@
 [
   {
+    "date": "2027-01-01",
+    "no": 178,
+    "topic_ja": "<ruby>元日<rt>がんじつ</rt></ruby>の<ruby>空<rt>そら</rt></ruby>とひつじ<ruby>雲<rt>ぐも</rt></ruby>",
+    "topic_ko": "설날 아침 하늘과 양 구름",
+    "url": "https://www.asahi.com/articles/DA3S16618341.html?iref=pc_rensai_long_61_article",
+    "memo": "‘계절과 상상력’, ‘자연을 읽는 눈’ — 설날 하늘과 구름이라는 계절적 풍경 속에서 간지와 과학, 인간의 상상력을 함께 다루므로 이 두 주제어가 어울린다.",
+    "pattern": "〜ながら"
+  },
+  {
     "date": "2026-12-31",
     "no": 177,
     "topic_ja": "<ruby>高尾山<rt>たかおさん</rt></ruby>と<ruby>都会人<rt>とかいじん</rt></ruby>の<ruby>休息<rt>きゅうそく</rt></ruby>",

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027-01-01 天声人語로 배우는 일본어 — 설날 아침 하늘과 양 구름</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Noto+Serif+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* fs-v2 */
+  :root{
+    --paper:#F6F2E9;
+    --ink:#26221C;
+    --ink-soft:#6E6558;
+    --shu:#BE3A34;      /* 朱色 — 낙관 도장의 붉은색 */
+    --ai:#33547A;       /* 藍色 — 보조 색 */
+    --line:#DCD3C2;
+    --card:#FCFAF4;
+    --ja:'Shippori Mincho','Noto Serif KR',serif;
+    --ko:'Noto Serif KR',serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  /* 후리가나(ruby) 공통 스타일 — AI가 삽입한 <ruby><rt> 태그 전체에 적용 */
+  ruby{ruby-position:over}
+  rt{font-family:var(--ko);font-size:0.5em;font-weight:500;color:var(--ink-soft);
+     letter-spacing:0;user-select:none}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--ko);
+    line-height:1.75;
+    background-image:radial-gradient(rgba(38,34,28,0.035) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  a{color:var(--ai)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
+
+  .frame{
+    max-width:1180px;margin:0 auto;padding:48px 24px 64px;
+    display:grid;grid-template-columns:96px 1fr;gap:36px;
+  }
+
+  /* ── 세로쓰기 제호 ── */
+  .mast{
+    display:flex;flex-direction:column;align-items:center;gap:20px;
+    border-right:1px solid var(--line);padding-right:28px;
+  }
+  .seal{
+    width:64px;height:64px;border:2.5px solid var(--shu);color:var(--shu);
+    display:grid;place-items:center;
+    font-family:var(--ja);font-weight:800;font-size:20px;line-height:1.15;
+    writing-mode:vertical-rl;letter-spacing:2px;
+    border-radius:4px;
+  }
+  .mast-title{
+    writing-mode:vertical-rl;
+    font-family:var(--ja);font-weight:600;font-size:26px;letter-spacing:10px;
+    color:var(--ink);
+  }
+  .mast-sub{
+    writing-mode:vertical-rl;
+    font-family:var(--mono);font-size:11px;letter-spacing:4px;color:var(--ink-soft);
+  }
+
+  /* ── 본문 열 ── */
+  .meta{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:13px;color:var(--ink-soft);
+    border-bottom:2px solid var(--ink);padding-bottom:12px;
+  }
+  .meta .no{color:var(--shu);font-weight:600}
+  h1{
+    font-family:var(--ja);font-weight:800;font-size:clamp(28px,4.2vw,40px);
+    line-height:1.6;margin:34px 0 6px;letter-spacing:1px;
+  }
+  .topic-ko{font-size:19.5px;color:var(--ink-soft);margin-bottom:22px}
+
+  /* 핵심 구절 인용 */
+  .keyquote{
+    margin-bottom:40px;padding:22px 20px 14px;
+    border-left:3px solid var(--shu);background:var(--card);
+  }
+  .keyquote .ja{font-family:var(--ja);font-weight:600;font-size:22px;line-height:2}
+  .keyquote .ko{font-size:16px;color:var(--ink-soft);margin-top:2px}
+  .keyquote .src{font-size:14px;color:var(--ink-soft)}
+
+  section{margin-bottom:44px}
+  .sec-label{
+    display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .sec-label .tag{
+    font-family:var(--ja);font-weight:600;font-size:15px;color:var(--paper);
+    background:var(--ink);padding:3px 12px;letter-spacing:3px;
+  }
+  .sec-label .tag-ko{font-size:15px;color:var(--ink-soft)}
+
+  /* 요약 (일한 병기) */
+  .summary .s-item{
+    padding:10px 0 10px 18px;border-left:3px solid var(--line);
+  }
+  .summary .s-item+.s-item{margin-top:8px}
+  .summary .s-item:first-child{border-left-color:var(--shu)}
+  .summary .ja{font-family:var(--ja);font-size:20px;line-height:1.85}
+  .summary .ko{font-size:17px;color:var(--ink-soft);margin-top:2px}
+
+  /* 단어장 */
+  .vocab{display:flex;flex-direction:column}
+  .vocab-item{
+    display:grid;grid-template-columns:180px 1fr;gap:20px;
+    padding:20px 4px;border-bottom:1px dashed var(--line);align-items:start;
+  }
+  .vocab-item:last-child{border-bottom:none}
+  .vocab-word{font-family:var(--ja);font-weight:600;font-size:27px;line-height:1.25}
+  .vocab-word rt{font-size:12px;font-weight:500;color:var(--shu);letter-spacing:1px}
+  .vocab-body .mean{font-size:19px;font-weight:600}
+  .vocab-body .level{
+    display:inline-block;font-family:var(--mono);font-size:11px;
+    color:var(--ai);border:1px solid var(--ai);border-radius:3px;
+    padding:0 6px;margin-left:8px;vertical-align:2px;
+  }
+  .vocab-body .ex{margin-top:6px;font-size:17px;color:var(--ink-soft)}
+  .vocab-body .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 문법 */
+  .grammar{
+    background:var(--card);border:1px solid var(--line);padding:26px 28px;
+  }
+  .grammar .pattern{
+    font-family:var(--ja);font-weight:800;font-size:24px;color:var(--shu);
+    line-height:1.9;padding-top:6px;
+  }
+  .grammar .pattern-ko{font-size:17.5px;color:var(--ink-soft);margin-bottom:12px}
+  .grammar .explain{font-size:18px;margin-bottom:12px}
+  .grammar .ex{font-size:17px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:12px}
+  .grammar .ex .ja{font-family:var(--ja);color:var(--ink)}
+
+  /* 해설·배경 산문 */
+  .prose p{font-size:18.5px;margin-bottom:14px}
+  .prose p:last-child{margin-bottom:0}
+  .oneline{
+    margin-top:18px;padding:14px 18px;background:var(--card);
+    border:1px solid var(--line);font-size:18px;
+  }
+  .oneline b{color:var(--shu);font-weight:700}
+
+  /* 글쓰기 포인트 */
+  .wp p{
+    font-size:18px;padding:8px 0 8px 34px;position:relative;
+  }
+  .wp p .n{
+    position:absolute;left:0;top:8px;
+    font-family:var(--ja);color:var(--shu);font-weight:800;font-size:17px;
+  }
+
+  /* 오늘의 한 문장 */
+  .today{
+    text-align:center;padding:34px 20px;
+    border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  }
+  .today .ja{
+    font-family:var(--ja);font-weight:600;font-size:clamp(19px,3vw,24px);
+    line-height:1.7;display:block;margin-bottom:10px;
+  }
+  .today .ko{font-size:17px;color:var(--ink-soft)}
+
+  /* 푸터 */
+  footer{
+    font-size:14.5px;color:var(--ink-soft);line-height:1.9;
+    border-top:1px solid var(--line);padding-top:18px;
+  }
+  footer .src{font-family:var(--mono);font-size:12.5px}
+  .nav{margin-top:10px;font-family:var(--mono);font-size:12.5px}
+  .nav a{margin-right:16px}
+
+  /* ── 모바일 ── */
+  @media (max-width:680px){
+    .frame{grid-template-columns:1fr;padding:28px 18px 48px;gap:22px}
+    .mast{
+      flex-direction:row;justify-content:flex-start;
+      border-right:none;border-bottom:1px solid var(--line);
+      padding:0 0 18px;
+    }
+    .mast-title,.mast-sub{writing-mode:horizontal-tb;letter-spacing:6px}
+    .mast-title{font-size:22px}
+    .seal{width:52px;height:52px;font-size:16px}
+    .vocab-item{grid-template-columns:1fr;gap:8px}
+  }
+</style>
+  <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="tj-apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="tj-icon-192.png">
+</head>
+<body>
+<div class="frame">
+
+  <aside class="masthead" aria-label="제호">
+    <div class="seal" aria-hidden="true">天声<br>人語</div>
+    <div class="masthead-title">天声人語</div>
+    <div class="masthead-sub">で学ぶ日本語</div>
+  </aside>
+
+  <main>
+    <div class="meta">
+      <span>2027-01-01</span>
+      <span>2027년 1월 1일 (금)</span>
+    </div>
+
+    <h1><ruby>元日<rt>がんじつ</rt></ruby>の<ruby>空<rt>そら</rt></ruby>とひつじ<ruby>雲<rt>ぐも</rt></ruby></h1>
+    <p class="topic-ko">설날 아침 하늘과 양 구름</p>
+
+    <div class="keyquote">
+      <div class="ja">「<ruby>雲<rt>くも</rt></ruby>は<ruby>絶<rt>た</rt></ruby>えず」</div>
+      <div class="ko">구름은 끊임없이 <span class="src">— 오늘의 핵심 구절</span></div>
+    </div>
+
+    <section class="summary" aria-labelledby="lb-summary">
+      <div class="sec-label" id="lb-summary">
+        <span class="tag">要約</span><span class="tag-ko">오늘의 칼럼, 세 문장으로</span>
+      </div>
+      <div class="s-item"><p class="ja"><ruby>コラム<rt>こらむ</rt></ruby>は、<ruby>元日<rt>がんじつ</rt></ruby>の<ruby>空<rt>そら</rt></ruby>が<ruby>持<rt>も</rt></ruby>つ<ruby>独特<rt>どくとく</rt></ruby>の<ruby>雰囲気<rt>ふんいき</rt></ruby>と、<ruby>大<rt>おお</rt></ruby>みそかから<ruby>一晩<rt>ひとばん</rt></ruby><ruby>寝<rt>ね</rt></ruby>ただけなのに<ruby>空気<rt>くうき</rt></ruby>が<ruby>変<rt>か</rt></ruby>わったように<ruby>感<rt>かん</rt></ruby>じられることから<ruby>話<rt>はな</rt></ruby>しを<ruby>始<rt>はじ</rt></ruby>める。</p><p class="ko">칼럼은 새해 첫날 하늘이 지닌 독특한 분위기와, 전날과 크게 다르지 않지만 어쩐지 공기가 달라 보이는 감각에서 이야기를 시작한다.</p></div>
+      <div class="s-item"><p class="ja">つづいて、<ruby>形<rt>かたち</rt></ruby>を<ruby>変<rt>か</rt></ruby>えながら<ruby>流<rt>なが</rt></ruby>れていく<ruby>雲<rt>くも</rt></ruby>が<ruby>昔<rt>むかし</rt></ruby>から<ruby>人<rt>ひと</rt></ruby>の<ruby>想像力<rt>そうぞうりょく</rt></ruby>を<ruby>刺激<rt>しげき</rt></ruby>してきたことにふれ、<ruby>今年<rt>ことし</rt></ruby>の<ruby>干支<rt>えと</rt></ruby>であるひつじに<ruby>似<rt>に</rt></ruby>た「ひつじ<ruby>雲<rt>ぐも</rt></ruby>」の<ruby>話題<rt>わだい</rt></ruby>へと<ruby>展開<rt>てんかい</rt></ruby>する。</p><p class="ko">이어 구름이 모양을 바꾸며 흘러가는 모습이 옛사람들에게까지 상상력의 원천이었음을 짚고, 올해의 간지인 양을 닮은 ‘양 구름’ 이야기를 꺼낸다.</p></div>
+      <div class="s-item"><p class="ja"><ruby>雲<rt>くも</rt></ruby>に<ruby>細<rt>こま</rt></ruby>かい<ruby>分類<rt>ぶんるい</rt></ruby>と<ruby>名称<rt>めいしょう</rt></ruby>があるという<ruby>科学的<rt>かがくてき</rt></ruby>な<ruby>側面<rt>そくめん</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>しながら、<ruby>自然<rt>しぜん</rt></ruby>を<ruby>眺<rt>なが</rt></ruby>める<ruby>人間<rt>にんげん</rt></ruby>の<ruby>眼差<rt>まなざ</rt></ruby>しや<ruby>象徴<rt>しょうちょう</rt></ruby>を<ruby>味<rt>あじ</rt></ruby>わわせる<ruby>雰囲気<rt>ふんいき</rt></ruby>を<ruby>作<rt>つく</rt></ruby>っている。</p><p class="ko">구름의 이름을 정교하게 나누어 부르는 과학적 분류를 언급하면서, 자연을 바라보는 인간의 시선과 상징적 의미를 곱씹게 하는 분위기를 만든다.</p></div>
+    </section>
+
+    <section aria-labelledby="lb-vocab">
+      <div class="sec-label" id="lb-vocab">
+        <span class="tag">語彙</span><span class="tag-ko">중요 표현 5</span>
+      </div>
+      <div class="vocab">
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>大みそか<rt>おおみそか</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">섣달그믐날, 12월 31일</span><span class="level">N3</span>
+            <p class="ex"><span class="ja"><ruby>大みそか<rt>おおみそか</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>に<ruby>家族<rt>かぞく</rt></ruby>で<ruby>年越<rt>としこ</rt></ruby>し<ruby>そば<rt>そば</rt></ruby>を<ruby>食<rt>た</rt></ruby>べる。</span><br>섣달그믐 밤에 가족과 함께 해 넘김 소바를 먹는다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>干支<rt>えと</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">간지, 띠(십이지와 십간을 아울러 이르는 말)</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>自分<rt>じぶん</rt></ruby>の<ruby>干支<rt>えと</rt></ruby>を<ruby>聞<rt>き</rt></ruby>かれて、<ruby>とっさ<rt>とっさ</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えられなかった。</span><br>자신의 띠를 물어보길래 바로 대답하지 못했다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>独特<rt>どくとく</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">독특함, 특유의 것</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>彼<rt>かれ</rt></ruby>の<ruby>話<rt>はな</rt></ruby>し<ruby>方<rt>かた</rt></ruby>には<ruby>独特<rt>どくとく</rt></ruby>の<ruby>間<rt>ま</rt></ruby>があって<ruby>印象<rt>いんしょう</rt></ruby>に<ruby>残<rt>のこ</rt></ruby>る。</span><br>그의 말투에는 독특한 템포가 있어서 인상에 남는다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>魅了する<rt>みりょうする</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">매료시키다, 넋을 빼앗다</span><span class="level">N2</span>
+            <p class="ex"><span class="ja"><ruby>美<rt>うつく</rt></ruby>しいピアノの<ruby>音色<rt>ねいろ</rt></ruby>が<ruby>聴<rt>き</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>を<ruby>魅了<rt>みりょう</rt></ruby>する。</span><br>아름다운 피아노 음색이 듣는 사람을 매료시킨다.</p>
+          </div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word"><ruby>正式には<rt>せいしきには</rt></ruby></div>
+          <div class="vocab-body">
+            <span class="mean">정식으로는, 엄밀히 말하면</span><span class="level">N2</span>
+            <p class="ex"><span class="ja">この<ruby>鳥<rt>とり</rt></ruby>は、<ruby>正式<rt>せいしき</rt></ruby>にはべつの<ruby>名前<rt>なまえ</rt></ruby>で<ruby>呼<rt>よ</rt></ruby>ばれている。</span><br>이 새는 정식으로는 다른 이름으로 불린다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-grammar">
+      <div class="sec-label" id="lb-grammar">
+        <span class="tag">文型</span><span class="tag-ko">오늘의 문형</span>
+      </div>
+      <div class="grammar">
+        <div class="pattern">〜ながら</div>
+        <div class="pattern-ko">~하면서, ~하지만</div>
+        <p class="explain">동작이나 상태가 동시에 진행될 때 ‘~하면서’라는 의미로 쓰이며, 앞뒤 주어가 보통 같을 때 자연스럽다. 또 ‘~하지만’의 양립·대조 뉘앙스로 쓰여, 기대와 다른 상황을 덧붙일 때도 자주 사용된다.</p>
+        <p class="ex"><span class="ja"><ruby>音楽<rt>おんがく</rt></ruby>を<ruby>聞<rt>き</rt></ruby>きながらレポートを<ruby>書<rt>か</rt></ruby>く。</span><br>음악을 들으면서 레포트를 쓴다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-comment">
+      <div class="sec-label" id="lb-comment">
+        <span class="tag">解説</span><span class="tag-ko">한국어 해설</span>
+      </div>
+      <div class="prose">
+        <p>이 칼럼은 설날 하늘이라는 매우 일상적인 장면에서 출발하지만, 그 공기가 ‘달라 보인다’는 미묘한 감각을 짚어내며 독자를 끌어들인다. 곧바로 구름의 끊임없이 변하는 모양으로 시선을 옮겨, 눈앞 풍경에서 추상적인 생각으로 자연스럽게 점프하게 만드는 것이 천성인어 특유의 작법이다. 양띠 해와 양 구름을 연결하는 전환은 가볍지만, 전통적인 간지 문화와 현대 기상학의 ‘고적운’이라는 명칭을 병치해 상징성과 과학성을 동시에 보여준다. 이렇게 사소한 관찰에서 사회·문화적 의미까지 계단처럼 올라가는 구조가 짧은 분량 안에서도 깊이를 만들어낸다.</p>
+        <p>한국 독자 입장에서는 ‘양 구름’과 간지를 연결하는 발상이 다소 낯설지만, 한국 역시 십이지 문화권이라는 점을 떠올리면 금세 공감할 수 있는 소재이다. 일본 신문 칼럼이 자연과 계절감을 매개로 시대 인식까지 넓혀가는 방식은, 한국의 칼럼과 비교해도 섬세한 감각 묘사가 두드러진다. 특히 구름을 과학적으로 분류하되, 그 이름을 빌려 인간의 감정과 상상을 이야기하는 태도는 자연 관찰을 통해 삶을 돌아보는 전통적 에세이 문법을 현대적으로 계승한 것으로 볼 수 있다. 독자는 설날 하늘을 떠올리며, 이름 붙이기·의미 부여를 통해 세계를 이해해 온 인간의 오랜 습관을 다시 생각하게 된다.</p>
+      </div>
+      <div class="oneline"><b>한 문장으로 —</b> 이번 천성인어는 설날 하늘의 구름에서 간지와 과학, 그리고 인간의 상상력을 함께 떠올리게 하는 글이다.</div>
+    </section>
+
+    <section aria-labelledby="lb-bg">
+      <div class="sec-label" id="lb-bg">
+        <span class="tag">背景</span><span class="tag-ko">시대·문화적 배경</span>
+      </div>
+      <div class="prose">
+        <p>일본에서는 1월 1일 ‘원일(元日)’의 공기, 새해 첫 해돋이와 하늘을 특별한 것으로 여기는 경향이 강하며, 신문과 TV도 이날의 분위기를 담은 특집을 많이 싣는다.</p>
+        <p>십간십이지로 이루어진 간지(干支)는 일본에서도 나이, 해의 상징, 연하장 그림 등 일상문화 곳곳에 남아 있어, 해당 해의 띠 동물을 다양한 기사와 상품에 연결하는 것이 관례처럼 이어져 왔다.</p>
+        <p>‘양 구름(ひつじ雲)’로 불리는 고적운은 실제 기상학 용어와 연결되는 현상으로, 일본 매체에서는 계절감과 시적 표현을 동시에 전할 때 자주 등장하는 소재이다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lb-wp">
+      <div class="sec-label" id="lb-wp">
+        <span class="tag">作法</span><span class="tag-ko">글쓰기 포인트</span>
+      </div>
+      <div class="wp">
+        <p><span class="n">一</span>아주 짧은 시각적 관찰(원일의 하늘)에서 출발해 시간·역사·문화로 사고를 확장하는 구조를 배울 만하다.</p>
+        <p><span class="n">二</span>과학 용어(고적운, 정식 명칭 등)를 도입하면서도 설명에만 머물지 않고 상징적·정서적 의미로 연결하는 균형 감각이 돋보인다.</p>
+        <p><span class="n">三</span>독자가 이미 아는 상식(간지, 양 해)을 다시 자연 풍경과 이어 주어, 익숙한 소재에 새로운 시선을 부여하는 방식이 인상적이다.</p>
+      </div>
+    </section>
+
+    <section class="today" aria-labelledby="lb-today">
+      <span class="ja" id="lb-today"><ruby>元日<rt>がんじつ</rt></ruby>の<ruby>静<rt>しず</rt></ruby>かな<ruby>空気<rt>くうき</rt></ruby>が、<ruby>新<rt>あたら</rt></ruby>しい<ruby>一年<rt>いちねん</rt></ruby>の<ruby>始<rt>はじ</rt></ruby>まりをそっと<ruby>告<rt>つ</rt></ruby>げる。</span>
+      <span class="ko">설날의 고요한 공기가 새해의 시작을 조용히 알려 준다.</span>
+    </section>
+
+    <footer>
+      <p class="src">원문: 아사히신문 天声人語 (2027-01-01) — <a href="https://www.asahi.com/articles/DA3S16618341.html?iref=pc_rensai_long_61_article" target="_blank" rel="noopener">기사 보기</a></p>
+      <p>본 페이지의 요약·해설·예문은 학습 목적으로 새로 작성한 것이며, 원문 저작권은 아사히신문사에 있습니다.</p>
+      <p class="nav"><a href="index.html">← 전체 목록</a><a href="https://cafe.naver.com/statepark62" target="_blank" rel="noopener">네이버 카페</a></p>
+    </footer>
+  </main>
+
+</div>
+<script>
+(function(){
+  try {
+    var GAS_URL = "https://script.google.com/macros/s/AKfycbzcXdFIOuEEMrvp34WC31ba2kWz9plgNJKqr4nVINKhva4xPjHkL2rmIxV6JLLWijXI/exec";
+    var uid = localStorage.getItem("tj_uid") || "", isNew = false;
+    if (!uid) {
+      uid = (self.crypto && crypto.randomUUID) ? crypto.randomUUID()
+            : Date.now() + "-" + Math.random().toString(36).slice(2);
+      localStorage.setItem("tj_uid", uid); isNew = true;
+    }
+    var m = location.pathname.match(/(\d{4}-\d{2}-\d{2})\.html/);
+    var page = m ? m[1] : "상세";
+    var key = "tj_logged_" + page;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+    var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "모바일" : "PC";
+    var qs = "action=log&uid=" + encodeURIComponent(uid) + "&page=" + encodeURIComponent(page) + "&dev=" + encodeURIComponent(dev) +
+             "&ref=" + encodeURIComponent((document.referrer||"").slice(0,120));
+    fetch(GAS_URL + "?" + qs, {mode:"no-cors"}).catch(function(){});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

@@ -16991,5 +16991,105 @@
   "example": "少し閑ができたので、近くの公園まで散歩した。",
   "exampleReading": "すこしひまができたので、ちかくのこうえんまでさんぽした。",
   "exampleMeaning": "조금 여유가 생겨서 근처 공원까지 산책했다."
+ },
+ {
+  "id": "tj850",
+  "word": "独特",
+  "reading": "どくとく",
+  "meaning": "독특함, 고유한 느낌",
+  "level": "N2",
+  "example": "冬の朝には、独特の静けさがある。",
+  "exampleReading": "ふゆのあさには、どくとくのしずけさがある。",
+  "exampleMeaning": "겨울 아침에는 독특한 고요함이 있다."
+ },
+ {
+  "id": "tj851",
+  "word": "雰囲気",
+  "reading": "ふんいき",
+  "meaning": "분위기",
+  "level": "N3",
+  "example": "この町は夜になると、雰囲気ががらりと変わる。",
+  "exampleReading": "このまちはよるになると、ふんいきががらりとかわる。",
+  "exampleMeaning": "이 동네는 밤이 되면 분위기가 확 달라진다."
+ },
+ {
+  "id": "tj852",
+  "word": "魅了",
+  "reading": "みりょう",
+  "meaning": "매료, 매혹",
+  "level": "N2",
+  "example": "観客は歌手の声に魅了された。",
+  "exampleReading": "かんきゃくはかしゅのこえにみりょうされた。",
+  "exampleMeaning": "관객은 가수의 목소리에 매료되었다."
+ },
+ {
+  "id": "tj853",
+  "word": "形",
+  "reading": "かたち",
+  "meaning": "모양, 형태",
+  "level": "N4",
+  "example": "雲の形を見て、何に見えるか話し合った。",
+  "exampleReading": "くものかたちをみて、なににみえるかはなしあった。",
+  "exampleMeaning": "구름 모양을 보며 무엇처럼 보이는지 이야기를 나누었다."
+ },
+ {
+  "id": "tj854",
+  "word": "分類",
+  "reading": "ぶんるい",
+  "meaning": "분류",
+  "level": "N2",
+  "example": "本をジャンルごとに分類して棚に並べる。",
+  "exampleReading": "ほんをじゃんるごとにぶんるいしてたなにならべる。",
+  "exampleMeaning": "책을 장르별로 분류해서 선반에 늘어놓는다."
+ },
+ {
+  "id": "tj855",
+  "word": "大みそか",
+  "reading": "おおみそか",
+  "meaning": "섣달그믐날, 12월 31일",
+  "level": "N3",
+  "example": "大みそかの夜に家族で年越しそばを食べる。",
+  "exampleReading": "おおみそかのよるにかぞくでとしこしそばをたべる。",
+  "exampleMeaning": "섣달그믐 밤에 가족과 함께 해 넘김 소바를 먹는다."
+ },
+ {
+  "id": "tj856",
+  "word": "干支",
+  "reading": "えと",
+  "meaning": "간지, 띠(십이지와 십간을 아울러 이르는 말)",
+  "level": "N2",
+  "example": "自分の干支を聞かれて、とっさに答えられなかった。",
+  "exampleReading": "じぶんのえとをきかれて、とっさにこたえられなかった。",
+  "exampleMeaning": "자신의 띠를 물어보길래 바로 대답하지 못했다."
+ },
+ {
+  "id": "tj857",
+  "word": "独特",
+  "reading": "どくとく",
+  "meaning": "독특함, 특유의 것",
+  "level": "N2",
+  "example": "彼の話し方には独特の間があって印象に残る。",
+  "exampleReading": "かれのはなしかたにはどくとくのまがあっていんしょうにのこる。",
+  "exampleMeaning": "그의 말투에는 독특한 템포가 있어서 인상에 남는다."
+ },
+ {
+  "id": "tj858",
+  "word": "魅了する",
+  "reading": "みりょうする",
+  "meaning": "매료시키다, 넋을 빼앗다",
+  "level": "N2",
+  "example": "美しいピアノの音色が聴く人を魅了する。",
+  "exampleReading": "うつくしいぴあののねいろがきくひとをみりょうする。",
+  "exampleMeaning": "아름다운 피아노 음색이 듣는 사람을 매료시킨다."
+ },
+ {
+  "id": "tj859",
+  "word": "正式には",
+  "reading": "せいしきには",
+  "meaning": "정식으로는, 엄밀히 말하면",
+  "level": "N2",
+  "example": "この鳥は、正式にはべつの名前で呼ばれている。",
+  "exampleReading": "このとりは、せいしきにはべつのなまえでよばれている。",
+  "exampleMeaning": "이 새는 정식으로는 다른 이름으로 불린다."
  }
 ]
