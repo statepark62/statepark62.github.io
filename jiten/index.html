@@ -43,6 +43,7 @@ dt{color:var(--sub)}dd{margin:0}.oku{color:var(--sub)}
 .pad svg,.pad canvas{position:absolute;inset:0;width:100%;height:100%}
 .pad canvas{touch-action:none;cursor:crosshair}
 .w{max-width:760px;margin:10px auto}.w h3{margin:0;font-size:30px;font-weight:500}.w .yomi{color:var(--sub);font-size:16px}.w .ko{font-size:21px;font-weight:600;color:var(--acc);margin:4px 0}.w details{border:0;background:none;padding:0}.kj{font-size:22px;padding:2px 12px}.w ol{text-align:left;display:inline-block;margin:6px 0}
+.num text{font:700 7px system-ui,sans-serif;fill:#c4553a;stroke:#fff;stroke-width:2;paint-order:stroke;text-anchor:middle;dominant-baseline:central}
 .guide{stroke:#ddd6c8;stroke-width:.5;stroke-dasharray:3 3;fill:none}
 footer{margin:34px 0 20px;font-size:15px;color:var(--sub)}
 footer details{text-align:center;font-size:14px}
@@ -143,16 +144,26 @@ function list(el,arr,limit=60,more=120){
 
 /* 필순·필기 */
 const svgOpen='<svg viewBox="0 0 109 109"><path class="guide" d="M54.5 0V109M0 54.5H109"/>';
-function strokeSvg(k){return svgOpen+k.st.map(d=>`<path d="${d}" fill="none" stroke="#d9d4c9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`).join('')+'<g class="ink"></g></svg>'}
+function strokeSvg(k){return svgOpen+k.st.map(d=>`<path d="${d}" fill="none" stroke="#d9d4c9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`).join('')+'<g class="ink"></g><g class="num"></g></svg>'}
 let timer=[];
 function animate(k,box){
  timer.forEach(clearTimeout);timer=[];const g=$('.ink',box);g.innerHTML='';g.style.transition='none';g.style.opacity=1;
+  const nums=$('.num',box),used=[];nums.innerHTML='';
  k.st.forEach((d,i)=>timer.push(setTimeout(()=>{
   const p=document.createElementNS('http://www.w3.org/2000/svg','path');
   p.setAttribute('d',d);p.setAttribute('style','fill:none;stroke:#1f3a5f;stroke-width:4;stroke-linecap:round;stroke-linejoin:round');g.append(p);
-  const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();
+  const L=p.getTotalLength();label(nums,used,p,L,i+1);p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();
   p.style.transition='stroke-dashoffset .55s';p.style.strokeDashoffset=0},i*650)));
   timer.push(setTimeout(()=>{g.style.transition='opacity .6s';g.style.opacity=.18},k.st.length*650+300))}
+/* 획 번호: 획이 시작하는 곳 바로 앞에 붙이고, 겹치면 자리를 옮긴다 */
+function label(g,used,p,L,n){
+  const a=p.getPointAtLength(0),b=p.getPointAtLength(Math.min(6,L)),d=Math.hypot(b.x-a.x,b.y-a.y)||1,ux=(b.x-a.x)/d,uy=(b.y-a.y)/d;
+  const clamp=v=>Math.max(5,Math.min(104,v));
+  const spots=[[-6,0],[-2,-7],[-2,7],[-11,0],[4,-8],[4,8],[-8,-8],[-8,8]].map(([f,side])=>[clamp(a.x+ux*f-uy*side),clamp(a.y+uy*f+ux*side)]);
+  const gap=q=>Math.min(99,...used.map(u=>Math.hypot(u[0]-q[0],u[1]-q[1])));
+  const q=spots.find(q=>gap(q)>=8)||spots.reduce((x,y)=>gap(y)>gap(x)?y:x);used.push(q);
+  const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.textContent=n;
+  t.setAttribute('x',q[0]);t.setAttribute('y',q[1]);g.append(t)}
 function Pad(box,onchange){
  const cv=document.createElement('canvas');cv.width=cv.height=600;box.append(cv);
  const x=cv.getContext('2d');let strokes=[],cur=null;
