@@ -26,6 +26,7 @@ button.on{background:var(--main);border-color:var(--main);color:#fff}
 button.go{background:var(--acc);border-color:var(--acc);color:#fff}
 input[type=search]{font:inherit;font-size:22px;width:min(640px,100%);padding:13px 22px;border:2px solid var(--main);border-radius:999px;text-align:center;background:#fff;color:var(--ink)}
 .hint{color:var(--sub);font-size:16px}
+.top{justify-content:space-between;margin:0;flex-wrap:nowrap;gap:4px}.top button{padding:6px 12px;font-size:16px}button:disabled{opacity:.35}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:9px;margin:14px 0}
 .tile{border-radius:14px;padding:8px 4px;line-height:1.25;background:var(--card);border:1px solid var(--line)}
 .tile b{display:block;font-size:46px;font-weight:500}.tile span{font-size:15px;color:var(--sub)}
@@ -38,7 +39,7 @@ dialog::backdrop{background:rgba(20,25,35,.55)}
 .big{font-size:104px;line-height:1.15}.gl{font-size:28px;font-weight:700;color:var(--acc)}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;text-align:left;width:max-content;max-width:100%;margin:10px auto}
 dt{color:var(--sub)}dd{margin:0}.oku{color:var(--sub)}
-.pad{position:relative;width:min(340px,86vw);aspect-ratio:1;margin:8px auto;background:#fff;border:2px solid var(--main);border-radius:16px;overflow:hidden}
+.pad{position:relative;width:min(340px,100%);aspect-ratio:1;margin:8px auto;background:#fff;border:2px solid var(--main);border-radius:16px;overflow:hidden}
 .pad svg,.pad canvas{position:absolute;inset:0;width:100%;height:100%}
 .pad canvas{touch-action:none;cursor:crosshair}
 .w{max-width:760px;margin:10px auto}.w h3{margin:0;font-size:30px;font-weight:500}.w .yomi{color:var(--sub);font-size:16px}.w .ko{font-size:21px;font-weight:600;color:var(--acc);margin:4px 0}.w details{border:0;background:none;padding:0}.kj{font-size:22px;padding:2px 12px}.w ol{text-align:left;display:inline-block;margin:6px 0}
@@ -52,14 +53,14 @@ pre{white-space:pre-wrap;font-size:12px;text-align:left}
 <body>
 <div class="wrap">
 <h1>일본어 단어·한자 사전</h1>
-<p class="lead">단어를 찾고, 한자로 풀고, 담아서 익히기</p>
+<p class="lead">찾아보고, 한 자씩 넘겨 보기</p>
 <nav id="nav"></nav>
 <main id="main"></main>
 <footer>
 <div id="sync"></div>
 <details><summary>자료 출처와 라이선스</summary>
 <p>단어와 한국어 뜻: 국립국어원 <a href="https://krdict.korean.go.kr/">한국어기초사전</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/kr/">CC BY-SA 2.0 KR</a> (<a href="https://github.com/spellcheck-ko/korean-dict-nikl-krdict">공개 사본</a>). 일본어 대역어를 표제어로 거꾸로 엮어 바꾸었으며, words.js도 같은 조건으로 배포합니다. 인사말 등 일부는 보충했습니다.</p>
-<p>읽기·부수·획수: <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project">KANJIDIC2</a> © EDRDG, CC BY-SA 4.0<br>
+<p>읽기·획수: <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project">KANJIDIC2</a> © EDRDG, CC BY-SA 4.0<br>
 필순: <a href="https://kanjivg.tagaini.net/">KanjiVG</a> © Ulrich Apel, CC BY-SA 3.0<br>
 신자체·정자 대응: <a href="https://github.com/BYVoid/OpenCC">OpenCC</a>, Apache-2.0<br>
 JLPT 급수(비공식 추정): <a href="https://github.com/davidluzgouveia/kanji-data">kanji-data</a>, MIT<br>
@@ -110,17 +111,6 @@ const index=k=>{k.on=k.on.map(kata);k.rd=[...k.on,...k.kun].map(r=>{const p=hira
  k.gl=[k.g,...k.other].map(g=>{const w=g.split(' ');const eum=w.pop();return{hun:w.join(' '),eum,all:g.replace(/\s/g,'')}})};
 K.forEach(index);
 
-/* 저장 */
-let S={};
-try{S=JSON.parse(localStorage.getItem('kanjiJiten.v1'))||{}}catch(e){}
-const save=()=>{try{localStorage.setItem('kanjiJiten.v1',JSON.stringify(S))}catch(e){}};
-const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
-const GAP=[0,1,3,7,14,30];
-const add=c=>{if(!S[c])S[c]={b:0,d:today()}};
-const mine=()=>K.filter(k=>S[k.c]);
-const due=()=>mine().filter(k=>S[k.c].d<=today());
-function grade(c,ok){add(c);const r=S[c];r.b=ok?Math.min(5,r.b+1):0;r.d=today()+GAP[r.b];save()}
-
 /* 검색 */
 const ROMA={};
 ('a あ i い u う e え o お ka か ki き ku く ke け ko こ sa さ shi し si し su す se せ so そ ta た chi ち ti ち tsu つ tu つ te て to と na な ni に nu ぬ ne ね no の ha は hi ひ fu ふ hu ふ he へ ho ほ ma ま mi み mu む me め mo も ya や yu ゆ yo よ ra ら ri り ru る re れ ro ろ wa わ wo を ga が gi ぎ gu ぐ ge げ go ご za ざ ji じ zi じ zu ず ze ぜ zo ぞ da だ di ぢ du づ de で do ど ba ば bi び bu ぶ be べ bo ぼ pa ぱ pi ぴ pu ぷ pe ぺ po ぽ').split(' ').forEach((v,i,a)=>{if(i%2===0)ROMA[v]=a[i+1]});
@@ -145,11 +135,11 @@ function search(q){
  return K.map(k=>[score(k),k]).filter(a=>a[0]).sort((a,b)=>b[0]-a[0]||a[1].freq-b[1].freq).map(a=>a[1])}
 
 /* 목록 */
-function list(el,arr,limit=60){
+function list(el,arr,limit=60,more=120){
  el.innerHTML=arr.slice(0,limit).map(k=>`<button class="tile" data-c="${k.c}"><b lang="ja">${k.c}</b><span>${k.g}</span></button>`).join('');
  const old=el.nextElementSibling;if(old&&old.classList.contains('more'))old.remove();
- if(arr.length>limit)el.insertAdjacentHTML('afterend',`<div class="row more"><button>더 보기 (${arr.length-limit}자 남음)</button></div>`),el.nextElementSibling.onclick=()=>list(el,arr,limit+120);
- el.onclick=e=>{const b=e.target.closest('[data-c]');if(b)detail(b.dataset.c)}}
+ if(arr.length>limit)el.insertAdjacentHTML('afterend',`<div class="row more"><button>더 보기 (${arr.length-limit}자 남음)</button></div>`),el.nextElementSibling.onclick=()=>list(el,arr,limit+more,more);
+ el.onclick=e=>{const b=e.target.closest('[data-c]');if(b)detail(b.dataset.c,arr)}}
 
 /* 필순·필기 */
 const svgOpen='<svg viewBox="0 0 109 109"><path class="guide" d="M54.5 0V109M0 54.5H109"/>';
@@ -216,9 +206,7 @@ function recognize(raw){
 
 
 /* 단어 사전 */
-let W=null,loading=null,WS=[],lastW='';
-try{WS=JSON.parse(localStorage.getItem('kanjiJiten.words'))||[]}catch(e){}
-const saveW=()=>{try{localStorage.setItem('kanjiJiten.words',JSON.stringify(WS))}catch(e){}};
+let W=null,loading=null;
 function loadWords(){
  return loading||(loading=new Promise((ok,no)=>{const s=document.createElement('script');s.src='words.js';
   s.onload=()=>{const D=window.WORDS;W=D.w.map(a=>{const kj=a[1]?a[1].split('・'):[];
@@ -259,7 +247,7 @@ async function syncSheet(){
   try{localStorage.setItem('kanjiJiten.sheet',JSON.stringify(data))}catch(e){}}
  catch(e){sheetState='시트에 연결하지 못해 저장된 자료를 씁니다.'}
  $('#sync').textContent=sheetState;
- if((tab==='단어'||tab==='한자')&&!dlg.open)show(tab)}
+ if(!dlg.open)show(tab)}
 
 /* 활용형 → 기본형 */
 const I='いきぎしちにびみり',U='うくぐすつぬぶむる',A='わかがさたなばまら';
@@ -305,130 +293,67 @@ function wordCard(w){
  const kos=[...new Set(w.s.map(s=>s[0]))];
  return`<div class="card w"><div class="yomi" lang="ja">${w.r&&w.kj.length?w.r:''}</div><h3 class="k" lang="ja">${w.h}</h3>${w.kj.length>1?`<div class="yomi" lang="ja">다른 표기: ${w.kj.slice(1).join('、')}</div>`:''}
  <div class="ko">${kos.slice(0,5).join(' · ')}</div>
- <details><summary>뜻풀이 ${w.s.length}개</summary><ol>${w.s.slice(0,15).map(s=>`<li><b>${s[0]}</b> — ${s[1]}</li>`).join('')}</ol></details>
- <div class="row">${chips.map(c=>`<button class="k kj" data-c="${c}">${c}</button>`).join('')}<button data-say="${w.r||w.h}" aria-label="읽기 듣기">🔊</button><button data-w="${w.key}">${WS.includes(w.key)?'✓ 단어장':'＋ 단어장'}</button></div></div>`}
+ <div class="row">${chips.map(c=>`<button class="k kj" data-c="${c}">${c}</button>`).join('')}<button data-say="${w.r||w.h}" aria-label="읽기 듣기">🔊</button></div></div>`}
 function wordList(el,arr,n=20){
  el.innerHTML=arr.slice(0,n).map(wordCard).join('')+(arr.length>n?`<div class="row"><button data-more>더 보기 (${arr.length-n}개 남음)</button></div>`:'');
  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.c)detail(b.dataset.c);else if(b.dataset.say)say(b.dataset.say);
-  else if(b.dataset.w){const k=b.dataset.w;WS=WS.includes(k)?WS.filter(x=>x!==k):[...WS,k];saveW();b.textContent=WS.includes(k)?'✓ 단어장':'＋ 단어장'}
   else if('more'in b.dataset)wordList(el,arr,n+40)}}
 const failMsg='<p class="hint">단어 자료(words.js)를 불러오지 못했습니다. index.html과 같은 폴더에 두었는지 확인해 주세요.</p>';
-function wordView(){
- main.innerHTML=`<h2>단어 찾기</h2><input type="search" id="wq" placeholder="학교 · 学校 · がっこう · gakkou" aria-label="단어 검색">
- <p class="hint">일본어와 한국어 모두 됩니다. 문장을 붙여 넣으면 단어로 나누어 보여 줍니다.</p><div id="winfo" class="hint">사전을 불러오는 중…</div><div id="wres"></div>`;
- const q=$('#wq'),info=$('#winfo'),res=$('#wres');let t;q.value=lastW;
- loadWords().then(()=>{if(!q.isConnected)return;
-  const run=()=>{lastW=q.value;const v=q.value.trim();
-   if(!v){info.textContent=`표제어 ${W.length.toLocaleString()}개`;res.innerHTML='';return}
-   const sent=!/[가-힣]/.test(v)&&/[ぁ-ゖァ-ヶ\p{Script=Han}]/u.test(v)&&(/[。、！？!?\s]/.test(v)||!exact(v).length&&v.length>4);
-   let r=sent?analyze(v):findWords(v);
-   if(!r.length&&/[가-힣]/.test(v)){const b=v.replace(/(에서|으로|에게|은|는|이|가|을|를|에|로|의|도)$/,'');if(b&&b!==v)r=findWords(b)}
-   info.textContent=r.length?(sent?`문장에서 찾은 단어 ${r.length}개 (자동 분석이라 틀릴 수 있습니다)`:`${r.length}개`):'찾지 못했습니다. 기본형으로 넣거나 한자 탭에서 찾아 보세요.';
-   wordList(res,r)};
-  q.oninput=()=>{clearTimeout(t);t=setTimeout(run,250)};run()}).catch(()=>{info.innerHTML=failMsg})}
-
 /* 상세 */
 const dlg=$('#dlg');
 const say=t=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';speechSynthesis.speak(u)};
 const kunHtml=r=>{const [a,b]=r.split('.');return b?`${a}<span class="oku">(${b})</span>`:a};
-const gradeName=g=>g<=6?`초등 ${g}학년`:'중학교 이후';
-function detail(c){
- const k=MAP.get(c),rad=DATA.r[k.rad-1];
- dlg.innerHTML=`<div class="row" style="justify-content:flex-end;margin:0"><button id="x">닫기</button></div>
- <div class="k big" lang="ja">${k.c}</div><div class="gl">${k.g}</div>
- <dl><dt>음독</dt><dd lang="ja">${k.on.join('、')||'—'}</dd><dt>훈독</dt><dd lang="ja">${k.kun.map(kunHtml).join('、')||'—'}</dd>
- <dt>부수</dt><dd><span class="k">${rad[0]}</span> ${rad[1]}</dd><dt>획수</dt><dd>${k.n}획</dd>
- <dt>급수</dt><dd>${gradeName(k.grade)}${k.jlpt?' · JLPT N'+k.jlpt+' 추정':''}</dd></dl>
- <div class="row"><button class="go" id="keep"></button><button id="say">🔊 읽기 듣기</button></div>
- <details id="so"><summary>필순 보기 · 따라 쓰기</summary><div class="pad" id="dbox">${strokeSvg(k)}</div>
- <div class="row"><button id="play">필순 다시 보기</button><button id="clr">지우기</button></div></details>
- <details id="uw"><summary>이 한자가 들어간 단어</summary><div id="uwl"><p class="hint">불러오는 중…</p></div></details>
- <details><summary>다른 훈음 · 정자 · 영어 뜻</summary><p>${k.other.join(' / ')||'다른 훈음 없음'}</p>${k.trad?`<p>한국에서 쓰는 정자: <span style="font-size:34px">${k.trad}</span></p>`:''}<p lang="en">${k.en.join(', ')}</p></details>`;
- const kb=$('#keep'),lab=()=>kb.textContent=S[c]?'✓ 학습장에서 빼기':'＋ 학습장에 담기';lab();
- kb.onclick=()=>{S[c]?delete S[c]:add(c);save();lab();if(tab==='학습장')show(tab)};
- $('#say').onclick=()=>say([...k.on,...k.kun.map(r=>r.replace(/[.-]/g,''))].join('、'));
- $('#x').onclick=()=>dlg.close();
- const box=$("#dbox"),pad=Pad(box);
- $('#play').onclick=()=>animate(k,box);$('#clr').onclick=()=>pad.clear();
- $('#so').ontoggle=e=>{if(e.target.open)animate(k,box)};
- $('#uw').ontoggle=e=>{if(!e.target.open)return;const el=$('#uwl');loadWords().then(()=>wordList(el,W.filter(w=>w.kj.some(x=>x.includes(c))).sort((a,b)=>best(a)-best(b)||a.h.length-b.h.length),8)).catch(()=>el.innerHTML=failMsg)};
- if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function detail(c,seq){
+  const k=MAP.get(c),i=seq?seq.indexOf(k):-1;
+  dlg.innerHTML=`<div class="row top">${i<0?'<span></span>':`<button id="pv" ${i?'':'disabled'}>◀ 이전</button><span class="hint">${i+1} / ${seq.length}</span><button id="nx" ${i<seq.length-1?'':'disabled'}>다음 ▶</button>`}<button id="x">닫기</button></div>
+  <div class="k big" lang="ja">${k.c}</div><div class="gl">${k.g}</div>
+  <dl><dt>음독</dt><dd lang="ja">${k.on.join('、')||'—'}</dd><dt>훈독</dt><dd lang="ja">${k.kun.map(kunHtml).join('、')||'—'}</dd><dt>획수</dt><dd>${k.n}획</dd></dl>
+  <div class="row"><button id="say">🔊 읽기 듣기</button></div>
+  <details id="so"><summary>쓰는 순서 보기</summary><div class="pad" id="dbox">${strokeSvg(k)}</div><div class="row"><button id="play">다시 보기</button></div></details>
+  <details id="uw"><summary>이 한자가 들어간 단어</summary><div id="uwl"><p class="hint">불러오는 중…</p></div></details>
+  <details><summary>더 알아보기</summary><p>${k.other.length?'다른 훈음: '+k.other.join(' / '):'다른 훈음 없음'}</p>${k.trad?`<p>한국에서 쓰는 정자: <span style="font-size:34px">${k.trad}</span></p>`:''}</details>`;
+  $('#say').onclick=()=>say([...k.on,...k.kun.map(r=>r.replace(/[.-]/g,''))].join('、'));
+  $('#x').onclick=()=>dlg.close();
+  if(i>=0){$('#pv').onclick=()=>detail(seq[i-1].c,seq);$('#nx').onclick=()=>detail(seq[i+1].c,seq)}
+  const box=$('#dbox');
+  $('#play').onclick=()=>animate(k,box);
+  $('#so').ontoggle=e=>{if(e.target.open)animate(k,box)};
+  $('#uw').ontoggle=e=>{if(!e.target.open)return;const el=$('#uwl');loadWords().then(()=>wordList(el,W.filter(w=>w.kj.some(x=>x.includes(c))).sort((a,b)=>best(a)-best(b)||a.h.length-b.h.length),8)).catch(()=>el.innerHTML=failMsg)};
+  if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 
 /* 화면 */
-const main=$('#main'),TABS=['단어','한자','손글씨','부수·획수','학습장','연습'];
-let tab='단어',lastQ='';
+const main=$('#main'),TABS=['검색','한자 순서대로'];
+let tab='검색',lastQ='',G=1;
+try{G=+localStorage.getItem('kanjiJiten.grade')||1}catch(e){}
+const GRADES=[[1,'초1'],[2,'초2'],[3,'초3'],[4,'초4'],[5,'초5'],[6,'초6'],[8,'중학 이후']];
 const views={
-'단어':wordView,
-'한자'(){main.innerHTML=`<h2>한자 찾기</h2><input type="search" id="q" placeholder="메 산 · 산 · やま · yama · 山" aria-label="한자 검색">
- <p class="hint">일본어 문장을 붙여 넣으면 그 안의 한자를 모두 풀어 줍니다.</p><div id="info" class="hint"></div><div class="grid" id="res"></div>`;
- const q=$('#q'),run=()=>{lastQ=q.value;const r=search(q.value);
-  $('#info').textContent=!q.value.trim()?'자주 쓰는 한자':r.length?`${r.length}자`:'상용한자 안에서 찾지 못했습니다.';
-  list($('#res'),q.value.trim()?r:[...K].sort((a,b)=>a.freq-b.freq).slice(0,24))};
- q.value=lastQ;q.oninput=run;run()},
-'손글씨'(){main.innerHTML=`<h2>그려서 찾기</h2><p class="hint">칸을 크게 채워 한 획씩 써 주세요. 획순이 조금 달라도 됩니다.</p>
- <div class="pad" id="box">${svgOpen}</svg></div><div class="row"><button id="un">한 획 취소</button><button id="clr">지우기</button></div><div class="grid" id="res"></div>`;
- const pad=Pad($('#box'),s=>list($('#res'),recognize(s)));$('#un').onclick=()=>pad.undo();$('#clr').onclick=()=>pad.clear()},
-'부수·획수'(){const byR={};K.forEach(k=>(byR[k.rad]=byR[k.rad]||[]).push(k));
- const E=[6,29,60,94,117,146,166,175,186,194,200,204,208,210,211,213,214],rs=n=>E.findIndex(e=>n<=e)+1,grp={};
- Object.keys(byR).forEach(n=>(grp[rs(+n)]=grp[rs(+n)]||[]).push(+n));
- main.innerHTML=`<h2>부수와 획수로 찾기</h2><div class="row"><label>총획수 <select id="sn"><option value="">고르기</option>${[...new Set(K.map(k=>k.n))].sort((a,b)=>a-b).map(n=>`<option value="${n}">${n}획</option>`).join('')}</select></label></div>
- ${Object.entries(grp).map(([s,a])=>`<details><summary>${s}획 부수</summary><div class="row">${a.map(n=>`<button data-r="${n}" title="${DATA.r[n-1][1]}"><span class="k">${DATA.r[n-1][0]}</span> <small>${DATA.r[n-1][1]}</small></button>`).join('')}</div></details>`).join('')}
- <h3 id="hd"></h3><div class="grid" id="res"></div>`;
- const out=(t,a)=>{$('#hd').textContent=`${t} — ${a.length}자`;list($('#res'),a.sort((a,b)=>a.n-b.n||a.freq-b.freq));$('#hd').scrollIntoView({behavior:'smooth',block:'center'})};
- $('#sn').onchange=e=>{if(e.target.value)out(e.target.value+'획',K.filter(k=>k.n==e.target.value))};
- $$('[data-r]').forEach(b=>b.onclick=()=>out(DATA.r[b.dataset.r-1][1],[...byR[b.dataset.r]]))},
-'학습장'(){const m=mine();
- const sets=[...[1,2,3,4,5,6,8].map(g=>[g>6?'중학 이후':`초${g}`,k=>k.grade===g]),...[5,4,3,2,1].map(n=>['N'+n,k=>k.jlpt===n])];
- main.innerHTML=`<h2>내 학습장</h2><div class="card">담은 한자 <b>${m.length}</b>자 · 오늘 복습 <b>${due().length}</b>자 · 익힌 한자 <b>${m.filter(k=>S[k.c].b>=4).length}</b>자</div>
- <details><summary>묶음으로 담기 (학년 · JLPT)</summary><div class="row">${sets.map((s,i)=>`<button data-s="${i}">${s[0]} <small>${K.filter(s[1]).length}</small></button>`).join('')}</div><p class="hint">한 번에 너무 많이 담으면 복습이 밀립니다. JLPT 급수는 비공식 추정치입니다.</p></details>
- <details><summary>백업 · 불러오기</summary><p class="hint">학습 기록은 이 기기의 브라우저에만 저장됩니다.</p><div class="row"><button id="ex">백업 파일 저장</button><button id="im">백업 불러오기</button><button id="rm">모두 비우기</button></div><input type="file" id="f" accept=".json" hidden></details>
- <h3>담은 한자</h3><div class="grid" id="res"></div>
- <details id="wb"><summary>내 단어장 (${WS.length}개)</summary><div id="wbl"></div></details>`;
- list($('#res'),m);
- $('#wb').ontoggle=e=>{if(e.target.open)loadWords().then(()=>wordList($('#wbl'),WS.map(k=>W.map.get(k)).filter(Boolean))).catch(()=>$('#wbl').innerHTML=failMsg)};
- $$('[data-s]').forEach(b=>b.onclick=()=>{const a=K.filter(sets[b.dataset.s][1]);if(a.length<=200||confirm(a.length+'자를 담을까요?')){a.forEach(k=>add(k.c));save();show(tab)}});
- $('#ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({kanji:S,words:WS})],{type:'application/json'}));a.download='kanji-backup.json';a.click()};
- $('#im').onclick=()=>$('#f').click();
- $('#f').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());let n=0;if(Array.isArray(o.words)){WS=[...new Set([...WS,...o.words.filter(x=>typeof x==='string')])];saveW()}for(const[c,r]of Object.entries(o.kanji||o))if(MAP.has(c)&&Number.isFinite(r.d)&&r.b>=0&&r.b<=5){S[c]={b:r.b|0,d:r.d};n++}save();alert('한자 '+n+'자, 단어장 '+WS.length+'개를 반영했습니다.');show(tab)}catch(x){alert('백업 파일을 읽지 못했습니다.')}};
- $('#rm').onclick=()=>{if(confirm('학습장을 모두 비울까요? 되돌릴 수 없습니다.')){S={};save();show(tab)}}},
-'연습'(){main.innerHTML=`<h2>오늘의 연습</h2><p class="hint">학습장에서 복습할 때가 된 한자가 나옵니다. (${due().length}자)</p>
- <div class="row"><button data-m="card">카드</button><button data-m="quiz">4지선다</button><button data-m="write">쓰기</button><button data-m="word">단어 카드</button></div><div id="stage"></div>`;
- $$('[data-m]').forEach(b=>b.onclick=()=>{$$('[data-m]').forEach(x=>x.classList.toggle('on',x===b));start(b.dataset.m)})}};
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const readings=k=>[k.on.join('、'),k.kun.join('、')].filter(Boolean).join(' / ');
-function wordCards(st){
- st.innerHTML='<p class="hint">불러오는 중…</p>';
- loadWords().then(()=>{const q=shuffle(WS.map(k=>W.map.get(k)).filter(Boolean)).slice(0,20);let i=0;
-  const render=()=>{if(i>=q.length){st.innerHTML=`<div class="card">${q.length?'카드를 모두 보았습니다.':'단어장이 비어 있습니다. 단어 탭에서 담아 주세요.'}</div>`;return}
-   const w=q[i];st.innerHTML=`<div class="card"><p class="hint">${i+1} / ${q.length}</p><h2 class="k" lang="ja">${w.h}</h2><div class="row"><button class="go" id="op">읽기와 뜻 보기</button></div></div>`;
-   $('#op').onclick=()=>{$('#op').parentNode.outerHTML=`<p lang="ja">${w.r}</p><div class="gl">${[...new Set(w.s.map(s=>s[0]))].slice(0,5).join(' · ')}</div><div class="row"><button class="go" id="nx">다음</button></div>`;$('#nx').onclick=()=>{i++;render()}}};
-  render()}).catch(()=>st.innerHTML=failMsg)}
-function start(mode){
- const st=$('#stage');if(mode==='word')return wordCards(st);let q=shuffle(due()).slice(0,20),i=0,ok=0;
- if(!q.length){st.innerHTML=`<div class="card">${mine().length?'오늘 복습할 한자를 모두 마쳤습니다.':'학습장이 비어 있습니다. 먼저 한자를 담아 주세요.'}</div>`;return}
- const next=r=>{grade(q[i].c,r);if(r)ok++;i++;render()};
- function render(){
-  if(i>=q.length){st.innerHTML=`<div class="card"><h3>${q.length}자 중 ${ok}자를 맞혔습니다.</h3></div>`;return}
-  const k=q[i],head=`<p class="hint">${i+1} / ${q.length}</p>`;
-  if(mode==='card'){st.innerHTML=`<div class="card">${head}<div class="k big" lang="ja">${k.c}</div><div class="row"><button class="go" id="op">뜻과 읽기 보기</button></div></div>`;
-   $('#op').onclick=()=>{$('#op').parentNode.outerHTML=`<div class="gl">${k.g}</div><p lang="ja">${readings(k)}</p><div class="row"><button id="no">몰랐어요</button><button class="go" id="yes">알았어요</button></div>`;$('#no').onclick=()=>next(false);$('#yes').onclick=()=>next(true)}}
-  else if(mode==='quiz'){const op=shuffle([k,...shuffle(K.filter(x=>x!==k&&x.g!==k.g&&x.grade===k.grade)).slice(0,3)]);
-   st.innerHTML=`<div class="card">${head}<div class="k big" lang="ja">${k.c}</div><div class="row">${op.map(o=>`<button data-o="${o.c}">${o.g}</button>`).join('')}</div><div id="fb"></div></div>`;
-   $$('[data-o]').forEach(b=>b.onclick=()=>{const r=b.dataset.o===k.c;$$('[data-o]').forEach(x=>{x.disabled=true;if(x.dataset.o===k.c)x.classList.add('on')});
-    $('#fb').innerHTML=`<p>${r?'정답입니다.':'아쉽습니다. 정답은 파란 칸입니다.'}<br><span lang="ja">${readings(k)}</span></p><button class="go" id="nx">다음</button>`;$('#nx').onclick=()=>next(r)})}
-  else{st.innerHTML=`<div class="card">${head}<div class="gl">${k.g}</div><p lang="ja">${readings(k)}</p><div class="pad" id="box">${svgOpen}</svg></div>
-    <div class="row"><button id="clr">지우기</button><button class="go" id="chk">확인</button></div><div id="fb"></div></div>`;
-   const pad=Pad($('#box'));$('#clr').onclick=()=>pad.clear();
-   $('#chk').onclick=()=>{const r=recognize(pad.strokes).slice(0,5).includes(k);$('#chk').disabled=true;
-    $('#fb').innerHTML=`<div class="k big" lang="ja">${k.c}</div><p>${r?'비슷하게 썼습니다.':'다르게 인식했습니다. 글자를 비교해 보세요.'}</p><div class="row"><button id="no">틀림</button><button id="yes" class="go">맞음</button></div>`;
-    $('#no').onclick=()=>next(false);$('#yes').onclick=()=>next(true)}}}
- render()}
+'검색'(){main.innerHTML=`<input type="search" id="q" placeholder="학교 · 学校 · がっこう · 山" aria-label="검색">
+  <details id="hw"><summary>✍ 읽는 법을 모르면 손으로 써서 찾기</summary><div class="pad" id="box">${svgOpen}</svg></div><div class="row"><button id="un">한 획 취소</button><button id="clr">지우기</button></div><div class="grid" id="hres"></div></details>
+  <div id="info" class="hint"></div><div class="grid" id="kres"></div><div id="wres"></div>`;
+  const q=$('#q'),info=$('#info'),kres=$('#kres'),res=$('#wres');let t;
+  const pad=Pad($('#box'),st=>list($('#hres'),recognize(st),12,6));$('#un').onclick=()=>pad.undo();$('#clr').onclick=()=>pad.clear();
+  const run=()=>{lastQ=q.value;const v=q.value.trim();
+    const kanji=search(v);list(kres,kanji,8,24);res.innerHTML='';
+    if(!v){info.textContent='일본어나 한국어를 넣어 보세요.';return}
+    info.textContent='단어를 찾는 중…';
+    loadWords().then(()=>{if(!q.isConnected||q.value.trim()!==v)return;
+      const sent=!/[가-힣]/.test(v)&&/[ぁ-ゖァ-ヶ\p{Script=Han}]/u.test(v)&&(/[。、！？!?\s]/.test(v)||!exact(v).length&&v.length>4);
+      let r=sent?analyze(v):findWords(v);
+      if(!r.length&&/[가-힣]/.test(v)){const b=v.replace(/(에서|으로|에게|은|는|이|가|을|를|에|로|의|도)$/,'');if(b&&b!==v)r=findWords(b)}
+      info.textContent=r.length?(sent?`문장에서 찾은 단어 ${r.length}개 (자동 분석이라 틀릴 수 있습니다)`:`단어 ${r.length}개`):kanji.length?'':'찾지 못했습니다.';
+      wordList(res,r,10)}).catch(()=>{info.innerHTML=failMsg})};
+  q.value=lastQ;q.oninput=()=>{clearTimeout(t);t=setTimeout(run,250)};run()},
+'한자 순서대로'(){main.innerHTML=`<div class="row">${GRADES.map(g=>`<button data-g="${g[0]}" class="${g[0]===G?'on':''}">${g[1]}</button>`).join('')}</div><p class="hint" id="info"></p><div class="grid" id="res"></div>`;
+  const arr=K.filter(k=>k.grade===G).sort((a,b)=>a.freq-b.freq);
+  $('#info').textContent=`${arr.length}자 · 한자를 누르고 ‘다음’으로 넘기며 보세요.`;
+  list($('#res'),arr,40,80);
+  $$('[data-g]').forEach(b=>b.onclick=()=>{G=+b.dataset.g;try{localStorage.setItem('kanjiJiten.grade',G)}catch(e){}show(tab)})}};
 function show(t){tab=t;$$('#nav button').forEach(b=>b.classList.toggle('on',b.textContent===t));views[t]()}
 $('#nav').innerHTML=TABS.map(t=>`<button>${t}</button>`).join('');
 $('#nav').onclick=e=>{if(e.target.tagName==='BUTTON')show(e.target.textContent)};
-show('단어');
+show('검색');
 syncSheet();
 </script>
 </body>
