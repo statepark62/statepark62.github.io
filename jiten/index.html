@@ -146,12 +146,13 @@ const svgOpen='<svg viewBox="0 0 109 109"><path class="guide" d="M54.5 0V109M0 5
 function strokeSvg(k){return svgOpen+k.st.map(d=>`<path d="${d}" fill="none" stroke="#d9d4c9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`).join('')+'<g class="ink"></g></svg>'}
 let timer=[];
 function animate(k,box){
- timer.forEach(clearTimeout);timer=[];const g=$('.ink',box);g.innerHTML='';
+ timer.forEach(clearTimeout);timer=[];const g=$('.ink',box);g.innerHTML='';g.style.transition='none';g.style.opacity=1;
  k.st.forEach((d,i)=>timer.push(setTimeout(()=>{
   const p=document.createElementNS('http://www.w3.org/2000/svg','path');
   p.setAttribute('d',d);p.setAttribute('style','fill:none;stroke:#1f3a5f;stroke-width:4;stroke-linecap:round;stroke-linejoin:round');g.append(p);
   const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();
-  p.style.transition='stroke-dashoffset .55s';p.style.strokeDashoffset=0},i*650)))}
+  p.style.transition='stroke-dashoffset .55s';p.style.strokeDashoffset=0},i*650)));
+  timer.push(setTimeout(()=>{g.style.transition='opacity .6s';g.style.opacity=.18},k.st.length*650+300))}
 function Pad(box,onchange){
  const cv=document.createElement('canvas');cv.width=cv.height=600;box.append(cv);
  const x=cv.getContext('2d');let strokes=[],cur=null;
@@ -310,14 +311,15 @@ function detail(c,seq){
   <div class="k big" lang="ja">${k.c}</div><div class="gl">${k.g}</div>
   <dl><dt>음독</dt><dd lang="ja">${k.on.join('、')||'—'}</dd><dt>훈독</dt><dd lang="ja">${k.kun.map(kunHtml).join('、')||'—'}</dd><dt>획수</dt><dd>${k.n}획</dd></dl>
   <div class="row"><button id="say">🔊 읽기 듣기</button></div>
-  <details id="so"><summary>쓰는 순서 보기</summary><div class="pad" id="dbox">${strokeSvg(k)}</div><div class="row"><button id="play">다시 보기</button></div></details>
+  <details id="so"><summary>획순 보기 · 따라 쓰기</summary><p class="hint">획순을 보여 준 뒤 흐리게 남습니다. 그 위에 써 보세요.</p><div class="pad" id="dbox">${strokeSvg(k)}</div><div class="row"><button id="play">획순 다시 보기</button><button id="tun">한 획 취소</button><button id="tclr">지우기</button></div></details>
   <details id="uw"><summary>이 한자가 들어간 단어</summary><div id="uwl"><p class="hint">불러오는 중…</p></div></details>
   <details><summary>더 알아보기</summary><p>${k.other.length?'다른 훈음: '+k.other.join(' / '):'다른 훈음 없음'}</p>${k.trad?`<p>한국에서 쓰는 정자: <span style="font-size:34px">${k.trad}</span></p>`:''}</details>`;
   $('#say').onclick=()=>say([...k.on,...k.kun.map(r=>r.replace(/[.-]/g,''))].join('、'));
   $('#x').onclick=()=>dlg.close();
   if(i>=0){$('#pv').onclick=()=>detail(seq[i-1].c,seq);$('#nx').onclick=()=>detail(seq[i+1].c,seq)}
-  const box=$('#dbox');
-  $('#play').onclick=()=>animate(k,box);
+  const box=$('#dbox'),tp=Pad(box);
+  $('#tun').onclick=()=>tp.undo();$('#tclr').onclick=()=>tp.clear();
+  $('#play').onclick=()=>{tp.clear();animate(k,box)};
   $('#so').ontoggle=e=>{if(e.target.open)animate(k,box)};
   $('#uw').ontoggle=e=>{if(!e.target.open)return;const el=$('#uwl');loadWords().then(()=>wordList(el,W.filter(w=>w.kj.some(x=>x.includes(c))).sort((a,b)=>best(a)-best(b)||a.h.length-b.h.length),8)).catch(()=>el.innerHTML=failMsg)};
   if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
