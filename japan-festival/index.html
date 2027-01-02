@@ -47,9 +47,10 @@ input[type=search]{width:min(420px,100%)}
 .map{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;max-width:1040px;margin:14px auto 0}
 .tile{font:inherit;font-size:15px;line-height:1.25;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:7px 2px;cursor:pointer;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;word-break:keep-all}
 .tile b{font-size:14px;font-weight:600}
-.tile.c0{color:#9aa5b1;background:#fafbfc;cursor:default}
-.tile.c1{background:#e3eefb}.tile.c2{background:#b9d3f1}.tile.c3{background:#86b0e3}.tile.c4{background:#4f86c9;color:#fff}
-.tile.on{outline:3px solid var(--red);outline-offset:-1px}
+.tile.c0{color:#7b8794;background:#f4f6f8;border-color:#e2e8ee;font-weight:500;cursor:default}
+.tile.c1,.tile.c2,.tile.c3,.tile.c4{border-color:#7f9ec4}
+.tile.c1{background:#d4e6fb;color:#12355f}.tile.c2{background:#93bcec;color:#0d2a4d}.tile.c3{background:#3f7bc4;color:#fff}.tile.c4{background:#173f73;color:#fff;border-color:#173f73}
+.tile.on{outline:3px solid var(--red);outline-offset:-2px;position:relative;z-index:1}
 .tile.hasK{box-shadow:inset 0 -4px 0 var(--red)}
 .legend{font-size:15.5px;color:var(--sub);margin-top:10px}
 .count{margin:26px 0 4px;font-size:20px;font-weight:600}
@@ -112,9 +113,10 @@ a{color:var(--accent);word-break:break-all}
  .card .b{font-size:11.5px;padding:1px 7px}
  .card .cdate{padding:0 24px}
  .favstar{top:9px;right:5px;width:28px;height:28px;font-size:16px}
- .map{grid-template-columns:repeat(14,46px);overflow-x:auto;gap:3px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
- .tile{font-size:10.5px;padding:6px 1px;min-height:48px}
- .tile b{font-size:10px}
+ .panel{padding:16px 8px}
+ .map{grid-template-columns:repeat(14,minmax(0,1fr));gap:2px;margin-top:12px}
+ .tile{font-size:11px;font-weight:700;line-height:1.12;letter-spacing:-.6px;padding:5px 0 4px;min-height:54px;border-radius:5px;word-break:break-all;overflow:hidden;justify-content:flex-start;gap:1px}
+ .tile b{font-size:13px;font-weight:800;letter-spacing:0;margin-top:auto}
 }
 </style>
 </head>
