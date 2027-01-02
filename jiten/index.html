@@ -44,8 +44,7 @@ dt{color:var(--sub)}dd{margin:0}.oku{color:var(--sub)}
 .pad svg,.pad canvas{position:absolute;inset:0;width:100%;height:100%}
 .pad canvas{touch-action:none;cursor:crosshair}
 .words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(126px,100%),1fr));gap:6px;margin:8px 0;align-items:stretch}.words>.row,.words>p{grid-column:1/-1;margin:4px 0}
-.w{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px 6px;line-height:1.35;min-width:0;overflow-wrap:anywhere}.w h3{display:inline;margin:0;font-size:23px;font-weight:500}.w .yomi{color:var(--sub);font-size:13px}.w .ko{font-size:16px;font-weight:600;color:var(--acc)}
-.w h3 button{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;border-bottom:2px dotted #b9c0cc}.w .spk{background:none;border:0;padding:0 2px 0 6px;font-size:14px;vertical-align:2px}
+button.w{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;font:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px 6px;line-height:1.35;min-width:0;overflow-wrap:anywhere}.w span{display:block}.w .wh{font-size:23px;font-weight:500}.w .yomi{color:var(--sub);font-size:13px}.w .ko{font-size:16px;font-weight:600;color:var(--acc)}
 .num text{font:700 7px system-ui,sans-serif;fill:#c4553a;stroke:#fff;stroke-width:2;paint-order:stroke;text-anchor:middle;dominant-baseline:central}
 .guide{stroke:#ddd6c8;stroke-width:.5;stroke-dasharray:3 3;fill:none}
 footer{margin:34px 0 20px;font-size:15px;color:var(--sub)}
@@ -307,10 +306,8 @@ function analyze(t){
   if(hit){if(!found.includes(hit[0]))found.push(hit[0]);i+=len}else i++}
  return found}
 function wordCard(w){
-  const head=[...w.h].map(c=>MAP.has(c)?`<button data-c="${c}">${c}</button>`:c).join('');
   const kos=[...new Set(w.s.map(s=>s[0]))];
-  return`<div class="w">${w.r&&w.kj.length?`<div class="yomi" lang="ja">${w.r}</div>`:''}<div><h3 class="k" lang="ja">${head}</h3><button class="spk" data-say="${w.r||w.h}" aria-label="읽기 듣기">🔊</button></div>
-  <div class="ko">${kos.slice(0,3).join(' · ')}</div>${w.kj.length>1?`<div class="yomi" lang="ja">${w.kj.slice(1,4).join('、')}</div>`:''}</div>`}
+  return`<button class="w" data-say="${w.r||w.h}" title="누르면 읽어 줍니다">${w.r&&w.kj.length?`<span class="yomi" lang="ja">${w.r}</span>`:''}<span class="k wh" lang="ja">${w.h}</span><span class="ko">${kos.slice(0,3).join(' · ')}</span></button>`}
 function wordList(el,arr,n=20){
  el.classList.add('words');
  el.innerHTML=arr.slice(0,n).map(wordCard).join('')+(arr.length>n?`<div class="row"><button data-more>더 보기 (${arr.length-n}개 남음)</button></div>`:'');
