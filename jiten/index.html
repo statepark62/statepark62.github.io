@@ -46,6 +46,7 @@ dt{color:var(--sub)}dd{margin:0}.oku{color:var(--sub)}
 .num text{font:700 7px system-ui,sans-serif;fill:#c4553a;stroke:#fff;stroke-width:2;paint-order:stroke;text-anchor:middle;dominant-baseline:central}
 .guide{stroke:#ddd6c8;stroke-width:.5;stroke-dasharray:3 3;fill:none}
 footer{margin:34px 0 20px;font-size:15px;color:var(--sub)}
+footer .sp-sign{margin:12px 0 0}
 footer details{text-align:center;font-size:14px}
 pre{white-space:pre-wrap;font-size:12px;text-align:left}
 @media(max-width:560px){body{font-size:17px}nav{gap:4px}nav button{padding:6px 8px;font-size:15.5px}.tile b{font-size:38px}.grid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}}
@@ -94,10 +95,11 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 </pre>
 </details>
-<p>© 2027 Sangtae PARK</p>
+<div id="sign">© 2027 Sangtae PARK</div>
 </footer>
 </div>
 <dialog id="dlg"></dialog>
+<script src="sp-sign.js"></script>
 <script>
 "use strict";
 /* 구글 시트 연동: Apps Script 웹 앱 주소를 따옴표 안에 붙여 넣으세요. 비워 두면 내장 자료만 씁니다. */
@@ -367,6 +369,7 @@ function show(t){tab=t;$$('#nav button').forEach(b=>b.classList.toggle('on',b.te
 $('#nav').innerHTML=TABS.map(t=>`<button>${t}</button>`).join('');
 $('#nav').onclick=e=>{if(e.target.tagName==='BUTTON')show(e.target.textContent)};
 show('검색');
+if(window.SPSign)$('#sign').innerHTML=SPSign.html({accent:'#c4553a',since:2027});
 syncSheet();
 </script>
 </body>
