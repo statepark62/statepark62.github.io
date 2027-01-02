@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-29T21:55:09.480Z",
- "count": 72,
+ "generatedAt": "2027-01-02T02:15:54.171Z",
+ "count": 71,
  "coverage": {
-  "ko": 69
+  "ko": 68
  },
  "festivals": [
   {
@@ -216,28 +216,6 @@
    "homepage": "https://okazaki-kanko.jp/chuo-sogo-park/program/4658",
    "sources": [
     "https://data.bodik.jp/dataset/232025_event"
-   ]
-  },
-  {
-   "id": "P000035",
-   "name": "우사신궁 제야제(宇佐神宮除夜祭)",
-   "nameJa": "宇佐神宮除夜祭",
-   "category": "축제·행사",
-   "place": "宇佐神宮",
-   "sido": "오이타현",
-   "city": "宇佐市",
-   "whenText": "2026-12-30T15:00:00.000Z",
-   "dateStatus": "확정",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "month": 12,
-   "korea": false,
-   "nara": false,
-   "overview": "한 해의 마지막 제사입니다. 한 해를 무사히 보낸 것에 감사하고, 몸과 마음을 정화하여 새로운 마음으로 새해를 맞이하기 위한 제전입니다.",
-   "overviewJa": "一年で最後のお祭りです。一年を無事に過ごせたことに感謝すると共に、心身を清め、新しい気持ちで、新年を迎えるための祭典となります。",
-   "activities": [],
-   "sources": [
-    "https://data.bodik.jp/dataset/442119_event"
    ]
   },
   {
