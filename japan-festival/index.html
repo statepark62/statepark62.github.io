@@ -99,7 +99,23 @@ a{color:var(--accent);word-break:break-all}
 .foot{margin-top:46px;font-size:16.5px;color:var(--sub)}
 .foot p{max-width:900px;margin:8px auto}
 .foot .sp-sign{margin-top:18px}
-@media (max-width:720px){body{font-size:17.5px}.map{gap:3px}.tile{font-size:11.5px;min-height:50px}.tile b{font-size:11px}.grid{grid-template-columns:1fr}}
+@media (max-width:720px){body{font-size:17.5px}.map{gap:3px}.tile{font-size:11.5px;min-height:50px}.tile b{font-size:11px}.grid{grid-template-columns:1fr 1fr;gap:10px}}
+/* 폰 세로 화면: 카드를 2장씩 (글자·여백을 줄여 한 장이 약 170px 폭에 들어가게) */
+@media (max-width:720px){
+ .card{padding:0 10px 12px;gap:4px;min-width:0}
+ .card::before{margin:0 -10px 10px;height:4px}
+ .card .cdate{font-size:14.5px;line-height:1.25}
+ .card .flag{font-size:11.5px;padding:0 8px}
+ .card .cname{font-size:16px;line-height:1.32;padding:0 2px;overflow-wrap:anywhere;word-break:keep-all}
+ .card .place{font-size:13px;line-height:1.3}
+ .card .badges{gap:4px}
+ .card .b{font-size:11.5px;padding:1px 7px}
+ .card .cdate{padding:0 24px}
+ .favstar{top:9px;right:5px;width:28px;height:28px;font-size:16px}
+ .map{grid-template-columns:repeat(14,46px);overflow-x:auto;gap:3px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+ .tile{font-size:10.5px;padding:6px 1px;min-height:48px}
+ .tile b{font-size:10px}
+}
 </style>
 </head>
 <body>
