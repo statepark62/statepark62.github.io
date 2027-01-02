@@ -276,6 +276,15 @@
     .card .poster { width: calc(100% - 14px); margin-top: 8px; }
     .card .favstar { top: 7px; right: 5px; width: 32px; height: 32px; min-width: 0; min-height: 0; font-size: 18px; line-height: 1; padding: 0; }
   }
+
+  /* 상세 창 정렬 */
+  #dlg .dhead { justify-content: flex-start; align-items: center; padding: 28px 72px 0 30px; text-align: start; }
+  #dlg .dbody, #dlg .dname, #dlg .dloc, #dlg .dsub, #dlg .dsec h3, #dlg .notice, #dlg .ov, #dlg .facts .row, #dlg .reviewline { text-align: start; }
+  #dlg .dsec .tags, #dlg .links, #dlg .actions, #dlg .maplinks { justify-content: flex-start; }
+  #dlg details.book, #dlg .dhead .cdate { text-align: start; }
+  /* 본문은 양쪽 정렬 (마지막 줄과 한 줄짜리는 왼쪽에서 시작) */
+  #dlg .ov, #dlg .dloc, #dlg .dsub, #dlg .facts dd, #dlg .notice { text-align: justify; text-align-last: start; word-break: normal; overflow-wrap: anywhere; }
+  @media (max-width: 640px) { #dlg .dhead { padding: 26px 62px 0 18px; } }
 </style>
 </head>
 <body>
